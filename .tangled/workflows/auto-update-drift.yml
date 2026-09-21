@@ -1,0 +1,36 @@
+when:
+  - event: ['schedule']
+    schedule:
+      - cron: 'H 6 * * 1'
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 1
+cache:
+  - key: packwandcs
+    paths: [packwand-bin, .nuget]
+environment:
+  PACKWAND_BIN: packwand-bin/packwand
+dependencies:
+  nixpkgs:
+    - bash
+    - cacert
+    - coreutils
+    - curl
+    - findutils
+    - git
+    - gnugrep
+    - gnused
+    - jq
+    - python3
+    - dotnet-sdk_10
+
+steps:
+  - name: Build Packwand CLI
+    command: python3 scripts/build_packwand.py
+  - name: Report update drift on opted-out packs
+    command: |
+      # Report-only: total_updates > 0 is an expected finding and does not fail.
+      "$PACKWAND_BIN" batch update --check --json --ignored-only | tee drift.json
+      jq -r '.subdirs[] | .dir + ": " + (if .error then "ERROR " + .error elif (.updates | length) > 0 then (.updates | length | tostring) + " update(s) behind" else "up to date" end)' drift.json

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../scripts/schema.json",
+  "id": "simply-archaic",
+  "name": "Simply Archaic",
+  "type": "modpack",
+  "loader": "forge",
+  "release_type": "beta",
+  "version": "26.05.2",
+  "modrinth_id": "simply-archaic",
+  "role": "none",
+  "variants": [
+    { "mc_version": "1.7.10" },
+    { "mc_version": "1.8.9" },
+    { "mc_version": "1.12.2" },
+    { "mc_version": "1.16.5", "loader": "fabric" },
+    { "mc_version": "1.18.2", "loader": "fabric" }
+  ],
+  "automation": {
+    "server_promo": true
+  }
+}

@@ -1,0 +1,39 @@
+when:
+  - event: ['push']
+    branch: ['main']
+    paths:
+      - 'modpacks/simply-optimized-forked/**'
+      - 'modpacks/rekindled-common/**'
+      - 'modpacks/lce-common/**'
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 1
+cache:
+  - key: packwandcs
+    paths: [packwand-bin, .nuget]
+environment:
+  PACKWAND_BIN: packwand-bin/packwand
+dependencies:
+  nixpkgs:
+    - bash
+    - cacert
+    - coreutils
+    - curl
+    - findutils
+    - git
+    - gnugrep
+    - gnused
+    - jq
+    - openssh
+    - python3
+    - dotnet-sdk_10
+
+steps:
+  - name: Build Packwand CLI
+    command: python3 scripts/build_packwand.py
+  - name: Synchronize packs and commit
+    command: |
+      "$PACKWAND_BIN" batch sync
+      python3 scripts/commit_and_push.py -m 'actions: sync' modpacks

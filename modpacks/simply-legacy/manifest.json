@@ -1,0 +1,26 @@
+{
+  "$schema": "../../scripts/schema.json",
+  "id": "simply-legacy",
+  "name": "Simply Legacy",
+  "type": "modpack",
+  "loader": "fabric",
+  "mc_version": "26.1.2",
+  "version": "26.07.6",
+  "release_type": "release",
+  "modrinth_id": "simply-legacy",
+  "curseforge_id": "1462504",
+  "role": {
+    "performance_base": {
+      "pack": "lce-common",
+      "mappings": [
+        {
+          "source": "26.1.2",
+          "target": "26.1.2"
+        }
+      ]
+    }
+  },
+  "automation": {
+    "server_promo": false
+  }
+}

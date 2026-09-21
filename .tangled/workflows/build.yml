@@ -1,0 +1,46 @@
+when:
+  - event: ['push']
+    branch: ['main']
+    paths:
+      - 'modpacks/**'
+      - 'datapacks/**'
+      - 'resourcepacks/**'
+  - event: ['pull_request']
+    branch: ['main']
+    paths:
+      - 'modpacks/**'
+      - 'datapacks/**'
+      - 'resourcepacks/**'
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 2
+cache:
+  - key: packwandcs
+    paths: [packwand-bin, .nuget]
+environment:
+  PACKWAND_BIN: packwand-bin/packwand
+dependencies:
+  nixpkgs:
+    - bash
+    - cacert
+    - coreutils
+    - curl
+    - findutils
+    - git
+    - gnugrep
+    - gnused
+    - jq
+    - python3
+    - dotnet-sdk_10
+
+steps:
+  - name: Build Packwand CLI
+    command: python3 scripts/build_packwand.py
+  - name: Lint changed files (syntax)
+    command: python3 scripts/ci_build.py lint
+  - name: Validate changed pack manifests
+    command: python3 scripts/ci_build.py validate
+  - name: Minify JSON and build
+    command: python3 scripts/ci_build.py build

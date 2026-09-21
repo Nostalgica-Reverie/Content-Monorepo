@@ -1,0 +1,26 @@
+when:
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 1
+dependencies:
+  nixpkgs:
+    - bash
+    - cacert
+    - coreutils
+    - curl
+    - findutils
+    - git
+    - gnugrep
+    - gnused
+    - jq
+    - openssh
+    - python3
+    - oxipng
+
+steps:
+  - name: Optimize PNG assets and commit
+    command: |
+      oxipng -r -o 4 -v --strip all resourcepacks modpacks datapacks
+      python3 scripts/commit_and_push.py -m 'chore: bulk png optimization' resourcepacks modpacks datapacks

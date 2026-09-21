@@ -1,0 +1,34 @@
+when:
+  - event: ['schedule']
+    schedule:
+      - cron: 'H 5 * * *'
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 1
+cache:
+  - key: packwandcs
+    paths: [packwand-bin, .nuget]
+environment:
+  PACKWAND_BIN: packwand-bin/packwand
+dependencies:
+  nixpkgs:
+    - bash
+    - cacert
+    - coreutils
+    - curl
+    - findutils
+    - git
+    - gnugrep
+    - gnused
+    - jq
+    - openssh
+    - python3
+    - dotnet-sdk_10
+
+steps:
+  - name: Build Packwand CLI
+    command: python3 scripts/build_packwand.py
+  - name: Run full automation and commit version bumps
+    command: python3 scripts/full_auto.py

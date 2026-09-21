@@ -1,0 +1,8 @@
+*.mrpack
+*.zip
+*.jar
+*.packwand
+# Packwand CLI build output and NuGet cache (Tangled CI)
+packwand-bin/
+packwandcs-src/
+.nuget/

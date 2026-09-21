@@ -1,0 +1,28 @@
+{
+  "$schema": "../../scripts/schema.json",
+  "id": "rekindled",
+  "name": "Rekindled Legacy",
+  "type": "modpack",
+  "loader": "fabric",
+  "release_type": "release",
+  "version": "26.05",
+  "modrinth_id": "rekindled-legacy",
+  "role": {
+    "performance_base": {
+      "pack": "rekindled-common",
+      "mappings": [
+        { "source": "26.1.2", "target": "tu1" },
+        { "source": "26.1.2", "target": "tu3" },
+        { "source": "26.1.2", "target": "tu5" }
+      ]
+    }
+  },
+  "variants": [
+    { "id": "tu1", "mc_version": "26.1.2", "name": "TU1" },
+    { "id": "tu3", "mc_version": "26.1.2", "name": "TU3" },
+    { "id": "tu5", "mc_version": "26.1.2", "name": "TU5" }
+  ],
+  "automation": {
+    "server_promo": true
+  }
+}
