@@ -1,4 +1,4 @@
-when:
+# when:
   - event: ['schedule']
     schedule:
       - cron: 'H */6 * * *'

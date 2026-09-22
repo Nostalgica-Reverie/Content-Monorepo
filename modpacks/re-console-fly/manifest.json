@@ -1,0 +1,19 @@
+{
+  "$schema": "../../scripts/schema.json",
+  "id": "re-console-fly",
+  "name": "Re-Console",
+  "type": "modpack",
+  "loader": "fabric",
+  "variants": [
+    {
+      "mc_version": "26.3"
+    }
+  ],
+  "version": "26.09-fly",
+  "release_type": "alpha",
+  "modrinth_id": "legacy-minecraft",
+  "curseforge_id": "1066411",
+  "automation": {
+    "server_promo": true
+  }
+}
