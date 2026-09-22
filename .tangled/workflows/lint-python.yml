@@ -1,0 +1,25 @@
+when:
+  - event: ['push']
+    branch: ['main']
+    paths:
+      - 'scripts/**'
+      - 'ruff.toml'
+  - event: ['pull_request']
+    branch: ['main']
+    paths:
+      - 'scripts/**'
+      - 'ruff.toml'
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 1
+dependencies:
+  nixpkgs:
+    - ruff
+
+steps:
+  - name: Lint Python scripts
+    command: ruff check scripts
+  - name: Check Python formatting
+    command: ruff format --check scripts

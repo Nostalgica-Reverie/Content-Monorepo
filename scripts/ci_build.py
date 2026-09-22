@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validation and build steps for the `build` workflow.
 
-    ci_build.py lint       syntax-lint changed files
-    ci_build.py validate   preflight the pack manifests touched by HEAD
-    ci_build.py build      minify JSON and build every pack
+ci_build.py lint       syntax-lint changed files
+ci_build.py validate   preflight the pack manifests touched by HEAD
+ci_build.py build      minify JSON and build every pack
 """
 
 import argparse

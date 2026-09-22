@@ -43,9 +43,10 @@ def commit_and_push(message: str, paths: list[str]) -> int:
         key = Path(tmp) / "id_ed25519"
         key.touch(mode=0o600)
         key.write_text(os.environ["TANGLED_CI_SSH_KEY"].rstrip("\n") + "\n")
+        ssh_opts = "-o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
         env = {
             **os.environ,
-            "GIT_SSH_COMMAND": f"ssh -i {shlex.quote(str(key))} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new",
+            "GIT_SSH_COMMAND": f"ssh -i {shlex.quote(str(key))} {ssh_opts}",
         }
         for attempt in range(1, PUSH_ATTEMPTS + 1):
             if git("push", url, f"HEAD:refs/heads/{branch}", env=env, check=False).returncode == 0:

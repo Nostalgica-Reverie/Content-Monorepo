@@ -24,5 +24,4 @@ RC Fly support policy is aggressive on discontinuing. As soon as snapshot for ne
 
 # Changes for Re-Console Fly
 - Initial Release
-- Added our new mod, Fast Surface
 - Added our new mod, Material Rule Compiler

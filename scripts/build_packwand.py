@@ -64,11 +64,21 @@ def main() -> int:
 
     shutil.rmtree(OUT, ignore_errors=True)
     run(
-        "dotnet", "publish", SRC / "src" / "Packwand.Cli",
-        "-c", "Release", "-r", RID, "--self-contained",
-        "-p:PublishSingleFile=true", "-p:EnableCompressionInSingleFile=true",
-        "-p:DebugType=None", "-p:DebugSymbols=false", "-p:ContinuousIntegrationBuild=true",
-        "-o", OUT,
+        "dotnet",
+        "publish",
+        SRC / "src" / "Packwand.Cli",
+        "-c",
+        "Release",
+        "-r",
+        RID,
+        "--self-contained",
+        "-p:PublishSingleFile=true",
+        "-p:EnableCompressionInSingleFile=true",
+        "-p:DebugType=None",
+        "-p:DebugSymbols=false",
+        "-p:ContinuousIntegrationBuild=true",
+        "-o",
+        OUT,
     )
     if not os.access(OUT / "packwand", os.X_OK):
         print(f"build produced no executable at {OUT / 'packwand'}", file=sys.stderr)
