@@ -9,6 +9,7 @@ exist before this runs; a cached binary built from the same rev is reused.
 """
 
 import os
+import pwd
 import shutil
 import subprocess
 import sys
@@ -36,6 +37,15 @@ def main() -> int:
         print(f"using cached packwand at {REV}")
         report_version()
         return 0
+
+    try:
+        pwd.getpwuid(os.getuid())
+    except KeyError:
+        print(
+            f"no passwd entry for uid {os.getuid()}; add fakeNss to the workflow's nixpkgs dependencies",
+            file=sys.stderr,
+        )
+        return 1
 
     os.environ.update(
         DOTNET_NOLOGO="1",
