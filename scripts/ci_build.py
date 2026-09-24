@@ -19,12 +19,13 @@ PACK_DIR = re.compile(rf"^((?:{'|'.join(PACK_CATEGORIES)})/[^/]+)/")
 
 
 def changed_packs() -> list[str]:
-    """Pack directories touched by the HEAD commit."""
+    """Pack directories touched by the HEAD commit"""
     try:
         files = git_output("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").splitlines()
     except subprocess.CalledProcessError:
         return []
-    return sorted({m.group(1) for f in files if (m := PACK_DIR.match(f))})
+    packs = {m.group(1) for f in files if (m := PACK_DIR.match(f))}
+    return sorted(p for p in packs if os.path.isfile(f"{p}/manifest.json"))
 
 
 def lint() -> int:
@@ -46,17 +47,19 @@ def build() -> int:
     os.environ["GITHUB_SHA"] = git_output("rev-parse", "HEAD")
     os.environ.setdefault("CURSEFORGE_API_KEY", "")
     run(packwand_bin(), "json", "minify", *PACK_CATEGORIES)
-    manifests = [m for pack in changed_packs() if os.path.isfile(m := f"{pack}/manifest.json")]
+    manifests = [f"{pack}/manifest.json" for pack in changed_packs()]
     if not manifests:
         print("no pack manifests to build.")
         return 0
     # `packwand build` only exports -mr/-cf subdirs; `publish build` is what
     # publish.py ships and also handles plain version subdirs.
     targets = json.loads(run(packwand_bin(), "publish", "list", *manifests, capture=True).stdout)
-    for target in targets:
-        variant = [target["variant"]] if target.get("variant") else []
-        run(packwand_bin(), "publish", "build", target["manifest"], *variant)
-    return 0
+    # Build every target so one failure doesn't hide the others.
+    results = [
+        succeeds(packwand_bin(), "publish", "build", t["manifest"], *([t["variant"]] if t.get("variant") else []))
+        for t in targets
+    ]
+    return 0 if all(results) else 1
 
 
 COMMANDS = {"lint": lint, "validate": validate, "build": build}
