@@ -8,6 +8,7 @@ deliberately. packwand-bin and .nuget are Tangled `cache` paths, so both may
 exist before this runs; a cached binary built from the same rev is reused.
 """
 
+import grp
 import os
 import pwd
 import shutil
@@ -31,21 +32,44 @@ def report_version() -> None:
     run(OUT / "packwand", "version")
 
 
+def ensure_user_entry() -> bool:
+    """Nixery images ship no /etc/passwd"""
+    uid, gid = os.getuid(), os.getgid()
+    name = "root" if uid == 0 else "ci"
+    try:
+        pwd.getpwuid(uid)
+    except KeyError:
+        home = os.environ.get("HOME", "/")
+        if not append_line("/etc/passwd", f"{name}:x:{uid}:{gid}::{home}:/bin/sh"):
+            return False
+    try:
+        grp.getgrgid(gid)
+    except KeyError:
+        if not append_line("/etc/group", f"{name}:x:{gid}:"):
+            return False
+    return True
+
+
+def append_line(path: str, line: str) -> bool:
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a") as f:
+            f.write(line + "\n")
+    except OSError as e:
+        print(f"cannot add '{line}' to {path} (dotnet hangs without it): {e}", file=sys.stderr)
+        return False
+    return True
+
+
 def main() -> int:
+    if not ensure_user_entry():
+        return 1
+
     rev_file = OUT / ".rev"
     if (OUT / "packwand").is_file() and rev_file.is_file() and rev_file.read_text().strip() == REV:
         print(f"using cached packwand at {REV}")
         report_version()
         return 0
-
-    try:
-        pwd.getpwuid(os.getuid())
-    except KeyError:
-        print(
-            f"no passwd entry for uid {os.getuid()}; add fakeNss to the workflow's nixpkgs dependencies",
-            file=sys.stderr,
-        )
-        return 1
 
     os.environ.update(
         DOTNET_NOLOGO="1",
