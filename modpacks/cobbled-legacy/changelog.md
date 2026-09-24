@@ -1,2 +1,0 @@
-# Cobbled Legacy
-Initial release

@@ -3,10 +3,11 @@
 
 ci_build.py lint       syntax-lint changed files
 ci_build.py validate   preflight the pack manifests touched by HEAD
-ci_build.py build      minify JSON and build every pack
+ci_build.py build      minify JSON and build the packs touched by HEAD
 """
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -45,7 +46,16 @@ def build() -> int:
     os.environ["GITHUB_SHA"] = git_output("rev-parse", "HEAD")
     os.environ.setdefault("CURSEFORGE_API_KEY", "")
     run(packwand_bin(), "json", "minify", *PACK_CATEGORIES)
-    run(packwand_bin(), "build", git_output("rev-parse", "--short", "HEAD"))
+    manifests = [m for pack in changed_packs() if os.path.isfile(m := f"{pack}/manifest.json")]
+    if not manifests:
+        print("no pack manifests to build.")
+        return 0
+    # `packwand build` only exports -mr/-cf subdirs; `publish build` is what
+    # publish.py ships and also handles plain version subdirs.
+    targets = json.loads(run(packwand_bin(), "publish", "list", *manifests, capture=True).stdout)
+    for target in targets:
+        variant = [target["variant"]] if target.get("variant") else []
+        run(packwand_bin(), "publish", "build", target["manifest"], *variant)
     return 0
 
 
