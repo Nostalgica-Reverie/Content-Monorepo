@@ -1,18 +1,17 @@
 {
   "name": "e4mc",
-  "filename": "e4mc-fabric-6.2.0-modern.jar",
+  "filename": "e4mc-fabric-6.2.1.jar",
   "side": "both",
   "download": {
-    "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/7xT2gfm2/e4mc-fabric-6.2.0-modern.jar",
+    "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/k8wW4lF5/e4mc-fabric-6.2.1.jar",
     "hash-format": "sha512",
-    "hash": "4a848001d0e5d47f5dabc2508151448ecdd8de93a26d4f805feabc8a8f08825a7b957138d1e4de6d47f963c1dcce4637c0375ad284e74cbaca096be17ed63a3e"
+    "hash": "c20f7c6ca9d03b7408082be756924c6774af8c410232443006e4c2158a2f42d916c16c0685b56d1a44681d4791712a058342176fdfbf38cf90e5fa64afd7dc85",
+    "extra-hashes": {
+      "sha1": "4564c39293734bcfcb3c478c48b6fdef1a1896e6"
+    },
+    "size": 661541
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/7xT2gfm2/e4mc-fabric-6.2.0-modern.jar",
-      "hash-format": "sha512",
-      "hash": "4a848001d0e5d47f5dabc2508151448ecdd8de93a26d4f805feabc8a8f08825a7b957138d1e4de6d47f963c1dcce4637c0375ad284e74cbaca096be17ed63a3e"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "4a848001d0e5d47f5dabc2508151448ecdd8de93a26d4f805feabc8a8f08825a7b957138d1e4de6d47f963c1dcce4637c0375ad284e74cbaca096be17ed63a3e",
@@ -21,16 +20,25 @@
       },
       "size": 661928,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/k8wW4lF5/e4mc-fabric-6.2.1.jar",
+      "hash-format": "sha512",
+      "hash": "c20f7c6ca9d03b7408082be756924c6774af8c410232443006e4c2158a2f42d916c16c0685b56d1a44681d4791712a058342176fdfbf38cf90e5fa64afd7dc85",
+      "extra-hashes": {
+        "sha1": "4564c39293734bcfcb3c478c48b6fdef1a1896e6"
+      },
+      "size": 661541
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "qANg5Jrr",
-      "version": "7xT2gfm2"
-    },
     "curseforge": {
       "file-id": 8281126,
       "project-id": 849519
+    },
+    "modrinth": {
+      "mod-id": "qANg5Jrr",
+      "version": "k8wW4lF5"
     }
   }
 }

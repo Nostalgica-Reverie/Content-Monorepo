@@ -1,18 +1,17 @@
 {
   "name": "Legacy4J",
-  "filename": "Legacy4J-26.1.2-1.9-pre-2-fabric.jar",
+  "filename": "Legacy4J-1.21.10-1.9.1-fabric.jar",
   "side": "both",
   "download": {
-    "url": "https://cdn.modrinth.com/data/gHvKJofA/versions/A2IY6LLn/Legacy4J-26.1.2-1.9-pre-2-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/gHvKJofA/versions/j4A4tFQc/Legacy4J-1.21.10-1.9.1-fabric.jar",
     "hash-format": "sha512",
-    "hash": "3646580b83a6ae4faf95128a6334bada975d8191812798de380e6457951590819d18399b21ddb8c4e8a1604b66426a2a41ef81b24ea852d9ebdd29c914bfe677"
+    "hash": "742d8b6fc097cf3c4f49aa9108fca6943797b2bf0ecd6aa7962ff0c797c80259c88cff1c6590d5551ba0772130b067d2662bb90211fd0604dc59042ced78f396",
+    "extra-hashes": {
+      "sha1": "43dcecb9c630a58cffc33a0c4b2404ef40ccf25e"
+    },
+    "size": 26964065
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/gHvKJofA/versions/A2IY6LLn/Legacy4J-26.1.2-1.9-pre-2-fabric.jar",
-      "hash-format": "sha512",
-      "hash": "3646580b83a6ae4faf95128a6334bada975d8191812798de380e6457951590819d18399b21ddb8c4e8a1604b66426a2a41ef81b24ea852d9ebdd29c914bfe677"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "3646580b83a6ae4faf95128a6334bada975d8191812798de380e6457951590819d18399b21ddb8c4e8a1604b66426a2a41ef81b24ea852d9ebdd29c914bfe677",
@@ -21,16 +20,25 @@
       },
       "size": 47367393,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/gHvKJofA/versions/j4A4tFQc/Legacy4J-1.21.10-1.9.1-fabric.jar",
+      "hash-format": "sha512",
+      "hash": "742d8b6fc097cf3c4f49aa9108fca6943797b2bf0ecd6aa7962ff0c797c80259c88cff1c6590d5551ba0772130b067d2662bb90211fd0604dc59042ced78f396",
+      "extra-hashes": {
+        "sha1": "43dcecb9c630a58cffc33a0c4b2404ef40ccf25e"
+      },
+      "size": 26964065
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "gHvKJofA",
-      "version": "A2IY6LLn"
-    },
     "curseforge": {
       "file-id": 8061273,
       "project-id": 955526
+    },
+    "modrinth": {
+      "mod-id": "gHvKJofA",
+      "version": "j4A4tFQc"
     }
   }
 }

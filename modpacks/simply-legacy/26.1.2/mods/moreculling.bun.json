@@ -1,18 +1,17 @@
 {
   "name": "More Culling",
-  "filename": "moreculling-fabric-26.1.2-1.7.2.jar",
+  "filename": "moreculling-fabric-1.21.1-1.0.10.jar",
   "side": "client",
   "download": {
-    "url": "https://cdn.modrinth.com/data/51shyZVL/versions/IUqOgV5r/moreculling-fabric-26.1.2-1.7.2.jar",
+    "url": "https://cdn.modrinth.com/data/51shyZVL/versions/wUYbHzXF/moreculling-fabric-1.21.1-1.0.10.jar",
     "hash-format": "sha512",
-    "hash": "f03f57a6097c3db78261156e289e2e5c207229f8583d901d28489baf32ccd78fde65cdbd19d7f703e72569c97e7af03dc6f7d600ca64f318373725188277374e"
+    "hash": "7f8f33e09a7b1952c4ae77843a28a5220fe9dd6436fda4b14edeb261a5ceb5468630c54ab3b8ec2c64a5c91f5b02f0246d17db57fa7fe11eb16ec9c745b9ae40",
+    "extra-hashes": {
+      "sha1": "d425f77706d8f6499aae64eb804b3802dad111d4"
+    },
+    "size": 332266
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/IUqOgV5r/moreculling-fabric-26.1.2-1.7.2.jar",
-      "hash-format": "sha512",
-      "hash": "f03f57a6097c3db78261156e289e2e5c207229f8583d901d28489baf32ccd78fde65cdbd19d7f703e72569c97e7af03dc6f7d600ca64f318373725188277374e"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "f03f57a6097c3db78261156e289e2e5c207229f8583d901d28489baf32ccd78fde65cdbd19d7f703e72569c97e7af03dc6f7d600ca64f318373725188277374e",
@@ -21,16 +20,25 @@
       },
       "size": 361481,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/wUYbHzXF/moreculling-fabric-1.21.1-1.0.10.jar",
+      "hash-format": "sha512",
+      "hash": "7f8f33e09a7b1952c4ae77843a28a5220fe9dd6436fda4b14edeb261a5ceb5468630c54ab3b8ec2c64a5c91f5b02f0246d17db57fa7fe11eb16ec9c745b9ae40",
+      "extra-hashes": {
+        "sha1": "d425f77706d8f6499aae64eb804b3802dad111d4"
+      },
+      "size": 332266
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "51shyZVL",
-      "version": "IUqOgV5r"
-    },
     "curseforge": {
       "file-id": 8220433,
       "project-id": 630104
+    },
+    "modrinth": {
+      "mod-id": "51shyZVL",
+      "version": "wUYbHzXF"
     }
   }
 }

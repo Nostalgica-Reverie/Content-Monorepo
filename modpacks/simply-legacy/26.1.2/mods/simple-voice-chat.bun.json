@@ -1,18 +1,17 @@
 {
   "name": "Simple Voice Chat",
-  "filename": "voicechat-fabric-2.6.21+26.1.2.jar",
+  "filename": "voicechat-fabric-2.6.24+26.1.2.jar",
   "side": "both",
   "download": {
-    "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/BvX8YEGO/voicechat-fabric-2.6.21%2B26.1.2.jar",
+    "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/iFNRLrRB/voicechat-fabric-2.6.24%2B26.1.2.jar",
     "hash-format": "sha512",
-    "hash": "5a870eb4d731393b4df6502806587b04e11624df2feedc80f634fc4516d76c76e613a939c743fca35c36ce8b44fa0c8e7be08c6120c61ef06fd6b6056a0b4b58"
+    "hash": "303aa7d53ae0df65871faa5175457e5b8fe99f0c3f4f263722fe012ee5a556c5efd5732515093a3d05337a238ed920cb979be635e8db38c9306cd6da12b16f58",
+    "extra-hashes": {
+      "sha1": "f76e587abdd69ef6fbac835a1246734844950789"
+    },
+    "size": 5543255
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/BvX8YEGO/voicechat-fabric-2.6.21%2B26.1.2.jar",
-      "hash-format": "sha512",
-      "hash": "5a870eb4d731393b4df6502806587b04e11624df2feedc80f634fc4516d76c76e613a939c743fca35c36ce8b44fa0c8e7be08c6120c61ef06fd6b6056a0b4b58"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "5a870eb4d731393b4df6502806587b04e11624df2feedc80f634fc4516d76c76e613a939c743fca35c36ce8b44fa0c8e7be08c6120c61ef06fd6b6056a0b4b58",
@@ -21,16 +20,25 @@
       },
       "size": 5521500,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/iFNRLrRB/voicechat-fabric-2.6.24%2B26.1.2.jar",
+      "hash-format": "sha512",
+      "hash": "303aa7d53ae0df65871faa5175457e5b8fe99f0c3f4f263722fe012ee5a556c5efd5732515093a3d05337a238ed920cb979be635e8db38c9306cd6da12b16f58",
+      "extra-hashes": {
+        "sha1": "f76e587abdd69ef6fbac835a1246734844950789"
+      },
+      "size": 5543255
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "9eGKb6K1",
-      "version": "BvX8YEGO"
-    },
     "curseforge": {
       "file-id": 8464267,
       "project-id": 416089
+    },
+    "modrinth": {
+      "mod-id": "9eGKb6K1",
+      "version": "iFNRLrRB"
     }
   }
 }
