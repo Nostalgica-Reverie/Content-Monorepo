@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/async.bun.json",
@@ -664,6 +664,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "d3381cc55b6bc8440f23ccf0cd9aa56060bbcca1b92119e139734df9731533f3d7f7d0431cbc91bf9ae9686bff33afd9379c0f2b8e3c8f4cbb9a33c456681944",
+      "hash-format": "sha512"
+    },
     {
       "file": "config/crash_assistant/config.toml",
       "hash": "a303d51a1207d0863bf88e74a0a7300730161da78907130c38ef0af83ec3050cc30fbd1db61399ac78feddd40dd3c7a6e5d743a2cba8d038786b219eba539ad8",

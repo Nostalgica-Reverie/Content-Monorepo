@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/animatium.bun.json",
@@ -1599,6 +1599,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "d3381cc55b6bc8440f23ccf0cd9aa56060bbcca1b92119e139734df9731533f3d7f7d0431cbc91bf9ae9686bff33afd9379c0f2b8e3c8f4cbb9a33c456681944",
+      "hash-format": "sha512"
+    },
     {
       "file": "config/animatium3.json",
       "hash": "c815b8ea5de816a1fea60ad68e36228a04078ffcddaa51b14a63ce27cbaa53e06a83e68117e407119d72be9094b8f37c973a090123dbac3a6866e4bd1442fa02",
@@ -3246,7 +3251,7 @@
     },
     {
       "file": "modlist.md",
-      "hash": "a94cec3de0d4a932e850eb3df514bac18af7482e18c36d4ae377c30684211fd729906503b1ae4d7a3b52a6fc18586dbb7292959304426e482905490021225da7",
+      "hash": "39ab5b967098726f57fc9bcfa7d67e7059dbd51188d5ac4c1906851c7de093728eb446ccfe120f0d477af5a8670adf52d8366a11271c0f0f1ff0e4ebfc28a4d4",
       "hash-format": "sha512"
     },
     {

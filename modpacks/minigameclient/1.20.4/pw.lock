@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/c2me-fabric.bun.json",
@@ -582,6 +582,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "80b73e9e66716d2d0583ed4d4615e94525cb01ef2b344ec6e849ab94127dd76f434a2a9b3c7b564a4a282cde684a75ec64d3a4a255a9bbb2c534d808d7b269e8",
+      "hash-format": "sha512"
+    },
     {
       "file": "modlist.md",
       "hash": "8f7b8586428813ff934754e337108a3372c2dee156243f362818195fa1bbeec5c89eeba770f32e1981017b2f338fb3e9636e0818f41f677abe34bab37a9cdfb9",

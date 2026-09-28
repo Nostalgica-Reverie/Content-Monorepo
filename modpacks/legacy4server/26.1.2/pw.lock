@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -577,6 +577,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "80b73e9e66716d2d0583ed4d4615e94525cb01ef2b344ec6e849ab94127dd76f434a2a9b3c7b564a4a282cde684a75ec64d3a4a255a9bbb2c534d808d7b269e8",
+      "hash-format": "sha512"
+    },
     {
       "file": "config/c2me.toml",
       "hash": "8def97f2a339c776bec2c23a58d6aac0115d732f7895594ddf0fbb432eb6c6de12960c35779cdf0c8b62b9986ea598f5dd028e43728c36f47649eb933424840a",

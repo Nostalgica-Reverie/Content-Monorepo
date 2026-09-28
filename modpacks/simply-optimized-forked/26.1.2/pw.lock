@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -464,7 +464,7 @@
       "project-id": "1367508",
       "version-id": "8362826",
       "sha512": "0ee91d7e138665375cbf29391ef2c6800c847c4fed3d41653e8c496ccac4b2833f474fb11c77b11e9aeb2eb6a3df246ab592f47678326c8af052612135cd6f7c",
-      "sidecar-hash": "7e963669455d52bf253234f271145f8bc863ea700423b22d1dc2da3f880a42b19d967a9c2896acb5aaf75f8df9cac221cb2c5b3541749be2d5dee67d74f8d1f2",
+      "sidecar-hash": "12ff522ee3304b415c50432c219b113a05f710f4af0d8776c5805efc34908421a65a6b438e8595abe126e1b8e28f36b4b8011a91080807a22b121f42d30ff6e7",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
@@ -687,6 +687,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "80b73e9e66716d2d0583ed4d4615e94525cb01ef2b344ec6e849ab94127dd76f434a2a9b3c7b564a4a282cde684a75ec64d3a4a255a9bbb2c534d808d7b269e8",
+      "hash-format": "sha512"
+    },
     {
       "file": "bg.png",
       "hash": "6795977c6759c7b8f7c99641b2f9bdd551de2e4951de747f0654fca3ba4e639eb16bc1370c0c692cb2f63a1ad00179f0919013fdb2dcb032f2f89234aa0cd931",

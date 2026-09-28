@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -396,7 +396,7 @@
       "project-id": "vNZgQmjg",
       "version-id": "ULXQkJab",
       "sha512": "b9d0a94064b83423ad07573cff6d010d065e9e5d0a7f16126e0f1eea78a81cc5be6ccca1d18546a62542bdc06e9373152551bfde3d354d444b5a02a38464330d",
-      "sidecar-hash": "51d73aae135e52418759f6e84b9bb2af53ceab5c5cf8450bd54e2dc840295dc1151b4536855ed6d51fcb8d4434f443da04a1f0848b360f5db3d967e8b03a1f23",
+      "sidecar-hash": "8db05b712f74c16623ac86c600a940063b203e67ef4f655bb7a680cbe2ba51e8fa31918552db550af1b9cc21d3a5fbfa454eaec9f4a964e48b9d7938e8291663",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
@@ -734,7 +734,7 @@
       "project-id": "1672869",
       "version-id": "8849109",
       "sha512": "9dcc8f78e4c39ca54da079dd53a15ec8548daf40f11f396f3a81e52f299fea38a3a82e221def6d68509aa6966ccf524e0e1cf614d9b3f3d5798e628c458ca54d",
-      "sidecar-hash": "1f22ad75eab5fb73bcbbb47d59487bd8a8baaae8eb20721e94b65af5545d47c9fb21dc95de7b01ee3c61ba5701de169620431f89260e5ec88a32b70a4dd112c7",
+      "sidecar-hash": "eae548f458c98af8ee233f499d59d353f266eebab72ab8c133894303307c15416c827a76567dc44b0511ef7b78a4e99223e7c01b67fb7c15c062f008dece24e5",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
@@ -770,7 +770,7 @@
       "project-id": "1672783",
       "version-id": "8881030",
       "sha512": "d8b9c229c899009335d05a8f929f5ad509520f21b2baf4b079a4e5c9e4fe034baa21c30688cf861313e5f9fd08e8ee575f6b69f34ec5b6da3f01da3fec033ec1",
-      "sidecar-hash": "d3bbcbfd1fee72bc94586a8cb4940a0e282026124c67e38cbd8884927ab8a46a6a65d2bedacd0fda801555f48deda6d6d69da2b8b804e2993a6ddac6734097b0",
+      "sidecar-hash": "17d3f3f226488bc9076fee0fd8bd0f2e739b93903e61a884b62033227491da5e6177716d6c655751f60bc3430fbb4471fdb970932e406a6f7f1ffa96c9d733b9",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
@@ -800,6 +800,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "80b73e9e66716d2d0583ed4d4615e94525cb01ef2b344ec6e849ab94127dd76f434a2a9b3c7b564a4a282cde684a75ec64d3a4a255a9bbb2c534d808d7b269e8",
+      "hash-format": "sha512"
+    },
     {
       "file": "bg.png",
       "hash": "6795977c6759c7b8f7c99641b2f9bdd551de2e4951de747f0654fca3ba4e639eb16bc1370c0c692cb2f63a1ad00179f0919013fdb2dcb032f2f89234aa0cd931",
@@ -857,7 +862,7 @@
     },
     {
       "file": "config/modpack_defaults/config/modernfix-mixins.properties",
-      "hash": "4a03679445d2e0af0e67101b04cfbf578a650f58411774b59053e9121cc561178b08235ab368ef8134b5dfc3d3774caafcd4d502bb11f1b8710d6d4eaa10cd04",
+      "hash": "434e957f0becfd98aec3bd54131378d1b38f1a98104368141edb20ba4e69f904fa8d1a3e2ffe2c58e996be0fc11cde73ad631b09440f89c68397385f0b3d00aa",
       "hash-format": "sha512"
     },
     {

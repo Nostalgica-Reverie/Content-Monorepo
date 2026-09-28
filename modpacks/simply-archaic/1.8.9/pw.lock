@@ -1,25 +1,25 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/ai-improvements.bun.json",
       "slug": "ai-improvements",
-      "filename": "AIImprovements-1.12-0.0.1b3.jar",
+      "filename": "AIImprovements-1.8.9-0.0.1b20160401184840-universal.jar",
       "provider": "modrinth",
       "project-id": "DSVgwcji",
-      "version-id": "kOyZhvg3",
-      "sha512": "90e12cb0d98cc1003cfee3bc9e97adc27292d9c42ac5447237588bd3705f03a599b55ef060e32e119a9d00eb57fb52426f6e72ec60611de9b2ed7e40b74f1809",
-      "sidecar-hash": "a241528d1c7d48cfd4ed0d2102a431e1fc67e38cb80c83851030dc1bf6f82aa11bec7d4e1f8fc87902e4dbfc7fbc4c10ccc3936d255223ed9c87fbb49fc1c243",
+      "version-id": "LQ8QsY7I",
+      "sha512": "b0cf46162fc28cad26bf339445e270c25755d97483a5bed9979b07713929519e1f43358abe74d1cba323d4a358f4f4f8594917330de6fd4090091e58f7a5cb58",
+      "sidecar-hash": "2a6f6197cc0ed03dd9dfac5a252d38a32581c75d08c19f1073f3747c84bc107832b64a567d0053c3b975edf38d75c3f45cd0b0ffe0e12d53f9ddbe902439dcb0",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "DSVgwcji",
-          "version-id": "kOyZhvg3",
-          "filename": "AIImprovements-1.12-0.0.1b3.jar",
-          "url": "https://cdn.modrinth.com/data/DSVgwcji/versions/kOyZhvg3/AIImprovements-1.12-0.0.1b3.jar",
+          "version-id": "LQ8QsY7I",
+          "filename": "AIImprovements-1.8.9-0.0.1b20160401184840-universal.jar",
+          "url": "https://cdn.modrinth.com/data/DSVgwcji/versions/LQ8QsY7I/AIImprovements-1.8.9-0.0.1b20160401184840-universal.jar",
           "hashes": {
-            "sha512": "90e12cb0d98cc1003cfee3bc9e97adc27292d9c42ac5447237588bd3705f03a599b55ef060e32e119a9d00eb57fb52426f6e72ec60611de9b2ed7e40b74f1809"
+            "sha512": "b0cf46162fc28cad26bf339445e270c25755d97483a5bed9979b07713929519e1f43358abe74d1cba323d4a358f4f4f8594917330de6fd4090091e58f7a5cb58"
           }
         }
       }
@@ -71,21 +71,21 @@
     {
       "path": "mods/crash-assistant.bun.json",
       "slug": "crash-assistant",
-      "filename": "!!!CrashAssistant-forge-1.12.2-1.11.11.jar",
+      "filename": "!!!CrashAssistant-forge-1.8.9-1.11.9.jar",
       "provider": "modrinth",
       "project-id": "ix1qq8Ux",
-      "version-id": "RaRxfQNc",
-      "sha512": "49074a774a5bdcb000293f4d5f60349c883fa94890767d9275fbc47db8b9a3bc2b5e797bfae6180835eaf9204e89033657c1b8e19971aa14d3ae9935125c2cee",
-      "sidecar-hash": "c812ce1a93c87af8386cc34a3ebe4318858419dfccfc076d2ac1054b5e995e1ee7fa7f571423824430abfda54081f164626127682223266bca46eaaeea4f5575",
+      "version-id": "Q3DVaxEM",
+      "sha512": "922c26b397464eae143e0ad65f01cb2fd92131f6a7634ce73ae7c36fc70f1491c196831e247813e9818b7eaa78e6fff26484389d346baa80cfde0fc3a2af5a41",
+      "sidecar-hash": "6e3ca7089034c3d9194d7e90b7f4b2245b3ee60f0c2ef7f6185e1b40ebf3850d6a028f43f7ac2edf2ca26280d46a8d44f35efa7db3f8b7519ed4509e51a8986d",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "ix1qq8Ux",
-          "version-id": "RaRxfQNc",
-          "filename": "!!!CrashAssistant-forge-1.12.2-1.11.11.jar",
-          "url": "https://cdn.modrinth.com/data/ix1qq8Ux/versions/RaRxfQNc/%21%21%21CrashAssistant-forge-1.12.2-1.11.11.jar",
+          "version-id": "Q3DVaxEM",
+          "filename": "!!!CrashAssistant-forge-1.8.9-1.11.9.jar",
+          "url": "https://cdn.modrinth.com/data/ix1qq8Ux/versions/Q3DVaxEM/%21%21%21CrashAssistant-forge-1.8.9-1.11.9.jar",
           "hashes": {
-            "sha512": "49074a774a5bdcb000293f4d5f60349c883fa94890767d9275fbc47db8b9a3bc2b5e797bfae6180835eaf9204e89033657c1b8e19971aa14d3ae9935125c2cee"
+            "sha512": "922c26b397464eae143e0ad65f01cb2fd92131f6a7634ce73ae7c36fc70f1491c196831e247813e9818b7eaa78e6fff26484389d346baa80cfde0fc3a2af5a41"
           }
         }
       }
@@ -115,21 +115,21 @@
     {
       "path": "mods/entityculling.bun.json",
       "slug": "entityculling",
-      "filename": "entityculling-1.12.2-1.6.3.jar",
+      "filename": "entityculling-forge-mc1.8.9-1.5.0.jar",
       "provider": "modrinth",
       "project-id": "NNAgCjsB",
-      "version-id": "knltv3Vh",
-      "sha512": "97c4def2a2979a0ba61c0fb016762756cf8361cdff651558dbb91cbe3d8627c388436d31ec2b93ff62df99a7ff589033184db4e6f298f4b8fdd4acf4c83ba202",
-      "sidecar-hash": "614460bd3204dafc13922b1923817d8c05b28a253f372a9ade6b32c7bc12adca2d075d2beeb20251f69a056aa9205b38223f2121be8e0b6f5c5a1f9751161b1c",
+      "version-id": "WiIRU3UP",
+      "sha512": "af587b299cdf0ac1cc2892fd2e52c715d36c9ecffddd1f7ce71426fc988eccc54eda70b6f66b114813ff521fcdd1e3e871f559139d23c3a1b87c11d5f795a931",
+      "sidecar-hash": "52704fc666d04ae619b4d8c5085eec594424593366fa3e3618333e7c7959359eaa5b49c90ad2d471bc6b019815acced5f546875e73c559332e5dfdd66126711e",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "NNAgCjsB",
-          "version-id": "knltv3Vh",
-          "filename": "entityculling-1.12.2-1.6.3.jar",
-          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/knltv3Vh/entityculling-1.12.2-1.6.3.jar",
+          "version-id": "WiIRU3UP",
+          "filename": "entityculling-forge-mc1.8.9-1.5.0.jar",
+          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/1.5.0-forge-1.8.9/entityculling-forge-mc1.8.9-1.5.0.jar",
           "hashes": {
-            "sha512": "97c4def2a2979a0ba61c0fb016762756cf8361cdff651558dbb91cbe3d8627c388436d31ec2b93ff62df99a7ff589033184db4e6f298f4b8fdd4acf4c83ba202"
+            "sha512": "af587b299cdf0ac1cc2892fd2e52c715d36c9ecffddd1f7ce71426fc988eccc54eda70b6f66b114813ff521fcdd1e3e871f559139d23c3a1b87c11d5f795a931"
           }
         }
       }
@@ -137,21 +137,21 @@
     {
       "path": "mods/foamfix.bun.json",
       "slug": "foamfix",
-      "filename": "foamfix-0.10.15-1.12.2.jar",
+      "filename": "foamfix-0.6.3a-anarchy-1.8.x.jar",
       "provider": "modrinth",
       "project-id": "jupr7Bf5",
-      "version-id": "oEGIQQnQ",
-      "sha512": "64770f694bc4d4537d1296a41a20e38878df4f6cb83b8276e9869c62bd28168392186999e8ef9a553173afe09f985ae3ec667a45a58cef5dfc12b6805da7f7f2",
-      "sidecar-hash": "4784dcee6b24e61a5eb12b349dfda767f34e4d6a735f9168603c3d15b7e8b38835fb93508aedb214542b8de0b6fdbb8543f6fc5f86edae87f0748268c7e73a74",
+      "version-id": "MqLKfrk2",
+      "sha512": "d66854ac4680e7b7677a8cc43588dbe01d29724a36c66cbfa0808a110f6d96377918e831606a765358cd7d6ead0b7363bd0c62cb3b0d7941697d328dee9fc7be",
+      "sidecar-hash": "4487df135a8102450f28f25769154fef37ecf4946f8b4795f396b69729386774f4cc7b33a0b06c4e644bb3fede3582cde8d086091f88ccc5669ed4bd989482c2",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "jupr7Bf5",
-          "version-id": "oEGIQQnQ",
-          "filename": "foamfix-0.10.15-1.12.2.jar",
-          "url": "https://cdn.modrinth.com/data/jupr7Bf5/versions/oEGIQQnQ/foamfix-0.10.15-1.12.2.jar",
+          "version-id": "MqLKfrk2",
+          "filename": "foamfix-0.6.3a-anarchy-1.8.x.jar",
+          "url": "https://cdn.modrinth.com/data/jupr7Bf5/versions/MqLKfrk2/foamfix-0.6.3a-anarchy-1.8.x.jar",
           "hashes": {
-            "sha512": "64770f694bc4d4537d1296a41a20e38878df4f6cb83b8276e9869c62bd28168392186999e8ef9a553173afe09f985ae3ec667a45a58cef5dfc12b6805da7f7f2"
+            "sha512": "d66854ac4680e7b7677a8cc43588dbe01d29724a36c66cbfa0808a110f6d96377918e831606a765358cd7d6ead0b7363bd0c62cb3b0d7941697d328dee9fc7be"
           }
         }
       }
@@ -162,18 +162,18 @@
       "filename": "IdleTweaks-1.0.5.jar",
       "provider": "modrinth",
       "project-id": "Vnjlu1sC",
-      "version-id": "j9icIEF1",
-      "sha512": "c48bec2ed920a595808abc487f4e5746cb0ce0e4e565ce5f4e2b6df64b6a01d54ed9b297627b9eb1ba4075d9b06dd6dfb88b9c8b3faec580097bb1186c7a6773",
-      "sidecar-hash": "fae0875eaef90487e4c8c2a3ca882cfb4260e57271b3d7d36dd025506b094ba64498437d6687e764bc4eaa88847e2d9e502859dc1f07547094e096f0fc80ca95",
+      "version-id": "mw52MRe6",
+      "sha512": "a860161f1b727385b2e0d2e16ce0ba7c2c164345aefc5f6f82280213b0c1b0ed5d5832c1c7ee4996d983f0f61464f1c7c100855a587da54227f6778a0b307398",
+      "sidecar-hash": "2fbd218f029b1bdfd5638c5e64d662c7c132d6b20212c820d16629299708cdc24936ec53ca33fa3ad26f1ffb3f1ce53840094741acc006f764ddca9fe5e6658b",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "Vnjlu1sC",
-          "version-id": "j9icIEF1",
+          "version-id": "mw52MRe6",
           "filename": "IdleTweaks-1.0.5.jar",
-          "url": "https://cdn.modrinth.com/data/Vnjlu1sC/versions/j9icIEF1/IdleTweaks-1.0.5.jar",
+          "url": "https://cdn.modrinth.com/data/Vnjlu1sC/versions/mw52MRe6/IdleTweaks-1.0.5.jar",
           "hashes": {
-            "sha512": "c48bec2ed920a595808abc487f4e5746cb0ce0e4e565ce5f4e2b6df64b6a01d54ed9b297627b9eb1ba4075d9b06dd6dfb88b9c8b3faec580097bb1186c7a6773"
+            "sha512": "a860161f1b727385b2e0d2e16ce0ba7c2c164345aefc5f6f82280213b0c1b0ed5d5832c1c7ee4996d983f0f61464f1c7c100855a587da54227f6778a0b307398"
           }
         }
       }
@@ -221,34 +221,12 @@
           }
         }
       }
-    },
-    {
-      "path": "mods/vintagefix.bun.json",
-      "slug": "vintagefix",
-      "filename": "vintagefix-0.7.0.jar",
-      "provider": "modrinth",
-      "project-id": "e6vNsbAm",
-      "version-id": "6MuNBnRe",
-      "sha512": "f900ee498a574209f4719135c41a06d1c14899d0905c9c4dbd632bb4e78a01026258f7810b19885737e67b81a336d4926389a4ee9732b32d77e83503e86d4387",
-      "sidecar-hash": "d2c4dacf2aa351730fe4cc8a29595746b78c7e1ef320184115d606f411163470956d969db468ecab0925a41cd99d95b56cff16b462f58a13dbb803587512f6e7",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "e6vNsbAm",
-          "version-id": "6MuNBnRe",
-          "filename": "vintagefix-0.7.0.jar",
-          "url": "https://cdn.modrinth.com/data/e6vNsbAm/versions/6MuNBnRe/vintagefix-0.7.0.jar",
-          "hashes": {
-            "sha512": "f900ee498a574209f4719135c41a06d1c14899d0905c9c4dbd632bb4e78a01026258f7810b19885737e67b81a336d4926389a4ee9732b32d77e83503e86d4387"
-          }
-        }
-      }
     }
   ],
   "overlays": [
     {
       "file": "modlist.md",
-      "hash": "cd00d8bec11abfe44692bf5a333e8ef7b7029a63e4b0e8d87141c83252b9ae8b9da366ba03ab386134b4e2ae9f66d74057056ade6d067c0a81045c1b411a4bcb",
+      "hash": "816b228d86cf75f104ffa6202577fea0523f35704769838358076222bcb1e40ec68e6c94320287939b8ab43884a792a7a98b5f59356bc4e7c0aee6fdfa5b699e",
       "hash-format": "sha512"
     }
   ]

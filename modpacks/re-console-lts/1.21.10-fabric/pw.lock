@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/animaticarefabricated.bun.json",
@@ -3486,6 +3486,11 @@
     }
   ],
   "overlays": [
+    {
+      "file": ".packwizignore",
+      "hash": "80b73e9e66716d2d0583ed4d4615e94525cb01ef2b344ec6e849ab94127dd76f434a2a9b3c7b564a4a282cde684a75ec64d3a4a255a9bbb2c534d808d7b269e8",
+      "hash-format": "sha512"
+    },
     {
       "file": "bg.png",
       "hash": "f6d7ad3a43e623802dd293c82c4d070e802c6b4985ea280ecc863ea610e9bdb463b18fa194a956313a01364b86e6543f900158c7689a4d83774a90bf4c61fa74",

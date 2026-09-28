@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pack-format": "bundle:29",
+  "pack-format": "pw:29",
   "packages": [
     {
       "path": "mods/animatium.bun.json",
@@ -1293,6 +1293,11 @@
   ],
   "overlays": [
     {
+      "file": ".packwizignore",
+      "hash": "4735188c73816dd21a73c54835ef5d58f2d9619fe1d8ce7d843dfc12bfc2eec2bdc9d97b6ebfe551b787b6e5da13e00382741cc97869e80a5a6fd814f5204a58",
+      "hash-format": "sha512"
+    },
+    {
       "file": "checksums.json",
       "hash": "b1de23a10b78cb1fef240261fa55882e8b36765c1e170dcda3fb01c69c130859417d69cb9eb474927127046561d4ee94090a5065addab37bf097d8afc597dbb3",
       "hash-format": "sha512"
@@ -1679,7 +1684,7 @@
     },
     {
       "file": "config/modpack_defaults/modernica-mixins.properties",
-      "hash": "6fbe2d88e1b04aa6cb272c8760e76dca8761a0980a0944ee256d7377aebdec869efdd026ad076c804b94fed7c95d85803cafa144fd36de68af0af86a851b9d55",
+      "hash": "263f4083b8beccbd54abce1db1bb1d3a5d9290c78cd89adb1e02e613b0e1328c25811c0896239afb7c1bc1110b3461e62d415249c3361d4a209c2de036b7861f",
       "hash-format": "sha512"
     },
     {
