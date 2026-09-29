@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 URL = os.environ.get("PACKWANDCS_URL", "https://tangled.org/omoso.tngl.sh/packwandcs")
-REV = os.environ.get("PACKWANDCS_REV", "29845669ff46d12b0ecc321d19e815ccf2efb116")
+REV = os.environ.get("PACKWANDCS_REV", "7e110a544fff829afb63e6756ed8ece064ae1a7a")
 RID = os.environ.get("PACKWANDCS_RID", "linux-x64")
 
 OUT = Path("packwand-bin")

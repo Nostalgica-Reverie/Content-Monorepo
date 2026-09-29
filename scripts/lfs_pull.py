@@ -16,9 +16,15 @@ PACK_DIR = re.compile(rf"^((?:{'|'.join(PACK_CATEGORIES)})/[^/]+)/")
 
 
 def changed_packs(commits: int) -> list[str] | None:
+    """Packs touched by the last `commits` commits, limited to the clone's depth."""
     try:
-        files = git_output("diff", "--name-only", f"HEAD~{commits}", "HEAD").splitlines()
-    except subprocess.CalledProcessError:
+        available = int(git_output("rev-list", "--count", "HEAD"))
+        if available > 1:
+            files = git_output("diff", "--name-only", f"HEAD~{min(commits, available - 1)}", "HEAD").splitlines()
+        else:
+            # Single-commit clone: HEAD is a root commit, so list what it contains
+            files = git_output("diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "HEAD").splitlines()
+    except (subprocess.CalledProcessError, ValueError):
         return None
     return sorted({m.group(1) for f in files if (m := PACK_DIR.match(f))})
 
