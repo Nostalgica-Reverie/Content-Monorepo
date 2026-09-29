@@ -5,3 +5,6 @@ The Content Monorepo has some guidelines and suggestions to keep the commits of 
 ### Commit Tagging
 
 Please adhere to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) handbook for writing your commits. Please also tag your commits according to the project, ie, if you are fixing an issue on Re-Console Main, do fix(rc-main), or fix(rc):.
+
+### LFS
+Utilize Git LFS for all images or large binary files whenever possible. 
