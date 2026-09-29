@@ -7,6 +7,8 @@ clone:
 cache:
   - key: packwandcs
     paths: [packwand-bin, .nuget]
+  - key: lfs-objects
+    paths: [.git/lfs/objects]
 environment:
   PACKWAND_BIN: packwand-bin/packwand
 dependencies:
@@ -28,7 +30,7 @@ dependencies:
 
 steps:
   - name: Fetch LFS objects
-    command: git checkout -B main && git lfs install --local && git lfs pull
+    command: python3 scripts/lfs_pull.py --all
   - name: Build Packwand CLI
     command: python3 scripts/build_packwand.py
   - name: Update loaders to latest and commit

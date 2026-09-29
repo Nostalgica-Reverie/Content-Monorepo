@@ -4,6 +4,9 @@ when:
 engine: nixery
 clone:
   depth: 1
+cache:
+  - key: lfs-objects
+    paths: [.git/lfs/objects]
 dependencies:
   nixpkgs:
     - bash
@@ -22,7 +25,7 @@ dependencies:
 
 steps:
   - name: Fetch LFS objects
-    command: git checkout -B main && git lfs install --local && git lfs pull
+    command: python3 scripts/lfs_pull.py --all
   - name: Optimize PNG assets and commit
     command: |
       oxipng -r -o 4 -v --strip all resourcepacks modpacks datapacks
