@@ -34,7 +34,6 @@ def main() -> int:
     run("git", "checkout", "-B", "main")
     run("git", "lfs", "install", "--local")
     for key, value in (
-        ("lfs.concurrenttransfers", "1"),
         ("lfs.transfer.maxretries", "20"),
         ("lfs.transfer.maxretrydelay", "30"),
     ):
