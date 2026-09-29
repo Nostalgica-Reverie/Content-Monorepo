@@ -5,8 +5,12 @@ import argparse
 import re
 import subprocess
 import sys
+import time
 
 from ci_lib import PACK_CATEGORIES, git_output, run
+
+PULL_ATTEMPTS = 20
+RETRY_PAUSE = 60
 
 PACK_DIR = re.compile(rf"^((?:{'|'.join(PACK_CATEGORIES)})/[^/]+)/")
 
@@ -47,7 +51,13 @@ def main() -> int:
         else:
             print("pulling LFS objects for:", *packs, sep="\n  ")
             cmd += ["--include", ",".join(f"{p}/**" for p in packs)]
-    return subprocess.run(cmd).returncode
+    # Objects already fetched are skipped, so each pass resumes where the last stopped
+    for attempt in range(1, PULL_ATTEMPTS + 1):
+        if subprocess.run(cmd).returncode == 0:
+            return 0
+        print(f"lfs pull incomplete (attempt {attempt}/{PULL_ATTEMPTS}); waiting {RETRY_PAUSE}s", file=sys.stderr)
+        time.sleep(RETRY_PAUSE)
+    return 1
 
 
 if __name__ == "__main__":
