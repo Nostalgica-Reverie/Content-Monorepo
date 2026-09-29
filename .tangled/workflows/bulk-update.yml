@@ -28,7 +28,7 @@ dependencies:
 
 steps:
   - name: Fetch LFS objects
-    command: git lfs install --local && git lfs pull
+    command: git checkout -B main && git lfs install --local && git lfs pull
   - name: Build Packwand CLI
     command: python3 scripts/build_packwand.py
   - name: Update all packs and commit
