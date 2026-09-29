@@ -24,6 +24,7 @@ dependencies:
     - curl
     - findutils
     - git
+    - git-lfs
     - gnugrep
     - gnused
     - jdk25
@@ -33,6 +34,8 @@ dependencies:
     - dotnet-sdk_10
 
 steps:
+  - name: Fetch LFS objects
+    command: git lfs install --local && git lfs pull
   - name: Build Packwand CLI
     command: python3 scripts/build_packwand.py
   - name: Publish planned content sequentially

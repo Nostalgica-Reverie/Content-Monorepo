@@ -12,6 +12,7 @@ dependencies:
     - curl
     - findutils
     - git
+    - git-lfs
     - gnugrep
     - gnused
     - jq
@@ -20,6 +21,8 @@ dependencies:
     - oxipng
 
 steps:
+  - name: Fetch LFS objects
+    command: git lfs install --local && git lfs pull
   - name: Optimize PNG assets and commit
     command: |
       oxipng -r -o 4 -v --strip all resourcepacks modpacks datapacks
