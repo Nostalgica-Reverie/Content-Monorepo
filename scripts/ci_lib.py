@@ -7,6 +7,9 @@ from pathlib import Path
 
 PACK_CATEGORIES = ("modpacks", "datapacks", "resourcepacks")
 
+# What `ci_build.py build` built, for later steps such as boot_test.py
+BUILD_TARGETS = Path("build-targets.json")
+
 
 def packwand_bin() -> Path:
     """Absolute path to the Packwand CLI built by build_packwand.py."""

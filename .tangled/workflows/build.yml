@@ -21,6 +21,9 @@ cache:
     paths: [packwand-bin, .nuget]
   - key: lfs-objects
     paths: [.git/lfs/objects]
+  # Content-addressed (Mojang assets/libraries, mod jars by sha512); boot_test.py prunes unused files
+  - key: boot-test
+    paths: [.boot-test/cache]
 environment:
   PACKWAND_BIN: packwand-bin/packwand
 dependencies:
@@ -36,6 +39,20 @@ dependencies:
     - gnused
     - jq
     - python3
+    # boot_test.py: Java for the game, Xvfb + Mesa (llvmpipe/lavapipe) for the client
+    - jdk25
+    - xvfb
+    - mesa
+    - libglvnd
+    - vulkan-loader
+    - libx11
+    - libxext
+    - libxcursor
+    - libxrandr
+    - libxi
+    - libxfixes
+    - libxrender
+    - libxxf86vm
   nixpkgs/nixpkgs-unstable:
     - dotnet-sdk_10
 
@@ -50,3 +67,5 @@ steps:
     command: python3 scripts/ci_build.py validate
   - name: Minify JSON and build
     command: python3 scripts/ci_build.py build
+  - name: Boot-test built modpacks (server, then client under Xvfb)
+    command: python3 scripts/boot_test.py

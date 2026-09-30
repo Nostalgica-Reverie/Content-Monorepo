@@ -13,7 +13,7 @@ import re
 import subprocess
 import sys
 
-from ci_lib import PACK_CATEGORIES, git_output, packwand_bin, run, succeeds
+from ci_lib import BUILD_TARGETS, PACK_CATEGORIES, git_output, packwand_bin, run, succeeds
 
 PACK_DIR = re.compile(rf"^((?:{'|'.join(PACK_CATEGORIES)})/[^/]+)/")
 
@@ -55,11 +55,30 @@ def build() -> int:
     # publish.py ships and also handles plain version subdirs.
     targets = json.loads(run(packwand_bin(), "publish", "list", *manifests, capture=True).stdout)
     # Build every target so one failure doesn't hide the others.
-    results = [
-        succeeds(packwand_bin(), "publish", "build", t["manifest"], *([t["variant"]] if t.get("variant") else []))
-        for t in targets
+    built = [b for t in targets if (b := build_target(t)) is not None]
+    BUILD_TARGETS.write_text(json.dumps(built, indent=2) + "\n")
+    return 0 if len(built) == len(targets) else 1
+
+
+def build_target(target: dict) -> dict | None:
+    """`publish build` one target; its resolved target (with artifact paths) if it built."""
+    cmd = [
+        packwand_bin(),
+        "publish",
+        "build",
+        target["manifest"],
+        *([target["variant"]] if target.get("variant") else []),
     ]
-    return 0 if all(results) else 1
+    proc = subprocess.run([str(c) for c in cmd], stdout=subprocess.PIPE, text=True)
+    sys.stdout.write(proc.stdout)
+    if proc.returncode != 0:
+        return None
+    try:
+        return json.loads(proc.stdout)
+    except ValueError:
+        # Built fine; later steps just won't see it.
+        print(f"could not parse `publish build` output for {target['manifest']}", file=sys.stderr)
+        return {}
 
 
 COMMANDS = {"lint": lint, "validate": validate, "build": build}
