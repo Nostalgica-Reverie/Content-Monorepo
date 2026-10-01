@@ -1,0 +1,38 @@
+when:
+  - event: ['push', 'pull_request']
+    branch: ['main']
+
+engine: nixery
+
+clone:
+  depth: 100
+
+dependencies:
+  nixpkgs:
+    - bash
+    - coreutils
+    - git
+    - gnugrep
+    - gnused
+
+steps:
+  - name: Lint commit messages
+    command: |
+      set -eu
+      lint=.tangled/hooks/commit-msg-lint.sh
+      chmod +x "$lint"
+
+      kind="${TANGLED_PIPELINE_KIND:-push}"
+      head="${TANGLED_COMMIT_SHA:-HEAD}"
+
+      if [ "$kind" = "pull_request" ]; then
+        base_branch="${TANGLED_PR_TARGET_BRANCH:-${TANGLED_REPO_DEFAULT_BRANCH:-main}}"
+        git fetch --depth=100 origin "$base_branch"
+        base="$(git merge-base FETCH_HEAD "$head" || true)"
+        if [ -n "$base" ]; then
+          exec "$lint" --range "$base" "$head"
+        fi
+        echo "commit-lint: no merge-base with $base_branch; linting tip only" >&2
+      fi
+
+      exec "$lint" --rev "$head"

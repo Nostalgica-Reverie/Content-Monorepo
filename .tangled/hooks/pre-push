@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+remote="$1"
+zero="$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')"
+revs=""
+
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+	# Branch deletion: nothing to lint.
+	[ "$local_sha" = "$zero" ] && continue
+
+	if [ "$remote_sha" = "$zero" ]; then
+		# New branch: everything not already on this remote.
+		range=("$local_sha" --not "--remotes=$remote")
+	else
+		range=("$remote_sha..$local_sha")
+	fi
+	revs+="$(git rev-list --no-merges "${range[@]}")"$'\n'
+done
+
+printf '%s' "$revs" | exec "$(dirname "$0")/commit-msg-lint.sh" --revs
