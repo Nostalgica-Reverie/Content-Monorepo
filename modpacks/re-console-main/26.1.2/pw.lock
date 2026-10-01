@@ -2893,21 +2893,32 @@
       "path": "resourcepacks/halloween-mash-up.bun.json",
       "slug": "halloween-mash-up",
       "filename": "Halloween Mash-up.zip",
-      "provider": "modrinth",
-      "project-id": "mXZavX3c",
-      "version-id": "YVztuEK9",
-      "sha512": "cc5235c7807ebb14bcdaa40ce96da131218042fe2788a6383653d8d52fdd48d22ca2bbe2a5247d19a0f8774be130c6dadc10cf8d37f187196d9ee14715c0cb44",
-      "sidecar-hash": "ca5993494e0f2629339c000d17c0ca7456082c6676670c6b9e563a8fe72fb6d3527436b947c6ca5b7632359773e8fb2de337f78d3ba9b978e876e48696aca77e",
-      "chosen": "modrinth",
+      "provider": "curseforge",
+      "project-id": "1434786",
+      "version-id": "8290491",
+      "sha512": "eacdc7b6664eaf7b28bb1b72b2dad5d94edd82d2a116eced9edc7c55de15a2302a1186b9c876ad20b79418bf9cfaed4e5622e4c2116509b34fddb087347d7af8",
+      "sidecar-hash": "ffa936c691ed321e6a9defe20ed55d0746e506e1ed0b2e41ad2025acf0dbb7cd8f04d273598263cf3a06944e94e420b12b6a5bc052e6a11f877ddb24535087e4",
+      "chosen": "curseforge",
       "providers": {
+        "curseforge": {
+          "project-id": "1434786",
+          "version-id": "8290491",
+          "filename": "Halloween Mash-up.zip",
+          "hashes": {
+            "sha1": "e9efbdd8442b916e25bae840f5cc6d327c95fc22",
+            "sha512": "eacdc7b6664eaf7b28bb1b72b2dad5d94edd82d2a116eced9edc7c55de15a2302a1186b9c876ad20b79418bf9cfaed4e5622e4c2116509b34fddb087347d7af8"
+          }
+        },
         "modrinth": {
           "project-id": "mXZavX3c",
-          "version-id": "YVztuEK9",
+          "version-id": "MeQ4bv7v",
           "filename": "Halloween Mash-up.zip",
-          "url": "https://cdn.modrinth.com/data/mXZavX3c/versions/YVztuEK9/Halloween%20Mash-up.zip",
+          "url": "https://cdn.modrinth.com/data/mXZavX3c/versions/MeQ4bv7v/Halloween%20Mash-up.zip",
           "hashes": {
-            "sha512": "cc5235c7807ebb14bcdaa40ce96da131218042fe2788a6383653d8d52fdd48d22ca2bbe2a5247d19a0f8774be130c6dadc10cf8d37f187196d9ee14715c0cb44"
-          }
+            "sha1": "22473f73016bf58950363d15fe6cb13a954e9255",
+            "sha512": "eacdc7b6664eaf7b28bb1b72b2dad5d94edd82d2a116eced9edc7c55de15a2302a1186b9c876ad20b79418bf9cfaed4e5622e4c2116509b34fddb087347d7af8"
+          },
+          "size": 77372141
         }
       }
     },
