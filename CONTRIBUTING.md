@@ -23,11 +23,7 @@ The `commit-msg` hook checks the Conventional Commits format and that SSH signin
 VSCodium will suggest the Conventional Commits extension from `.vscode/extensions.json`. If a commit is rejected, click "Show Command Output" on the error to see why.
 
 ### LFS
-<<<<<<< HEAD
 Utilize Git LFS for all images or large binary files whenever possible.  
-=======
-Utilize Git LFS for all images or large binary files whenever possible. 
 
 ## Tooling
 Monorepo3 runs Packwand, a Ziglang based tool that manages modpacks as packages.
->>>>>>> 13b72ee (ci: enforce conventional commits and ssh signing)
