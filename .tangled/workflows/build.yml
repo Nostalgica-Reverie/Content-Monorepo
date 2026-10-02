@@ -17,8 +17,8 @@ engine: nixery
 clone:
   depth: 2
 cache:
-  - key: packwandcs
-    paths: [packwand-bin, .nuget]
+  - key: packwandzig
+    paths: [packwand-bin, .zig-cache]
   # packeater-sidecar release binary, keyed in-file by tag + sha256
   - key: packeater
     paths: [packeater-bin]
@@ -57,7 +57,7 @@ dependencies:
     - libxrender
     - libxxf86vm
   nixpkgs/nixpkgs-unstable:
-    - dotnet-sdk_10
+    - zig_0_16
 
 steps:
   - name: Fetch LFS objects

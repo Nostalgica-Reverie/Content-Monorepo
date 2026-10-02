@@ -8,8 +8,8 @@ engine: nixery
 clone:
   depth: 1
 cache:
-  - key: packwandcs
-    paths: [packwand-bin, .nuget]
+  - key: packwandzig
+    paths: [packwand-bin, .zig-cache]
   - key: lfs-objects
     paths: [.git/lfs/objects]
 environment:
@@ -29,7 +29,7 @@ dependencies:
     - openssh
     - python3
   nixpkgs/nixpkgs-unstable:
-    - dotnet-sdk_10
+    - zig_0_16
 
 steps:
   - name: Fetch LFS objects
