@@ -18,13 +18,13 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-TAG = os.environ.get("PACKWAND_TAG", "v26.10.2")
+TAG = os.environ.get("PACKWAND_TAG", "v26.10.3")
 # Download path segment Tangled gives the tag's artifacts (the tag object's id,
 # the first line of `git ls-remote --tags <repo> <tag>`).
-TAG_ID = os.environ.get("PACKWAND_TAG_ID", "75999dfea7406e031a84fedd1e7435cd5d39fcef")
+TAG_ID = os.environ.get("PACKWAND_TAG_ID", "4b4d1006215a810ee432cb2b07fbe43e26372a48")
 # Pinned here rather than read from the release's .sha256, which sits beside
 # the archive and would change along with it.
-SHA256 = os.environ.get("PACKWAND_SHA256", "f9b3a48891cec2d108194175a5940e2afe12da94a0e8ee5be9f69cf9fd55b60f")
+SHA256 = os.environ.get("PACKWAND_SHA256", "c38425fd1cfc5070d9a9c8c0d5fdb48fa3839cbc2a0fabafd9af1d745eedc163")
 ARCHIVE = "packwand-cli-linux-musl-x64.tar.gz"
 URL = f"https://tangled.org/omoso.tngl.sh/packwandzig/tags/{TAG_ID}/download/{ARCHIVE}"
 

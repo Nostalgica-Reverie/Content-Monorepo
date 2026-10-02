@@ -46,11 +46,13 @@ def validate() -> int:
 def build() -> int:
     os.environ["GITHUB_SHA"] = git_output("rev-parse", "HEAD")
     os.environ.setdefault("CURSEFORGE_API_KEY", "")
-    run(packwand_bin(), "json", "minify", *PACK_CATEGORIES)
-    manifests = [f"{pack}/manifest.json" for pack in changed_packs()]
-    if not manifests:
+    packs = changed_packs()
+    if not packs:
         print("no pack manifests to build.")
         return 0
+    # Only the packs being built need minifying, as in publish.py.
+    run(packwand_bin(), "json", "minify", *packs)
+    manifests = [f"{pack}/manifest.json" for pack in packs]
     # `packwand build` only exports -mr/-cf subdirs; `publish build` is what
     # publish.py ships and also handles plain version subdirs.
     targets = json.loads(run(packwand_bin(), "publish", "list", *manifests, capture=True).stdout)

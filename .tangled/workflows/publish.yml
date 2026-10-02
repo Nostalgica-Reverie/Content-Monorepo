@@ -14,6 +14,10 @@ clone:
 cache:
   - key: packwand
     paths: [packwand-bin]
+  # Packwand's content store (mod jars by sha512), so `publish build` skips the downloads.
+  # Not pruned yet: `store gc` keeps only registered packs, and an export does not register one.
+  - key: packwand-store
+    paths: [.packwand-store]
   # packeater-sidecar release binary, keyed in-file by tag + sha256
   - key: packeater
     paths: [packeater-bin]
@@ -21,6 +25,7 @@ cache:
     paths: [.git/lfs/objects]
 environment:
   PACKWAND_BIN: packwand-bin/packwand
+  PACKWAND_STORE: .packwand-store
 dependencies:
   nixpkgs:
     - bash
