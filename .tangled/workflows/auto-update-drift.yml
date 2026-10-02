@@ -8,8 +8,8 @@ engine: nixery
 clone:
   depth: 1
 cache:
-  - key: packwandzig
-    paths: [packwand-bin, .zig-cache]
+  - key: packwand
+    paths: [packwand-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
 environment:
@@ -27,14 +27,12 @@ dependencies:
     - gnused
     - jq
     - python3
-  nixpkgs/nixpkgs-unstable:
-    - zig_0_16
 
 steps:
   - name: Fetch LFS objects
     command: python3 scripts/lfs_pull.py --all
-  - name: Build Packwand CLI
-    command: python3 scripts/build_packwand.py
+  - name: Fetch Packwand CLI
+    command: python3 scripts/fetch_packwand.py
   - name: Report update drift on opted-out packs
     command: |
       # Report-only: total_updates > 0 is an expected finding and does not fail.

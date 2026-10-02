@@ -5,8 +5,8 @@ engine: nixery
 clone:
   depth: 1
 cache:
-  - key: packwandzig
-    paths: [packwand-bin, .zig-cache]
+  - key: packwand
+    paths: [packwand-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
 environment:
@@ -25,14 +25,12 @@ dependencies:
     - jq
     - openssh
     - python3
-  nixpkgs/nixpkgs-unstable:
-    - zig_0_16
 
 steps:
   - name: Fetch LFS objects
     command: python3 scripts/lfs_pull.py --all
-  - name: Build Packwand CLI
-    command: python3 scripts/build_packwand.py
+  - name: Fetch Packwand CLI
+    command: python3 scripts/fetch_packwand.py
   - name: Update loaders to latest and commit
     command: |
       "$PACKWAND_BIN" batch loader-update latest

@@ -12,7 +12,7 @@ BUILD_TARGETS = Path("build-targets.json")
 
 
 def packwand_bin() -> Path:
-    """Absolute path to the Packwand CLI built by build_packwand.py."""
+    """Absolute path to the Packwand CLI fetched by fetch_packwand.py."""
     return Path(os.environ.get("PACKWAND_BIN", "packwand-bin/packwand")).resolve()
 
 

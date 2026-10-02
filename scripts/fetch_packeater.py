@@ -27,7 +27,7 @@ BINARY = "packeater-sidecar"
 def install() -> int:
     """Put the sidecar next to packwand, where Packwand discovers it."""
     if not PACKWAND_DIR.is_dir():
-        print(f"{PACKWAND_DIR} does not exist; run build_packwand.py first", file=sys.stderr)
+        print(f"{PACKWAND_DIR} does not exist; run fetch_packwand.py first", file=sys.stderr)
         return 1
     shutil.copy2(OUT / BINARY, PACKWAND_DIR / BINARY)
     print(f"installed {PACKWAND_DIR / BINARY} ({TAG})")
