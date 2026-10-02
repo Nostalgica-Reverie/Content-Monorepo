@@ -10,6 +10,9 @@ PACK_CATEGORIES = ("modpacks", "datapacks", "resourcepacks")
 # What `ci_build.py build` built, for later steps such as boot_test.py
 BUILD_TARGETS = Path("build-targets.json")
 
+if store := os.environ.get("PACKWAND_STORE"):
+    os.environ["PACKWAND_STORE"] = str(Path(store).resolve())
+
 
 def packwand_bin() -> Path:
     """Absolute path to the Packwand CLI fetched by fetch_packwand.py."""

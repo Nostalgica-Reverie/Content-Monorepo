@@ -2,6 +2,7 @@
 """Fetch Git LFS objects for a CI job"""
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -11,6 +12,8 @@ from ci_lib import PACK_CATEGORIES, git_output, run
 
 PULL_ATTEMPTS = 20
 RETRY_PAUSE = 60
+MAX_RETRY_PAUSE = 300
+CONCURRENT_TRANSFERS = os.environ.get("LFS_CONCURRENT_TRANSFERS", "2")
 
 PACK_DIR = re.compile(rf"^((?:{'|'.join(PACK_CATEGORIES)})/[^/]+)/")
 
@@ -40,8 +43,9 @@ def main() -> int:
     run("git", "checkout", "-B", "main")
     run("git", "lfs", "install", "--local")
     for key, value in (
+        ("lfs.concurrenttransfers", CONCURRENT_TRANSFERS),
         ("lfs.transfer.maxretries", "20"),
-        ("lfs.transfer.maxretrydelay", "30"),
+        ("lfs.transfer.maxretrydelay", "60"),
     ):
         run("git", "config", key, value)
 
@@ -60,8 +64,10 @@ def main() -> int:
     for attempt in range(1, PULL_ATTEMPTS + 1):
         if subprocess.run(cmd).returncode == 0:
             return 0
-        print(f"lfs pull incomplete (attempt {attempt}/{PULL_ATTEMPTS}); waiting {RETRY_PAUSE}s", file=sys.stderr)
-        time.sleep(RETRY_PAUSE)
+        # Back off so the rate-limit window can drain instead of re-tripping it immediately
+        pause = min(RETRY_PAUSE * 2 ** (attempt - 1), MAX_RETRY_PAUSE)
+        print(f"lfs pull incomplete (attempt {attempt}/{PULL_ATTEMPTS}); waiting {pause}s", file=sys.stderr)
+        time.sleep(pause)
     return 1
 
 
