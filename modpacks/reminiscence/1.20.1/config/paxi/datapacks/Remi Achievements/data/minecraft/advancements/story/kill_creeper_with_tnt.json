@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "item": "quark:gunpowder_sack"
+    },
+    "title": "Hot Potato",
+    "description": "Kill a creeper using tnt",
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "caverns_and_chasms:adventure/dont_move",
+  "criteria": {
+    "tnt": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:creeper"
+        },
+        "killing_blow": {
+          "tags": [],
+          "direct_entity": {
+            "type": "minecraft:tnt"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tnt"
+    ]
+  ]
+}

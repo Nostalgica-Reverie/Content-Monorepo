@@ -44,7 +44,7 @@ dependencies:
     - python3
     # boot_test.py: Java for the game, Xvfb + Mesa (llvmpipe/lavapipe) for the client
     - jdk25
-    - xvfb
+    - xorg.xvfb
     - mesa
     - libglvnd
     - vulkan-loader

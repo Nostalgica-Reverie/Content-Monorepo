@@ -2,10 +2,10 @@ when:
   - event: ['push']
     branch: ['main']
     paths:
-      - 'modpacks/**'
-      - 'datapacks/**'
-      - 'resourcepacks/**'
-      - 'mods/**'
+      - 'modpacks/*/manifest.json'
+      - 'datapacks/*/manifest.json'
+      - 'resourcepacks/*/manifest.json'
+      - 'mods/*/manifest.json'
   - event: ['manual']
 
 engine: nixery

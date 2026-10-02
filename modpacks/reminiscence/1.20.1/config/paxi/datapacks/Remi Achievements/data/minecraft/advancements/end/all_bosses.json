@@ -1,0 +1,106 @@
+{
+  "display": {
+    "icon": {
+      "item": "quark:dragon_scale"
+    },
+    "title": "The Tortured Path",
+    "description": "Kill every boss and mini-boss",
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "minecraft:end/kill_dragon",
+  "criteria": {
+    "ender_dragon": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:ender_dragon"
+        }
+      }
+    },
+    "wither": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:wither"
+        }
+      }
+    },
+    "elder_guardian": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:elder_guardian"
+        }
+      }
+    },
+    "warden": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:warden"
+        }
+      }
+    },
+    "beast": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:ravager"
+        }
+      }
+    },
+    "slider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "aether:slider"
+        }
+      }
+    },
+    "valkyrie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "aether:valkyrie_queen"
+        }
+      }
+    },
+    "sun_spirit": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "aether:sun_spirit"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ender_dragon"
+    ],
+    [
+      "wither"
+    ],
+    [
+      "beast"
+    ],
+    [
+      "elder_guardian"
+    ],
+    [
+      "warden"
+    ],
+    [
+      "slider"
+    ],
+    [
+      "valkyrie"
+    ],
+    [
+      "sun_spirit"
+    ]
+  ]
+}

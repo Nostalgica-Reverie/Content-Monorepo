@@ -1,0 +1,41 @@
+{
+  "naturalist:elephant":[
+    {
+      "attribute": "minecraft:generic.max_health",
+      "modify": 100.0,
+      "operation": "SET_BASE"
+    },
+    {
+      "attribute": "minecraft:generic.knockback_resistance",
+      "modify": 1.0,
+      "operation": "SET_BASE"
+    },
+    {
+      "attribute": "minecraft:generic.armor",
+      "modify": 5.0,
+      "operation": "SET_BASE"
+    },
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "min": 12,
+      "max": 16,
+      "uuid": "a516026a-bee2-4014-bcb6-b6a5775553de",
+      "operation": "SET_BASE"
+    },
+    {
+      "attribute": "minecraft:generic.movement_speed",
+      "modify": 0.285,
+      "operation": "SET_BASE"
+    },
+    {
+      "attribute": "reach-entity-attributes:reach",
+      "modify": 2,
+      "operation": "SET_BASE"
+    },
+    {
+      "attribute": "puffish_attributes:armor_shred",
+      "modify": 4,
+      "operation": "SET_BASE"
+    }
+  ]
+}

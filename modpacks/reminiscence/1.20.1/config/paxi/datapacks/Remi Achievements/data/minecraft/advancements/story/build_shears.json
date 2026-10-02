@@ -1,0 +1,26 @@
+{
+  "display": {
+   "announce_to_chat": false,
+    "icon": {
+      "item": "minecraft:shears"
+    },
+    "title": "Have a Shearful Day",
+    "description": "Make shears",
+    "frame": "task"
+  },
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+            {
+              "items": [
+                "minecraft:shears"
+              ]
+            }
+        ]
+      }
+    }
+  }
+}

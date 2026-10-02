@@ -1,0 +1,104 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_curve",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_snake_3",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_snake_4",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_snake_5",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_snake_reverse_4",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_snake_reverse_5",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_straight_1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_straight_2",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_straight_1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_stairs",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_stairs_spiral",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 3
+    }
+  ],
+  "fallback": "minecraft:stronghold/stronghold_surface_hallway_lock"
+}

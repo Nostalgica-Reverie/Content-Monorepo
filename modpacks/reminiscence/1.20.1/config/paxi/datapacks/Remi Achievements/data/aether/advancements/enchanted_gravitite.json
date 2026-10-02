@@ -1,0 +1,38 @@
+{
+  "parent": "aether:mine_holystone",
+  "criteria": {
+    "enchanted_gravitite": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "kubejs:meteorite_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.aether.enchanted_gravitite.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "kubejs:meteorite_ingot"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.aether.enchanted_gravitite"
+    }
+  },
+  "requirements": [
+    [
+      "enchanted_gravitite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "chance": 0.15,
+      "feature": "deep_aether:sunroot_tree_conberry_leaves",
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:would_survive",
+            "state": {
+              "Name": "deep_aether:conberry_sapling",
+              "Properties": {
+                "stage": "0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "features": [
+      {
+        "chance": 0.65,
+        "feature": {
+          "feature": "deep_aether:sunroot_tree",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "deep_aether:sunroot_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

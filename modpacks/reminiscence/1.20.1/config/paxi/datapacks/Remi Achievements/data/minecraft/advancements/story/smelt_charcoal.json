@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:story/build_furnace",
+  "criteria": {
+    "charcoal": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:charcoal"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Smelt wood trunks to make charcoal",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "minecraft:charcoal"
+    },
+    "show_toast": true,
+    "title": "Renewable Energy"
+  },
+  "requirements": [
+    [
+      "charcoal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:story/tungsten_tools",
+  "criteria": {
+    "flaming_longbow": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aether:phoenix_bow"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Build a flaming longbow",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "aether:phoenix_bow"
+    },
+    "show_toast": true,
+    "title": "Flame On!"
+  },
+  "requirements": [
+    [
+      "flaming_longbow"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
