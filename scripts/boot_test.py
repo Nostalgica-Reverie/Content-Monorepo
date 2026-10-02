@@ -215,13 +215,24 @@ def java_major(java: str) -> int:
 
 
 def find_java(major: int) -> str:
-    """JAVA_HOME_<major>, then JAVA_HOME, then PATH; the first that is new enough."""
-    candidates = [os.environ.get(f"JAVA_HOME_{major}"), os.environ.get("JAVA_HOME")]
-    javas = [str(Path(home) / "bin" / "java") for home in candidates if home] + [shutil.which("java") or ""]
-    for java in javas:
-        if java and os.access(java, os.X_OK) and java_major(java) >= major:
-            return java
-    raise RuntimeError(f"no Java {major}+ found (set JAVA_HOME_{major} or put it on PATH)")
+    """JAVA_HOME_<major>, then JAVA_HOME, then PATH, then installed JDKs; the first that is new enough.
+
+    The installed-JDK fallback is for the nixery CI image, where JAVA_HOME is unset and `java` is
+    not on PATH (nixpkgs' openjdk ships `bin` as a symlink to `lib/openjdk/bin`).
+    """
+    homes = [os.environ.get(f"JAVA_HOME_{major}"), os.environ.get("JAVA_HOME")]
+    javas = [str(Path(home) / "bin" / "java") for home in homes if home] + [shutil.which("java") or ""]
+    installed = [*Path("/nix/store").glob("*-openjdk-*/bin/java"), *Path("/usr/lib/jvm").glob("*/bin/java")]
+    javas += [str(java) for java in installed]
+    tried = []
+    for java in dict.fromkeys(filter(None, javas)):
+        if os.access(java, os.X_OK):
+            found = java_major(java)
+            if found >= major:
+                return java
+            tried.append(f"{java} (Java {found})")
+    detail = f"; tried {', '.join(tried)}" if tried else ""
+    raise RuntimeError(f"no Java {major}+ found (set JAVA_HOME_{major} or put it on PATH){detail}")
 
 
 @contextmanager
