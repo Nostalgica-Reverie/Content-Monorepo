@@ -8,11 +8,6 @@
     "hash": "49866d02d6a0f0ebbb7f6baacddb2d0dcd0e7eab15d947ea39d5a09bd3e1528ed3ac60233978e5576e55ca696d17323d671aead6e2b2f15e6b4b3b9ff63e7474"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/LoXPgYhm/versions/9xWCcBaS/NoPryingEyes-26.1.2-3.0.0-beta.jar",
-      "hash-format": "sha512",
-      "hash": "49866d02d6a0f0ebbb7f6baacddb2d0dcd0e7eab15d947ea39d5a09bd3e1528ed3ac60233978e5576e55ca696d17323d671aead6e2b2f15e6b4b3b9ff63e7474"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "49866d02d6a0f0ebbb7f6baacddb2d0dcd0e7eab15d947ea39d5a09bd3e1528ed3ac60233978e5576e55ca696d17323d671aead6e2b2f15e6b4b3b9ff63e7474",
@@ -21,17 +16,23 @@
       },
       "size": 43099,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/LoXPgYhm/versions/9xWCcBaS/NoPryingEyes-26.1.2-3.0.0-beta.jar",
+      "hash-format": "sha512",
+      "hash": "49866d02d6a0f0ebbb7f6baacddb2d0dcd0e7eab15d947ea39d5a09bd3e1528ed3ac60233978e5576e55ca696d17323d671aead6e2b2f15e6b4b3b9ff63e7474"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "LoXPgYhm",
-      "version": "9xWCcBaS"
-    },
     "curseforge": {
       "file-id": 8452547,
       "project-id": 638220,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "LoXPgYhm",
+      "version": "9xWCcBaS"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

@@ -8,11 +8,6 @@
     "hash": "db676376c05b7e912cdae5aad9e51f125adc1554ae2b204599ccb598751921aedbac98e97b9cba0333b6b52488c6b75c915a7dbd50436f97800387fe1aad1c50"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/UPNexAfy/lithium-fabric-0.25.2%2Bmc26.2.jar",
-      "hash-format": "sha512",
-      "hash": "db676376c05b7e912cdae5aad9e51f125adc1554ae2b204599ccb598751921aedbac98e97b9cba0333b6b52488c6b75c915a7dbd50436f97800387fe1aad1c50"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "db676376c05b7e912cdae5aad9e51f125adc1554ae2b204599ccb598751921aedbac98e97b9cba0333b6b52488c6b75c915a7dbd50436f97800387fe1aad1c50",
@@ -21,17 +16,23 @@
       },
       "size": 911988,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/UPNexAfy/lithium-fabric-0.25.2%2Bmc26.2.jar",
+      "hash-format": "sha512",
+      "hash": "db676376c05b7e912cdae5aad9e51f125adc1554ae2b204599ccb598751921aedbac98e97b9cba0333b6b52488c6b75c915a7dbd50436f97800387fe1aad1c50"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "gvQqBUqZ",
-      "version": "UPNexAfy"
-    },
     "curseforge": {
       "file-id": 8409186,
       "project-id": 360438,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "gvQqBUqZ",
+      "version": "UPNexAfy"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

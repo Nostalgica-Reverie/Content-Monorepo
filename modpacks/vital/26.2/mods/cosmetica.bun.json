@@ -8,11 +8,6 @@
     "hash": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/s9hF9QGp/versions/zOiTHheq/cosmetica-fabric-2.0.1-26.2.jar",
-      "hash-format": "sha512",
-      "hash": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa",
@@ -21,17 +16,23 @@
       },
       "size": 5983120,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/s9hF9QGp/versions/zOiTHheq/cosmetica-fabric-2.0.1-26.2.jar",
+      "hash-format": "sha512",
+      "hash": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "s9hF9QGp",
-      "version": "zOiTHheq"
-    },
     "curseforge": {
       "file-id": 8456399,
       "project-id": 581009,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "s9hF9QGp",
+      "version": "zOiTHheq"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

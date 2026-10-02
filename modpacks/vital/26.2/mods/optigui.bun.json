@@ -8,11 +8,6 @@
     "hash": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/FC0X8ap5/optigui-2.3.0-beta.10%2B26.2.jar",
-      "hash-format": "sha512",
-      "hash": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b",
@@ -21,17 +16,23 @@
       },
       "size": 610116,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/FC0X8ap5/optigui-2.3.0-beta.10%2B26.2.jar",
+      "hash-format": "sha512",
+      "hash": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "JuksLGBQ",
-      "version": "FC0X8ap5"
-    },
     "curseforge": {
       "file-id": 8342668,
       "project-id": 619986,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "JuksLGBQ",
+      "version": "FC0X8ap5"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

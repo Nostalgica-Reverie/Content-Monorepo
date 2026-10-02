@@ -8,11 +8,6 @@
     "hash": "75467791b669b8cb0450b31766afd0ebfb734c0cdff020c0f1f9e95491440260823fa507d3515f347cb913143e4600feb88400174fc3d84b098ee3126fb91f48"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/RSeLon5O/versions/VFv6uQKM/particle_core-0.3.3%2B26.2.jar",
-      "hash-format": "sha512",
-      "hash": "75467791b669b8cb0450b31766afd0ebfb734c0cdff020c0f1f9e95491440260823fa507d3515f347cb913143e4600feb88400174fc3d84b098ee3126fb91f48"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "75467791b669b8cb0450b31766afd0ebfb734c0cdff020c0f1f9e95491440260823fa507d3515f347cb913143e4600feb88400174fc3d84b098ee3126fb91f48",
@@ -21,17 +16,23 @@
       },
       "size": 141246,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/RSeLon5O/versions/VFv6uQKM/particle_core-0.3.3%2B26.2.jar",
+      "hash-format": "sha512",
+      "hash": "75467791b669b8cb0450b31766afd0ebfb734c0cdff020c0f1f9e95491440260823fa507d3515f347cb913143e4600feb88400174fc3d84b098ee3126fb91f48"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "RSeLon5O",
-      "version": "VFv6uQKM"
-    },
     "curseforge": {
       "file-id": 8390340,
       "project-id": 985426,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "RSeLon5O",
+      "version": "VFv6uQKM"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

@@ -1,2 +1,0 @@
-# LCE-Common
-Placeholder

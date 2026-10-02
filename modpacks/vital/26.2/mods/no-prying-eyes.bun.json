@@ -8,11 +8,6 @@
     "hash": "c3e5afa1b9b9958cb64125023dc32f0128af89ae75ad5a07534e34e662a5d63014343f98b14b2b1097b7aa90ca58d6c988b49b4b9bf8ba0f8597742a7f787441"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/LoXPgYhm/versions/1IhozFfn/nopryingeyes-fabric-26.2-3.2.0-beta.jar",
-      "hash-format": "sha512",
-      "hash": "c3e5afa1b9b9958cb64125023dc32f0128af89ae75ad5a07534e34e662a5d63014343f98b14b2b1097b7aa90ca58d6c988b49b4b9bf8ba0f8597742a7f787441"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "c3e5afa1b9b9958cb64125023dc32f0128af89ae75ad5a07534e34e662a5d63014343f98b14b2b1097b7aa90ca58d6c988b49b4b9bf8ba0f8597742a7f787441",
@@ -21,17 +16,23 @@
       },
       "size": 46379,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/LoXPgYhm/versions/1IhozFfn/nopryingeyes-fabric-26.2-3.2.0-beta.jar",
+      "hash-format": "sha512",
+      "hash": "c3e5afa1b9b9958cb64125023dc32f0128af89ae75ad5a07534e34e662a5d63014343f98b14b2b1097b7aa90ca58d6c988b49b4b9bf8ba0f8597742a7f787441"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "LoXPgYhm",
-      "version": "1IhozFfn"
-    },
     "curseforge": {
       "file-id": 8452561,
       "project-id": 638220,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "LoXPgYhm",
+      "version": "1IhozFfn"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

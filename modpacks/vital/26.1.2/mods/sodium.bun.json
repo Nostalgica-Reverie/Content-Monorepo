@@ -8,11 +8,6 @@
     "hash": "bf7e242a4df5a70be567ad58e262eea7db54b92333994331b57dc13f2ed36e22d1cf6609e4e76582d3173d5ffdcde9534441164bc9b70560f3d764affcc16ad3"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/vf7UgZpC/sodium-fabric-0.9.1%2Bmc26.1.2.jar",
-      "hash-format": "sha512",
-      "hash": "bf7e242a4df5a70be567ad58e262eea7db54b92333994331b57dc13f2ed36e22d1cf6609e4e76582d3173d5ffdcde9534441164bc9b70560f3d764affcc16ad3"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "bf7e242a4df5a70be567ad58e262eea7db54b92333994331b57dc13f2ed36e22d1cf6609e4e76582d3173d5ffdcde9534441164bc9b70560f3d764affcc16ad3",
@@ -21,17 +16,23 @@
       },
       "size": 1889595,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/vf7UgZpC/sodium-fabric-0.9.1%2Bmc26.1.2.jar",
+      "hash-format": "sha512",
+      "hash": "bf7e242a4df5a70be567ad58e262eea7db54b92333994331b57dc13f2ed36e22d1cf6609e4e76582d3173d5ffdcde9534441164bc9b70560f3d764affcc16ad3"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "AANobbMI",
-      "version": "vf7UgZpC"
-    },
     "curseforge": {
       "file-id": 8396480,
       "project-id": 394468,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "AANobbMI",
+      "version": "vf7UgZpC"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

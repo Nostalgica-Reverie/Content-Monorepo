@@ -8,11 +8,6 @@
     "hash": "97c565fb980fcf5d735e5d15361ff64d1f72efd7a66b8653da436a6e6135b904a8e859782f25d4462d9cfdc636e2ff67f428fe895ab9ee7c2de80da8012c04c5"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/3rsoV1bk/modmenu-18.0.0.jar",
-      "hash-format": "sha512",
-      "hash": "97c565fb980fcf5d735e5d15361ff64d1f72efd7a66b8653da436a6e6135b904a8e859782f25d4462d9cfdc636e2ff67f428fe895ab9ee7c2de80da8012c04c5"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "97c565fb980fcf5d735e5d15361ff64d1f72efd7a66b8653da436a6e6135b904a8e859782f25d4462d9cfdc636e2ff67f428fe895ab9ee7c2de80da8012c04c5",
@@ -21,17 +16,23 @@
       },
       "size": 857151,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/3rsoV1bk/modmenu-18.0.0.jar",
+      "hash-format": "sha512",
+      "hash": "97c565fb980fcf5d735e5d15361ff64d1f72efd7a66b8653da436a6e6135b904a8e859782f25d4462d9cfdc636e2ff67f428fe895ab9ee7c2de80da8012c04c5"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "mOgUt4GM",
-      "version": "3rsoV1bk"
-    },
     "curseforge": {
       "file-id": 8397574,
       "project-id": 308702,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "mOgUt4GM",
+      "version": "3rsoV1bk"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

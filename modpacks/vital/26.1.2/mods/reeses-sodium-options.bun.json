@@ -8,11 +8,6 @@
     "hash": "abf9935a392dd1181c731e0cfbbec2e1d105067b057ded8b4fb54e827003708565a0bddddd215bda9583d08a2323c13964a148e132b522c8045beee62f7a1e63"
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/laVM31w1/reeses-sodium-options-fabric-2.2.3%2Bmc26.1.2.jar",
-      "hash-format": "sha512",
-      "hash": "abf9935a392dd1181c731e0cfbbec2e1d105067b057ded8b4fb54e827003708565a0bddddd215bda9583d08a2323c13964a148e132b522c8045beee62f7a1e63"
-    },
     "curseforge": {
       "hash-format": "sha512",
       "hash": "abf9935a392dd1181c731e0cfbbec2e1d105067b057ded8b4fb54e827003708565a0bddddd215bda9583d08a2323c13964a148e132b522c8045beee62f7a1e63",
@@ -21,17 +16,23 @@
       },
       "size": 259487,
       "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/laVM31w1/reeses-sodium-options-fabric-2.2.3%2Bmc26.1.2.jar",
+      "hash-format": "sha512",
+      "hash": "abf9935a392dd1181c731e0cfbbec2e1d105067b057ded8b4fb54e827003708565a0bddddd215bda9583d08a2323c13964a148e132b522c8045beee62f7a1e63"
     }
   },
   "update": {
-    "modrinth": {
-      "mod-id": "Bh37bMuy",
-      "version": "laVM31w1"
-    },
     "curseforge": {
       "file-id": 8410898,
       "project-id": 511319,
       "release-channel": ""
+    },
+    "modrinth": {
+      "mod-id": "Bh37bMuy",
+      "version": "laVM31w1"
     }
-  }
+  },
+  "chosen": "modrinth"
 }
