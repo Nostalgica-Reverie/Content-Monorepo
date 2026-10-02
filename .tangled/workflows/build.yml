@@ -19,6 +19,9 @@ clone:
 cache:
   - key: packwandcs
     paths: [packwand-bin, .nuget]
+  # packeater-sidecar release binary, keyed in-file by tag + sha256
+  - key: packeater
+    paths: [packeater-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
   # Content-addressed (Mojang assets/libraries, mod jars by sha512); boot_test.py prunes unused files
@@ -61,6 +64,8 @@ steps:
     command: python3 scripts/lfs_pull.py --changed
   - name: Build Packwand CLI
     command: python3 scripts/build_packwand.py
+  - name: Fetch Packeater sidecar
+    command: python3 scripts/fetch_packeater.py
   - name: Lint changed files (syntax)
     command: python3 scripts/ci_build.py lint
   - name: Validate changed pack manifests

@@ -14,6 +14,9 @@ clone:
 cache:
   - key: packwandcs
     paths: [packwand-bin, .nuget]
+  # packeater-sidecar release binary, keyed in-file by tag + sha256
+  - key: packeater
+    paths: [packeater-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
 environment:
@@ -40,5 +43,7 @@ steps:
     command: python3 scripts/lfs_pull.py --changed 5
   - name: Build Packwand CLI
     command: python3 scripts/build_packwand.py
+  - name: Fetch Packeater sidecar
+    command: python3 scripts/fetch_packeater.py
   - name: Publish planned content sequentially
     command: python3 scripts/publish.py

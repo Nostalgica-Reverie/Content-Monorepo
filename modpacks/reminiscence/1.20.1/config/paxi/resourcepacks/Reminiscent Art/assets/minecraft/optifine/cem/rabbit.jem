@@ -1,0 +1,177 @@
+{
+	"credit": "Made with Blockbench",
+	"textureSize": [64, 32],
+	"models": [
+		{
+			"part": "head",
+			"id": "head",
+			"invertAxis": "xy",
+			"translate": [0, -8, 3],
+			"texture": "rabbit.png",
+			"textureSize": [64, 32],
+			"boxes": [
+				{"coordinates": [-2, 3, -8, 4, 4, 6], "textureOffset": [0, 0]}
+			],
+			"submodels": [
+				{
+					"id": "leftear_custom",
+					"invertAxis": "xy",
+					"translate": [0, 8, -3],
+					"boxes": [
+						{"coordinates": [-2, -1, -4, 1, 4, 2], "textureOffset": [14, 0]}
+					]
+				},
+				{
+					"id": "rightear_custom",
+					"invertAxis": "xy",
+					"translate": [0, 8, -3],
+					"boxes": [
+						{"coordinates": [1, -1, -4, 1, 4, 2], "textureOffset": [14, 0]}
+					]
+				},
+				{
+					"id": "left_whiskers",
+					"invertAxis": "xy",
+					"translate": [0, 9, -6],
+					"boxes": [
+						{"coordinates": [-4, -6, -2, 2, 3, 2], "textureOffset": [20, 0]}
+					]
+				},
+				{
+					"id": "right_whiskers",
+					"invertAxis": "xy",
+					"translate": [0, 9, -6],
+					"boxes": [
+						{"coordinates": [2, -6, -2, 2, 3, 2], "textureOffset": [20, 0]}
+					]
+				}
+			]
+		},
+		{
+			"part": "body",
+			"id": "body",
+			"invertAxis": "xy",
+			"translate": [0, -8, -6],
+			"rotate": [-20, 0, 0],
+			"texture": "rabbit.png",
+			"textureSize": [64, 32],
+			"boxes": [
+				{"coordinates": [-3, 1.75, -1.75, 6, 6, 8], "textureOffset": [0, 10]}
+			],
+			"submodels": [
+				{
+					"id": "left_arm2",
+					"invertAxis": "xy",
+					"translate": [-2, 2, -1],
+					"boxes": [
+						{"coordinates": [-1, -2.25, -0.75, 2, 2, 2], "textureOffset": [30, 26]}
+					]
+				},
+				{
+					"id": "right_arm2",
+					"invertAxis": "xy",
+					"mirrorTexture": "u",
+					"translate": [2, 2, -1],
+					"boxes": [
+						{"coordinates": [-1, -2.25, -0.75, 2, 2, 2], "textureOffset": [30, 26]}
+					]
+				},
+				{
+					"id": "tailcustom",
+					"invertAxis": "xy",
+					"translate": [0, 5, 13],
+					"rotate": [90, 0, 0],
+					"boxes": [
+						{"coordinates": [-2, -7.75, -1.75, 4, 3, 4], "textureOffset": [0, 24]}
+					]
+				},
+				{
+					"id": "right_foot2",
+					"invertAxis": "xy",
+					"mirrorTexture": "u",
+					"translate": [2, 1.5, 5.7],
+					"boxes": [
+						{"coordinates": [-1, -1.75, -3.45, 2, 2, 4], "textureOffset": [17, 24]}
+					]
+				},
+				{
+					"id": "left_foot2",
+					"invertAxis": "xy",
+					"translate": [-2, 1.5, 5.7],
+					"boxes": [
+						{"coordinates": [-1, -1.75, -3.45, 2, 2, 4], "textureOffset": [17, 24]}
+					]
+				}
+			],
+			"animations": [
+				{
+					"left_arm2.rx": "-sin(limb_swing)*limb_speed",
+					"right_arm2.rx": "-sin(limb_swing)*limb_speed",
+					"left_foot2.rx": "min(0, sin(limb_swing * 1.4)) * limb_speed * 5.0",
+					"right_foot2.rx": "min(0, sin(limb_swing * 1.4)) * limb_speed * 5.0",
+					"render.shadow_size": 0.75
+				}
+			]
+		},
+		{
+			"part": "right_arm",
+			"id": "right_arm",
+			"invertAxis": "xy",
+			"translate": [-3, 2, 1]
+		},
+		{
+			"part": "left_foot",
+			"id": "left_foot",
+			"invertAxis": "xy",
+			"translate": [3, -6.5, -1.7]
+		},
+		{
+			"part": "right_foot",
+			"id": "right_foot",
+			"invertAxis": "xy",
+			"translate": [-3, -6.5, -1.7]
+		},
+		{
+			"part": "left_arm",
+			"id": "left_arm",
+			"invertAxis": "xy",
+			"translate": [3, 2, 1]
+		},
+		{
+			"part": "left_ear",
+			"id": "left_ear",
+			"invertAxis": "xy",
+			"translate": [0, 0, 2]
+		},
+		{
+			"part": "right_ear",
+			"id": "right_ear",
+			"invertAxis": "xy",
+			"translate": [0, 0, 2]
+		},
+		{
+			"part": "right_thigh",
+			"id": "right_thigh",
+			"invertAxis": "xy",
+			"translate": [-3, -6.5, -1.7]
+		},
+		{
+			"part": "left_thigh",
+			"id": "left_thigh",
+			"invertAxis": "xy",
+			"translate": [3, -6.5, -1.7]
+		},
+		{
+			"part": "nose",
+			"id": "nose",
+			"invertAxis": "xy",
+			"translate": [0, -8, 3]
+		},
+		{
+			"part": "tail",
+			"id": "tail",
+			"invertAxis": "xy",
+			"translate": [0, 0, 2]
+		}
+	]
+}

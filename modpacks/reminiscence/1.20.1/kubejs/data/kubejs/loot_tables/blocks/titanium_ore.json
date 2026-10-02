@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": [
+                  "aether:gravitite_pickaxe",
+                  "aether:valkyrie_pickaxe",
+                  "betterend:terminite_pickaxe",
+                  "betterend:aeternium_pickaxe"
+                ]
+              }
+            }
+          ],
+          "name": "kubejs:raw_titanium"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "kubejs:blocks/titanium_ore"
+}

@@ -1,0 +1,65 @@
+
+#Enchantment Specific Configuration
+[enchantment_specific_configuration]
+	#The multiplier increase per level for exploding [-5.0-5.0, default: 0.2]
+	#Range: -5.0 ~ 5.0
+	explodingMultiplierPerLevel = 0.2
+	#The decimal chance per level added for a busy bee to spawn [0.0-1.0, default: 0.1]
+	#Range: 0.0 ~ 1.0
+	busyBeeChancePerLevel = 0.1
+	#The multiplier increase per level for max damage committed [0.0-5.0, default: 0.25]
+	#Range: 0.0 ~ 5.0
+	committedMultiplierPerLevel = 0.25
+	#The decimal base chance for a busy bee to spawn [0.0-1.0, default: 0.1]
+	#Range: 0.0 ~ 1.0
+	busyBeeBaseChance = 0.1
+	#The decimal chance for Radiance to trigger [0.0-1.0, default: 0.2]
+	#Range: 0.0 ~ 1.0
+	radianceChance = 0.2
+	#The decimal chance for Chains to trigger [0.0-1.0, default: 0.3]
+	#Range: 0.0 ~ 1.0
+	chainsChance = 0.3
+	#The decimal base multiplier on the damage for max damage committed. [0.0-5.0, default: 1.25]
+	#Range: 0.0 ~ 5.0
+	committedBaseMultiplier = 1.25
+	#The chance per level for Stunning to trigger [-5.0-5.0, default: 0.25]
+	#Range: -5.0 ~ 5.0
+	stunningChancePerLevel = 0.1
+	#The base damage for Thundering [0-10000, default: 5]
+	#Range: 0 ~ 10000
+	thunderingBaseDamage = 5
+	#The duration in ticks (20ticks = 1 second) for freezing. [0-10000, default: 60]
+	#Range: 0 ~ 10000
+	freezingDuration = 60
+	#chance The for Poison Cloud to trigger [-5.0-5.0, default: 0.3]
+	#Range: -5.0 ~ 5.0
+	prospectorChancePerLevel = 0.3
+	#The decimal chance for rampaging to trigger [0.0-1.0, default: 0.1]
+	#Range: 0.0 ~ 1.0
+	rampagingChance = 0.2
+	#The decimal chance for Thundering to trigger [0.0-1.0, default: 0.3]
+	#Range: 0.0 ~ 1.0
+	thunderingChance = 0.3
+	#The duration in ticks (20ticks = 1 second) per level added for rampaging. [0-10000, default: 100]
+	#Range: 0 ~ 10000
+	rampagingDuration = 100
+
+#General Mod Configuration
+[general_mod_configuration]
+	#Add enchantments that should be designated as treasure-only. 
+	#To do so, enter their registry names.
+	treasureOnlyEnchantments = ["dungeonsmobs:masters_call"]
+	#Enable applying enchantments from this mod on non-Dungeons gear using the Enchanting Table. 
+	#If you don't want your enchantments to become too cluttered for non-Dungeons gear, or simply don't like it, disable this feature. 
+	#You can still use the anvil to put the enchantments onto them and have them work correctly. [true / false]
+	enableEnchantsOnNonDungeonsGear = true
+	#Enable Librarian Villagers trading books enchanted with this mod's enchantments. 
+	#Disable this feature if you want to prevent this. [true / false]
+	enableEnchantmentTrades = true
+	#Add enchantments that should be prevented from being applied to any gear. 
+	#To do so, enter their registry names.
+	enchantmentBlacklist = ["dungeonsmobs:lucky_explorer"]
+	#Enable enchantments from this mod appearing in any type of generated loot. 
+	#Disable this feature if you want to prevent this. [true / false]
+	enableEnchantmentLoot = true
+
