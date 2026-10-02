@@ -25,5 +25,7 @@ VSCodium will suggest the Conventional Commits extension from `.vscode/extension
 ### LFS
 Utilize Git LFS for all images or large binary files whenever possible.  
 
+[git-lfs](https://git-lfs.com) must be installed to push. `install.sh` points `core.hooksPath` at `.tangled/hooks`, which hides the hooks `git lfs install` writes to `.git/hooks`, so the repo's own hooks call git-lfs instead (`pre-push` uploads LFS objects after the commit lint passes). If you cloned before installing git-lfs, re-run `install.sh` to enable the LFS filters and fetch the real files. Don't run plain `git lfs install` in this clone; it tries to write hooks into `.tangled/hooks`.
+
 ## Tooling
 Monorepo3 runs Packwand, a Ziglang based tool that manages modpacks as packages.

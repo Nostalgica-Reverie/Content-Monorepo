@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# Stands in for git-lfs's own post-commit hook, which core.hooksPath bypasses.
+command -v git-lfs >/dev/null 2>&1 || {
+	echo >&2 "git-lfs is not installed; LFS files may be left as pointers (see CONTRIBUTING.md)."
+	exit 0
+}
+
+exec git lfs post-commit "$@"

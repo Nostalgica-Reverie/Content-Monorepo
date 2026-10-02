@@ -2,11 +2,20 @@
 
 set -euo pipefail
 
+# core.hooksPath points here, so git-lfs's own hooks in .git/hooks never run.
+# This hook has to upload LFS objects itself.
+command -v git-lfs >/dev/null 2>&1 || {
+	echo >&2 "git-lfs is required for pushing this repo (see CONTRIBUTING.md)."
+	exit 2
+}
+
 remote="$1"
+input="$(cat)"
 zero="$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')"
 revs=""
 
 while read -r _local_ref local_sha _remote_ref remote_sha; do
+	[ -z "${local_sha:-}" ] && continue
 	# Branch deletion: nothing to lint.
 	[ "$local_sha" = "$zero" ] && continue
 
@@ -17,6 +26,11 @@ while read -r _local_ref local_sha _remote_ref remote_sha; do
 		range=("$remote_sha..$local_sha")
 	fi
 	revs+="$(git rev-list --no-merges "${range[@]}")"$'\n'
-done
+done <<<"$input"
 
-printf '%s' "$revs" | exec "$(dirname "$0")/commit-msg-lint.sh" --revs
+printf '%s' "$revs" | "$(dirname "$0")/commit-msg-lint.sh" --revs
+
+# Upload LFS objects only after lint passes, so a rejected push uploads nothing.
+if [ -n "$input" ]; then
+	printf '%s\n' "$input" | git lfs pre-push "$@"
+fi
