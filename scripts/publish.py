@@ -22,9 +22,9 @@ def configure_env() -> None:
     # secrets brah
     os.environ["GITHUB_SHA"] = run("git", "rev-parse", "HEAD", capture=True).stdout.strip()
     os.environ["MODRINTH_TOKEN"] = require_env("MR", "the MR secret is required")
-    cf = require_env("CF", "the CF secret is required")
-    os.environ["CURSEFORGE_TOKEN"] = cf
-    os.environ["CURSEFORGE_API_KEY"] = os.environ.get("CURSEFORGE_API_KEY") or cf
+    # CF is an upload token, not an API key; leave CURSEFORGE_API_KEY unset so Packwand
+    # reads with its built-in key, or every CurseForge lookup gets a bare 403
+    os.environ["CURSEFORGE_TOKEN"] = require_env("CF", "the CF secret is required")
 
 
 def publish_entry(manifest: str, variant: str | None) -> None:
