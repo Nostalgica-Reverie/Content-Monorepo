@@ -1103,31 +1103,6 @@
       }
     },
     {
-      "path": "mods/crafttweaker.bun.json",
-      "slug": "crafttweaker",
-      "filename": "CraftTweaker-forge-1.20.1-14.0.60.jar",
-      "provider": "curseforge",
-      "project-id": "239197",
-      "version-id": "7772873",
-      "sha512": "12dbe0692792c225f811d20f2834932768dce412bdb474faf7217bc975a41a1721617f298941fc51c36f65ba131b3b84d9bd558e80a3528e2c93ece17095e162",
-      "sidecar-hash": "09545540391127cdc7c33a36ca61e611971a6c75ad5b9c873f88a8ca74b4493a904fac2912d4e15f4dd5944219358f4cf9969cfa4d3ad7fbd457c2fcfe6c1bdf",
-      "chosen": "curseforge",
-      "providers": {
-        "curseforge": {
-          "project-id": "239197",
-          "version-id": "7772873",
-          "filename": "CraftTweaker-forge-1.20.1-14.0.60.jar",
-          "hashes": {
-            "md5": "dae54b74794b5f3391e95bf0ae6b0c87",
-            "murmur2": "2763445506",
-            "sha1": "79ddddd3f14f8d4992ba90a7a8980918ed1b9ff8",
-            "sha512": "12dbe0692792c225f811d20f2834932768dce412bdb474faf7217bc975a41a1721617f298941fc51c36f65ba131b3b84d9bd558e80a3528e2c93ece17095e162"
-          },
-          "size": 3271742
-        }
-      }
-    },
-    {
       "path": "mods/crash-assistant.bun.json",
       "slug": "crash-assistant",
       "filename": "CrashAssistant-forge-1.19-1.20.1-1.11.12.jar",
@@ -1583,19 +1558,20 @@
       "filename": "entityculling-forge-1.11.2-mc1.20.1.jar",
       "provider": "curseforge",
       "project-id": "448233",
-      "version-id": "8287120",
-      "sha512": "4c5e6f02a426218ecaf1625d9bf5db1306858c810402ba9269271e0df064e8975c0fdfa3b09bf44152593d216c7f0c1b079cde40e05fa998e8cb5d0cf50ae66b",
-      "sidecar-hash": "8f0b83d8add0e9403cd25e16b41ddf606127c09f1778327e3783d76ce6f84726068778a672c49c603330eab3ece285ed66b3b969e56ab254ae996f14eee2f2ff",
+      "version-id": "8929255",
+      "sha512": "744e3335fca94aee8c81d99c795ae77a04fc83e36c2b6bf5a625af2913f6273b54de73d6d566df13f3bdaeef15196b610db9fce68d1f5b80a70e5f344afe0480",
+      "sidecar-hash": "c60f6f41fcbc653c2c2484188ce0784a7b7b847443d7640a43d7e811bd4a82c7a96a9c8fce65f6442788edae20bf2167be71a5e4ff1afd05ab5a8fe3cc537f25",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "448233",
-          "version-id": "8287120",
+          "version-id": "8929255",
           "filename": "entityculling-forge-1.11.2-mc1.20.1.jar",
           "hashes": {
-            "sha1": "62ac7ed3bbc0b920428bcfc18d1962836b84c391",
-            "sha512": "4c5e6f02a426218ecaf1625d9bf5db1306858c810402ba9269271e0df064e8975c0fdfa3b09bf44152593d216c7f0c1b079cde40e05fa998e8cb5d0cf50ae66b"
-          }
+            "sha1": "0932b2cf25d7667abbaab4f1859435adc5480621",
+            "sha512": "744e3335fca94aee8c81d99c795ae77a04fc83e36c2b6bf5a625af2913f6273b54de73d6d566df13f3bdaeef15196b610db9fce68d1f5b80a70e5f344afe0480"
+          },
+          "size": 1514995
         },
         "modrinth": {
           "project-id": "NNAgCjsB",
@@ -5477,7 +5453,7 @@
     },
     {
       "file": "config/allurement-common.toml",
-      "hash": "3c57b2abfe270da9a80baeb158c7abfa45a04addd647a2e5071014d277502f3aae2216301e608a195ec169d356c2849fa2579fcb91863816298ba12517ae583a",
+      "hash": "4afeb5b9e29de67019549b59c0250662f0c62aa2099876703a60ce9389dce0541736921ec506b6f49b19b5e148bbc15e51903837ecd0341f0dbf46ac4746e108",
       "hash-format": "sha512"
     },
     {
@@ -6382,7 +6358,7 @@
     },
     {
       "file": "config/fancymenu/customization/changelog_layout.txt",
-      "hash": "0483b7b7211a5434956381712800b0352d1e3f0d078b18432fd25c874cbf3425705a8f1b81397cd8f928a32c85db9c96d9c78b16dfae61f0152b22a2f9bb92dc",
+      "hash": "b674ae6635a78ef6a6c33690655ac3877fdac424757d27782c96fbeb575cd78a1ce7eaac5432d932127d6a5632d6755788ef3a67e42b28fd427a17f6c95f25da",
       "hash-format": "sha512"
     },
     {
@@ -7062,7 +7038,7 @@
     },
     {
       "file": "config/nostalgic_tweaks/nostalgic_tweaks.json",
-      "hash": "da543bb79fab1df55ae6738dc5dda2590df7b928a6ecc0c6478cfe8ecd4b83388136168594819edea4e917e195040a3e2b0cca5e94e66e35a80d09602d6d154b",
+      "hash": "a6cb7bdccd6b765acdbd8550fe3d423542f6c2ba8dea6d796a66d9e43024c8770eae07358a91a45f6bf06cff7494ddd5eed56f7fe574c9a58de7334d3358816f",
       "hash-format": "sha512"
     },
     {
@@ -63981,266 +63957,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider.properties",
-      "hash": "a97e6a354e2d1478d031fac4987d65e80ab05788dbe80a29853fdf4a776ef71f33b1633901915981c650dbd8dd41d915490a71f26ca27c40c493f74c138e9db9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider1.png",
-      "hash": "4c1648b5ac74eb285c9b61650d69c52484670151df9c83e18072916084f86f51ca7025798de9777813a0893fe9c66054a36ec09647a3058e1d216b75919ef431",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider10.png",
-      "hash": "a0ee61f570fdb21f27fa803261d5cf39d4c1d371ecd716946d4cbcbc56ae1ca8e15821a8cd7ea54e7c640f48c8ec9b1359ed7f6ebf118377221cd848eae0264f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider2.png",
-      "hash": "a8dbdb10a843d93a6bdbf94d167a66f4a467f279f135288bac3a5935f1ae88514caba9da2f28fffd67bb5e428ca145864238e574dd47a6a30034000996ec8276",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider3.png",
-      "hash": "72e77a637800fc7e515545e368a8a75a48f19a488f4684c460421eaa9dcd0e36a8325fbdba9ca18abcb3d5e232440bd4786200de8f4257252617a1bb2782c277",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider4.png",
-      "hash": "a1b6f39c3183d063f479c334c4498292edcced5dad2b193ca264e56f960a113944fe29379d9d3e4df1e5a8e023575765daebf89186b27deaa33e2007115a4c1f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider5.png",
-      "hash": "b95c3fe6ad59795b797947516754cd81375237c8907779d7bb3745dd7d9e84a3074b48237b2946f4ad614358f0deee9c10d8d9dd0dd9863f27e5f8e0b69e47cb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider6.png",
-      "hash": "f97c39bcefd0bcea2a9b74df6a2ee179f3b3b03a0267dd0991929ac059e6e16fefa7c81c233c2ddfa4dbcf72270cf7d1528b27a26b53f1d5e7fd9d3f2026e6e1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider7.png",
-      "hash": "eb1130dac07a90bbbc288ed2a1f4f656d50639e0d4aa4a7780b149e9b45583ee6a6ee41e21e214bf57e7fca64b37f3a7f8b4850070081a6cd844140a0a16e2ef",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider8.png",
-      "hash": "5e573cf70b375e8211540f8385a73cf7aaec5f202d20a310f9ff8b59064e1175c22035a85b844672530bdceb618f2d35351c47f489d63caea3a508ce9005aa01",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider/spider9.png",
-      "hash": "a9030bfc236d3df1d3c128b98f742d802ae4574e2ee5d7bba7efd0aad0e79cfc2129743046082a30bb8c20d922d8d19c542449e603d289092ff79165519158cb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes.properties",
-      "hash": "c32b495733cc22e8836ad43a2450b6a7f3ae5e5a6bd42496d98d2e4d2dc7c19752d72cce49a007f66a17f0bd707ab186b6a65a0ad82448b8f2d7e2b142d01bf4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes1.png",
-      "hash": "c1faeec37142bcedf57c762be002363edad3d70ffa929598a850ff0bd71f4a3a912f2f565b663fc0fd88d52f3f934bfdbd79fe8b3ae13f39a779d410cf2c19f5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes2.png",
-      "hash": "cfbf6f17a0240d4e6e1447ec73880ddd4e524056fb4d9f4cc646234b8a6a1825ef7e286642d7eaa35bf7d2aa5812dd825bbcc3c7d455470e63e69fbbc60c5cc9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes3.png",
-      "hash": "591a1c0809f174e8fbdef0073e01f41acdce1390e2b9b42784fcabf061eee5dca29baf6ddbd9305cb15560b0e402c6e89e0aca04ee66e54b442dfa8763415695",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes4.png",
-      "hash": "dfb36a5d8b6585d82796e104391c6e446e2b5a3615f884381947c519680289be894210ffb01d092f18df49e8ae4119b0939a0c965fdc551d1dfda5d23e2584ee",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes5.png",
-      "hash": "db0c225cad62e4ef746652a4f1ab296df33485948cbe9cc1418c17cb1b1f2d9796bc7dbecd283fdb6f2c6fb925a4ba15acc54e9159c428736bda11e475109c93",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes6.png",
-      "hash": "42a2e911c879d852d4ce724b813b86998fdd0dfdfffbbd1f3b7e8dc922b508fb1dfd8965933cd6a4cf48fe065d0a1ebcb48afcbd837527f8cdb01866ddef021e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/spider_eyes7.png",
-      "hash": "4a807621b767375ffd442fa23a11b492b0ae282c38b389520f5f6537c47cfd7041fdd61d5c3de2bf2d03a8bf9b8bfc8312f055a046bf3baf22e7a415884295fc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf.properties",
-      "hash": "677a563ed0ad49adbc3364aa309ed9b1e305dd5e5ff070f8191709b023c485a2a6061454a87937ba7b4cc3b5ba7037a87dab32f1cc514c8fe52bb688e765b438",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf1.png",
-      "hash": "81767595e2e71b70c08a909b25f1c2c62962b90bec73f80294d2a2c2f9bd5b9f4e8fe3db5f46aef9ebbafed25d6def9ca2dc08f9166c29f0869fa5069eaa0e4f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf2.png",
-      "hash": "3322a37fbb4b815c72a42ff8fd89430fbb4fa006b25929bf9afc06350fc425f4020f603ebf296be64765d12f58f55fa3c85e57b851459f45f2a5d38e451d7742",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf3.png",
-      "hash": "645e4ab53e8afd81cd3489e932624030625f9058aaeaf3e044991f49086bddf5da6692e961073943dabadaf7d7e7b2ddbe7dcac2173d9de9fe1f7cc66512ad25",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf4.png",
-      "hash": "1595112a3e02d656fddb341cb888bda1f84cf0ee67fdd731d13137714e6524522c94bd14b8b54562f50b56b767d337d4f93a3790c96ee5a464396a1c232f54cf",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf5.png",
-      "hash": "44cf38f17be13fe4c22391de03032938f37e35954447c95e71128b24e43a585415c3be3df322d918e04bb4306e9203c01bbb8e6f71c924334e66479f4904f11c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf6.png",
-      "hash": "9e70e662f95830482acf4424b5b544e7a622c545a8c167a8a6590b69d4aed058e8a4f2dff6c139a6be6c8afe38a3c07b0293343be598a4a54cb1b4eed494b188",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf7.png",
-      "hash": "933de241a0cadcd7b759d8d63fe1d6b0d3cd001b0f1bf73ba77478077da589c815a5dc30e7b81055aaeb9186111b2e8a8a834672d4da6ebcad99bb9fdbc20f11",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf8.png",
-      "hash": "0cef6d2cb962111f054167d68c9a5ae2f3b3da4a5f492e5d459faba476033160656add18820ae9bb3058fd26be2693fea48291d0f92c76fa422e1ae65d5be1e8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf9.png",
-      "hash": "f1854f456f477a8e925bfd8c69db18ae9689fd015e4a22cc479b5748d3ae933d9b376357be45bb6bc84c39934153770c2fbfe81cfdaf914a4dbb64bb0135886a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry.properties",
-      "hash": "677a563ed0ad49adbc3364aa309ed9b1e305dd5e5ff070f8191709b023c485a2a6061454a87937ba7b4cc3b5ba7037a87dab32f1cc514c8fe52bb688e765b438",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry1.png",
-      "hash": "c381e47f6564d0e6d694b053228fbe0ff77cc90a740692c7b9f706ab72dce1000c5f4c3d82e94f6885e06db878c5069283dfb9c09312790d409185d395ac52dc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry2.png",
-      "hash": "238b612ab95fcda287ef201ffa659f31eb42ac891344e19b827fd2e94dfdfea87a76ef245cab6f7b8b36f7d49b5a9f043fdbf96fba019f3b85e11cf62312b31b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry3.png",
-      "hash": "6932c2aa339f884a34eb68c13f5b5f9e71b86f57d6b563854f8d056b66663055f3f7947e7a4e5ac5e20937fcaa292089ecac12f0daa8fb4cedb0bdd59c9ae1dc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry4.png",
-      "hash": "b96fb5680df169cc083644bde0b9d1578a030699091bdbef75f2c5f5b61e08e8036e90726aa126a8dfd835be99e0850c5d1707567eb067a5128b99bcedb009eb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry5.png",
-      "hash": "0f79518f6b37ebad22d996fb5925174e2997562858d732290114dc671e1824928ca80a8214b5d691d9e4713117e80a9d5a090bbbf1db4fc2f56411f133150580",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry6.png",
-      "hash": "dd9102149f9037b076382fbf91b6c8fcdecd04977827d7777001fc29ebe6426a5fa11b6870222ed61f62d771abb73c9654f97e37d2313219bf82ba79de8e8177",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry7.png",
-      "hash": "90644a442c46e8fdf9bfa2f75c1e504524b6717311a2fc7bf1a98859c0e717ef00ee0c5362211fbe5d99a6c8774f14ca7254b761824d89c986880c3726c57d5a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry8.png",
-      "hash": "bdbd33825d587af93e08c0cb96314cc6dd72969dcd96b7e9bba47f16b6b3250eb61b33f998cd3586d716567a850cec8c97e96e2dff2af53b34f2fd62bedffb5b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_angry9.png",
-      "hash": "be6d253a1e3cc50149d603247d984dc28ab6c65b8e18b1a5bedd09ad74a7f81f87207c7d3fd7aea229a95ef62e00113ec99aa1e0c8a78b6743484ff364bec0c2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame.png",
-      "hash": "6ae38251058f020fef09468f2dc7b1596ea36b5dbe786d149b9cc0f21ad40029fe5c83642105b7bd62f81cadbefa04eddd24bbd015e6dcfb2dc53c495e8754aa",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame.properties",
-      "hash": "677a563ed0ad49adbc3364aa309ed9b1e305dd5e5ff070f8191709b023c485a2a6061454a87937ba7b4cc3b5ba7037a87dab32f1cc514c8fe52bb688e765b438",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame2.png",
-      "hash": "b31433f24b27746797083c54ae86991685145fbd87c3f71ce8f5cc4121ce56f9d708478fe71d89df351d5907a1633ad1d9dc31687cdac718fae11fb75daff251",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame3.png",
-      "hash": "03b71a590664739963543d742c37c35f9b15b9c737038009daf5b2318e0aa89c6b7f137b41d6738d425e84ebdbdcfacb5d793ee40e20a1e886d90dfbe106439b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame4.png",
-      "hash": "14ed4ae172af1a1c2a90e33251f59cbb6a1276c821281ae485cb544e260123dd33afeb70614c4e4199e2b52aae1e71836263ccdc0a17a8b7b4c222c01d9ed9e3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame5.png",
-      "hash": "ae8122d36e37c0155949234cfe023d659dbca078896f1210a239f57101b168f9c71f708c7b423d82c5738276cb00ce22f2ba0dc45de231b6d4e5862ed7fd1a36",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame6.png",
-      "hash": "c90de7eaab2efd485c6cd6e866965c9df1b287bc7f7b9183cfa8c80354699b779feeb1706eec4f8a161c4c86309357d32ae25d0159448f41ae9390fa23575155",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame7.png",
-      "hash": "df1a98fba744f53dbc9024301754348336b4ef98e6b234d8de00b4e0c8bb8e35170fba630b9ad61b4385d781d2d121a9703e6108eaf4eca75c4a0bb4dbf3d025",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame8.png",
-      "hash": "6afda9074735bce79c3d30e4507294d484b2c58adcb0a2959544ad0aae94df5214888d0d40ba668b0fd1af4088dfef051dd48e142ada5e7a73b8567e93e197fb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_tame9.png",
-      "hash": "1a3b51bbe9f6031c96342a9e5b2ac233645e1f7cc8a74c18e78959f44ae4761edf4299b7fdc11887abef4ef0d9e1bbbc18bf7a3d786bd87317a32bc8433e982a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_woods.png",
-      "hash": "a9f730ec834ccb1ce10629b0a5136f96129ae560632ea3c5695d7854cd7bf229e1bc9ad9992660f86954e24dde6d432df911f682b4232200002ffbf2aaf3b877",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_woods_angry.png",
-      "hash": "d4715880d90c261a74b311ec8ef963655608a79d273011673a9ba62f1be2786f915a60f704ddefeefec2f96fb52857b2b06b593e4440c9faef69888ddd274a45",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/optifine/mob/wolf/wolf_woods_tame.png",
-      "hash": "063bc03c4398830cc9aa53eee53e48ad154b1e1281ff3c2ade335727bac49e387014ecaf11e555cce7d4a50b1ff51c820146265e21b20a0b173802495ed63f00",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/paxi/resourcepacks/Reminiscent Art/assets/minecraft/particles/cherry_leaves.json",
       "hash": "fb92b97d79df79959994b64d37114f915def9f3b9a5e987ea5fa01f8ad6afd9f1ed8392d9723d96b6b319ef0b5d7c29aed635a95c0bf0fe8f778395d554395b1",
       "hash-format": "sha512"
@@ -100832,27 +100548,27 @@
     },
     {
       "file": "kubejs/client_scripts/BowModels.js",
-      "hash": "a52cfe2504aad7f0a20138c0c377a5987121440c06ee6773f2a3ca6865d0f65f6f611fcaf58baa0d320d9b24c6af6b05695f1df0c5c8d086357d926b914d4c84",
+      "hash": "44d05159a1bf0e34996e6db2e61cb161fe2320c89936aef092a419b59f89841bb8736df00c65192177b3d630e2369a5d0f68501cd66e39b7d9b4ed53db8820d2",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/client_scripts/EMIInfo.js",
-      "hash": "93a9aaa973bc8c4c772565cecf259cec4561268d094dbffb9a5e41f1db8253097713ea7e75009638710abbac7424685122eea1d474ab935aabdcaf3d8f0bd3fa",
+      "hash": "74c6d2f9f79070f660362beffb4742c9def4e7ecc08a9516ed8af022a04b3195303eff00bd9b962f95db193763914b6115f869feea43b64b8338a6b695243a0f",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/client_scripts/JEIRemoval.js",
-      "hash": "16454a820305eff2b82b11434e23dc9d810d3b96400729bb1de36523cf4d3b5c54c8f13c937201008cc18d9b7782024cc8f2ca658674f4f1c5ebd427d1ecc90b",
+      "hash": "33f1f5c0461959afc4ac02eb9a2032a886a6b5e600dfc5e82d87afe53327ee0e44b680028273e929a5083b6ff232e1f2df358925329fd23bc8094d8f8fa34263",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/client_scripts/TooltipFix-Quadruplay.js",
-      "hash": "62bc259f4e7d42ff0c7af4a9b01a8a9e673023c5d9513d38d8c63494256d8ae14faed726eeb9a0a47e1cf0b8f6ab70ed9bc49c52e058a79329b1f0dc346f5de2",
+      "file": "kubejs/client_scripts/TooltipFix.js",
+      "hash": "60495b83d53d2c741f7c9b48b083a3064e472ee61c9c292f481c7b0ba5a8772041fbeb21d958a34c5d2f1c054e5d307f9f51ad3932b9780bad3f969c5f4a60da",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/client_scripts/Tooltips.js",
-      "hash": "e3aa369e864f548d470db4ddb8dfd51a9829b73e12ab654d256ef7d2c68f0b0676cd020af1100a26cc2ab2beb0e7b9ea6bd6001a6417b9002161192f1b0461a7",
+      "hash": "6d948ecd19d9726b840d7d9cee210cc2812cf10e50f2bdab043ac8a05eec909f9ab4d3baa769fe573d8a5f8c7b7efae930f6b3b98adc63a22007033f865617a8",
       "hash-format": "sha512"
     },
     {
@@ -100911,178 +100627,233 @@
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/AchievementStuff.js",
-      "hash": "e350ad1e596ac91fa991307b99637d9a55749adbbeff06bacf351a14e5a320ba3442dca3251410cbd161088faad8c56d2604962da8a680836d51dd618499ac1b",
+      "file": "kubejs/server_scripts/data/unobtainable.js",
+      "hash": "c37a8afabc75a339ae0e3756ebd313e3f2272728747e40ac68159251a3e3e0742c855a73f0058614e4213d23ea97ecd39d8ee2a1fc19d3f608628e31f9b917d1",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/AetherRepairing-Emma.js",
-      "hash": "1c9c8957f54e88342ffcb171a06a18926432943304f9beb761a5c1ec8b562515fc8834edc0af289b263fd59ce19af32c96013a400d73c9c7699812e50f10ac17",
+      "file": "kubejs/server_scripts/lib/curios.js",
+      "hash": "fd9fff6abbdca412fec0280e92a28e05464ddf7edb69804d1221f9c8fb315a5677ad1d0ee1589cd0469bb044f0d4933ab69cead2ddb9ddb701cbfee99f608bea",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/AmethystRingDurability.js",
-      "hash": "3e189aa13b1c3038eb6efacdbbb6c1e8471cd5cf63a6701fce3cea7bcdca528a5edcaeeceb2285bfb4e19119a2ba21a271e8ebf1d17eb707d957681a9263d646",
+      "file": "kubejs/server_scripts/loot/unobtainable.js",
+      "hash": "80ae8575c1548fa4228c78cbd273e77ce6c91d5cfcde8b8f8a44af3ee789a8f753b94627d874a77852e02f92d444a4439287d54eb21b5ac6561a4f582eb2478d",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/AttributeChanging.js",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
+      "file": "kubejs/server_scripts/mechanics/end_portal_frames.js",
+      "hash": "a94dc0e325da7304333b77893a386750f38332e35a13395f149038e18db8fa78b9dbf7e9e6495441737840ad786aba279884a5164e42c4066687c3ff0d1d8d8e",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/DebarkingLogs-Cobyte.js",
-      "hash": "6fc856ab451c0cc0b4b5b151e11550d2209cedd74f46691d0592b88eec0edb5f39b280c4835b0124c48253c9e88f35de862c427b139cdbfd9548f75adef0d561",
+      "file": "kubejs/server_scripts/mechanics/gamerules.js",
+      "hash": "85f581016a8037052b3a0ca779fb63f63b93bd718de53432163a3d8a95bb6767c32fcbbf29a5cbeed412521374bfb89d19b9d7eea1302e80c6efce340a734fb1",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/Gamerules-Emma.js",
-      "hash": "a4ba004cd2955029211bd91da3ee6eaa11179b7809d82546a31203d6aa9bc785e3af945469db00e211454081341d3e090a40054596c8980e23e1cdd215dbdd1a",
+      "file": "kubejs/server_scripts/mechanics/intro_disc.js",
+      "hash": "3a5f578606c0ff061a8e28405672d711a6f18475d55b9fb64fc2fd9fb8c3214fd5d8e7e078a6b9c903c32cbab10a79e74f8f1961a76e46b15bf35f5db40aec25",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/IntroMusicDisc-MuttDud.js",
-      "hash": "b4b5987ad8f37106f3489a43bc4d80f5c394a5c4bac29dfa8e32d2104e5a387f2cb9bcb419e62d2e4123197242138773de23cf66998bc74bd43c3c6bf68b7ad3",
+      "file": "kubejs/server_scripts/mechanics/minecart_advancement.js",
+      "hash": "3957634553653cac328bd990cdd789f55a60e64f6f7fa244873f7ffcf20c68bdc15d5c48cf223009fce647eac43916157bf9a5496676df63adb8f5f320fd3bef",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/LapisRingDurability.js",
-      "hash": "d3e536b7d8ed4986c843539a06a8dd5d02c27bba992e15e00346849b1758dfe6542b1713332e4f1ca5e9494b5c00d76f4078ea827de6b9146ac77cae227537ea",
+      "file": "kubejs/server_scripts/mechanics/mob_equipment.js",
+      "hash": "442fe1f7a6c3b35f46f4d73c58d99a2d826b632082c0fa589493d336832f16cbd832fe3049fde0371089b1075a1589d578b7a9a83578ec695dfd874465100005",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/NoVexSwords.js",
-      "hash": "cc3a0ffc60c61ea547b8071e0dc58aaf0769fa6d347d7ecac097226b6824e79bbefac6afa03f348f396d15d8aeacc5a811c406f5c3c5eec36a3c53f9206e40ab",
+      "file": "kubejs/server_scripts/mechanics/ring_durability.js",
+      "hash": "bdd3f3bcc0e69da9a7992ee50a1ee7204ae498583ed8925729e321cad6818ef5c704ab01637e21dca08b6b1449b3721bb98118ccc5a70e81b9705a59f2951073",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/NukeScript.js",
-      "hash": "8321ddac2c18343fc0bf3c0f0bbf3424d42dfa9033cb895a745110b2b23eede63fb9c38c62796323245be813c583cd8d7d2d5138a6ec7b862a640ceefa2d3580",
+      "file": "kubejs/server_scripts/mechanics/silver_armor.js",
+      "hash": "de77e83984a4364da2ae40d54b2e959055088328efd52c8914c50bf7883215978ca7260d9c9b1b208a582069ac9378bc371c04765a418a2d96f00df36e09ee0e",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/ObtainableEndPortalFramesTuah.js",
-      "hash": "cfcc79bbea78d015a22cde39d223f2040787e83055e38207f4af679b871d560bf1e553e2752caac5cc8339e5dc2617bcc0497a2e4d606c7299e5258b5467b606",
+      "file": "kubejs/server_scripts/mechanics/void_to_end.js",
+      "hash": "a9b15a467d1ca70aa8eb295cf69626788f39127c883feda44706b09f5e35aff6fcacd0ef95c298a97c0957af3c3f7dc7f7991202775c189c0385a4ea652b99d1",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/RecipeAdding.js",
-      "hash": "1b38b51e207f8da9c2ebfc4aaa3de1ea930331736cc36e15d8cb4369e2e91b657036706ab3412b812dca07507557d416c0bf8010353f2a7d9b872cd2237ad4a0",
+      "file": "kubejs/server_scripts/recipes/additions.js",
+      "hash": "ccbfa2e729158c54eb025b14aa82b18a117d6802c22a4fe41748ca22f84b1a4188489d642d699948f4d26c64bc2ae2ceeece56515dc8a137d23e840b20baaf6d",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/RecipeItemReplacement.js",
-      "hash": "ae9d82d4c428d5af07f6d9ddb390a2d865b3cac3b65a9331acfdc6c1d145fc83276775377e064c098a575bc531a3d5b787d30c9369acd9deff57e88044045290",
+      "file": "kubejs/server_scripts/recipes/aether_repairing.js",
+      "hash": "b476f51c6e2461082dd2e6850810e8e9597980b00a2cec6a0f32ee32b341400ea6eb5d26bde674749d2926e4b22b3021480e72edb89355bb37bc8eff12d23ea0",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/RecipeRemoval.js",
-      "hash": "e27b737df11d73249be98170ee7179900e42341690f55912c5c1025f0e6cb4f70f90ad287089db849ef5c0ccf973d92026af762cd81765fe3565e7b6eb535d46",
+      "file": "kubejs/server_scripts/recipes/quark_stools.js",
+      "hash": "42bad53ca7d2d095c7499970ae31989a7811f867eb540dec2cf6f18d68c2d07b9c03c29888bd20e09252a384531a582fcd64f58dcd9e56ea150406d451f8b1ab",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/SilverArmorImmunity.js",
-      "hash": "40e042184b498c3187b46a0b34e6050cffff704d15cc288073c9a9b95d9b90ba4628a8de6298c66dc69bb7b46b2a4b4b7834e5feb764b1d2f50faa293147d08b",
+      "file": "kubejs/server_scripts/recipes/removals.js",
+      "hash": "7c04ff45c6f50296a97b4f329851cce050663a064284d79221a2131d2e3869054e8099a35f2740ac5a301cf882bd5bee01976b53237867760ecb823c4429531e",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/StoolRecoloring-Cobyte.js",
-      "hash": "5437abafa5f718d09afa0b2d3eb2f75ee52460d6c8f45c8d3019644dd4b43afc160590867fdb55885784a08778cbe3fb54f82a88b5ef30f4c8dfc60c1aa85da0",
+      "file": "kubejs/server_scripts/recipes/replacements.js",
+      "hash": "8b4086d2cfe6d5e298c4561d11a0afc524de5a918558eaeccbc6a631a80909abb0424d41eacf9afc0565c92a2db447dcb7ed620516ed8feb7b6e7e26d56254e3",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/TagRemovalAndAdding.js",
-      "hash": "80589e612f1948ea17af1f8407863092393874459a30130a4c154eb9799460ae451231b7f6d00cea1437dc026e5f480a5961b71f6653d6fb70fbf70d221ca1fa",
+      "file": "kubejs/server_scripts/recipes/unobtainable.js",
+      "hash": "d8c77978aca679087c55090747cec59171ee02bb88981224961fd6075ff459844613ccff9731165de48ca4ac14f0f17a88bb92bb3ffde250474af6ca3d280fb8",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/VoidEnteringMechanics.js",
-      "hash": "cff8a4e42e4d3fb4fa26a5c9d19de41986812e79e7fa66f8338b032d3b145dcc438f660410307a21b81e9f235b15152237cac0e03945bf64e1fc20c79e4fb09a",
+      "file": "kubejs/server_scripts/tags/blocks/glowcelium.js",
+      "hash": "0c2ce1a717958ceba204509e33e87c1906b8521492ae3d35f8e4e2c870a66f53b61ee3c7eb92e1bd1d648d4bef492ef9b8517213a6a50e3285cf91ac4e7fdfba",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/server_scripts/advjs_server.js",
-      "hash": "2bcbd62fbb225b7cc347cd1c621843ba804c68314546460b15ce7a9dff845f95abc7ae139e856fef33116f9fbe11b38ca0b68558c69660be1961b8fb144ae5d0",
+      "file": "kubejs/server_scripts/tags/blocks/mantle.js",
+      "hash": "7b1e20b5a3a74a933b2796ab526f8447942071e0aa48c7330f9ebce30040681be6a29530da99453b83dfdcf34fc1e07d75b1686a593ab8d49bd9dcc29addb171",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/startup_scripts/AttributeModification.js",
-      "hash": "d5a251f8cbe70ff4feb1cc053c0825a039891ce1cef0f10b600bb0d07d80dcd6ce247c914bd38e70eec78882531e52ff2fff8c2f6a9e1958409b26383aa5b889",
+      "file": "kubejs/server_scripts/tags/blocks/misc.js",
+      "hash": "b77a94143ac4700b992fb0cbb7ddfc678a293958c501f65e64c19e8342dbc253271156cee67a1dcdb80af93b5a54a82b244806ee0af6d30d320bf2c69e60195d",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/blocks/ores.js",
+      "hash": "1d0e0f853a660e1cc53efea9995392628295bac7a859456a601d2a6bc969d874de61d1f17420c4711990b9df495a1d9929da22ace4aea958a10c146d528286b6",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/aether.js",
+      "hash": "bdf819b5103bfa2aba4b34eccc40e8c5b1563544040478660dc47c50e463fe110bff91da05e9908d3b86ba00e5f739ac44d328c356a1fb78d8245907b85441ca",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/bark.js",
+      "hash": "79a158222c41cb4b56799950a2d63c67fac2405c6ecc06e2226f99b7ed7fc3145b40f5c2ab5790299f2c3b3d6be190f2e2f1aa2c1f12605fc5f878961b59ddc3",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/betterend.js",
+      "hash": "88c1dfc8ea09f76e51e558ed678fa9e332196df90f25b47fc7ab1e2985aa4bbe64058f908030497885083ac6ccd03a74d12700abdbb57e4a8cdbb6cc8073518a",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/curios.js",
+      "hash": "8737de1bb70ce2a07b6105242b1fa96576bed53a61c5f22a6824b763620621d34ecbfc284ea41cbe4dd1b3fb2de4165ba523e4e5caff8826a74d6fdcda3b55cb",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/food.js",
+      "hash": "86dd053c822d968441ad3e0d36b11961d06b960f776c2445c1d8beecbafbd5eef49dbc04103f6ece1a2b5a04bda20b0d074a096f85adfd62a46ce4ea64902240",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/materials.js",
+      "hash": "2f3d1a743e741de0b00bc7be6824af66d44d65d674d5b34c4c14f599042be724b4c53c748d84a592c8d8bf3b7a0963aee8b8db0169393b8f815d67f6c87b324d",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/misc.js",
+      "hash": "c6a37af0e0bdc2a3897e8b786d009ea08bea61aa1f02002adda12b3b7f42e61b1194f5c5cc7d31a7ad931165782b05395f63c9a569d11ed2850a29bfcec6762e",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/ores.js",
+      "hash": "9a596b56fede53bf289b9ce258f09555c7a6aa76a4a2cf811ce1815cfaa5656bd6eabf629e5be279a3722e17189b0d6fea4397900593cc70720aecc7163644e1",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/stone.js",
+      "hash": "14299a66bd4f61846ba2e4ea5dc05965b888dcb5391cb61bdbdc85c523826f16dbce077328c84e88b2b7bcbc414e4a1f1bb5b414c20b43eb627f62f02de39026",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/tools.js",
+      "hash": "4f71272af76ce72b7d94296ab34578f6ed7cf2efecb40c4c42c7607ccb456437b4173f05321e74d096ddf716283a709e86525c4a5ca4ef7bff70e65cfdd7d19a",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/trims.js",
+      "hash": "3097be9b5936bbd08ae6f44749e781b026e5d7833315bac7afa0d8a07c69527ea10206aea6a867fc3c26afff2a6c4e385c3a884f15e45c835022539c23413395",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/items/wood.js",
+      "hash": "8dc61b045744e6d60b5c7ed7cfe0ca596c0937a1dba11e882c871fa4c34f0aaaf5297ca4359807c0185677172583dd26eb0c453bc347d7edf3e36149c6672f5c",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/tags/unobtainable.js",
+      "hash": "36ecd1ad76b5929a7d65ded95bc326223836ede80ccdabb13b5584e1d14067353490812c51695b8f3e5aa413a1465ea7593ebedbb9e05195bd92260ef9371db2",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/startup_scripts/ArmorToolStatChanging.js",
+      "hash": "0aa4fa2193363c33f8513fdf80319fabf0095d7c7b8f5af1eb7c5e8cc09e36527759918c5359d62da991b0816a5f66a79203347e0d34036835d8d9ec388d6e72",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/BlockCreation.js",
-      "hash": "f04bef5a4406ab226ab3d03d48243727b7c4c9fbd3bd5e789c300c68c02ee6fbc9324c59a992af1cb877c9970f45f8314498a5ef43e0a524dcb515e135ca3459",
+      "hash": "180f3d3d16342a2c74a723bca4278d72069a728c5d97dfb0dbce6a9c70c9bf7a06d7cb101d6efcda69b2f2dfa494627c4274f6c111fb2cd55b55c929cb27b880",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/BlockModification.js",
-      "hash": "4a3e10836bc0549aa43dd1820aa403a1d2cfeed8c242d431cb4706db8dffc50a3393baa389ccc83eb32b61c471489577b79a8ed302e5a7fd1da9ff139167bb49",
+      "hash": "b7141af3c6f84517095684e395f4f81a6c60a4488f6950dac478df989b496ece2d081fa3f0da7b701251051a149e273fb3a4e614923ffa2b9e09a7d4bcc7d245",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/CreativeTabs.js",
-      "hash": "adff8e0f4b900149724394536064ebe552e7c3f8b94f67b832783591cd7547878b89d91293b2c956790037dbc87d5aec180b66685a88137958d8f6ad295d22fa",
+      "hash": "6bd7312632f1bf7fe3bdda171fc5466b4b765bd7320a137ba2a4b0aacfd417051bd2102ef3e46e33f6589b1c66ff9a72959aab8162c8ded9ee3269d40be851c6",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/EntityHurtSounds.js",
-      "hash": "f5fd1055620255cc9da54e86190133a05eba117434413d089d0dcb95295851e69368ee9c89aa77192380554f9f40242c8f21f59ce47e178b9bad939e9e49fd43",
+      "hash": "a759b984542bc2d66a648e7420eaee7462b1c819cfd13af1271ece3590de1fe00011fed7c1712174a3395b2549bc2c95827ea733ba5d6cabcce4e318d3b257df",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/ItemCreation.js",
-      "hash": "a2804aeb2e42388385472ece1c57de672ba57330a0aec6ed0c02dd07d826afbec3f7f0fa3c30419fba4a434e5437827ff22aa7d11935ef01cf43075f8ba4996c",
+      "hash": "42173f67ad752fecd6fcf629bfafcbf27532713a7a0775e5a434080be04c486b1c4f002825595be8ec2295354375cbf411763e33b4743cdc91eeb41ca70b9be9",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/ItemModification.js",
-      "hash": "18e69378412e210880270b32329d8911d96d5a7bf5addd9a66ef229528f4e699d8d10f3a042873d1cea6be9172824e1216c5ee45318ba887eba4baf570a573e7",
+      "hash": "369e746a01d13710cc36d9b1413cf5e2af0ecbc72d8a088a95dd3ad9f2f074b9ebc0504f82ae6bf82b06208a240633f76ed3bf08ee34b214b989474bfc783c2e",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/startup_scripts/JumpyMobs-liopyu.js",
-      "hash": "069d4ba0e62ce581db651448eba2287c1dc1a53d5d64ef5717fbed90adfe7a8b596d65b6e3c1243d0fc193839f52d53ebab92fba6d4f837ad2bded89af237e22",
+      "file": "kubejs/startup_scripts/JumpyMobs.js",
+      "hash": "30fd6a2da9bc3c5cc85c68227814c937eacd3ee56bc5b01cc02d05cc4d43eff1842e304782fb629b2f0a5627836fbb545e74c7f7cdf5655f8fac70e1f1bb24d1",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/KeybindCleanup.js",
-      "hash": "f4b8a46f077fa0a6c65aa91eb3e5556c3c00a4f55eec02729dc559876d6098b37937cdc63eb32b9396c8effa3b3226a087f9c01dcd3653b12e3f078e48205791",
+      "hash": "d5b7fed5d1e00c0a2da378209368d73f382bf6918805c9bb29818fd22f9d830161085a369709227770f124d0cc5048aad7fac07055f4eca12d2e81c6f54c225f",
       "hash-format": "sha512"
     },
     {
-      "file": "kubejs/startup_scripts/NoCopperDiamondDupe.js",
-      "hash": "80153eda0da92e0b3c90cd675d5384774f1bd1bccc41e529fa8b79506dbdc447ff40d05841e2bfb9f653a74dc3554e231614f1d8849b8b51dbca9853ccb3441c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "kubejs/startup_scripts/ObtainableEndPortalFrames.js",
-      "hash": "5cb32b3b69b3f441ce6adaee98346ae645b5f0e1d5fa0b1579ed61800c40a9ded442910ccee325b71c953e7d7f2771b282ec9f1e7dbaf39e2a28a614918bbad0",
+      "file": "kubejs/startup_scripts/MiningSpeedRules.js",
+      "hash": "a94898e82a1de1dd32096bb4cab20191ad04b53a68cde0c823d67e7c53b69d460903106a0b2cc744a0c6e1833bf44ae8c26eb0d63348d274f6542edeb18a07c8",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/PotionStuff.js",
-      "hash": "bab2a6057ee54d1c7c04a63dfeb33c2499cc7b44e2c54fea5f4110690a29b98209210667469bf29cd5628781da5fc2e48c2655c7eaca1e19e5c7c37a174926ba",
+      "hash": "bbc2477aff76ea29e5d720626bdecfe4446f22f0d6d6a7aaa898225fb0ee2dc51de9bfca3cbc8e9e2bdc80a86588905d8584789a68fc298a6c67fb1f86a9e168",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/startup_scripts/RarityChanging.js",
-      "hash": "c80a01908b8a5624798d6b6fc11d8de5bb2e4327e4b6e58d8364be170fba8acaf0320f2746abc2a434aff5efb6fb2c9d25235de3650b792bc20b1038d4ca7262",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "kubejs/startup_scripts/TitaniumFix.js",
-      "hash": "88d7f1b77bea87e4395fa36b444a9763c7240d4bde260d40bc1bf64d48ca32e30ee8cf5b03fb824055cc2d33dbb4b368024892117d63fc5830dd684f456a3c88",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "kubejs/startup_scripts/advjs_startup.js",
-      "hash": "b9bc0bf31393aa8138938cabe979a99ce8d7a1a7be825dae0d5ba315ab9ef4e37c1eda7c7df3aee606f2960e3f6c2276b8379234003a7754bdc54ba17cf039c4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "kubejs/startup_scripts/temp.txt",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
+      "hash": "00740bc0045508cba27a7cb8dd122b6a1a8729b9c1b7aef1e6096debca8f01dafe98e397bfd066944c36aaf8aeaea140f98a825fa63c126816d3b8702be2fd07",
       "hash-format": "sha512"
     },
     {
@@ -106577,42 +106348,42 @@
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes.properties",
-      "hash": "c32b495733cc22e8836ad43a2450b6a7f3ae5e5a6bd42496d98d2e4d2dc7c19752d72cce49a007f66a17f0bd707ab186b6a65a0ad82448b8f2d7e2b142d01bf4",
+      "hash": "02320392d352689f902ebe61272f32c77aa676a37873963f93257e06e64f66432d57734b52e7e09da714cc87fff029b15c1eba2e4051e84d55181691ada40be7",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes1.png",
-      "hash": "c1faeec37142bcedf57c762be002363edad3d70ffa929598a850ff0bd71f4a3a912f2f565b663fc0fd88d52f3f934bfdbd79fe8b3ae13f39a779d410cf2c19f5",
+      "hash": "017fba52668a900c38e0e32aeaf7bd6e0fa42ac17cb2875aba7032d639947f0967dc2954fba2f31c84cf50ca157341be3cb41b01d57efcf688d653bcb3c91bee",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes2.png",
-      "hash": "cfbf6f17a0240d4e6e1447ec73880ddd4e524056fb4d9f4cc646234b8a6a1825ef7e286642d7eaa35bf7d2aa5812dd825bbcc3c7d455470e63e69fbbc60c5cc9",
+      "hash": "2db507e81126ea8dd7bd3ce77099f519d77fdc22412e4a85a82e7abba025bd6d4023e1caa0fbb9d06b4474f2af396740b3f916f59ad29479aae6dbe29da1065b",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes3.png",
-      "hash": "591a1c0809f174e8fbdef0073e01f41acdce1390e2b9b42784fcabf061eee5dca29baf6ddbd9305cb15560b0e402c6e89e0aca04ee66e54b442dfa8763415695",
+      "hash": "218315f5d775c003186a27f3397830ace77f871ad84ecd8e4bda9180e848cc18ae21389a277d9677293646eeaae16a3d8c3931dd92e5c0d27f13bf7a565488b2",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes4.png",
-      "hash": "dfb36a5d8b6585d82796e104391c6e446e2b5a3615f884381947c519680289be894210ffb01d092f18df49e8ae4119b0939a0c965fdc551d1dfda5d23e2584ee",
+      "hash": "729d94c5ec829974455f7e1d29ffb0730860bbd88a4938351299d446136f923a22cc597a37fbe7edc7495cde08215d54d3bd25b4a7bfd2728a30c56e5bcfc857",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes5.png",
-      "hash": "db0c225cad62e4ef746652a4f1ab296df33485948cbe9cc1418c17cb1b1f2d9796bc7dbecd283fdb6f2c6fb925a4ba15acc54e9159c428736bda11e475109c93",
+      "hash": "7620976c94d629f41123e16c1a9522223f8a8215d2919e1761cebe3625a5de14c6469df4caf803d9e42282b3de400425aaa84f4e3c8117d98955e77fd150d8c1",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes6.png",
-      "hash": "42a2e911c879d852d4ce724b813b86998fdd0dfdfffbbd1f3b7e8dc922b508fb1dfd8965933cd6a4cf48fe065d0a1ebcb48afcbd837527f8cdb01866ddef021e",
+      "hash": "b62e20d2eb1c29501ada592682ddc752aadc20b390e4344edfff3cf2ed9e7c3f71a6f4480a21c23956181052e93400ab2d01ccf359f63abb2c7a35931e6e2ddd",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Mob Variety/assets/minecraft/optifine/mob/spider_eyes7.png",
-      "hash": "4a807621b767375ffd442fa23a11b492b0ae282c38b389520f5f6537c47cfd7041fdd61d5c3de2bf2d03a8bf9b8bfc8312f055a046bf3baf22e7a415884295fc",
+      "hash": "7062205495a7a4a9e69082aad176dd7463dad990bb82047fa21926bce670c00929a26a6afcd28e509bcfdf781a9ca2ed77a3f6b8fce569b9372b8902a528776a",
       "hash-format": "sha512"
     },
     {
@@ -107478,11 +107249,6 @@
     {
       "file": "resourcepacks/Unique Potions/temp/pack.mcmeta",
       "hash": "61da26b52bb1c29df17de7eb14824af0190f62f748314c832a642d8c0f138350ad3a7e1b308f1a7fb6460fe290b07e32d8ae05ce1028826b58e54e59b1c64293",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "scripts/ArmorToolStatChanging.zs",
-      "hash": "8b88602c793496f05bdf2a9967b13b6d940b99e3db81a48e98824b898a851184d580aebfb22e5363b242f0f85a5aa27838ac2467306979392e5af0ec8f113723",
       "hash-format": "sha512"
     }
   ]
