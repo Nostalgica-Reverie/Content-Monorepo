@@ -1,8 +1,11 @@
+// Contributors: omo50
+// Information pages shown in EMI/JEI for items.
+
 JEIEvents.information((event) => {
 
-    //KNIVES
+    // KNIVES
 
-    //BEEKEEPING
+    // BEEKEEPING
     event.addItem("minecraft:campfire", [
         Text.of("When placed under a Beehive, Bees will no longer become angry after the collection of Honey or Honeycomb."),
       ]);
@@ -19,12 +22,12 @@ JEIEvents.information((event) => {
         Text.of("Break using Golden tools to properly transport bees in your inventory."),
       ]);
 
-    //ARCHAEOLOGY
+    // ARCHAEOLOGY
     event.addItem("minecraft:brush", [
         Text.of("Continuously use on Suspicious Sand or Suspicious Gravel to reveal treasure."),
       ]);
 
-    //REDSTONE
+    // REDSTONE
     event.addItem(['minecraft:redstone_block', 
       'minecraft:redstone_torch'], [
       Text.of("Constantly emits a redstone signal."),
@@ -81,7 +84,7 @@ JEIEvents.information((event) => {
 
 
 
-    //CRAFTING STATIONS/UTILITY BLOCKS
+    // CRAFTING STATIONS/UTILITY BLOCKS
     event.addItem("minecraft:crafting_table", [
       Text.of("Allows for the crafting of items which require a 3x3 grid."),
     ]);
@@ -159,7 +162,7 @@ JEIEvents.information((event) => {
 
 
 
-    //ORE DISTRIBUTION
+    // ORE DISTRIBUTION
     event.addItem([
       'minecraft:iron_block', 
       'minecraft:raw_iron_block', 
@@ -317,11 +320,11 @@ JEIEvents.information((event) => {
     ]);
 
 
-    //MOBS
+    // MOBS
 
 
 
-    //TOOLS
+    // TOOLS
     event.addItem([
       'blockswapper:netherite_block_swapper',
     ], [
@@ -350,7 +353,7 @@ JEIEvents.information((event) => {
     
 
     
-    //FOOD
+    // FOOD
     event.addItem("#minecraft:lightweight", [
         Text.of("Lightweight foods are stackable to 8, but do not heal a lot. \n\nThese foods are more likely than not ingredients for larger meals."),
       ]);
@@ -376,7 +379,7 @@ JEIEvents.information((event) => {
         Text.of("Gross foods are an active detriment to be consumed."),
       ]);
 
-      //GOAWAY
+      // GOAWAY
       event.addItem("#minecraft:goaway", [
         Text.of("This item is meant to be removed. \n\nI very highly recommend you throw this out and report it as a bug if you manage to come across this in a survival setting. \n\nBut hey, I can't control your playthrough."),
       ]);

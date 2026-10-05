@@ -1,21 +1,25 @@
-const $Rarity = Java.loadClass("net.minecraft.world.item.Rarity")
-const $UnaryOperator = Java.loadClass("java.util.function.UnaryOperator")
-const $UtilsJS = Java.loadClass("dev.latvian.mods.kubejs.util.UtilsJS")
-const $Style = Java.loadClass("net.minecraft.network.chat.Style")
-const withColorMethod = $Style.EMPTY.class.declaredMethods.filter((method) => method.name.includes("m_131148_"))[0]
+// priority: 10
+// Contributors: unknownrj, omo50
+// Adds custom item rarities and assigns rarities to items.
 
-function createRarity (/** @type {string} */ name, /** @type {number} */ colorCode) {
-  let color = $UtilsJS.makeFunctionProxy("startup", $UnaryOperator, (style) => {
-    return withColorMethod.invoke(style, Color.of(colorCode).createTextColorJS())
+const REMI_Rarity = Java.loadClass("net.minecraft.world.item.Rarity")
+const REMI_UnaryOperator = Java.loadClass("java.util.function.UnaryOperator")
+const REMI_UtilsJS = Java.loadClass("dev.latvian.mods.kubejs.util.UtilsJS")
+const REMI_Style = Java.loadClass("net.minecraft.network.chat.Style")
+const REMI_withColorMethod = REMI_Style.EMPTY.class.declaredMethods.filter((method) => method.name.includes("m_131148_"))[0]
+
+function REMI_createRarity (/** @type {string} */ name, /** @type {number} */ colorCode) {
+  let color = REMI_UtilsJS.makeFunctionProxy("startup", REMI_UnaryOperator, (style) => {
+    return REMI_withColorMethod.invoke(style, Color.of(colorCode).createTextColorJS())
   })
-  return $Rarity["create(java.lang.String,java.util.function.UnaryOperator)"](name, color)
+  return REMI_Rarity["create(java.lang.String,java.util.function.UnaryOperator)"](name, color)
 }
 
 // create your rarities here
-createRarity("UNIQUE", 0x55ff55)
-createRarity("ARTIFACT", 0xffaa01)
+REMI_createRarity("UNIQUE", 0x55ff55)
+REMI_createRarity("ARTIFACT", 0xffaa01)
 
-//EVERYTHING WRITTEN ABOVE WAS WRITTEN BY -- unknownrj -- ALL CREDIT GOES TO HIM
+// EVERYTHING WRITTEN ABOVE WAS WRITTEN BY -- unknownrj -- ALL CREDIT GOES TO HIM
 
 ItemEvents.modification(event => {
 
@@ -38,7 +42,7 @@ ItemEvents.modification(event => {
 
 
 
-    //---------- UNCOMMON ----------
+    // ---------- UNCOMMON ----------
     event.modify('endrem:undead_soul', item => {
       item.rarity = 'UNCOMMON'
     })
@@ -173,7 +177,7 @@ ItemEvents.modification(event => {
         item.rarity = 'UNCOMMON'
       })
 
-      //Eyes
+      // Eyes
       event.modify('endrem:black_eye', item => {
         item.rarity = 'UNCOMMON'
       })
@@ -199,7 +203,7 @@ ItemEvents.modification(event => {
         item.rarity = 'UNCOMMON'
       })
 
-    //Voidscapes Stuff
+    // Voidscapes Stuff
     event.modify('betterend:thallasium_ore', item => {
         item.rarity = 'UNCOMMON'
       })
@@ -249,7 +253,7 @@ ItemEvents.modification(event => {
         item.rarity = 'UNCOMMON'
       })
 
-    //---------- RARE ----------
+    // ---------- RARE ----------
 
     event.modify('minecraft:nether_star', item => {
         item.rarity = 'RARE'
@@ -258,7 +262,7 @@ ItemEvents.modification(event => {
         item.rarity = 'RARE'
       })
 
-    //Eyes
+    // Eyes
       event.modify('endrem:nether_eye', item => {
         item.rarity = 'RARE'
       })
@@ -269,7 +273,7 @@ ItemEvents.modification(event => {
         item.rarity = 'RARE'
       })
 
-    //Voidscapes Stuff
+    // Voidscapes Stuff
     event.modify('kubejs:opal_ore', item => {
         item.rarity = 'RARE'
       })
@@ -312,9 +316,9 @@ ItemEvents.modification(event => {
         item.rarity = 'RARE'
       })
 
-    //---------- EPIC ----------
+    // ---------- EPIC ----------
 
-    //Eyes
+    // Eyes
     event.modify('endrem:magical_eye', item => {
         item.rarity = 'EPIC'
       })
@@ -325,7 +329,7 @@ ItemEvents.modification(event => {
         item.rarity = 'EPIC'
       })
 
-//Voidscapes Stuff
+// Voidscapes Stuff
 event.modify('kubejs:titanium_ore', item => {
     item.rarity = 'EPIC'
   })
@@ -369,7 +373,7 @@ event.modify('kubejs:titanium_ore', item => {
     item.rarity = 'EPIC'
   })
 
-    //---------- UNIQUE ----------
+    // ---------- UNIQUE ----------
     event.modify('endrem:witch_eye', item => {
         item.rarity = 'UNIQUE'
       })
@@ -391,7 +395,7 @@ event.modify('kubejs:titanium_ore', item => {
       })
 
 
-    //---------- ARTIFACT ----------
+    // ---------- ARTIFACT ----------
       event.modify('hookshot:hookshot', item => {
         item.rarity = 'ARTIFACT'
       })

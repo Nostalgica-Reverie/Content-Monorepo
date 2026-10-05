@@ -1,3 +1,7 @@
+// priority: 20
+// Contributors: omo50
+// Changes entity hurt sounds.
+
 EntityJSEvents.modifyEntity(event => {
 
     // SNAIL

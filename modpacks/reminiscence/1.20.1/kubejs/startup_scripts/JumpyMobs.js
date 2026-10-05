@@ -1,6 +1,10 @@
-//ALL CREDIT GOES TO 'liopyu' FOR THIS SCRIPT - I WROTE NONE OF THIS!!!
+// priority: 10
+// Contributors: liopyu, omo50
+// Makes listed mobs jump around.
 
-let jumpyMobs = [
+// ALL CREDIT GOES TO 'liopyu' FOR THIS SCRIPT - I WROTE NONE OF THIS!!!
+
+let REMI_jumpyMobs = [
     "minecraft:pig",    
     "minecraft:cow",
     "minecraft:sheep",
@@ -33,10 +37,10 @@ let jumpyMobs = [
     "minecraft:spider",
     "minecraft:cave_spider"
 ]
-const DirectionAxis = Java.loadClass("net.minecraft.core.Direction$Axis")
+const REMI_DirectionAxis = Java.loadClass("net.minecraft.core.Direction$Axis")
 Java.loadClass("net.liopyu.entityjs.builders.modification.ModifyPathfinderMobBuilder")
 EntityJSEvents.modifyEntity(event => {
-    jumpyMobs.forEach(type => {
+    REMI_jumpyMobs.forEach(type => {
         event.modify(type, /**@param {Internal.ModifyPathfinderMobBuilder} modifyBuilder */ modifyBuilder => {
             modifyBuilder.aiStep(entity => global.jumpTick(entity))
         })
@@ -50,7 +54,7 @@ EntityJSEvents.modifyEntity(event => {
 global.jumpTick = entity => {
     try {
         if (!entity.onGround() || !entity.getNavigation().isInProgress()) return
-        if (shouldEarlyJump(entity)) {
+        if (REMI_shouldEarlyJump(entity)) {
             entity.jumpControl.jump()
         }
     } catch (error) {
@@ -58,7 +62,7 @@ global.jumpTick = entity => {
     }
 }
 
-function shouldEarlyJump(entity) {
+function REMI_shouldEarlyJump(entity) {
     let motion = entity.getDeltaMovement()
     if (motion.lengthSqr() < 0.01) return false
     let level = entity.level
@@ -70,7 +74,7 @@ function shouldEarlyJump(entity) {
             let checkPos = pos.offset(dx, 0, dz)
             if (!level.loadedAndEntityCanStandOn(checkPos, entity)) continue
             let shape = level.getBlockState(checkPos).getShape(level, checkPos)
-            let maxY = shape.max(DirectionAxis.Y)
+            let maxY = shape.max(REMI_DirectionAxis.Y)
             if (stepHeight < maxY) {
                 if (Math.random() < 0.3) return true
             }

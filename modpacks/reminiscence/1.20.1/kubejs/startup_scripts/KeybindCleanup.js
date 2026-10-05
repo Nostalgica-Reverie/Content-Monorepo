@@ -1,16 +1,19 @@
+// Contributors: omo50
+// Moves mod keybinds into vanilla keybind categories.
+
 KeyBindEvents.modify(event => {
 
-    //Moving to Misc. Category
+    // Moving to Misc. Category
     event.modifyCategory('key.nostalgic_tweaks.toggle_fog', 'key.categories.misc');
     event.modifyCategory('key.nostalgic_tweaks.stop_song', 'key.categories.misc');
     event.modifyCategory('key.nostalgic_tweaks.next_song', 'key.categories.misc');
 
     event.modifyCategory('quark.keybind.camera_mode', 'key.categories.misc');
 
-    //Moving to Multiplayer Category
+    // Moving to Multiplayer Category
     event.modifyCategory('key.way.toggle', 'key.categories.multiplayer');
 
-    //Moving to Inventory Category
+    // Moving to Inventory Category
     event.modifyCategory('key.inmis.open_backpack', 'key.categories.inventory');
     event.modifyCategory('key.spyglass-improvements.use', 'key.categories.inventory');
     event.modifyCategory('supplementaries.keybind.quiver', 'key.categories.inventory');
@@ -25,7 +28,7 @@ KeyBindEvents.modify(event => {
     event.modifyCategory('quark.keybind.transfer_insert', 'key.categories.inventory');
     event.modifyCategory('quark.keybind.transfer_extract', 'key.categories.inventory');
 
-    //Moving to one JEI category
+    // Moving to one JEI category
     event.modifyCategory('quark.keybind.sort_player', 'jei.key.category.edit.mode');
     event.modifyCategory('key.jei.toggleBookmarkOverlay', 'jei.key.category.edit.mode');
     event.modifyCategory('key.jei.toggleOverlay', 'jei.key.category.edit.mode');
@@ -56,7 +59,7 @@ KeyBindEvents.modify(event => {
     event.modifyCategory('key.jei.pauseRecipeCycling', 'jei.key.category.edit.mode');
 
 
-    //Removing keybinds
+    // Removing keybinds
     event.remove('key.deep_aether.stratus_dash_ability.desc');
     event.remove('key.configured.open_mod_list');
     event.remove('key.curios.open.desc');

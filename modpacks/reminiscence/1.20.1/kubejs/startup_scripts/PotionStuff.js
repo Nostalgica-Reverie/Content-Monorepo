@@ -1,5 +1,8 @@
+// Contributors: omo50
+// Removes and adds potion brewing recipes.
+
 MoreJSEvents.registerPotionBrewing(event => {
-    //Effect removal
+    // Effect removal
     const removedPotions = [
         'minecraft:mundane',
         'minecraft:thick',
@@ -73,7 +76,7 @@ MoreJSEvents.registerPotionBrewing(event => {
         event.removeByPotion(null, null, potionId)
     })
 
-    //Custom Containers
+    // Custom Containers
     event.removeContainer('caverns_and_chasms:tether_potion')
     event.addContainerRecipe('caverns_and_chasms:tether_potion', 'minecraft:lapis_lazuli', 'caverns_and_chasms:tether_potion') 
 
@@ -85,9 +88,9 @@ MoreJSEvents.registerPotionBrewing(event => {
 
 
 
-    //New Potion Data
+    // New Potion Data
     const potions = [
-        //Positive
+        // Positive
         { name: 'Swiftness', id: 1, color: 3407864, duration: 12000, amplifier: 1, ingredient: 'minecraft:sugar' },
         { name: 'Fire Immunity', id: 12, color: 16751685, duration: 12000, amplifier: 0, ingredient: 'minecraft:magma_cream' },
         { name: 'Strength', id: 5, color: 16718944, duration: 6000, amplifier: 0, ingredient: 'minecraft:amethyst_shard' },
@@ -103,7 +106,7 @@ MoreJSEvents.registerPotionBrewing(event => {
         { name: 'Luck', id: 26, color: 10092288, duration: 36000, amplifier: 1, ingredient: 'minecraft:gold_ingot' },
         { name: 'Rewind', id: 46, color: 7274751, duration: 24000, amplifier: 0, ingredient: 'caverns_and_chasms:bejeweled_pearl' },
 
-        //Negative
+        // Negative
         { name: 'Slowness', id: 2, color: 10266329, duration: 600, amplifier: 1, ingredient: 'minecraft:rotten_flesh' },
         { name: 'Weakness', id: 18, color: 8204850, duration: 2400, amplifier: 0, ingredient: 'minecraft:spider_eye' },
         { name: 'Poison', id: 19, color: 3439924, duration: 600, amplifier: 1, ingredient: 'minecraft:fermented_spider_eye' },
@@ -112,16 +115,16 @@ MoreJSEvents.registerPotionBrewing(event => {
         { name: 'Bad Luck', id: 27, color: 6454579, duration: 12000, amplifier: 1, ingredient: 'minecraft:bone' }
     ]
 
-    //Because some values are being turned into stuff that is NOT bytes or ints and I don't like that >:(
+    // Because some values are being turned into stuff that is NOT bytes or ints and I don't like that >:(
     const Byte = Java.loadClass('net.minecraft.nbt.ByteTag').valueOf
     const Int = Java.loadClass('net.minecraft.nbt.IntTag').valueOf
 
     function registerPotionSet(name, id, color, duration, amplifier, ingredient) 
     {
-        //Making an nbt tag for every potion (For custom textures using CIT later on)
+        // Making an nbt tag for every potion (For custom textures using CIT later on)
         const tagName = name.toLowerCase().replace(/[^a-z0-9_]/g, '_')
 
-        //The custom effect for every potion
+        // The custom effect for every potion
         const effects = [
             {
                 Id: Byte(id),
@@ -131,7 +134,7 @@ MoreJSEvents.registerPotionBrewing(event => {
             }
         ]
 
-        //Base potion
+        // Base potion
         const baseNbt = {
             Potion: "minecraft:thick",
             CustomPotionColor: Int(color),
@@ -142,7 +145,7 @@ MoreJSEvents.registerPotionBrewing(event => {
         }
         baseNbt[tagName] = Byte(1)
 
-        //Splash potion
+        // Splash potion
         const splashNbt = {
             Potion: "minecraft:thick",
             CustomPotionColor: Int(color),
@@ -153,7 +156,7 @@ MoreJSEvents.registerPotionBrewing(event => {
         }
         splashNbt[tagName] = Byte(1)
 
-        //Lingering potion
+        // Lingering potion
         const lingeringNbt = {
             Potion: "minecraft:thick",
             CustomPotionColor: Int(color),
@@ -164,7 +167,7 @@ MoreJSEvents.registerPotionBrewing(event => {
         }
         lingeringNbt[tagName] = Byte(1)
 
-        //Tether potion
+        // Tether potion
         const tetherNbt = {
             Potion: "minecraft:thick",
             CustomPotionColor: Int(color),
@@ -175,7 +178,7 @@ MoreJSEvents.registerPotionBrewing(event => {
         }
         tetherNbt[tagName] = Byte(1)
 
-        //Creating values contianing potions with their new NBT
+        // Creating values contianing potions with their new NBT
         const base = Item.of('minecraft:potion').withNBT(baseNbt).strongNBT()
         const splash = Item.of('minecraft:splash_potion').withNBT(splashNbt).strongNBT()
         const lingering = Item.of('minecraft:lingering_potion').withNBT(lingeringNbt).strongNBT()
@@ -183,7 +186,7 @@ MoreJSEvents.registerPotionBrewing(event => {
 
         const input = Item.of('minecraft:potion', '{Potion:"minecraft:awkward"}').strongNBT()
 
-        //Oh yeah, it's all coming together :fire::fire::fire:
+        // Oh yeah, it's all coming together :fire::fire::fire:
         event.addCustomBrewing(ingredient, input, base)
         event.addCustomBrewing('minecraft:lapis_lazuli', base, tether)
         event.addCustomBrewing('minecraft:gunpowder', base, splash)

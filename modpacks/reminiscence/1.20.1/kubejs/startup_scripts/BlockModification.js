@@ -1,3 +1,6 @@
+// Contributors: omo50
+// Changes properties (such as sound type) of existing blocks.
+
 BlockEvents.modification(event => {
   event.modify('quark:white_crystal_lamp', block => {
     block.soundType = 'glass'

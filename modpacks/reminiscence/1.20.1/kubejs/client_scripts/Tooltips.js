@@ -1,10 +1,12 @@
 // priority: 0
+// Contributors: omo50
+// Custom item tooltips.
 
 // Visit the wiki for more info - https://kubejs.com/
 
 console.info('Hello, World! (Loaded client scripts)')
 
-//TOOLS & ARMOR
+// TOOLS & ARMOR
 ItemEvents.tooltip(event => {
 
     // Shell
@@ -13,7 +15,7 @@ ItemEvents.tooltip(event => {
     // Agility Cape
     event.add(['aether:agility_cape'], '\u00A79' + 'Increases step height')
 
-    //Silver
+    // Silver
     event.add(['caverns_and_chasms:silver_helmet'], '\u00A79' + 'Immunity to Blindness, Darkness, & Nausea')
     event.add(['caverns_and_chasms:silver_chestplate'], '\u00A79' + 'Immunity to Poison & Mining Fatigue')
     event.add(['caverns_and_chasms:silver_leggings'], '\u00A79' + 'Immunity to Weakness & Wither')
@@ -110,7 +112,7 @@ ItemEvents.tooltip(event => {
     
 })
 
-//FOOD
+// FOOD
 ItemEvents.tooltip(event => {
 
     // LIGHTWEIGHT
@@ -137,12 +139,12 @@ ItemEvents.tooltip(event => {
     // GROSS
     event.add('#minecraft:gross', '\u00A77' + 'Food Type:' + '\u00A7f' + ' Gross')
 
-    //UNOBTAINABLE
+    // UNOBTAINABLE
     event.add([
         '#minecraft:goaway'
     ], '\u00A7c' + 'Unobtainable (Hopefully)')
 
-    //WIP
+    // WIP
     event.add([
         '#minecraft:wip'
     ], '\u00A7e' + 'Unimplemented (WIP)')

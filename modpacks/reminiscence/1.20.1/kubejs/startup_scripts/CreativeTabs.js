@@ -1,5 +1,8 @@
-//it would've helped to know that I could do /kubejs inventory AFTER I did all this shit. Oh well
-//KUBEJS CUSTOM ITEMS
+// Contributors: omo50
+// Arranges the KubeJS creative tab.
+
+// it would've helped to know that I could do /kubejs inventory AFTER I did all this shit. Oh well
+// KUBEJS CUSTOM ITEMS
 StartupEvents.modifyCreativeTab('kubejs:tab', event => {
 
     event.remove('kubejs:raw_silver_bricks')
