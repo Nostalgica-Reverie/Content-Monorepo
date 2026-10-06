@@ -45,8 +45,6 @@ def validate() -> int:
 
 def build() -> int:
     os.environ["GITHUB_SHA"] = git_output("rev-parse", "HEAD")
-    # Same fallback as publish.py; `publish build` needs it for CurseForge-only files
-    os.environ.setdefault("CURSEFORGE_API_KEY", os.environ.get("CF", ""))
     packs = changed_packs()
     if not packs:
         print("no pack manifests to build.")
