@@ -20,7 +20,8 @@
         "incremental": true,
         "allowJs": true,
         "checkJs": false,
-        "skipDefaultLibCheck": true
+        "skipDefaultLibCheck": true,
+        "ignoreDeprecations": "6.0"
     },
     "include": [
         "./**/*.js",

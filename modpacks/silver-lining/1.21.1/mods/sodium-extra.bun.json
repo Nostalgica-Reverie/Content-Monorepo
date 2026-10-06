@@ -2,6 +2,7 @@
   "name": "Sodium Extra",
   "filename": "sodium-extra-neoforge-0.6.0+mc1.21.1.jar",
   "side": "client",
+  "pin": true,
   "download": {
     "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/pFmw1eci/sodium-extra-neoforge-0.6.0%2Bmc1.21.1.jar",
     "hash-format": "sha512",
@@ -16,5 +17,8 @@
       "mod-id": "PtjYWJkn",
       "version": "pFmw1eci"
     }
-  }
+  },
+  "dependencies": [
+    "mods/sodium.bun.json"
+  ]
 }
