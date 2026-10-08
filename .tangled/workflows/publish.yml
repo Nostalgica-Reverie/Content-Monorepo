@@ -23,6 +23,8 @@ cache:
     paths: [packeater-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
+  - key: monohelper-go
+    paths: [.go-cache]
 environment:
   PACKWAND_BIN: packwand-bin/packwand
   PACKWAND_STORE: .packwand-store
@@ -39,14 +41,18 @@ dependencies:
     - gnused
     - jdk25
     - jq
-    - python3
+    - go
 
 steps:
+  - name: Build MonoHelper
+    command: |
+      export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
+      go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
   - name: Fetch LFS objects
-    command: python3 scripts/lfs_pull.py --changed 5
+    command: ./monohelper-bin/monohelper lfs-pull --changed 5
   - name: Fetch Packwand CLI
-    command: python3 scripts/fetch_packwand.py
+    command: ./monohelper-bin/monohelper fetch-packwand
   - name: Fetch Packeater sidecar
-    command: python3 scripts/fetch_packeater.py
+    command: ./monohelper-bin/monohelper fetch-packeater
   - name: Publish planned content sequentially
-    command: python3 scripts/publish.py
+    command: ./monohelper-bin/monohelper publish

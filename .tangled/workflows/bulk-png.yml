@@ -7,6 +7,9 @@ clone:
 cache:
   - key: lfs-objects
     paths: [.git/lfs/objects]
+  # Go build cache for MonoHelper, which is built from the checkout every run
+  - key: monohelper-go
+    paths: [.go-cache]
 dependencies:
   nixpkgs:
     - bash
@@ -20,13 +23,17 @@ dependencies:
     - gnused
     - jq
     - openssh
-    - python3
+    - go
     - oxipng
 
 steps:
+  - name: Build MonoHelper
+    command: |
+      export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
+      go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
   - name: Fetch LFS objects
-    command: python3 scripts/lfs_pull.py --all
+    command: ./monohelper-bin/monohelper lfs-pull --all
   - name: Optimize PNG assets and commit
     command: |
       oxipng -r -o 4 -v --strip all resourcepacks modpacks datapacks
-      python3 scripts/commit_and_push.py -m 'chore: bulk png optimization' resourcepacks modpacks datapacks
+      ./monohelper-bin/monohelper commit-and-push -m 'chore: bulk png optimization' resourcepacks modpacks datapacks

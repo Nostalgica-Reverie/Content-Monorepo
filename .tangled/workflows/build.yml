@@ -28,10 +28,12 @@ cache:
     paths: [packeater-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
-  # Boot test temporarily disabled; restore with the step below.
-  # Content-addressed (Mojang assets/libraries, mod jars by sha512); boot_test.py prunes unused files
-  # - key: boot-test
-  #   paths: [.boot-test/cache]
+  # Content-addressed (Mojang assets/libraries, mod jars by sha512); boot-test prunes unused files
+  - key: boot-test
+    paths: [.boot-test/cache]
+  # Go build cache for MonoHelper, which is built from the checkout every run
+  - key: monohelper-go
+    paths: [.go-cache]
 environment:
   PACKWAND_BIN: packwand-bin/packwand
   PACKWAND_STORE: .packwand-store
@@ -47,9 +49,10 @@ dependencies:
     - gnugrep
     - gnused
     - jq
-    - python3
-    # boot_test.py (temporarily disabled): Java for the game, Xvfb + Mesa (llvmpipe/lavapipe) for the client
-    # - jdk25
+    - go
+    # Java for the boot test's dedicated server
+    - jdk25
+    # Client boot test (disabled for now): Xvfb + Mesa (llvmpipe/lavapipe)
     # - xorg.xvfb
     # - mesa
     # - libglvnd
@@ -64,18 +67,22 @@ dependencies:
     # - libxxf86vm
 
 steps:
+  - name: Build MonoHelper
+    command: |
+      export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
+      go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
   - name: Fetch LFS objects
-    command: python3 scripts/lfs_pull.py --changed
+    command: ./monohelper-bin/monohelper lfs-pull --changed
   - name: Fetch Packwand CLI
-    command: python3 scripts/fetch_packwand.py
+    command: ./monohelper-bin/monohelper fetch-packwand
   - name: Fetch Packeater sidecar
-    command: python3 scripts/fetch_packeater.py
+    command: ./monohelper-bin/monohelper fetch-packeater
   - name: Lint changed files (syntax)
-    command: python3 scripts/ci_build.py lint
+    command: ./monohelper-bin/monohelper build lint
   - name: Validate changed pack manifests
-    command: python3 scripts/ci_build.py validate
+    command: ./monohelper-bin/monohelper build validate
   - name: Minify JSON and build
-    command: python3 scripts/ci_build.py build
-  # Temporarily disabled.
-  # - name: Boot-test built modpacks (server, then client under Xvfb)
-  #   command: python3 scripts/boot_test.py
+    command: ./monohelper-bin/monohelper build build
+  # Server only for now; drop --no-client (and restore the Xvfb/Mesa deps) to test the client.
+  - name: Boot-test built modpacks (dedicated server)
+    command: ./monohelper-bin/monohelper boot-test --no-client

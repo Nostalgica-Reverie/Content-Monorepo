@@ -1,0 +1,35 @@
+when:
+  - event: ['push']
+    branch: ['main']
+    paths:
+      - 'scripts/monohelper/**'
+  - event: ['pull_request']
+    branch: ['main']
+    paths:
+      - 'scripts/monohelper/**'
+  - event: ['manual']
+
+engine: nixery
+clone:
+  depth: 1
+cache:
+  - key: monohelper-go
+    paths: [.go-cache]
+dependencies:
+  nixpkgs:
+    - bash
+    - coreutils
+    - go
+
+steps:
+  - name: Check Go formatting
+    command: |
+      unformatted="$(gofmt -l scripts/monohelper)"
+      if [ -n "$unformatted" ]; then
+        echo "gofmt needed:"; echo "$unformatted"; exit 1
+      fi
+  - name: Vet and test MonoHelper
+    command: |
+      export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
+      go vet -C scripts/monohelper ./...
+      go test -C scripts/monohelper ./...
