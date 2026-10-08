@@ -2,6 +2,7 @@ package boottest
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -162,7 +163,7 @@ func TestWatcherGrandchildHoldsPipe(t *testing.T) {
 	pid := childPid(t, g)
 	g.Kill()
 	deadline := time.Now().Add(5 * time.Second)
-	for syscall.Kill(pid, 0) == nil {
+	for running(pid) {
 		if time.Now().After(deadline) {
 			t.Fatalf("grandchild %d survived Kill", pid)
 		}
@@ -185,6 +186,17 @@ func TestKillEscalates(t *testing.T) {
 	if took := time.Since(start); took > 3*time.Second {
 		t.Errorf("Kill took %v", took)
 	}
+}
+
+// running reports whether pid is alive. A killed orphan stays a zombie where nothing reaps it
+// (PID 1 in a CI container), and kill(pid, 0) still succeeds on zombies.
+func running(pid int) bool {
+	stat, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
+	if err != nil {
+		return false
+	}
+	fields := strings.Fields(string(stat[bytes.LastIndexByte(stat, ')')+1:]))
+	return len(fields) > 0 && fields[0] != "Z" && fields[0] != "X"
 }
 
 func childPid(t *testing.T, g *Game) int {
