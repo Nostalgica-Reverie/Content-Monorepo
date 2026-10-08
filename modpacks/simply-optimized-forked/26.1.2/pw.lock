@@ -250,13 +250,25 @@
       "path": "mods/cull-fewer-leaves.bun.json",
       "slug": "cull-fewer-leaves",
       "filename": "cull-fewer-leaves-1.1.2+26.1-fabric.jar",
-      "provider": "modrinth",
-      "project-id": "alhWWxax",
-      "version-id": "jIEsEM7M",
+      "provider": "curseforge",
+      "project-id": "1415675",
+      "version-id": "7825053",
       "sha512": "80e1763a3e0f2746aaa27da4d20837f62f5bea22fff326a6b7cecff43923ba1de91c6c5d4d8e5125bc263f35464cc858b556aa8ce8f1118e612677341d96d5d2",
-      "sidecar-hash": "ab8512671e9160284a8ce9fb15ce584f97d66eb934b17f8df1dfec4805b68e7012487f4805534fabd05cd6ba55c8b19d12dbe23f2006350b99555a342a384b69",
-      "chosen": "modrinth",
+      "sidecar-hash": "2e576f6341ea95307c00bdb5c77391caa8a8a0f4db48062fbcbebb33ab7bbeed243486e78bbcdfb40b61fc7703473eb5c39fe4142e264c3a089655ebc87f852e",
+      "chosen": "curseforge",
       "providers": {
+        "curseforge": {
+          "project-id": "1415675",
+          "version-id": "7825053",
+          "filename": "cull-fewer-leaves-1.1.2+26.1-fabric.jar",
+          "hashes": {
+            "md5": "864ea77734d9fbac8660103b96ac2aca",
+            "murmur2": "315473991",
+            "sha1": "0b603a240e2b1f424ef37562ebbe830b07008b30",
+            "sha512": "80e1763a3e0f2746aaa27da4d20837f62f5bea22fff326a6b7cecff43923ba1de91c6c5d4d8e5125bc263f35464cc858b556aa8ce8f1118e612677341d96d5d2"
+          },
+          "size": 409798
+        },
         "modrinth": {
           "project-id": "alhWWxax",
           "version-id": "jIEsEM7M",
@@ -266,7 +278,11 @@
             "sha512": "80e1763a3e0f2746aaa27da4d20837f62f5bea22fff326a6b7cecff43923ba1de91c6c5d4d8e5125bc263f35464cc858b556aa8ce8f1118e612677341d96d5d2"
           }
         }
-      }
+      },
+      "dependencies": [
+        "mods/fabric-api.bun.json",
+        "mods/sodium.bun.json"
+      ]
     },
     {
       "path": "mods/dynamic-fps.bun.json",
