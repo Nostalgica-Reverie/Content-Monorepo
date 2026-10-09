@@ -2,6 +2,8 @@
 
 The Content Monorepo has some guidelines and suggestions to keep the commits of the 30+ projects hosted here trackable.
 
+If you are an outside contributor, you are free to make changes and open pull requests. However, monorepo3 is structured in a specific way for a reason, uses our internal tooling and is held to a high quality standard. We may ask for extensive reviews on changes, and may not accept yours dependent on pack/project. Please do not take this as a slight.
+
 ### Commit Tagging
 
 Please adhere to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) handbook for writing your commits. Please also tag your commits according to the project, ie, if you are fixing an issue on Re-Console Main, do fix(rc-main), or fix(rc):.
@@ -27,5 +29,18 @@ Utilize Git LFS for all images or large binary files whenever possible.
 
 [git-lfs](https://git-lfs.com) must be installed to push. `install.sh` points `core.hooksPath` at `.tangled/hooks`, which hides the hooks `git lfs install` writes to `.git/hooks`, so the repo's own hooks call git-lfs instead (`pre-push` uploads LFS objects after the commit lint passes). If you cloned before installing git-lfs, re-run `install.sh` to enable the LFS filters and fetch the real files. Don't run plain `git lfs install` in this clone; it tries to write hooks into `.tangled/hooks`.
 
-## Tooling
-Monorepo3 runs Packwand, a Ziglang based tool that manages modpacks as packages.
+# Tooling
+Monorepo3 runs Packwand, a Zig based tool that manages modpacks as packages. This is a CLI tool you can install [here](https://tangled.org/omoso.tngl.sh/packwandzig).
+
+We recommend using VSCode or VSCodium for development. These editors are intuitive and easy to work with, so you can get started quickly with a terminal and an editor.
+
+For help, run ``packwand``. This gives you a list of commands!
+
+## MonoHelper
+MonoHelper is a Go based program used here in the Monorepo for CI/CD and help. You do not need to utilize this yourself.
+
+TLDR;
+- All the CI runs is Monohelper on top of Packwand
+
+## PackLSP
+PackLSP is an optional add-on for VSCodium (.vsix) that adds in a language server for KubeJS, Packwand config files and ZenScript. This is an OCaml tool and lives in the same repo as Packwand.
