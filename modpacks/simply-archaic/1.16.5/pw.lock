@@ -3,6 +3,33 @@
   "pack-format": "pwf:30",
   "packages": [
     {
+      "path": "mods/chunky.bun.json",
+      "slug": "chunky",
+      "filename": "Chunky-1.2.54.jar",
+      "provider": "modrinth",
+      "project-id": "fALzjamp",
+      "version-id": "iwbcBiUq",
+      "sha512": "ce65fa4ab4749f3b4d958b73fe89f845948a0f8add3b80fd19187aa2d5495595d64a2f12d678cca1a4f8fdb336391cf432869a9b3369e2c645cc1a3e9348c0b4",
+      "sidecar-hash": "c018f3b686889bb4c0aa72d06fee64cde71c5ffd08e8f5397e791d00a8818a2164a0a3ca480e02110ba5f4cd2746bb380d19715095e25a9c4c2e6334977276b6",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "fALzjamp",
+          "version-id": "iwbcBiUq",
+          "filename": "Chunky-1.2.54.jar",
+          "url": "https://cdn.modrinth.com/data/fALzjamp/versions/1.2.54/Chunky-1.2.54.jar",
+          "hashes": {
+            "sha1": "a2420fd67f7d8564c8c7de45b64b4639c5414089",
+            "sha512": "ce65fa4ab4749f3b4d958b73fe89f845948a0f8add3b80fd19187aa2d5495595d64a2f12d678cca1a4f8fdb336391cf432869a9b3369e2c645cc1a3e9348c0b4"
+          },
+          "size": 199898
+        }
+      },
+      "dependencies": [
+        "mods/fabric-api.bun.json"
+      ]
+    },
+    {
       "path": "mods/crash-assistant.bun.json",
       "slug": "crash-assistant",
       "filename": "CrashAssistant-fabric-1.16.5-1.11.12.jar",
@@ -45,6 +72,30 @@
           "hashes": {
             "sha512": "843a8630cf9038eb2c2ebd9f6249e0bf6dbadb92ce3dfbbd55e2e768b820942e70ab1cde2019c43b72d69a859b8fd1cb1c54c90097499e12f098b724256a3bf2"
           }
+        }
+      }
+    },
+    {
+      "path": "mods/fabric-api.bun.json",
+      "slug": "fabric-api",
+      "filename": "fabric-api-0.42.0+1.16.jar",
+      "provider": "modrinth",
+      "project-id": "P7dR8mSH",
+      "version-id": "IQ3UGSc2",
+      "sha512": "20defa796ea605fbad3285a7216c3bf8ac88bffbd0eee997c77e49dd6fbcf86631ef4ab75ab571d3d402181d1aa5c2bd945985a5119b411ef014b31c4ee1a5fb",
+      "sidecar-hash": "1ceaf3ff257a03a929a815c292b195c758d50e8d2510fa4be4fafbf7fd31dea9a9d763b2d2eef65d296ae0b16aa7732e66d6253c7d077b10fa4bbe9bbae55d90",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "P7dR8mSH",
+          "version-id": "IQ3UGSc2",
+          "filename": "fabric-api-0.42.0+1.16.jar",
+          "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/0.42.0%2B1.16/fabric-api-0.42.0%2B1.16.jar",
+          "hashes": {
+            "sha1": "54970c87bc1cf0bb93df57ec3a0b3bbb67c7ab0c",
+            "sha512": "20defa796ea605fbad3285a7216c3bf8ac88bffbd0eee997c77e49dd6fbcf86631ef4ab75ab571d3d402181d1aa5c2bd945985a5119b411ef014b31c4ee1a5fb"
+          },
+          "size": 1090414
         }
       }
     },
@@ -135,6 +186,30 @@
           "hashes": {
             "sha512": "bb2dd085a6c5fcf86ba9a63d680fb5144a5788efe9c00a9417d978722dbb84163e47bb545c310869647924dad89bcfe2bbe04cd64476b304eada914083e5c094"
           }
+        }
+      }
+    },
+    {
+      "path": "mods/lmd.bun.json",
+      "slug": "lmd",
+      "filename": "letmedespawn-fabric-1.3.2c.jar",
+      "provider": "modrinth",
+      "project-id": "vE2FN5qn",
+      "version-id": "D1QbnaMZ",
+      "sha512": "44922460aab8daa27538fa5e80fe744cbb80cf33ea389b6b01d18b714b0752e839e6724d0594ffeb0659aa08c3e0c3ae715ddc885a11a03cc0d9dfbc153e3408",
+      "sidecar-hash": "a38de3395e78f8eb40847afc68912141b9d9a86e26eefc69b6550ac22d7c4c8ddc349d51fc91db9e15cbd395e2b331d31907465bf93651922471b7b51876da76",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "vE2FN5qn",
+          "version-id": "D1QbnaMZ",
+          "filename": "letmedespawn-fabric-1.3.2c.jar",
+          "url": "https://cdn.modrinth.com/data/vE2FN5qn/versions/D1QbnaMZ/letmedespawn-fabric-1.3.2c.jar",
+          "hashes": {
+            "sha1": "3e2f238007c71fe6d0022c43abb24aace81a736b",
+            "sha512": "44922460aab8daa27538fa5e80fe744cbb80cf33ea389b6b01d18b714b0752e839e6724d0594ffeb0659aa08c3e0c3ae715ddc885a11a03cc0d9dfbc153e3408"
+          },
+          "size": 85683
         }
       }
     },
