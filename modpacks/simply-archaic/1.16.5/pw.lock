@@ -3,6 +3,33 @@
   "pack-format": "pwf:30",
   "packages": [
     {
+      "path": "mods/chunky.bun.json",
+      "slug": "chunky",
+      "filename": "Chunky-1.2.54.jar",
+      "provider": "modrinth",
+      "project-id": "fALzjamp",
+      "version-id": "iwbcBiUq",
+      "sha512": "ce65fa4ab4749f3b4d958b73fe89f845948a0f8add3b80fd19187aa2d5495595d64a2f12d678cca1a4f8fdb336391cf432869a9b3369e2c645cc1a3e9348c0b4",
+      "sidecar-hash": "c018f3b686889bb4c0aa72d06fee64cde71c5ffd08e8f5397e791d00a8818a2164a0a3ca480e02110ba5f4cd2746bb380d19715095e25a9c4c2e6334977276b6",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "fALzjamp",
+          "version-id": "iwbcBiUq",
+          "filename": "Chunky-1.2.54.jar",
+          "url": "https://cdn.modrinth.com/data/fALzjamp/versions/1.2.54/Chunky-1.2.54.jar",
+          "hashes": {
+            "sha1": "a2420fd67f7d8564c8c7de45b64b4639c5414089",
+            "sha512": "ce65fa4ab4749f3b4d958b73fe89f845948a0f8add3b80fd19187aa2d5495595d64a2f12d678cca1a4f8fdb336391cf432869a9b3369e2c645cc1a3e9348c0b4"
+          },
+          "size": 199898
+        }
+      },
+      "dependencies": [
+        "mods/fabric-api.bun.json"
+      ]
+    },
+    {
       "path": "mods/crash-assistant.bun.json",
       "slug": "crash-assistant",
       "filename": "CrashAssistant-fabric-1.16.5-1.11.12.jar",
@@ -23,30 +50,6 @@
             "sha512": "8f483dd10eaa1de250c6a4d71844cba72ba2a15abb621eb447e5b5156a31c1fbd0e812ce7f9fc7581687c63bcd73b2e95bb90193ff2adaed11f0a7963d89398c"
           },
           "size": 3740665
-        }
-      }
-    },
-    {
-      "path": "mods/distanthorizons.bun.json",
-      "slug": "distanthorizons",
-      "filename": "DistantHorizons-3.3.3-1.16.5-fabric-forge.jar",
-      "provider": "modrinth",
-      "project-id": "uCdwusMi",
-      "version-id": "d2IxkpPH",
-      "sha512": "79e6d0509c906830af666b8ba684d0596902b30fdba5d231f2d7434c096cafe8edb90b8d9f121c2fe2d3de0f825d70870bd04ec46510f52db3de2443b589a0c5",
-      "sidecar-hash": "efcd808507e3d2344fd822732ffa389d05aad5b343985c185c2bb54f43e413b40c7c1f1d7ed4f3f33aad9bda2c6bd89bf0c4977fc1b96b837403be0373b83d3b",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "uCdwusMi",
-          "version-id": "d2IxkpPH",
-          "filename": "DistantHorizons-3.3.3-1.16.5-fabric-forge.jar",
-          "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/d2IxkpPH/DistantHorizons-3.3.3-1.16.5-fabric-forge.jar",
-          "hashes": {
-            "sha1": "b57ee0413bebbd904b7c341a7aa25e8020282cdb",
-            "sha512": "79e6d0509c906830af666b8ba684d0596902b30fdba5d231f2d7434c096cafe8edb90b8d9f121c2fe2d3de0f825d70870bd04ec46510f52db3de2443b589a0c5"
-          },
-          "size": 25554347
         }
       }
     },
@@ -183,6 +186,30 @@
           "hashes": {
             "sha512": "bb2dd085a6c5fcf86ba9a63d680fb5144a5788efe9c00a9417d978722dbb84163e47bb545c310869647924dad89bcfe2bbe04cd64476b304eada914083e5c094"
           }
+        }
+      }
+    },
+    {
+      "path": "mods/lmd.bun.json",
+      "slug": "lmd",
+      "filename": "letmedespawn-fabric-1.3.2c.jar",
+      "provider": "modrinth",
+      "project-id": "vE2FN5qn",
+      "version-id": "D1QbnaMZ",
+      "sha512": "44922460aab8daa27538fa5e80fe744cbb80cf33ea389b6b01d18b714b0752e839e6724d0594ffeb0659aa08c3e0c3ae715ddc885a11a03cc0d9dfbc153e3408",
+      "sidecar-hash": "a38de3395e78f8eb40847afc68912141b9d9a86e26eefc69b6550ac22d7c4c8ddc349d51fc91db9e15cbd395e2b331d31907465bf93651922471b7b51876da76",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "vE2FN5qn",
+          "version-id": "D1QbnaMZ",
+          "filename": "letmedespawn-fabric-1.3.2c.jar",
+          "url": "https://cdn.modrinth.com/data/vE2FN5qn/versions/D1QbnaMZ/letmedespawn-fabric-1.3.2c.jar",
+          "hashes": {
+            "sha1": "3e2f238007c71fe6d0022c43abb24aace81a736b",
+            "sha512": "44922460aab8daa27538fa5e80fe744cbb80cf33ea389b6b01d18b714b0752e839e6724d0594ffeb0659aa08c3e0c3ae715ddc885a11a03cc0d9dfbc153e3408"
+          },
+          "size": 85683
         }
       }
     },

@@ -71,30 +71,6 @@
       }
     },
     {
-      "path": "mods/distanthorizons.bun.json",
-      "slug": "distanthorizons",
-      "filename": "DistantHorizons-3.3.3-1.12.2-forge.jar",
-      "provider": "modrinth",
-      "project-id": "uCdwusMi",
-      "version-id": "1PczaQGZ",
-      "sha512": "57b0f5fc4f1a2fed17d8a8e33c8bc272ea2f2618e43fa373a1af6b30948b890dd007d3d59e9aa9dfe224fcd6c198d89f5b6446cbaf33d2af2ba6a9a45671baef",
-      "sidecar-hash": "f19372d2b01d3c8c9e9b58a0a957526db4eea63bb68a628caf60e60ee882a5e1607764f4c0afdcfa0b95b61daa5950ba25160030bcf6373a72f38c5c65ea24f8",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "uCdwusMi",
-          "version-id": "1PczaQGZ",
-          "filename": "DistantHorizons-3.3.3-1.12.2-forge.jar",
-          "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/1PczaQGZ/DistantHorizons-3.3.3-1.12.2-forge.jar",
-          "hashes": {
-            "sha1": "ffe0a2b83c9b1870fa48b8c5295bb3688fe2a9be",
-            "sha512": "57b0f5fc4f1a2fed17d8a8e33c8bc272ea2f2618e43fa373a1af6b30948b890dd007d3d59e9aa9dfe224fcd6c198d89f5b6446cbaf33d2af2ba6a9a45671baef"
-          },
-          "size": 23732705
-        }
-      }
-    },
-    {
       "path": "mods/entityculling.bun.json",
       "slug": "entityculling",
       "filename": "entityculling-1.12.2-1.6.3.jar",
@@ -139,6 +115,30 @@
       }
     },
     {
+      "path": "mods/lmd.bun.json",
+      "slug": "lmd",
+      "filename": "letmedespawn-1.12.2-forge-1.0.2.jar",
+      "provider": "modrinth",
+      "project-id": "vE2FN5qn",
+      "version-id": "aPFboA2d",
+      "sha512": "bb83e0d5290f3ab60be220ec332a055650371fced3a8a2c88bd3cd2b9c85e35bab775318bf327f6d7d8028181e24a254bac7fbdc28a057d7ee67b1c9ebe7853f",
+      "sidecar-hash": "393aa027c8c4b6824ee0310399b8d779cc1b7c5e797c9ca396e77f41513da287912d336412f04632b494f85c9fd4bfcc4a48a6a444a5aa221c25e8979fe5786b",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "vE2FN5qn",
+          "version-id": "aPFboA2d",
+          "filename": "letmedespawn-1.12.2-forge-1.0.2.jar",
+          "url": "https://cdn.modrinth.com/data/vE2FN5qn/versions/aPFboA2d/letmedespawn-1.12.2-forge-1.0.2.jar",
+          "hashes": {
+            "sha1": "89cd0cecbf15bccb5e0d7091b92c71e619f3dd21",
+            "sha512": "bb83e0d5290f3ab60be220ec332a055650371fced3a8a2c88bd3cd2b9c85e35bab775318bf327f6d7d8028181e24a254bac7fbdc28a057d7ee67b1c9ebe7853f"
+          },
+          "size": 10482
+        }
+      }
+    },
+    {
       "path": "mods/mixin-booter.bun.json",
       "slug": "mixin-booter",
       "filename": "!mixinbooter-11.17.jar",
@@ -162,6 +162,85 @@
           "size": 2450048
         }
       }
+    },
+    {
+      "path": "mods/mixinbootstrap.bun.json",
+      "slug": "mixinbootstrap",
+      "filename": "_MixinBootstrap-1.1.0.jar",
+      "provider": "modrinth",
+      "project-id": "6a16628x",
+      "version-id": "hOGSWOX8",
+      "sha512": "973aeff50dd8e1976895d36917e3f06334dc70800dfbd12639e522fb2b71e130db3865fd67d494e2d13e2ca67efe76ecfc3ee60d138e880dc884ac9f82c35eb8",
+      "sidecar-hash": "59b835433d21735e29407fbfffeed8f67444bee1e42b28c894e0ba62e4dd5d9ba00e2b4aeeaf935d8bd8df603ef478a1a75d6218115e98476ff71fc57d4cf044",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "6a16628x",
+          "version-id": "hOGSWOX8",
+          "filename": "_MixinBootstrap-1.1.0.jar",
+          "url": "https://cdn.modrinth.com/data/6a16628x/versions/hOGSWOX8/_MixinBootstrap-1.1.0.jar",
+          "hashes": {
+            "sha1": "f9173708d3d2850ab8df778b9594b81cb94b1df8",
+            "sha512": "973aeff50dd8e1976895d36917e3f06334dc70800dfbd12639e522fb2b71e130db3865fd67d494e2d13e2ca67efe76ecfc3ee60d138e880dc884ac9f82c35eb8"
+          },
+          "size": 1119478
+        }
+      }
+    },
+    {
+      "path": "mods/nothirium.bun.json",
+      "slug": "nothirium",
+      "filename": "Nothirium-1.12.2-0.4.9-beta.jar",
+      "provider": "modrinth",
+      "project-id": "IhV0znaZ",
+      "version-id": "s9WsUXE1",
+      "sha512": "c7101c7bc166ac1a4824c038643b9052194a36d23ba492f6f1b965b8165c2214b2adb3ec57ed738b067d67c37588c54ba7309123eb8dd0edce97e7e679433941",
+      "sidecar-hash": "ee9aa7c6b19d3a98ec73d012c1c8d7bb0ba2e9b5f07250f1191dee5582b377361586f038ca7a67f87cf142b13b42c9c7a9c8a6a7ef41a4d3f7e90214b54f0a7b",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "IhV0znaZ",
+          "version-id": "s9WsUXE1",
+          "filename": "Nothirium-1.12.2-0.4.9-beta.jar",
+          "url": "https://cdn.modrinth.com/data/IhV0znaZ/versions/s9WsUXE1/Nothirium-1.12.2-0.4.9-beta.jar",
+          "hashes": {
+            "sha1": "b70d60e9ebd5e84962c4ddd6abfd2bbde178cafb",
+            "sha512": "c7101c7bc166ac1a4824c038643b9052194a36d23ba492f6f1b965b8165c2214b2adb3ec57ed738b067d67c37588c54ba7309123eb8dd0edce97e7e679433941"
+          },
+          "size": 208286
+        }
+      },
+      "dependencies": [
+        "mods/mixinbootstrap.bun.json",
+        "mods/renderlib.bun.json"
+      ]
+    },
+    {
+      "path": "mods/renderlib.bun.json",
+      "slug": "renderlib",
+      "filename": "RenderLib-1.12.2-1.4.5.jar",
+      "provider": "modrinth",
+      "project-id": "U0xnRzCg",
+      "version-id": "vB2R8SDX",
+      "sha512": "2f766fc57e8d8336ff1b58366d1a182e0f1c7bb8df2043b8110f02d605e180429853fda065e977941d4998b4f04f9b62b766431b46e96f677b1d1e5fff40ff7c",
+      "sidecar-hash": "a4e06944e646291b51231d35bb7d51731bfd57800e49e2408dfaf1a60494248ebdb948edb02fd936fbb03740d281dcb4f927a949e67762e096f12d991108668f",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "U0xnRzCg",
+          "version-id": "vB2R8SDX",
+          "filename": "RenderLib-1.12.2-1.4.5.jar",
+          "url": "https://cdn.modrinth.com/data/U0xnRzCg/versions/vB2R8SDX/RenderLib-1.12.2-1.4.5.jar",
+          "hashes": {
+            "sha1": "da121ecfd63ea615de9a26276614bb0ab9306d95",
+            "sha512": "2f766fc57e8d8336ff1b58366d1a182e0f1c7bb8df2043b8110f02d605e180429853fda065e977941d4998b4f04f9b62b766431b46e96f677b1d1e5fff40ff7c"
+          },
+          "size": 290334
+        }
+      },
+      "dependencies": [
+        "mods/mixinbootstrap.bun.json"
+      ]
     },
     {
       "path": "mods/vintagefix.bun.json",
