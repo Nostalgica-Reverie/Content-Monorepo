@@ -29,36 +29,22 @@ type Spec struct {
 const packwandDir = "packwand-bin"
 
 func packwandSpec() Spec {
-	tag := envOr("PACKWAND_TAG", "v26.10.4")
+	tag := envOr("PACKWAND_TAG", "packwand-v26.10.5")
 	// Download path segment Tangled gives the tag's artifacts (the tag object's id).
-	tagID := envOr("PACKWAND_TAG_ID", "64f7896e71b81b13086c075d7cb5b597e5f429b7")
-	archive := "packwand-cli-linux-musl-x64.tar.gz"
+	tagID := envOr("PACKWAND_TAG_ID", "4a9079de252f8ed86440a3fc64096e53715bfee1")
+	archive := "packwand-cli-linux-x64.tar.gz"
 	return Spec{
 		Tag:     tag,
-		SHA256:  envOr("PACKWAND_SHA256", "41f102f838c9642cc12a721e42cd5f4cb9ff7c58a345f4c51af22ebffd2ea4db"),
+		SHA256:  envOr("PACKWAND_SHA256", "08639ce21578539a157aebc404bbc7aa8823fc20a4afad92fb440ab9b3e85403"),
 		Archive: archive,
-		URL:     "https://tangled.org/omoso.tngl.sh/packwandzig/tags/" + tagID + "/download/" + archive,
+		URL:     "https://tangled.org/omoso.tngl.sh/packtools/tags/" + tagID + "/download/" + archive,
 		Out:     packwandDir,
 		Binary:  "packwand",
 	}
 }
 
-func packeaterSpec() Spec {
-	tag := envOr("PACKEATER_TAG", "v26.2.1")
-	tagID := envOr("PACKEATER_TAG_ID", "62e10aa1a14e85c06497b4ad178b518ff9727745")
-	archive := "packeater-" + tag + "-linux-x64.tar.gz"
-	return Spec{
-		Tag:     tag,
-		SHA256:  envOr("PACKEATER_SHA256", "81e84e3a1b5c4f2e5dc7a15a9b241b13f71a884e2b9c26a2f850ed7867d0648d"),
-		Archive: archive,
-		URL:     "https://tangled.org/omoso.tngl.sh/packeater/tags/" + tagID + "/download/" + archive,
-		Out:     "packeater-bin",
-		Binary:  "packeater-sidecar",
-	}
-}
-
-// PackwandMain implements `monohelper fetch-packwand`: the static musl Packwand CLI in packwand-bin.
-// Replacing packwand-bin also drops a packeater-sidecar from an older cache; fetch-packeater reinstalls it.
+// PackwandMain implements `monohelper fetch-packwand`: the static Packwand CLI in packwand-bin,
+// which bundles Packopt.
 func PackwandMain(args []string) (int, error) {
 	if len(args) > 0 {
 		return 2, ci.UsageError{Msg: "fetch-packwand takes no arguments"}
@@ -72,31 +58,6 @@ func PackwandMain(args []string) (int, error) {
 		fmt.Printf("using cached %s at %s\n", spec.Binary, spec.Tag)
 	}
 	return 0, ci.Run(filepath.Join(spec.Out, spec.Binary), "version")
-}
-
-// PackeaterMain implements `monohelper fetch-packeater`: packeater-sidecar, installed next to
-// packwand, where Packwand discovers it.
-func PackeaterMain(args []string) (int, error) {
-	if len(args) > 0 {
-		return 2, ci.UsageError{Msg: "fetch-packeater takes no arguments"}
-	}
-	spec := packeaterSpec()
-	cached, err := spec.Fetch()
-	if err != nil {
-		return 1, err
-	}
-	if cached {
-		fmt.Printf("using cached %s at %s\n", spec.Binary, spec.Tag)
-	}
-	if info, err := os.Stat(packwandDir); err != nil || !info.IsDir() {
-		return 1, fmt.Errorf("%s does not exist; run fetch-packwand first", packwandDir)
-	}
-	dest := filepath.Join(packwandDir, spec.Binary)
-	if err := copyFile(filepath.Join(spec.Out, spec.Binary), dest, 0o755); err != nil {
-		return 1, err
-	}
-	fmt.Printf("installed %s (%s)\n", dest, spec.Tag)
-	return 0, nil
 }
 
 // Fetch downloads and installs the binary into Out unless a copy of the same tag and digest is

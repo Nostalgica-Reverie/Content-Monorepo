@@ -24,7 +24,6 @@ var commands = map[string]struct {
 }{
 	"lfs-pull":        {lfs.Main, "fetch Git LFS objects (--changed [N] | --all)"},
 	"fetch-packwand":  {release.PackwandMain, "fetch the pinned Packwand CLI into packwand-bin"},
-	"fetch-packeater": {release.PackeaterMain, "fetch packeater-sidecar and install it next to packwand"},
 	"build":           {build.Main, "lint | validate | build the packs touched by HEAD"},
 	"boot-test":       {boottest.Main, "boot-test built modpacks (server, then client under Xvfb)"},
 	"publish":         {publish.Main, "publish every planned pack/mod variant"},

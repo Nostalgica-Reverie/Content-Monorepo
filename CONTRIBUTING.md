@@ -30,7 +30,7 @@ Utilize Git LFS for all images or large binary files whenever possible.
 [git-lfs](https://git-lfs.com) must be installed to push. `install.sh` points `core.hooksPath` at `.tangled/hooks`, which hides the hooks `git lfs install` writes to `.git/hooks`, so the repo's own hooks call git-lfs instead (`pre-push` uploads LFS objects after the commit lint passes). If you cloned before installing git-lfs, re-run `install.sh` to enable the LFS filters and fetch the real files. Don't run plain `git lfs install` in this clone; it tries to write hooks into `.tangled/hooks`.
 
 # Tooling
-Monorepo3 runs Packwand, a Zig based tool that manages modpacks as packages. This is a CLI tool you can install [here](https://tangled.org/omoso.tngl.sh/packwandzig).
+Monorepo3 runs Packwand, a Zig based tool that manages modpacks as packages. This is a CLI tool you can install [here](https://tangled.org/omoso.tngl.sh/packtools).
 
 We recommend using VSCode or VSCodium for development. These editors are intuitive and easy to work with, so you can get started quickly with a terminal and an editor.
 
