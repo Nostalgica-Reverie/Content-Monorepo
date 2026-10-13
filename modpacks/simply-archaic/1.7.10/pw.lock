@@ -1,5 +1,129 @@
 {
   "version": 2,
   "pack-format": "pwf:30",
-  "packages": []
+  "packages": [
+    {
+      "path": "mods/ai-improvements.bun.json",
+      "slug": "ai-improvements",
+      "filename": "AIImprovements-1.7.10-0.0.1b8.jar",
+      "provider": "modrinth",
+      "project-id": "DSVgwcji",
+      "version-id": "Nv6G28rf",
+      "sha512": "2bf383e8cf705f94e8a1e65ac954d112a66ab3c4fe93a36468e07dcaa013ac2ed904e56a4abcefc2dd8a4ccd75a5075a407b0e146f67326d6d3fbe7e01d054f0",
+      "sidecar-hash": "da80e3b505d54eca2db5ef0178ed4d187800660921cc99e3da46caade311d2fd51ad80683aea6a1d2ae0644506583ecba6826883f727002462b99660ebdd2b41",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "DSVgwcji",
+          "version-id": "Nv6G28rf",
+          "filename": "AIImprovements-1.7.10-0.0.1b8.jar",
+          "url": "https://cdn.modrinth.com/data/DSVgwcji/versions/Nv6G28rf/AIImprovements-1.7.10-0.0.1b8.jar",
+          "hashes": {
+            "sha1": "08175b6a601003ca9968d06ff50db59c13a010c3",
+            "sha512": "2bf383e8cf705f94e8a1e65ac954d112a66ab3c4fe93a36468e07dcaa013ac2ed904e56a4abcefc2dd8a4ccd75a5075a407b0e146f67326d6d3fbe7e01d054f0"
+          },
+          "size": 34228
+        }
+      }
+    },
+    {
+      "path": "mods/crash-assistant.bun.json",
+      "slug": "crash-assistant",
+      "filename": "!!!CrashAssistant-forge-1.7.10-1.11.12.jar",
+      "provider": "modrinth",
+      "project-id": "ix1qq8Ux",
+      "version-id": "d71LIV4C",
+      "sha512": "677c504b784286796906f28c1c3676f3f3039d365a10b2a4e1c22d2f38528147e3836f20fb7c32eba678d2ae3f9ecf738f694d4afcc4dbbf7292bb9f88efd06b",
+      "sidecar-hash": "6d0660db6d41aeeb5dbf51b5ec9d27c942656578b883369ac67fff0a4efed110bcb14a01d5ea41098009b55783854b7efe41852b038971404c39fea5a8a8b87a",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "ix1qq8Ux",
+          "version-id": "d71LIV4C",
+          "filename": "!!!CrashAssistant-forge-1.7.10-1.11.12.jar",
+          "url": "https://cdn.modrinth.com/data/ix1qq8Ux/versions/d71LIV4C/%21%21%21CrashAssistant-forge-1.7.10-1.11.12.jar",
+          "hashes": {
+            "sha1": "7e05e80687bb9909f0eafbc64699fd78404ddff2",
+            "sha512": "677c504b784286796906f28c1c3676f3f3039d365a10b2a4e1c22d2f38528147e3836f20fb7c32eba678d2ae3f9ecf738f694d4afcc4dbbf7292bb9f88efd06b"
+          },
+          "size": 5239431
+        }
+      }
+    },
+    {
+      "path": "mods/entityculling.bun.json",
+      "slug": "entityculling",
+      "filename": "entityculling-1.6.4-mc1.7.10.jar",
+      "provider": "modrinth",
+      "project-id": "NNAgCjsB",
+      "version-id": "SLiFyIon",
+      "sha512": "cef6dcc1a5e0c9b9c11b486f007621e26228a389c34ed6a475d88fa34c2f2169d251a4031c6cc7a5d38353533faf3a8d1255c92f2e74effe0a3e8972206a60de",
+      "sidecar-hash": "a01879b5d510bb92923470c3706702995a0962aa20e63caf67a95ae3d0c7f9692a5f23b9261b1f38105292e99a95eb1a851fd5fa060c63298b6a40cc78db5eac",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "NNAgCjsB",
+          "version-id": "SLiFyIon",
+          "filename": "entityculling-1.6.4-mc1.7.10.jar",
+          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/SLiFyIon/entityculling-1.6.4-mc1.7.10.jar",
+          "hashes": {
+            "sha1": "9a14606b7d305b4bb1db7094b308c2c2db30fdff",
+            "sha512": "cef6dcc1a5e0c9b9c11b486f007621e26228a389c34ed6a475d88fa34c2f2169d251a4031c6cc7a5d38353533faf3a8d1255c92f2e74effe0a3e8972206a60de"
+          },
+          "size": 38712
+        }
+      },
+      "dependencies": [
+        "mods/gtnhmixins.bun.json"
+      ]
+    },
+    {
+      "path": "mods/fps-reducer.bun.json",
+      "slug": "fps-reducer",
+      "filename": "FpsReducer-mc1.7.10-1.10.3.jar",
+      "provider": "modrinth",
+      "project-id": "iZ10HXDj",
+      "version-id": "KkQ36LBj",
+      "sha512": "46d7dd2ebd2ed35ef61f1cae53a8fe58a3fd8d28f0267dfd999041e3df4e67e656e3cdaef76bc139419dc6df78b4dde059306ccc9569e2b1302ee4feb103a51d",
+      "sidecar-hash": "379f5734cbb0318b9e4f5d84fb60e665ec1f91a60f2ddc5e7d982de30998cf45852f6fe28fbe751770416548d0b1ff8c32d44d0ef317e5eb83a988ec2c00fe11",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "iZ10HXDj",
+          "version-id": "KkQ36LBj",
+          "filename": "FpsReducer-mc1.7.10-1.10.3.jar",
+          "url": "https://cdn.modrinth.com/data/iZ10HXDj/versions/KkQ36LBj/FpsReducer-mc1.7.10-1.10.3.jar",
+          "hashes": {
+            "sha1": "05782dc663eec3a38c920400f96c43e8c8be6dcb",
+            "sha512": "46d7dd2ebd2ed35ef61f1cae53a8fe58a3fd8d28f0267dfd999041e3df4e67e656e3cdaef76bc139419dc6df78b4dde059306ccc9569e2b1302ee4feb103a51d"
+          },
+          "size": 44091
+        }
+      }
+    },
+    {
+      "path": "mods/gtnhmixins.bun.json",
+      "slug": "gtnhmixins",
+      "filename": "gtnhmixins-2.1.2.jar",
+      "provider": "modrinth",
+      "project-id": "8nh1ehhB",
+      "version-id": "UmaoM7yG",
+      "sha512": "75e3b0aec68a82a75ce8300f572e151b35827ca474369a829acbe63260095bb116ed0d3b97ac671f12828f901b7b5caac9951057b8dd13c53977446dab73ed7e",
+      "sidecar-hash": "bac05d96413f15b40ce0ea2bed7a42662064c3cdd94d14d05484cfae786ab214a39a6c4fcc434eaeb4083b9fe03c57dd577e9e55c4debf53b4eb1a0f7eff9a0c",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "8nh1ehhB",
+          "version-id": "UmaoM7yG",
+          "filename": "gtnhmixins-2.1.2.jar",
+          "url": "https://cdn.modrinth.com/data/8nh1ehhB/versions/UmaoM7yG/gtnhmixins-2.1.2.jar",
+          "hashes": {
+            "sha1": "d2485e6ce4919d38d5254ccd23964927ed0d2a21",
+            "sha512": "75e3b0aec68a82a75ce8300f572e151b35827ca474369a829acbe63260095bb116ed0d3b97ac671f12828f901b7b5caac9951057b8dd13c53977446dab73ed7e"
+          },
+          "size": 4133696
+        }
+      }
+    }
+  ]
 }
