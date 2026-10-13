@@ -23,9 +23,6 @@ cache:
   # Not pruned yet: `store gc` keeps only registered packs, and an export does not register one.
   - key: packwand-store
     paths: [.packwand-store]
-  # packeater-sidecar release binary, keyed in-file by tag + sha256
-  - key: packeater
-    paths: [packeater-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
   # Content-addressed (Mojang assets/libraries, mod jars by sha512); boot-test prunes unused files
@@ -75,8 +72,6 @@ steps:
     command: ./monohelper-bin/monohelper lfs-pull --changed
   - name: Fetch Packwand CLI
     command: ./monohelper-bin/monohelper fetch-packwand
-  - name: Fetch Packeater sidecar
-    command: ./monohelper-bin/monohelper fetch-packeater
   - name: Lint changed files (syntax)
     command: ./monohelper-bin/monohelper build lint
   - name: Validate changed pack manifests
