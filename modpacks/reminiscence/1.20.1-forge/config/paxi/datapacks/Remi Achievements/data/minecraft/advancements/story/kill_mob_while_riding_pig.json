@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:carrot_on_a_stick"
+    },
+    "title": "Cavalry",
+    "description": "Kill a mob while riding a pig",
+    "frame": "challenge",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "minecraft:story/kill_a_mob",
+  "criteria": {
+    "pig_kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "minecraft:pig"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pig_kill"
+    ]
+  ]
+}

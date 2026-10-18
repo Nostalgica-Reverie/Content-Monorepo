@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:leather"
+    },
+    "h": {
+      "item": "minecraft:string"
+    },
+    "i": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "iih",
+    "H h",
+    "iih"
+  ],
+  "result": {
+    "item": "kubejs:longbow"
+  },
+  "show_notification": true
+}

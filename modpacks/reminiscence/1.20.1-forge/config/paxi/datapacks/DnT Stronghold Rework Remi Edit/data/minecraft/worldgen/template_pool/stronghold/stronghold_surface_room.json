@@ -1,0 +1,77 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_2x2_room1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_3x3_room1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_3x4_room1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_4x4_room1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_5x5_room1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_curve_sideroom1",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_curve_sideroom2",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/surface/stronghold_surface_path_curve_sideroom3",
+        "processors": "minecraft:stronghold_surface_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:stronghold/stronghold_surface_room_lock"
+}

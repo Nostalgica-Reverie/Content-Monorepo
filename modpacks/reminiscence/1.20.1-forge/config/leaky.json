@@ -1,0 +1,31 @@
+{
+  "itemsettings": {
+
+    "detectionThreshold": 32,
+
+    "reportThreshold": 100,
+
+    "reportNotification": "NEAREST_PLAYER_LIMITED, ALL_OP",
+
+    "highlightitems": true,
+
+    "wasteFactor": 60,
+
+    "autoremoval": {
+
+      "autoremovethreshold": 300,
+
+      "autoRemoveDelay": 30,
+
+      "autoremovenodelaythreshold": 1000
+    }
+  },
+
+  "performance": {
+    "improveItemPerformance": true
+  },
+
+  "entitySection": {
+    "entitySectionLogThreshold": 150
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "announce_to_chat": false,
+    "icon": {
+      "item": "minecraft:minecart"
+    },
+    "title": "On a Rail",
+    "description": "Travel by minecart for 1,000 blocks.",
+    "frame": "challenge"
+  },
+  "parent": "minecraft:story/build_minecart",
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

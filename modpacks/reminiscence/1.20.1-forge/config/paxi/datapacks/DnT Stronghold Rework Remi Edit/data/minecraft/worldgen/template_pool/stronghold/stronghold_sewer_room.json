@@ -1,0 +1,77 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_2x2_room1",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_3x3_room1",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_3x4_room1",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_4x4_room1",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_5x5_room1",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_path_curve_sideroom1",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_path_curve_sideroom2",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:stronghold/sewer/stronghold_sewer_path_curve_sideroom3",
+        "processors": "minecraft:stronghold_sewer_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:stronghold/stronghold_sewer_room_lock"
+}
