@@ -1,25 +1,50 @@
 {
+  "pack_format": "pwf:31",
   "id": "re-console-main",
   "name": "Re-Console",
   "type": "modpack",
-  "loader": "fabric",
-  "variants": [
-    {
-      "mc_version": "26.1.2"
-    }
-  ],
   "version": "26.10-main",
   "release_type": "release",
-  "modrinth_id": "legacy-minecraft",
+  "authors": [
+    "omo50"
+  ],
+  "providers": {
+    "modrinth": "legacy-minecraft"
+  },
   "role": {
     "performance_base": {
       "pack": "lce-common",
       "mappings": [
         {
           "source": "26.1.2",
-          "target": "26.1.2"
+          "target": "26.1.2-fabric"
         }
       ]
+    }
+  },
+  "variants": [
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "name": "Re-Console+",
+      "version": "26.09.1"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
     }
   },
   "automation": {

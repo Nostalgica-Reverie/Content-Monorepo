@@ -1,14 +1,42 @@
 {
+  "pack_format": "pwf:31",
   "id": "legacy4server",
   "name": "Legacy4Server",
   "type": "modpack",
-  "loader": "fabric",
-  "mc_version": "26.1.2",
   "version": "26.10",
   "release_type": "release",
-  "modrinth_id": "legacy4server",
-  "curseforge_id": "1583815",
+  "authors": [
+    "omo50"
+  ],
+  "providers": {
+    "curseforge": "1583815",
+    "modrinth": "legacy4server"
+  },
   "role": "base",
+  "variants": [
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.05"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "server_promo": true
   }

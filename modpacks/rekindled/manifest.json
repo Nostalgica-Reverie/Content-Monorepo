@@ -1,26 +1,86 @@
 {
+  "pack_format": "pwf:31",
   "id": "rekindled",
   "name": "Rekindled Legacy",
   "type": "modpack",
-  "loader": "fabric",
-  "release_type": "release",
   "version": "26.05",
-  "modrinth_id": "rekindled-legacy",
+  "release_type": "release",
+  "authors": [
+    "omo50",
+    "Panduino",
+    "Agari",
+    "hzsa",
+    "Cjnator38",
+    "AzaleaCatgirl99"
+  ],
+  "providers": {
+    "modrinth": "rekindled-legacy"
+  },
   "role": {
     "performance_base": {
       "pack": "rekindled-common",
       "mappings": [
-        { "source": "26.1.2", "target": "tu1" },
-        { "source": "26.1.2", "target": "tu3" },
-        { "source": "26.1.2", "target": "tu5" }
+        {
+          "source": "26.1.2",
+          "target": "26.1.2-neoforge"
+        },
+        {
+          "source": "26.1.2",
+          "target": "1.21.1-neoforge"
+        },
+        {
+          "source": "26.1.2",
+          "target": "26.1.2-fabric"
+        }
       ]
     }
   },
   "variants": [
-    { "id": "tu1", "mc_version": "26.1.2", "name": "TU1" },
-    { "id": "tu3", "mc_version": "26.1.2", "name": "TU3" },
-    { "id": "tu5", "mc_version": "26.1.2", "name": "TU5" }
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "neoforge",
+        "version": "26.1.2.87"
+      },
+      "name": "TU1",
+      "version": "26.07"
+    },
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "neoforge",
+        "version": "21.1.234"
+      },
+      "version": "25.0.3-TU3",
+      "options": {
+        "acceptable-game-versions": []
+      },
+      "name": "TU3"
+    },
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "name": "TU5",
+      "version": "26.06.0"
+    }
   ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "server_promo": true
   }

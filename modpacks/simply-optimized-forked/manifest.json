@@ -1,22 +1,52 @@
 {
+  "pack_format": "pwf:31",
   "id": "simply-optimized-forked",
   "name": "Simply Optimized Forked",
   "type": "modpack",
-  "loader": "fabric",
-  "variants": [
-    {
-      "mc_version": "26.1.2"
-    },
-    {
-      "mc_version": "26.3"
-    }
-  ],
   "version": "26.10.3",
   "release_type": "release",
-  "modrinth_id": "simply-optimized-forked",
-  "curseforge_id": "1468747",
+  "authors": [
+    "hsza",
+    "omo50"
+  ],
+  "providers": {
+    "curseforge": "1468747",
+    "modrinth": "simply-optimized-forked"
+  },
   "role": "base",
   "lifecycle": "active",
+  "variants": [
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "version": "26.05"
+    },
+    {
+      "mc_version": "26.3",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "version": "26.05"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "auto_update": true,
     "server_promo": true

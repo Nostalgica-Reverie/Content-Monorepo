@@ -42,19 +42,21 @@ func TestParseArgs(t *testing.T) {
 	}
 }
 
-func TestPacksAndInclude(t *testing.T) {
-	packs := packsIn([]string{
-		"modpacks/reminiscence/1.20.1/pack.toml",
-		"modpacks/reminiscence/manifest.json",
-		"resourcepacks/foo/pack.png",
-		"modpacks/top-level-file",
-		"scripts/monohelper/main.go",
-		"",
-	})
-	if want := []string{"modpacks/reminiscence", "resourcepacks/foo"}; !reflect.DeepEqual(packs, want) {
-		t.Errorf("packsIn = %q, want %q", packs, want)
-	}
-	if got := includeFor(packs); got != "modpacks/reminiscence/**,resourcepacks/foo/**" {
+// Replaces TestPacksAndInclude: the changed projects now come from the ci-plan script (`@pw/ci`,
+// whose test in packwandzig pins the path-to-project mapping); Go only joins its globs.
+func TestIncludeJoinsThePlansGlobs(t *testing.T) {
+	globs := []string{"modpacks/.bases/lce-common/**", "modpacks/re-console-main/**"}
+	if got := includeFor(globs); got != "modpacks/.bases/lce-common/**,modpacks/re-console-main/**" {
 		t.Errorf("includeFor = %q", got)
+	}
+}
+
+func TestParseArgsTakesAWorkflowTag(t *testing.T) {
+	got, err := parseArgs(strings.Fields("--changed 5 --tag ci/published-main"))
+	if want := (options{changed: 5, tag: "ci/published-main"}); err != nil || !reflect.DeepEqual(got, want) {
+		t.Errorf("parseArgs = %+v, %v; want %+v", got, err, want)
+	}
+	if _, err := parseArgs(strings.Fields("--all --tag ci/built-main")); err == nil {
+		t.Error("parseArgs accepted a tag with --all, which plans nothing")
 	}
 }

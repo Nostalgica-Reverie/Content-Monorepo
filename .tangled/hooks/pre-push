@@ -13,6 +13,7 @@ remote="$1"
 input="$(cat)"
 zero="$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')"
 revs=""
+ranges=()
 
 while read -r _local_ref local_sha _remote_ref remote_sha; do
 	[ -z "${local_sha:-}" ] && continue
@@ -22,13 +23,32 @@ while read -r _local_ref local_sha _remote_ref remote_sha; do
 	if [ "$remote_sha" = "$zero" ]; then
 		# New branch: everything not already on this remote.
 		range=("$local_sha" --not "--remotes=$remote")
+		base="$(git merge-base "$local_sha" "refs/remotes/$remote/main" 2>/dev/null || true)"
 	else
 		range=("$remote_sha..$local_sha")
+		base="$remote_sha"
+	fi
+	if [ -n "$base" ]; then
+		ranges+=("$base $local_sha")
 	fi
 	revs+="$(git rev-list --no-merges "${range[@]}")"$'\n'
 done <<<"$input"
 
 printf '%s' "$revs" | "$(dirname "$0")/commit-msg-lint.sh" --revs
+
+# What CI will make of the push (.packwandcs/luau/pre-push.luau). Warnings only: it never stops a push.
+root="$(git rev-parse --show-toplevel)"
+packwand="$root/packwand-bin/packwand"
+[ -x "$packwand" ] || packwand="$(command -v packwand || true)"
+for pair in "${ranges[@]}"; do
+	if [ -z "$packwand" ]; then
+		echo >&2 "pre-push: no packwand found (run \`monohelper fetch-packwand\`); skipping the pack check"
+		break
+	fi
+	read -r base head <<<"$pair"
+	(cd "$root" && "$packwand" run pre-push -- "$base" "$head") >&2 ||
+		echo >&2 "pre-push: the pack check could not run; pushing anyway"
+done
 
 # Upload LFS objects only after lint passes, so a rejected push uploads nothing.
 if [ -n "$input" ]; then

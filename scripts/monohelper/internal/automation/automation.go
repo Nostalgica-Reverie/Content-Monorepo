@@ -1,5 +1,6 @@
 // Package automation runs full automation for every opted-in pack and pushes each version bump.
-// Serialized: each bump is pushed to main, which triggers `publish`.
+// Serialized: each bump is pushed to main, which triggers `publish`. Which packs opted in is the
+// workspace's full-auto script's answer (.packwandcs/luau/full-auto.luau).
 package automation
 
 import (
@@ -8,8 +9,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path/filepath"
-	"strings"
 
 	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
 	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/gitpush"
@@ -21,16 +20,19 @@ func Main(args []string) (int, error) {
 	if len(args) > 0 {
 		return 2, ci.UsageError{Msg: "full-auto takes no arguments"}
 	}
-	out, err := ci.Output(ci.PackwandBin(), "automation", "list-full-auto")
+	data, err := ci.RunScript(ci.PackwandBin(), "full-auto")
 	if err != nil {
 		return 1, err
 	}
-	for _, id := range strings.Fields(out) {
-		entry := findPack(id)
-		if entry == "" {
-			continue
-		}
-		r, err := automate(entry)
+	var packs []struct {
+		ID        string `json:"id"`
+		Directory string `json:"directory"`
+	}
+	if err := json.Unmarshal(data, &packs); err != nil {
+		return 1, fmt.Errorf("parsing the full-auto data: %w", err)
+	}
+	for _, pack := range packs {
+		r, err := automate(pack.Directory)
 		if err != nil {
 			return 1, err
 		}
@@ -38,21 +40,11 @@ func Main(args []string) (int, error) {
 			continue
 		}
 		message := fmt.Sprintf("release(%s): automated -> %s", str(r["pack_id"]), str(r["new_version"]))
-		if code, err := gitpush.CommitAndPush(message, []string{entry}); code != 0 || err != nil {
+		if code, err := gitpush.CommitAndPush(message, []string{pack.Directory}); code != 0 || err != nil {
 			return 1, err
 		}
 	}
 	return 0, nil
-}
-
-func findPack(id string) string {
-	for _, category := range ci.PackCategories {
-		entry := filepath.Join(category, id)
-		if ci.IsFile(filepath.Join(entry, "manifest.json")) {
-			return entry
-		}
-	}
-	return ""
 }
 
 // automate runs automation for one pack and returns its report, or nil if none was written.

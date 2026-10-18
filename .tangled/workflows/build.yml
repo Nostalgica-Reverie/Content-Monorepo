@@ -68,10 +68,11 @@ steps:
     command: |
       export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
       go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
-  - name: Fetch LFS objects
-    command: ./monohelper-bin/monohelper lfs-pull --changed
+  # Packwand first: the ci-plan script (.packwandcs/luau/ci-plan.luau) decides what LFS fetches.
   - name: Fetch Packwand CLI
     command: ./monohelper-bin/monohelper fetch-packwand
+  - name: Fetch LFS objects
+    command: ./monohelper-bin/monohelper lfs-pull --changed --tag ci/built-main
   - name: Lint changed files (syntax)
     command: ./monohelper-bin/monohelper build lint
   - name: Validate changed pack manifests
@@ -81,3 +82,6 @@ steps:
   # Server only for now; drop --no-client (and restore the Xvfb/Mesa deps) to test the client.
   - name: Boot-test built modpacks (dedicated server)
     command: ./monohelper-bin/monohelper boot-test --no-client
+  # Last, so only a push that built and booted moves the tag the next run compares with.
+  - name: Mark this commit built
+    command: ./monohelper-bin/monohelper ci-tag ci/built-main

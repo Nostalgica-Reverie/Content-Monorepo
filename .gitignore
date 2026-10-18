@@ -4,6 +4,9 @@
 *.packwand
 packwand-bin/
 .packwand-store/
+# Packwand runtime state (pwf:31 write lock and transaction journal); .packwandcs/helpers/ stays tracked
+**/.packwandcs/write.lock
+**/.packwandcs/tx/
 packwandzig-src/
 .zig-cache/
 zig-out/

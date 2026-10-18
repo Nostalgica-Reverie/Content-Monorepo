@@ -1,24 +1,126 @@
 {
+  "pack_format": "pwf:31",
   "id": "re-console-lts",
   "name": "Re-Console",
   "type": "modpack",
-  "loader": "fabric",
   "version": "26.07+LTS",
   "release_type": "release",
-  "modrinth_id": "legacy-minecraft",
+  "authors": [
+    "omo50",
+    "Technocality",
+    "Cjnator38"
+  ],
+  "providers": {
+    "modrinth": "legacy-minecraft"
+  },
   "role": "none",
+  "variants": [
+    {
+      "mc_version": "1.20.1",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0",
+      "options": {
+        "acceptable-game-versions": []
+      }
+    },
+    {
+      "mc_version": "1.20.4",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0",
+      "options": {
+        "acceptable-game-versions": []
+      }
+    },
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0",
+      "options": {
+        "acceptable-game-versions": []
+      }
+    },
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "neoforge",
+        "version": "21.1.234"
+      },
+      "version": "26.1.0",
+      "options": {
+        "acceptable-game-versions": []
+      }
+    },
+    {
+      "mc_version": "1.21.3",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0",
+      "options": {
+        "acceptable-game-versions": []
+      }
+    },
+    {
+      "mc_version": "1.21.4",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0"
+    },
+    {
+      "mc_version": "1.21.5",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0"
+    },
+    {
+      "mc_version": "1.21.8",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.1.0"
+    },
+    {
+      "mc_version": "1.21.10",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.06",
+      "options": {
+        "datapack-folder": "./resources/datapack/required/"
+      }
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "server_promo": true
-  },
-  "variants": [
-    { "mc_version": "1.20.1",  "loader": "fabric",   "id": "1.20.1-fabric" },
-    { "mc_version": "1.20.4",  "loader": "fabric",   "id": "1.20.4-fabric" },
-    { "mc_version": "1.21.1",  "loader": "fabric",   "id": "1.21.1-fabric" },
-    { "mc_version": "1.21.1",  "loader": "neoforge", "id": "1.21.1-neoforge" },
-    { "mc_version": "1.21.3",  "loader": "fabric",   "id": "1.21.3-fabric" },
-    { "mc_version": "1.21.4",  "loader": "fabric",   "id": "1.21.4-fabric" },
-    { "mc_version": "1.21.5",  "loader": "fabric",   "id": "1.21.5-fabric" },
-    { "mc_version": "1.21.8",  "loader": "fabric",   "id": "1.21.8-fabric" },
-    { "mc_version": "1.21.10", "loader": "fabric",   "id": "1.21.10-fabric" }
-  ]
+  }
 }

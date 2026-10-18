@@ -1,22 +1,56 @@
 {
+  "pack_format": "pwf:31",
   "id": "simply-legacy",
   "name": "Simply Legacy",
   "type": "modpack",
-  "loader": "fabric",
-  "mc_version": "26.1.2",
   "version": "26.10.1-main-26.1.2",
   "release_type": "release",
-  "modrinth_id": "simply-legacy",
-  "curseforge_id": "1462504",
+  "authors": [
+    "Cjnator38"
+  ],
+  "providers": {
+    "curseforge": "1462504",
+    "modrinth": "simply-legacy"
+  },
   "role": {
     "performance_base": {
       "pack": "lce-common",
       "mappings": [
         {
           "source": "26.1.2",
-          "target": "26.1.2"
+          "target": "26.1.2-fabric"
         }
       ]
+    }
+  },
+  "variants": [
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "version": "26.09",
+      "acceptable_game_versions": [
+        "26.1.2"
+      ],
+      "options": {
+        "datapack-folder": "./resources/datapack/required/"
+      }
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
     }
   },
   "automation": {

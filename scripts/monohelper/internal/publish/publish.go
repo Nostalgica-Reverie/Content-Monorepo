@@ -1,7 +1,10 @@
 // Package publish publishes every planned pack/mod variant, one at a time.
 //
 // Needs the repository secrets MR (Modrinth) and CF (CurseForge). Entries are published
-// sequentially, spaced apart, so publish timestamps keep display order.
+// sequentially, spaced apart, so publish timestamps keep display order. What publishes is the
+// workspace's publish-plan script's decision (.packwandcs/luau/publish-plan.luau): every project
+// changed since the commit the last successful publish finished on (ci.PublishTag) whose version
+// was bumped, never a base under `.bases`.
 package publish
 
 import (
@@ -19,9 +22,19 @@ const (
 	releaseNotes = "release-notes.md"
 )
 
-type entry struct {
-	Manifest string `json:"manifest"`
-	Variant  string `json:"variant"`
+type entry = ci.Target
+
+// plan is the publish-plan script's data item.
+type plan struct {
+	Publish []struct {
+		Directory string `json:"directory"`
+		From      string `json:"from"`
+		To        string `json:"to"`
+	} `json:"publish"`
+	Skipped []struct {
+		Directory string `json:"directory"`
+		Why       string `json:"why"`
+	} `json:"skipped"`
 }
 
 func Main(args []string) (int, error) {
@@ -35,17 +48,32 @@ func Main(args []string) (int, error) {
 	if err := ci.Run(pw, "batch", "refresh"); err != nil {
 		return 1, err
 	}
-	out, err := ci.Output(pw, "publish", "plan", "--no-validate")
+	base := ci.Base(ci.PublishTag, 1)
+	fmt.Printf("planning %s..HEAD\n", base)
+	data, err := ci.RunScript(pw, "publish-plan", base, "HEAD")
 	if err != nil {
 		return 1, err
 	}
-	var plan []entry
-	if err := json.Unmarshal([]byte(out), &plan); err != nil {
-		return 1, fmt.Errorf("parsing `publish plan` output: %w", err)
+	var p plan
+	if err := json.Unmarshal(data, &p); err != nil {
+		return 1, fmt.Errorf("parsing the publish-plan data: %w", err)
+	}
+	for _, s := range p.Skipped {
+		fmt.Printf("not publishing %s: %s\n", s.Directory, s.Why)
+	}
+	dirs := make([]string, len(p.Publish))
+	for i, project := range p.Publish {
+		fmt.Printf("publishing %s %s -> %s\n", project.Directory, project.From, project.To)
+		dirs[i] = project.Directory
+	}
+	// Every variant of a bumped project ships under its one new version.
+	targets, err := ci.ListTargets(pw, dirs)
+	if err != nil {
+		return 1, err
 	}
 
 	failed := false
-	for order, e := range plan {
+	for order, e := range targets {
 		label := e.Manifest
 		if e.Variant != "" {
 			label = fmt.Sprintf("%s (%s)", e.Manifest, e.Variant)
@@ -93,8 +121,9 @@ func publishEntry(pw string, e entry) error {
 		target = append(target, e.Variant)
 	}
 	dir := filepath.Dir(e.Manifest)
+	// Packwand cut `preflight` (its ledger D-ZIG-CUT-PREFLIGHT); `validate` checks the manifest.
 	steps := [][]string{
-		{"preflight", dir},
+		{"validate", e.Manifest},
 		{"json", "minify", dir},
 		{"changelog", "generate", e.Manifest, releaseNotes},
 		append([]string{"publish", "build"}, target...),

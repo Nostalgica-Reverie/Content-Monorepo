@@ -1,8 +1,10 @@
 // Package gitpush commits the given paths and pushes to the default branch. Pushing to main
 // triggers `publish`. Needs the repository secrets TANGLED_CI_SSH_KEY and TANGLED_PUSH_URL.
-// If main moved while the job ran, the commit is rebased onto it and the push retried.
+// If main moved while the job ran, the commit is rebased onto it and the push retried. It also
+// moves a workflow's tag to the commit the workflow finished on (ci.Base reads it).
 //
 //	monohelper commit-and-push -m 'actions: sync' modpacks
+//	monohelper ci-tag ci/built-main
 package gitpush
 
 import (
@@ -62,26 +64,13 @@ func CommitAndPush(message string, paths []string) (int, error) {
 		return 1, err
 	}
 
-	branch := os.Getenv("TANGLED_REPO_DEFAULT_BRANCH")
-	if branch == "" {
-		branch = "main"
-	}
+	branch := defaultBranch()
 	url := os.Getenv("TANGLED_PUSH_URL")
-	tmp, err := os.MkdirTemp("", "tangled-ci-")
+	env, cleanup, err := sshEnv()
 	if err != nil {
 		return 1, err
 	}
-	defer os.RemoveAll(tmp)
-	key := filepath.Join(tmp, "id_ed25519")
-	keyText := strings.TrimRight(os.Getenv("TANGLED_CI_SSH_KEY"), "\n") + "\n"
-	if err := os.WriteFile(key, []byte(keyText), 0o600); err != nil {
-		return 1, err
-	}
-	env := []string{
-		"GIT_SSH_COMMAND=ssh -i " + shellQuote(key) + " -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new",
-		// The rebase only needs pointers; smudging would download upstream's new objects one by one.
-		"GIT_LFS_SKIP_SMUDGE=1",
-	}
+	defer cleanup()
 	for attempt := 1; attempt <= pushAttempts; attempt++ {
 		if git(env, "push", url, "HEAD:refs/heads/"+branch) == nil {
 			return 0, nil
@@ -96,6 +85,66 @@ func CommitAndPush(message string, paths []string) (int, error) {
 	}
 	fmt.Fprintln(os.Stderr, "push failed")
 	return 1, nil
+}
+
+func defaultBranch() string {
+	if branch := os.Getenv("TANGLED_REPO_DEFAULT_BRANCH"); branch != "" {
+		return branch
+	}
+	return "main"
+}
+
+// sshEnv writes the CI key to a temporary file and returns the environment git pushes with, and
+// a cleanup that removes the key.
+func sshEnv() ([]string, func(), error) {
+	tmp, err := os.MkdirTemp("", "tangled-ci-")
+	if err != nil {
+		return nil, func() {}, err
+	}
+	cleanup := func() { os.RemoveAll(tmp) }
+	key := filepath.Join(tmp, "id_ed25519")
+	keyText := strings.TrimRight(os.Getenv("TANGLED_CI_SSH_KEY"), "\n") + "\n"
+	if err := os.WriteFile(key, []byte(keyText), 0o600); err != nil {
+		cleanup()
+		return nil, func() {}, err
+	}
+	return []string{
+		"GIT_SSH_COMMAND=ssh -i " + shellQuote(key) + " -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new",
+		// The rebase only needs pointers; smudging would download upstream's new objects one by one.
+		"GIT_LFS_SKIP_SMUDGE=1",
+	}, cleanup, nil
+}
+
+// TagMain implements `monohelper ci-tag <tag>`: at the end of a workflow that ran on a push to
+// the default branch, it moves <tag> to HEAD, so the next run compares with this commit
+// (ci.Base). Any other run leaves the tag alone. A failed push only warns: the next run then
+// compares with an older commit, which costs build time, not correctness.
+func TagMain(args []string) (int, error) {
+	if len(args) != 1 || args[0] == "" {
+		return 2, ci.UsageError{Msg: "usage: monohelper ci-tag <tag>"}
+	}
+	tag := args[0]
+	if os.Getenv("TANGLED_PIPELINE_KIND") != "push" || os.Getenv("TANGLED_REF_NAME") != defaultBranch() {
+		fmt.Printf("not a push to %s; leaving %s where it is\n", defaultBranch(), tag)
+		return 0, nil
+	}
+	for _, name := range []string{"TANGLED_CI_SSH_KEY", "TANGLED_PUSH_URL"} {
+		if os.Getenv(name) == "" {
+			fmt.Fprintf(os.Stderr, "warning: %s is not set, so %s stays where it is\n", name, tag)
+			return 0, nil
+		}
+	}
+	env, cleanup, err := sshEnv()
+	if err != nil {
+		return 1, err
+	}
+	defer cleanup()
+	if err := git(env, "push", "--force", os.Getenv("TANGLED_PUSH_URL"), "HEAD:refs/tags/"+tag); err != nil {
+		fmt.Fprintf(os.Stderr, "warning: could not move %s: %v\n", tag, err)
+		return 0, nil
+	}
+	fmt.Printf("%s now marks this commit\n", tag)
+	return 0, nil
 }
 
 func git(extraEnv []string, args ...string) error {

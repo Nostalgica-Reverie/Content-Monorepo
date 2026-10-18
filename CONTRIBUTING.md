@@ -22,6 +22,8 @@ Install the repo's hooks once per clone:
 
 The `commit-msg` hook checks the Conventional Commits format and that SSH signing is enabled; the `pre-push` hook checks every commit you push is actually SSH-signed. The `commit-lint` CI workflow runs the same checks, so `--no-verify` won't get a commit merged. jj users (which skips git hooks) can lint on demand with `.tangled/hooks/commit-msg-lint.sh --rev @`.
 
+`pre-push` also previews what CI will do with the projects you changed: what `validate` will reject, what publishes (only projects whose `version` changed), and pack folders nothing builds. It only warns and never stops a push. Run it yourself with `packwand run pre-push -- origin/main`.
+
 VSCodium will suggest the Conventional Commits extension from `.vscode/extensions.json`. If a commit is rejected, click "Show Command Output" on the error to see why.
 
 ### LFS

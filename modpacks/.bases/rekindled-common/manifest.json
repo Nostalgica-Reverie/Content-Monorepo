@@ -1,13 +1,46 @@
 {
+  "pack_format": "pwf:31",
   "id": "rekindled-common",
   "name": "Rekindled Legacy Core Assets",
   "type": "modpack",
-  "loader": "fabric",
-  "mc_version": "26.1.2",
   "version": "26.05",
   "release_type": "release",
+  "authors": [
+    "omo50",
+    "Panduino",
+    "Agari",
+    "hzsa",
+    "Cjnator38",
+    "AzaleaCatgirl99"
+  ],
+  "providers": {
+    "modrinth": "re-console-canary"
+  },
   "role": "base",
-  "modrinth_id": "re-console-canary",
+  "variants": [
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "name": "Rekindled Legacy Common"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "server_promo": false
   }

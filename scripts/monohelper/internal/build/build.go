@@ -1,8 +1,10 @@
-// Package build holds the validation and build steps of the `build` workflow.
+// Package build holds the validation and build steps of the `build` workflow. What to lint,
+// validate and build is decided by the workspace's ci-plan script on Packwand's packluau
+// (.packwandcs/luau/ci-plan.luau, which runs `@pw/ci`); Go runs what it decides.
 //
-//	monohelper build lint       syntax-lint changed files
-//	monohelper build validate   preflight the pack manifests touched by HEAD
-//	monohelper build build      minify JSON and build the packs touched by HEAD
+//	monohelper build lint       syntax-lint the files the push changed
+//	monohelper build validate   validate the manifests of the projects the push changed
+//	monohelper build build      minify JSON and build the variants the push changed
 package build
 
 import (
@@ -12,11 +14,13 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"sort"
-	"strings"
+	"slices"
 
 	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
 )
+
+// lintBatch keeps one `packwand lint` command line well under the system's argument limit.
+const lintBatch = 500
 
 func Main(args []string) (int, error) {
 	if len(args) != 1 {
@@ -33,43 +37,27 @@ func Main(args []string) (int, error) {
 	return 2, ci.UsageError{Msg: fmt.Sprintf("build: invalid choice: %q (choose from lint, validate, build)", args[0])}
 }
 
-// changedPacks lists pack directories touched by the HEAD commit that have a manifest.
-func changedPacks() []string {
-	files, err := ci.GitOutput("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD")
-	if err != nil {
-		return nil
-	}
-	set := map[string]bool{}
-	for _, f := range strings.Split(files, "\n") {
-		if m := ci.PackDir.FindStringSubmatch(f); m != nil && ci.IsFile(filepath.Join(m[1], "manifest.json")) {
-			set[m[1]] = true
-		}
-	}
-	packs := make([]string, 0, len(set))
-	for p := range set {
-		packs = append(packs, p)
-	}
-	sort.Strings(packs)
-	return packs
+// plan is the build workflow's plan: base..HEAD, where base is the commit the last successful
+// build finished on (ci.BuildTag), or HEAD's first parent.
+func plan(pw string) (ci.Plan, error) {
+	base := ci.Base(ci.BuildTag, 1)
+	fmt.Printf("planning %s..HEAD\n", base)
+	return ci.LoadPlan(pw, base)
 }
 
 func lint() (int, error) {
-	if err := ci.Run(ci.PackwandBin(), "lint"); err != nil {
+	pw := ci.PackwandBin()
+	p, err := plan(pw)
+	if err != nil {
 		return 1, err
 	}
-	return 0, nil
-}
-
-func validate() (int, error) {
-	packs := changedPacks()
-	if len(packs) == 0 {
-		fmt.Println("no pack manifests to validate.")
+	if len(p.LintFiles) == 0 {
+		fmt.Println("no changed files to lint.")
 		return 0, nil
 	}
-	// Preflight every pack so one failure doesn't hide the others.
 	ok := true
-	for _, pack := range packs {
-		ok = ci.Succeeds(ci.PackwandBin(), "preflight", pack) && ok
+	for files := range slices.Chunk(p.LintFiles, lintBatch) {
+		ok = ci.Succeeds(pw, append([]string{"lint"}, files...)...) && ok
 	}
 	if !ok {
 		return 1, nil
@@ -77,9 +65,26 @@ func validate() (int, error) {
 	return 0, nil
 }
 
-type target struct {
-	Manifest string `json:"manifest"`
-	Variant  string `json:"variant"`
+func validate() (int, error) {
+	pw := ci.PackwandBin()
+	p, err := plan(pw)
+	if err != nil {
+		return 1, err
+	}
+	if len(p.Projects) == 0 {
+		fmt.Println("no pack manifests to validate.")
+		return 0, nil
+	}
+	// `validate` checks the whole workspace (a base and its consumers together) and reports the
+	// projects named.
+	manifests := make([]string, len(p.Projects))
+	for i, dir := range p.Directories() {
+		manifests[i] = filepath.Join(dir, "manifest.json")
+	}
+	if !ci.Succeeds(pw, append([]string{"validate"}, manifests...)...) {
+		return 1, nil
+	}
+	return 0, nil
 }
 
 func build() (int, error) {
@@ -88,30 +93,32 @@ func build() (int, error) {
 		return 1, err
 	}
 	os.Setenv("GITHUB_SHA", sha)
-	packs := changedPacks()
-	if len(packs) == 0 {
-		fmt.Println("no pack manifests to build.")
-		// An empty list tells boot-test there is nothing to test; a missing file means build never ran.
-		return 0, os.WriteFile(ci.BuildTargets, []byte("[]\n"), 0o644)
-	}
 	pw := ci.PackwandBin()
-	// Only the packs being built need minifying, as in publish.
-	if err := ci.Run(pw, append([]string{"json", "minify"}, packs...)...); err != nil {
-		return 1, err
-	}
-	manifests := make([]string, len(packs))
-	for i, pack := range packs {
-		manifests[i] = pack + "/manifest.json"
-	}
-	// `packwand build` only exports -mr/-cf subdirs; `publish build` is what publish ships
-	// and also handles plain version subdirs.
-	out, err := ci.Output(pw, append([]string{"publish", "list"}, manifests...)...)
+	p, err := plan(pw)
 	if err != nil {
 		return 1, err
 	}
-	var targets []target
-	if err := json.Unmarshal([]byte(out), &targets); err != nil {
-		return 1, fmt.Errorf("parsing `publish list` output: %w", err)
+	// `publish build` is what publish ships; `publish list` names every variant it builds, and
+	// the plan picks the ones the push changed.
+	listed, err := ci.ListTargets(pw, p.Directories())
+	if err != nil {
+		return 1, err
+	}
+	targets := p.Keep(listed)
+	if len(targets) == 0 {
+		fmt.Println("no pack variants to build.")
+		// An empty list tells boot-test there is nothing to test; a missing file means build never ran.
+		return 0, os.WriteFile(ci.BuildTargets, []byte("[]\n"), 0o644)
+	}
+	// Only the packs being built need minifying, as in publish.
+	var packs []string
+	for _, t := range targets {
+		if dir := filepath.Dir(t.Manifest); !slices.Contains(packs, dir) {
+			packs = append(packs, dir)
+		}
+	}
+	if err := ci.Run(pw, append([]string{"json", "minify"}, packs...)...); err != nil {
+		return 1, err
 	}
 	// Build every target so one failure doesn't hide the others.
 	built := []json.RawMessage{}
@@ -138,7 +145,7 @@ func build() (int, error) {
 }
 
 // buildTarget runs `publish build` for one target and returns its resolved target (with artifact paths).
-func buildTarget(pw string, t target) (json.RawMessage, bool) {
+func buildTarget(pw string, t ci.Target) (json.RawMessage, bool) {
 	args := []string{"publish", "build", t.Manifest}
 	if t.Variant != "" {
 		args = append(args, t.Variant)

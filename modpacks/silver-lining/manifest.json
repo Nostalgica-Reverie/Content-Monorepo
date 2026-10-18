@@ -1,18 +1,39 @@
 {
+  "pack_format": "pwf:31",
   "id": "silver-lining",
   "name": "Silver Lining",
   "type": "modpack",
-  "loader": "fabric",
   "version": "26.10",
   "release_type": "release",
-  "modrinth_id": "YDNDuaMS",
-  "variants": [
-    {
-      "mc_version": "26.1.2"
-    }
-  ],
+  "providers": {
+    "modrinth": "YDNDuaMS"
+  },
   "role": "base",
   "lifecycle": "active",
+  "variants": [
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "neoforge",
+        "version": "21.1.256"
+      },
+      "version": "1.0.0-alpha"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "auto_update": true,
     "server_promo": true

@@ -9,7 +9,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"strings"
 )
 
@@ -17,9 +16,6 @@ var PackCategories = []string{"modpacks", "datapacks", "resourcepacks"}
 
 // BuildTargets records what `build build` built, for later steps such as boot-test.
 const BuildTargets = "build-targets.json"
-
-// PackDir matches the pack directory (e.g. modpacks/foo) a repo path belongs to.
-var PackDir = regexp.MustCompile(`^((?:` + strings.Join(PackCategories, "|") + `)/[^/]+)/`)
 
 // UsageError makes main exit 2, as argparse does for bad arguments.
 type UsageError struct{ Msg string }

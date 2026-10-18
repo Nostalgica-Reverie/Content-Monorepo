@@ -22,12 +22,13 @@ var commands = map[string]struct {
 	run     func([]string) (int, error)
 	summary string
 }{
-	"lfs-pull":        {lfs.Main, "fetch Git LFS objects (--changed [N] | --all)"},
+	"lfs-pull":        {lfs.Main, "fetch Git LFS objects (--changed [N] [--tag T] | --all)"},
 	"fetch-packwand":  {release.PackwandMain, "fetch the pinned Packwand CLI into packwand-bin"},
-	"build":           {build.Main, "lint | validate | build the packs touched by HEAD"},
+	"build":           {build.Main, "lint | validate | build what the push changed (ci-plan)"},
 	"boot-test":       {boottest.Main, "boot-test built modpacks (server, then client under Xvfb)"},
 	"publish":         {publish.Main, "publish every planned pack/mod variant"},
 	"commit-and-push": {gitpush.Main, "commit paths and push to the default branch"},
+	"ci-tag":          {gitpush.TagMain, "mark HEAD as where a workflow last finished (push to main only)"},
 	"full-auto":       {automation.Main, "run full automation for opted-in packs"},
 }
 

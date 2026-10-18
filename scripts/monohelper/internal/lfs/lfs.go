@@ -6,7 +6,6 @@ import (
 	"os"
 	"os/exec"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -22,14 +21,20 @@ const (
 
 type options struct {
 	all     bool
-	changed int // commits to look back; 0 when --all
+	changed int    // commits to look back when the workflow's tag is missing; 0 when --all
+	tag     string // the workflow's tag (ci.Base); "" means ci.BuildTag
 }
 
-// Main implements `monohelper lfs-pull --changed [N] | --all`.
+// Main implements `monohelper lfs-pull --changed [N] [--tag T] | --all`. With --changed, the
+// ci-plan script (`@pw/ci`) names the projects base..HEAD touched, bases' consumers included,
+// so Packwand must be fetched first.
 func Main(args []string) (int, error) {
 	opts, err := parseArgs(args)
 	if err != nil {
 		return 2, err
+	}
+	if opts.tag == "" {
+		opts.tag = ci.BuildTag
 	}
 	// The knot rejects the detached "HEAD" ref that shallow clones leave us on.
 	if err := checkoutMain(); err != nil {
@@ -44,16 +49,16 @@ func Main(args []string) (int, error) {
 
 	pull := []string{"lfs", "pull"}
 	if !opts.all {
-		packs, err := changedPacks(opts.changed)
+		plan, err := ci.LoadPlan(ci.PackwandBin(), ci.Base(opts.tag, opts.changed))
 		switch {
 		case err != nil:
-			fmt.Fprintln(os.Stderr, "could not compute changed packs; pulling everything")
-		case len(packs) == 0:
+			fmt.Fprintf(os.Stderr, "could not plan the changed projects (%v); pulling everything\n", err)
+		case len(plan.LFSInclude) == 0:
 			fmt.Println("no pack changes; nothing to pull")
 			return 0, nil
 		default:
-			fmt.Println("pulling LFS objects for:\n  " + strings.Join(packs, "\n  "))
-			pull = append(pull, "--include", includeFor(packs))
+			fmt.Println("pulling LFS objects for:\n  " + strings.Join(plan.LFSInclude, "\n  "))
+			pull = append(pull, "--include", includeFor(plan.LFSInclude))
 		}
 	}
 	// One batched pull; git-lfs retries each object itself, so a second pass only covers a dropout.
@@ -93,12 +98,17 @@ func parseArgs(args []string) (options, error) {
 			}
 			opts.changed = n
 			seen++
+		case arg == "--tag" && i+1 < len(args):
+			opts.tag = args[i+1]
+			i++
+		case strings.HasPrefix(arg, "--tag="):
+			opts.tag = strings.TrimPrefix(arg, "--tag=")
 		default:
 			return opts, ci.UsageError{Msg: "unrecognized argument: " + arg}
 		}
 	}
-	if seen != 1 {
-		return opts, ci.UsageError{Msg: "usage: monohelper lfs-pull (--changed [N] | --all)"}
+	if seen != 1 || (opts.all && opts.tag != "") {
+		return opts, ci.UsageError{Msg: "usage: monohelper lfs-pull (--changed [N] [--tag T] | --all)"}
 	}
 	return opts, nil
 }
@@ -149,49 +159,8 @@ func httpsEndpoint(remote string) string {
 	return "https://" + m[1] + "/" + strings.TrimSuffix(strings.TrimPrefix(m[2], "/"), ".git") + "/info/lfs"
 }
 
-// changedPacks lists packs touched by the last `commits` commits, limited to the clone's depth.
-func changedPacks(commits int) ([]string, error) {
-	count, err := ci.GitOutput("rev-list", "--count", "HEAD")
-	if err != nil {
-		return nil, err
-	}
-	available, err := strconv.Atoi(count)
-	if err != nil {
-		return nil, err
-	}
-	var files string
-	if available > 1 {
-		files, err = ci.GitOutput("diff", "--name-only", fmt.Sprintf("HEAD~%d", min(commits, available-1)), "HEAD")
-	} else {
-		// Single-commit clone: HEAD is a root commit, so list what it contains.
-		files, err = ci.GitOutput("diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "HEAD")
-	}
-	if err != nil {
-		return nil, err
-	}
-	return packsIn(strings.Split(files, "\n")), nil
-}
-
-func packsIn(files []string) []string {
-	set := map[string]bool{}
-	for _, f := range files {
-		if m := ci.PackDir.FindStringSubmatch(f); m != nil {
-			set[m[1]] = true
-		}
-	}
-	packs := make([]string, 0, len(set))
-	for p := range set {
-		packs = append(packs, p)
-	}
-	sort.Strings(packs)
-	return packs
-}
-
-func includeFor(packs []string) string {
-	globs := make([]string, len(packs))
-	for i, p := range packs {
-		globs[i] = p + "/**"
-	}
+// includeFor is git-lfs's --include value for the plan's globs.
+func includeFor(globs []string) string {
 	return strings.Join(globs, ",")
 }
 

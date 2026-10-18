@@ -1,17 +1,75 @@
 {
+  "pack_format": "pwf:31",
   "id": "simply-archaic",
   "name": "Simply Archaic",
   "type": "modpack",
-  "loader": "forge",
-  "release_type": "beta",
   "version": "26.10.1",
-  "modrinth_id": "simply-archaic",
+  "release_type": "beta",
+  "authors": [
+    "omo50"
+  ],
+  "providers": {
+    "modrinth": "simply-archaic"
+  },
   "role": "none",
   "variants": [
-    { "mc_version": "1.12.2" },
-    { "mc_version": "1.16.5", "loader": "fabric" },
-    { "mc_version": "1.18.2", "loader": "fabric" }
+    {
+      "mc_version": "1.12.2",
+      "loader": {
+        "name": "forge",
+        "version": "14.23.5.2864"
+      },
+      "version": "26.05-mc1.12.2"
+    },
+    {
+      "mc_version": "1.16.5",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "version": "26.05-mc1.16.5"
+    },
+    {
+      "mc_version": "1.18.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.3"
+      },
+      "version": "26.05-mc1.18.2"
+    },
+    {
+      "mc_version": "1.7.10",
+      "loader": {
+        "name": "forge",
+        "version": "10.13.4.1614"
+      },
+      "name": "1.7.10",
+      "version": "1.0.0"
+    },
+    {
+      "mc_version": "1.8.9",
+      "loader": {
+        "name": "forge",
+        "version": "11.15.1.2318"
+      },
+      "name": "1.8.9",
+      "version": "1.0.0"
+    }
   ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "server_promo": true
   }

@@ -1,12 +1,42 @@
 {
+  "pack_format": "pwf:31",
   "id": "simply-legacy-fly",
   "name": "Simply Legacy Fly",
   "type": "modpack",
-  "loader": "fabric",
-  "mc_version": "26.3",
   "version": "26.10.1-fly-26.3",
   "release_type": "release",
-  "modrinth_id": "simply-legacy",
+  "authors": [
+    "Cjnator38"
+  ],
+  "providers": {
+    "modrinth": "simply-legacy"
+  },
+  "role": "none",
+  "variants": [
+    {
+      "mc_version": "26.3",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "version": "26.10",
+      "datapack-folder": "./resources/datapack/required/"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
   "automation": {
     "server_promo": false
   }

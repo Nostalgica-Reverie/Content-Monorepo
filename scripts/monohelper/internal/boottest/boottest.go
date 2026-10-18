@@ -135,38 +135,24 @@ func Main(args []string) (int, error) {
 	return 0, nil
 }
 
-// builtMrpacks lists the Modrinth artifacts of the modpack targets `build build` produced.
+// builtMrpacks lists the Modrinth artifacts of the modpack targets `build build` produced, as the
+// workspace's boot-plan script reads them (.packwandcs/luau/boot-plan.luau).
 func builtMrpacks() ([]string, error) {
-	data, err := os.ReadFile(ci.BuildTargets)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil, fmt.Errorf("%s not found: run `monohelper build build` first or pass mrpacks to test", ci.BuildTargets)
-	}
+	data, err := ci.RunScript(ci.PackwandBin(), "boot-plan")
 	if err != nil {
 		return nil, err
 	}
-	var targets []struct {
-		ProjectType string `json:"projectType"`
-		Artifacts   []struct {
-			Path     string `json:"path"`
-			Platform string `json:"platform"`
-			Exists   bool   `json:"exists"`
-		} `json:"artifacts"`
+	var plan struct {
+		Built   bool     `json:"built"`
+		Mrpacks []string `json:"mrpacks"`
 	}
-	if err := json.Unmarshal(data, &targets); err != nil {
-		return nil, fmt.Errorf("%s: %w", ci.BuildTargets, err)
+	if err := json.Unmarshal(data, &plan); err != nil {
+		return nil, fmt.Errorf("parsing the boot-plan data: %w", err)
 	}
-	var paths []string
-	for _, t := range targets {
-		if t.ProjectType != "modpack" {
-			continue
-		}
-		for _, a := range t.Artifacts {
-			if a.Platform == "modrinth" && a.Exists {
-				paths = append(paths, a.Path)
-			}
-		}
+	if !plan.Built {
+		return nil, fmt.Errorf("%s not found: run `monohelper build build` first or pass mrpacks to test", ci.BuildTargets)
 	}
-	return paths, nil
+	return plan.Mrpacks, nil
 }
 
 // testPack runs every enabled stage for one mrpack; any failure becomes a Result, never an abort.
