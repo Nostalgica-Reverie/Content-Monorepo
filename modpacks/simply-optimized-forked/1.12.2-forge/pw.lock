@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "18961bb756b005ea1a0be6fe44cd57f30169324984739afbd74459ea55e0d05916519872a615c5743c74fe89be7e5c3e1dd297952cd33f52eaa3ca4cbc925031",
+  "self-sha512": "64ac059ec51fbda2953913a510cbdcf5b03e4e0e1dacdada4ce19801211e52052c2f787e9f6e10d60fe417413549173ef730e5bb3dd9ca35bf358f15607e4ffe",
   "packages": [
     {
       "path": "mods/ai-improvements.bun.json",
@@ -22,6 +22,30 @@
           "hashes": {
             "sha512": "90e12cb0d98cc1003cfee3bc9e97adc27292d9c42ac5447237588bd3705f03a599b55ef060e32e119a9d00eb57fb52426f6e72ec60611de9b2ed7e40b74f1809"
           }
+        }
+      }
+    },
+    {
+      "path": "mods/asynclogger.bun.json",
+      "slug": "asynclogger",
+      "filename": "asynclogger-2.2.3+1.12.2-forge.jar",
+      "provider": "modrinth",
+      "project-id": "zvNzKfGF",
+      "version-id": "3naxsy6i",
+      "sha512": "c5a79881569543db6b4789468c1610f57a62e057aa4bb4cce294f574e4ec5daba8230f000ccaefae8779b92b1c626db017f0afc5bc41295ea838ccba4a12586c",
+      "sidecar-hash": "6104ee3c7a86944019c38277cb7408c05f8b5cdf9f89acfa7a732cc8972d44ad146e305f8911b494f1439a490f49ec77eef6273e9ef8bbc77cecd802f24e64b3",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "zvNzKfGF",
+          "version-id": "3naxsy6i",
+          "filename": "asynclogger-2.2.3+1.12.2-forge.jar",
+          "url": "https://cdn.modrinth.com/data/zvNzKfGF/versions/3naxsy6i/asynclogger-2.2.3%2B1.12.2-forge.jar",
+          "hashes": {
+            "sha1": "26dae42d685f2395eb69254c18f37cec913dcb72",
+            "sha512": "c5a79881569543db6b4789468c1610f57a62e057aa4bb4cce294f574e4ec5daba8230f000ccaefae8779b92b1c626db017f0afc5bc41295ea838ccba4a12586c"
+          },
+          "size": 576897
         }
       }
     },
@@ -118,6 +142,33 @@
       }
     },
     {
+      "path": "mods/gnetum.bun.json",
+      "slug": "gnetum",
+      "filename": "gnetum-1.4.3.jar",
+      "provider": "modrinth",
+      "project-id": "7MoE34WK",
+      "version-id": "a3gijsQd",
+      "sha512": "feb8cbffaa4523520e46e79676be96e1e978f06f9399c99110e0ac11ae81c839cbdfb7f3891f4d67883cc9a0d01ee54eb27622df56fa9090f0ad076d3022743a",
+      "sidecar-hash": "9d6d1ec68cc63f4017bde9bd6aff347dbbd453acc6b3a0747db5d65f8d2e82c30b40a0079294e2ad9f650033f0ce055498ef601eae7c91e485f2921ea22b4ffd",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "7MoE34WK",
+          "version-id": "a3gijsQd",
+          "filename": "gnetum-1.4.3.jar",
+          "url": "https://cdn.modrinth.com/data/7MoE34WK/versions/a3gijsQd/gnetum-1.4.3.jar",
+          "hashes": {
+            "sha1": "f726eaa6b6a536802ce65cd6b015652456b36c0d",
+            "sha512": "feb8cbffaa4523520e46e79676be96e1e978f06f9399c99110e0ac11ae81c839cbdfb7f3891f4d67883cc9a0d01ee54eb27622df56fa9090f0ad076d3022743a"
+          },
+          "size": 122373
+        }
+      },
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ]
+    },
+    {
       "path": "mods/idletweaks.bun.json",
       "slug": "idletweaks",
       "filename": "IdleTweaks-1.0.5.jar",
@@ -181,6 +232,30 @@
           "hashes": {
             "md5": "d286a71fa43b1c4e842196dd982cb14a",
             "murmur2": "1413776300",
+            "sha1": "45898e07afc9ca3791b58fe2f07ede89ec2b332f",
+            "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149"
+          },
+          "size": 2451781
+        }
+      }
+    },
+    {
+      "path": "mods/mixinbooter.bun.json",
+      "slug": "mixinbooter",
+      "filename": "!mixinbooter-11.18.jar",
+      "provider": "modrinth",
+      "project-id": "G1ckZuWK",
+      "version-id": "mh9NHkIa",
+      "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149",
+      "sidecar-hash": "00d49e7c297917391aedaf54c3c24b67948f1ba4c56939d2510eb7399f3afe2b27c0439c7d1b15e93b36847caa1901f8e2e066a881c3f26c33a498b55475236e",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "G1ckZuWK",
+          "version-id": "mh9NHkIa",
+          "filename": "!mixinbooter-11.18.jar",
+          "url": "https://cdn.modrinth.com/data/G1ckZuWK/versions/mh9NHkIa/%21mixinbooter-11.18.jar",
+          "hashes": {
             "sha1": "45898e07afc9ca3791b58fe2f07ede89ec2b332f",
             "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149"
           },
