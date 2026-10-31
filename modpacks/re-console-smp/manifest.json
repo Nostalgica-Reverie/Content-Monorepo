@@ -1,0 +1,54 @@
+{
+  "pack_format": "pwf:31",
+  "id": "re-console-smp",
+  "name": "Re-Console SMP",
+  "type": "modpack",
+  "version": "v6.3-smp",
+  "release_type": "release",
+  "authors": [
+    "omo50"
+  ],
+  "providers": {
+    "modrinth": "JqslfT2Y"
+  },
+  "role": "none",
+  "variants": [
+    {
+      "mc_version": "26.1.2",
+      "loader": {
+        "name": "fabric",
+        "version": "0.19.5"
+      },
+      "name": "Re-Console SMP"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
+  "deploy": {
+    "targets": {
+      "smp": {
+        "host": "bisecthosting",
+        "server": "6f0836e9",
+        "variant": "26.1.2-fabric",
+        "credential": "RE_CONSOLE_SMP_BISECT_KEY",
+        "production": true,
+        "backup": {
+          "slots": [1, 2]
+        },
+        "prune": ["mods"]
+      }
+    }
+  }
+}

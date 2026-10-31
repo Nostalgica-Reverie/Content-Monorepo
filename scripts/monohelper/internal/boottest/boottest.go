@@ -48,6 +48,11 @@ type Result struct {
 	Status      string // pass | fail | skip
 	Detail      string
 	Seconds     float64
+	// For --json only: who failed ("game" or "harness"), what was tested, and the log tail and
+	// crash reports of a failed game.
+	Cause    string
+	Inputs   map[string]string
+	Excerpts []Excerpt
 }
 
 type options struct {
@@ -76,9 +81,16 @@ func Main(args []string) (int, error) {
 	fs.StringVar(&t.opts.serverMemory, "server-memory", "3G", "server -Xmx")
 	fs.StringVar(&t.opts.clientMemory, "client-memory", "4G", "client -Xmx")
 	fs.BoolVar(&t.opts.keep, "keep", false, "keep instances under "+t.work)
+	asJSON := fs.Bool("json", false, "print a "+reportSchema+" report on stdout; progress goes to stderr")
 	mrpacks, err := ci.ParseInterspersed(fs, args)
 	if err != nil {
 		return 2, err
+	}
+	// The report keeps stdout to itself: every fmt.Print below goes to stderr instead.
+	reportOut := os.Stdout
+	if *asJSON {
+		os.Stdout = os.Stderr
+		defer func() { os.Stdout = reportOut }()
 	}
 	t.opts.server, t.opts.client = !*noServer, !*noClient
 
@@ -93,6 +105,9 @@ func Main(args []string) (int, error) {
 	}
 	if len(mrpacks) == 0 {
 		fmt.Println("no built modpacks to boot-test.")
+		if *asJSON {
+			return 0, writeReport(reportOut, nil)
+		}
 		return 0, nil
 	}
 
@@ -123,6 +138,11 @@ func Main(args []string) (int, error) {
 	for _, r := range results {
 		fmt.Printf("%-4s  %s  %s  %s\n", strings.ToUpper(r.Status), r.Pack, r.Stage, r.Detail)
 		failed = failed || r.Status == "fail"
+	}
+	if *asJSON {
+		if err := writeReport(reportOut, results); err != nil {
+			return 1, err
+		}
 	}
 	select {
 	case sig := <-caught:
@@ -158,8 +178,9 @@ func builtMrpacks() ([]string, error) {
 // testPack runs every enabled stage for one mrpack; any failure becomes a Result, never an abort.
 func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 	pack := strings.TrimSuffix(filepath.Base(mrpack), filepath.Ext(mrpack))
+	inputs := map[string]string{"mrpack": mrpack}
 	setupFailure := func(err error) []Result {
-		r := Result{Pack: pack, Stage: "setup", Status: "fail", Detail: err.Error()}
+		r := Result{Pack: pack, Stage: "setup", Status: "fail", Detail: err.Error(), Cause: "harness", Inputs: inputs}
 		fmt.Printf("%s: %s %s: %s\n", strings.ToUpper(r.Status), pack, r.Stage, r.Detail)
 		return []Result{r}
 	}
@@ -174,6 +195,7 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 		return setupFailure(err)
 	}
 	deps := index.Dependencies
+	inputs["minecraft"] = deps["minecraft"]
 	loader, ok := deps["fabric-loader"]
 	if !ok {
 		var loaders []string
@@ -187,8 +209,10 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 		if names == "" {
 			names = "none"
 		}
-		return []Result{{Pack: pack, Stage: "-", Status: "skip", Detail: "loader " + names + " is not supported yet"}}
+		inputs["loader"] = names
+		return []Result{{Pack: pack, Stage: "-", Status: "skip", Detail: "loader " + names + " is not supported yet", Inputs: inputs}}
 	}
+	inputs["loader"], inputs["loader_version"] = "fabric", loader
 	fmt.Printf("\n=== %s: Minecraft %s, Fabric Loader %s\n", pack, deps["minecraft"], loader)
 	dir := filepath.Join(t.work, pack)
 	if err := os.RemoveAll(dir); err != nil {
@@ -221,6 +245,7 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 			return t.testClient(ctx, pack, &zr.Reader, index, version, loader, worldDir)
 		})
 		fmt.Printf("%s: %s %s: %s\n", strings.ToUpper(result.Status), pack, stage.name, result.Detail)
+		result.Inputs = inputs
 		results = append(results, result)
 	}
 	return results
@@ -230,12 +255,12 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 func (t *tester) runStage(pack, stage string, run func() (Result, error)) (result Result) {
 	defer func() {
 		if p := recover(); p != nil {
-			result = Result{Pack: pack, Stage: stage, Status: "fail", Detail: fmt.Sprintf("panic: %v\n%s", p, debug.Stack())}
+			result = Result{Pack: pack, Stage: stage, Status: "fail", Detail: fmt.Sprintf("panic: %v\n%s", p, debug.Stack()), Cause: "harness"}
 		}
 	}()
 	result, err := run()
 	if err != nil {
-		return Result{Pack: pack, Stage: stage, Status: "fail", Detail: err.Error()}
+		return Result{Pack: pack, Stage: stage, Status: "fail", Detail: err.Error(), Cause: "harness"}
 	}
 	return result
 }
@@ -340,8 +365,8 @@ func (t *tester) testServer(ctx context.Context, pack string, archive *zip.Reade
 	}
 	defer game.Kill()
 	fail := func(detail string, seconds float64) (Result, string, error) {
-		game.reportFailure(instance)
-		return Result{Pack: pack, Stage: "server", Status: "fail", Detail: detail, Seconds: seconds}, "", nil
+		excerpts := game.reportFailure(instance)
+		return Result{Pack: pack, Stage: "server", Status: "fail", Detail: detail, Seconds: seconds, Cause: "game", Excerpts: excerpts}, "", nil
 	}
 
 	if problem := game.WaitFor(ctx, "ready", seconds(t.opts.serverTimeout)); problem != "" {
@@ -487,8 +512,8 @@ func (t *tester) testClient(ctx context.Context, pack string, archive *zip.Reade
 		}
 	}
 	if problem != "" {
-		game.reportFailure(instance)
-		return Result{Pack: pack, Stage: "client", Status: "fail", Detail: problem, Seconds: boot}, nil
+		excerpts := game.reportFailure(instance)
+		return Result{Pack: pack, Stage: "client", Status: "fail", Detail: problem, Seconds: boot, Cause: "game", Excerpts: excerpts}, nil
 	}
 	where := "reached the title screen"
 	if worldDir != "" {

@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "9700db10d2707ff26e8268fe262a3b4b4f0ddc542bc0d6279d57e701aec1dcc4156723f54a496045906e65fbc0abbe07174ab121aeed71c1dcc04a95d5d09933",
+  "self-sha512": "70bdfe7e2e379ac6dc42daebbb7dded6913d8ae61e17e2344f4928ca34649ddd9edb3ba8831d5d37fdd9ca2545bd1d63bffc7c4a6ae19bb43aa3ceec917a82eb",
   "packages": [
     {
       "path": "mods/advancement-screenshot.bun.json",
@@ -522,6 +522,30 @@
             "sha512": "6b03e523f27f0f001de48eaf771f81fba18cd072f60c0f9530023a7fdbd22aafa0953f3d3f9704930a625c982831e28c228798b82579e79938bb22fb46e59761"
           },
           "size": 792734
+        }
+      }
+    },
+    {
+      "path": "mods/essential.bun.json",
+      "slug": "essential",
+      "filename": "Essential_1-5-1_fabric_26-3.jar",
+      "provider": "modrinth",
+      "project-id": "k2ZPuTBm",
+      "version-id": "WO270Fne",
+      "sha512": "d15d31ac62c2d006de7f6dc63ed7a3fd2a859a6ef04d2459d8f9e925b5761c8cca3ca0434065513719464845e4539a4b040a03d9713192570a2bc19e7af78de1",
+      "sidecar-hash": "b348a91dc9fb1aedff02dcb42ac81afd9e72a2dd5e8fd4bf04cda420271edb5abc3e21721db8ce84d44c2d1bf36f1fef41a0658e0e249f6ac20945acd277ee3b",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "k2ZPuTBm",
+          "version-id": "WO270Fne",
+          "filename": "Essential_1-5-1_fabric_26-3.jar",
+          "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/WO270Fne/Essential_1-5-1_fabric_26-3.jar",
+          "hashes": {
+            "sha1": "f63bae5db59f1c6fad84da5530767c5df947521d",
+            "sha512": "d15d31ac62c2d006de7f6dc63ed7a3fd2a859a6ef04d2459d8f9e925b5761c8cca3ca0434065513719464845e4539a4b040a03d9713192570a2bc19e7af78de1"
+          },
+          "size": 51914796
         }
       }
     },
