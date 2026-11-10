@@ -1,6 +1,6 @@
 // priority: 880
 // Contributors: Emma, MuttDud, omo50
-// New and overridden recipes. Most recipe changes still live in the "Remi Recipe Changes" datapack.
+// New and overridden recipes. The recipes ported from the old "Remi Recipe Changes" datapack are in recipes/datapack/.
 
 ServerEvents.recipes(event => {
   event.custom({
