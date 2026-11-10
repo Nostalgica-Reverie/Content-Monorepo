@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "58daf3bd56a61a795da1d2cc4a88507c9bc22ed6bc12ff4f9e37660bbc3a6c510768944f2a84c2b7fec82b19aa34539d6d7b2f00939ed40dc04909b947a87996",
+  "self-sha512": "9596c75de0cceda111fbb1977b4350c5c0b8b8eb9c7a439749ed10eeebd6eb4518660441486468287551cb40f1612bdd526d05b205912b8ddb2ed80abd7a467c",
   "packages": [
     {
       "path": "mods/aeroblender.bun.json",
@@ -4513,883 +4513,13 @@
   ],
   "overlays": [
     {
-      "file": "config/Crust/client_config_editor.toml",
-      "hash": "449e4636afb5506d228049be99c8bae240b5671d59121b1d1bf2964539aa51ae61201fbaf2fb277709f8cc38d5fb7d4272385ec8c4923db17af090b6bcb8ac05",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/Crust/client_extra_inv_buttons.toml",
-      "hash": "b59ebb2f1502ea448ab2c5aad18fc0927e9b1da262153e33df41ae051ad125be290e1404f5242dfc5cf45fd3f82053df494b5f7f45827ef23032e9efd42dc16c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/Crust/default_game_rules.toml",
-      "hash": "b31ec2a87f2dfcce8dc10e722619e83a3c6a7a5d927062f1602058880cb98c8fa4bc4bd12a088d3f95b2ad9a03341c04155c3344d2241521a21b1303f0d33949",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/Crust/modes.toml",
-      "hash": "6c8dd1998c7e452979b73c641d9d6ed5704f089db9a27371f859d0fa712b90236d5799dba88e8a6daf5b528d999b74942b4dab188839d210e2e97480a662f28e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/Crust/render_settings.toml",
-      "hash": "95966ff0341e1485a6da175e72c61238b2f7452eb93b896ce72cdbd37442e39e2b7ddd8d2e2b49d6d9f89bde49847988883c55e5ad60623f2f1353ae7a35e7ed",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/DistantHorizons.toml",
-      "hash": "91825ea260954f35f40f3704648e58020cd0400c0470e242c1cb227f30a35f97c165384b0416722167eb5e7725c2bd5ddcc2a392252556a3bbf52f6619def359",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/HorseBuff.toml",
-      "hash": "ca75f8cbf80f2224058f164b5208504f68e709a370008398671351eb66752194b09f166f2d3a2f4486463c710e2dfd8f8bd93cbb6bca575db76e456f50130bf5",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/MouseTweaks.cfg",
       "hash": "5a86dc45e2999e337cb36f69ca9d388495ea496058b7346d24369c272bec91af055d3fbc37a26a86d0af03a1a29605c4c846612eb58280bafdb648716220927c",
       "hash-format": "sha512"
     },
     {
-      "file": "config/SpecialMobs/README.toml",
-      "hash": "affee3a2574e33867d01dc5f6a645f75cba1c63262bb87b44cdb7bc318941c2b3df5f4e93862c6f2b1601e110311d3d6414f7429acb04c445a9d09300da02679",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/_family_of_blazes.toml",
-      "hash": "0f844ac1da38b839506876309484c3538703dbdf205fb69fd4c6b13d8c18f39b8ff3272e659359807de2d73df88cbc8212f52096b8e71b1153475815636a7cd5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/_normal_blazes.toml",
-      "hash": "c4227defcd9ecb0ce088331d1c1330ed79a28eede12f08b23d96fdddc21f0974ec6a53765d3c320c44c26ff52671df7e66149b3be81fd1f146c89ad639abffb9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/armored_blazes.toml",
-      "hash": "80471aa6a63c99d5ad007f7a1101a9b72a846eb9e1690ab14a6df782fac758b75dd6a99bc127ae627ed0e70b54c19fe27d2b53c066097f5f561b8176a519328f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/cinder_blazes.toml",
-      "hash": "1919910a0db8c551f1d847ae0c87d159e7c59ac80d4c152ed0e4d3d60393cac863432b18b8f16ddf35b3b3554557a4a000984f9876c39746240754e744b2a5a1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/conflagration_blazes.toml",
-      "hash": "35dcbaf2ebbaf558f03b71f5b7e300a90cbabc1682e403e87e8d94dc9b23893726bfae1525b8d2086e686d4fd62797247b7969fc6e9e32f2018cf3d41417c123",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/ember_blazes.toml",
-      "hash": "3c11a3188e5d8318f41b42a69dde7d49d24e0e2de708e549e1c62b22e950fa5b0c091201ad6f26be286acf2a2a4186f20fe85245fde956877bd5b52a052b2c37",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/hellfire_blazes.toml",
-      "hash": "a3e29b24011733e41d2693b904442868b2c0153c064ef62519a23175bfcf87ddcaad57cd50805535000c60616200e4e61977314cd9385b389909e7916be43999",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/inferno_blazes.toml",
-      "hash": "be485db169493df85328511273671e77f3d677257609769d81ec4470cc7d8f2009cf19c00b84ac6f058fcd61c2ba2566c6936da6e0c5ac527413684b5e1f4a0b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/jolt_blazes.toml",
-      "hash": "947b3c99a3fd8d29bfb5f86722a0527bb9cae638c1e382555f35b355ce9a209da42cf0bae63520f493919e2b6339b02753bf42ea26aa560678d563b65282f4b7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/blazes/wildfire_blazes.toml",
-      "hash": "1b559c44ae7b410635a6380303eace462e72824e5fcc85aad3122c8370fb19e82e5b984ac19fd5f253e7b70604b86737ca70f9739253431aca17328c44493402",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/_family_of_cave_spiders.toml",
-      "hash": "96b136ee689c1456ecc80605d2f287313373539774af999c445bc42637f12e1b2530fdc4314ff491b1d7b918556ab018c2d01c807a2d3532592723e63ffcf837",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/_normal_cave_spiders.toml",
-      "hash": "6845e7fe43723407404643c94990c3c79f4ff116fc0c935c47174d2c57c87849bc6a03e6ffed03add83c82b9f63b7357ebf31cd9a91d1eae7965306dcf02a118",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/baby_cave_spiders.toml",
-      "hash": "3ad213a8c852f8041abe15b5ba6bc3d88fc22c254cd23607a6132ef8b2854b8db43347fb64b13164f135e5f4338dc8ac85127369576a0205fa30e7c85a914367",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/desert_cave_spiders.toml",
-      "hash": "a4183e3f01ed8196e59a215385436b303dc1267907763f9cda35471a165b002eef3cf3fff690f20fbe20b7513392365274bf1b2085b2910d5f122476efcab9cc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/fire_cave_spiders.toml",
-      "hash": "d816bd5b6cc44b655e0194098b9c268cd55ed4a21fb3971bfafb4b5a3ec74abaafb37d10c9b2c53d3e175c6bdad7442eb9809fc898d6b141d89c55caadd85ab0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/flying_cave_spiders.toml",
-      "hash": "9d8fced82beaaf11b6ba93613624e97ac82a2035ddd2d2960c44db2bd395770f6355458ada7f30ea4d131c8fda74d780999d37a229ca754853cbd6528ba57325",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/mother_cave_spiders.toml",
-      "hash": "d83bdf55e366c297f5e9e8cd10f2a981c802e9764e1f7df0f16746de49c486ae17ea74b29c2af18c392c9ecde8eca88b91da9cf574a91e109a6760434e6626be",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/pale_cave_spiders.toml",
-      "hash": "d15d00ebcf796818c90f6b3067492ddedb29461d73c146cbe72bdf5a087f928ca76200618e132575f73f60cb7a81f76f3d5f0c0fdd0c00920cd8ce99ee187efc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/water_cave_spiders.toml",
-      "hash": "ec768c351dd5d6a922376adc4d9751fa8e2a8239e84713e63117b0eb5b558b20bcd098046d6fb4f51035a611b0b1be94764343ed0d73d3965102b8a318530ef9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/web_cave_spiders.toml",
-      "hash": "8fe1364ebab69bbe783ffc38197643593bcf4b73b7bc1bce110c24ba76ffaa05f7aa326901e86335837dbf7d184156ece95779de1a85d77f15cd5e1f19aaa2b6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/cave_spiders/witch_cave_spiders.toml",
-      "hash": "6af9e6d2c633268d71ca45e8a1948a1cbf367e0bb44aecd037bf1027882d0cd42d70b6c09e841e672792529776e4611694f67eda480f0e6d0fcafc2a22049e3d",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/_family_of_creepers.toml",
-      "hash": "81551624fed6db533257cc8bce075945d2ef42eef0994132d1e3f1d9dc66f8d0bc6e374aa488f57b3ec31e35c70d2ee16afd9063a41811edb026d949a9c69702",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/_normal_creepers.toml",
-      "hash": "dbf8d779f07ae8ffaef1ff43b2d12b73a058e94bb6b859973b2e984e0249491a72ffa43ca096bc7c574f8ad6817225270d27a6d8c9fd2404d357c1995092ae00",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/dark_creepers.toml",
-      "hash": "f96985edefee878b85ab2040aad90e6d3d408643b603bce7b28f29a2ec90669badc3463b1b42f37fb95158b838ba3f7b16138a0ab08f0b13ea73d2ed66776502",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/death_creepers.toml",
-      "hash": "30c76d1fd92602bc3ddf90027a1b5ea3329f75fe3ec1e7f5c6c0e7a491b68b8980a76d4ce6b068b218fb052abcd15bb647103629f05cdcd7ba4adccb534eef42",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/dirt_creepers.toml",
-      "hash": "1e626bcb0ee7d12a8de55eb3ff57b110833a7986fffbb8d76df2c7831beef1848753ac9ea1c62afd8d6bed867b7d34c1cb9b19e928e7c964604f4a7b1f982fce",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/doom_creepers.toml",
-      "hash": "7636489d23098b15dec6569aaff8bd060e5b8411ef2d310237872e7cc21c115cbda7a7c3f494a443ee1348c5ec5000b33d77f01b478615a30ac83be355adbda8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/drowning_creepers.toml",
-      "hash": "28fcc9334e744651819995131208af2ac3e15ba589773bd26d5cef4fdcfb0ba9bf13c8bf11b6fa055e4e908e231047afc2f2b897dac3dffb7aa9015dcd9e4eae",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/ender_creepers.toml",
-      "hash": "8cb85d191a8bb160124a14e9854926878afa8adab335acd9af6da3919f9d53ad1022b76e439ff34612166976b013bc10988c8bb03e266e825c5bec98bbf3aa94",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/fire_creepers.toml",
-      "hash": "c5460f5bd82c17f2a657160d73e3679e484b8bf5c7781c438a4ae5154e4984b455fac2a77fb8d34b94f444fe5c4783c5ae07a551e1100c35d36e3ebf1fe3b5ac",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/gravel_creepers.toml",
-      "hash": "26c325a37e9ade8ddb54d17e6c2d324eec294ae87763cf86a356accfd9eab6abfd44f4948fd7460c27c5dbedf6d0d8d253a77bae1d90997de47775b168690723",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/jumping_creepers.toml",
-      "hash": "5dda0c9b9dfc3914afeca611fd8a05149128bfb0f468d9d74358486617e3b6ad8f788d14295a28c811328893772e516105324820a3e328cc152010795600a8b2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/lightning_creepers.toml",
-      "hash": "915f1e4aa418b16cee90abdb0e2a240b14e4b4f79f49e58514ea8cc0b9d129b6e57f2827f416b83714be9bd7020904ba9a809619f994a93bf1ac8bcf4c39bd61",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/mini_creepers.toml",
-      "hash": "bf904c255c7018e73717433f79ad4db8b42da28bff8a4b267ec4fbc6e97d619f80b534f2f091312cea2750dd9195e48dca95189762c39272d87f49cf2f113526",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/sand_creepers.toml",
-      "hash": "a2e350254b9bb58362a7bfb1703db29cf30897f2bc33ecac5991d2723214288022d45fc090790d6ac6de0b6238b63267a596922fd132efe925390f935cad0b02",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/scope_creepers.toml",
-      "hash": "498872435eaba6decbea63e6969d138e272fbe4309f0dafca722b9e0781a0a0552ac4d8202434db868c5da3164cbaf7bece2cc142226e0fa7eb3c0714f3d9362",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/skeleton_creepers.toml",
-      "hash": "9a4267b99e5c3fe6fd68cd0f9ea8dc3dbde63ac7f5d3aa74b0b9a3da8de711a76552883b115f0799269ffee57b2d0d5dcedc3de23622813d2a529fadfad24ad1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/snow_creepers.toml",
-      "hash": "18fa8c965c7798ec253937a66bac2b2f273b706005a19ff43ace162ec93e4a93d9c729d106df896fb4c28c302f002e7a60510e01a409fd57fc035e31b23c3286",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/creepers/splitting_creepers.toml",
-      "hash": "f7166bbdf0cee7456a3355ba194952235eb3fa13dd30d44cc7886a6595af2e572ff651d19771214681d226e318f3eeaf287a9a6e4678381372dcaad904c55981",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/_family_of_drowned.toml",
-      "hash": "d9747b9cfd317670e20fa5deb8ccd15998898b23af380ae628ff09563e32e20b06807e91059584812448646ab6a1d67306685d1fd196acf633f014546992eaff",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/_normal_drowned.toml",
-      "hash": "4f4c682b4edcc24a0d46f156eac351baa802f27c8fe0d792df73d1c9bf4e75e1924bd26c70331fdac062041dd3461271f10d03dbb9d23f58e897908c82afcba4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/abyssal_drowned.toml",
-      "hash": "8bf7c658ab153bed789f40da712b5b6b4de5cf2df61a1144bf5de957afb17c586c4ac8127fae982100d3010fe87ac26849138c3a3fa34da4aab3a86c56c8241e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/brute_drowned.toml",
-      "hash": "7662b4b0b85b18b93cff403afd605f257c9c4db07d5fe31c5a0c17169c1c67a1f0b5392461c8accc8deeedd2098b5238f0eb4ce48e6a357735e9e9126636abfb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/fishing_drowned.toml",
-      "hash": "26fa1e25bfcbd5898504ed8e7f8a49660487fd76478244852d681714233e59781277416c7865832cbda93e7cbd5ab7d6cf923d17bb614b68827d1b3786947760",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/frozen_drowned.toml",
-      "hash": "3dd26d68f3d2a68d5b2220179c020ba45621fcd2f8ee0b93fa4ddf25f203d2442a12acac1c2c65919e13dbad7d6c150cca1439446ac07020ad568c1fc94366af",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/giant_drowned.toml",
-      "hash": "440ed5f4291264281ec132f67bd91c2bdb56c28479922c5fb3680a643e24c0a927aa83a0f673a8d733508392e8589ad80443bcc6bf2b84000101135f72c8daf9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/hungry_drowned.toml",
-      "hash": "132d10f8c2a8b7fda8bc5a16a3a06273ee01674cb041d2d49f16287465256472b6077b4241a0a20764eee967b92b6e7c845c2d0b64379f6a2a03ca502e10b636",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/knight_drowned.toml",
-      "hash": "725b8ae3a629ed73438f6659b8f2962591a87c17e71918110a9aaedc0c9120765a0ea8b15ad6b05476b84bb596b5883c8107bae1dff5f4f63d6a907938debb24",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/plague_drowned.toml",
-      "hash": "b4de9f2796100eb15333a64d23bb7a0d43ac29883cb29cbcfa58b48512dfdb5210e93c75db693f4455bd7a641dea146355ba1140891fa0e46ab31deb161174f1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/drowned/tropical_drowned.toml",
-      "hash": "e0a0e14d669e676adcd83196e721cfd3990c5b9a2abc88b7a8e0b28d7022e7b24a51c217227b2f2d6ebb2b5266385bdff73c00d5dfbe9fe01ef201f9e42a153f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/_family_of_endermen.toml",
-      "hash": "1835c4554b12665fe2df76f384db12ea305616a2e88273e4303567c164e3911af279c5af6125007f48adc7c397dfeb0b046b4e5169cb3b7e577077b5682c9890",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/_normal_endermen.toml",
-      "hash": "c70af999b767d9263c90768e5467dc1f3a324a238465f3d164deeea0b2876ed625f9ef0447f6c64d4598c853c1e0b4c89deb4cf245bd14ecedbba0bb99eec5aa",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/blinding_endermen.toml",
-      "hash": "40ae8ac2cc0696f0d0654c91b47feee07c19cc876da58dadb855c3ac514c75b88183c17b80fccac39fb2f5715699b610075c2308f02512c715370c37e2f926bd",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/flame_endermen.toml",
-      "hash": "01f4168c1ac4f224753e4bbfd818455f5d884509ac3735cfb57eb5104e33d1aee801d55aba5c933dd35203e675f0eebe0b96ce2d53960f066b90e04b3c1c2b99",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/icy_endermen.toml",
-      "hash": "b1f7f56d0e2eec7f3b69e845614eaac500d08e6a3640bb09bb1d32f7964439b0657b16dfe19d57959655e5d6bc1f9fbca71a8986f4ac05d72d29cafde32b4bef",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/lightning_endermen.toml",
-      "hash": "e4bde363c5357899731b6a8755b3600b5b345664cb95f69e587ce7677533fe7b2de8c012ab1c8b57e1699d1d08648794f85e599d861266b835d82cc90693b669",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/mini_endermen.toml",
-      "hash": "201fe300e445956f71209c0f6a21475e457c74f65672873506ba5db4c9f990a2f78f171e0503c794b1f71329be520b89804a1ed3464298fe6d1816798a1c1cdf",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/mirage_endermen.toml",
-      "hash": "225e448f813ffb1b4360abf8d43757dd75a9855a256d4b11b3b6a66d6e655c077bd53ed23207da0ee3377bf3d936841e4cf0aa616024ab087075313a449c4768",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/runic_endermen.toml",
-      "hash": "21e51ff840098b6ea119def7f91b1666040c90dd708f7cafa6332da19c1348461f269b2d874e3a52aab8e2a02d994397f5abcc253acbe9f90b8c5e18f87e1f66",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/endermen/thief_endermen.toml",
-      "hash": "8d9fca18614b72fdafce62b4875c2cdfe30d9ed1644d69dba5528254a584505a80c008a1b2fcfa1d76532c14dea361340ce174eef5192c57fcdcaea8df288da2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/_family_of_ghasts.toml",
-      "hash": "351de2c1e39adbb842732f51ba50c8124e654a4efc609d289b4278c1bc6f9146b67697ec34212b2a0c3d899117515d8e9d9ba2d878305d2ddf3a0b808345df8a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/_normal_ghasts.toml",
-      "hash": "08bdb7a0a57af90e1a38acd367b06c40f1a6662c97f09bb64a19f9778fce1d205bcff3bb150cc60154fcf722448c54053922b53c27ed941fd52c7c65fdcdc4dd",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/baby_ghasts.toml",
-      "hash": "9040ddf21b6ef3a96b831341d3bab0cd293b3efa4163d0bb2693b199df8924072ad5d21e7d92d64409dce5c88a353cf9810aa2a628e60b8bd50eb0a209a6ffda",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/corporeal_shift_ghasts.toml",
-      "hash": "fb186b1b7ffd0241d3d54db825cf72aad30dcdeb72ff8bd7ca26a86c287d83be80f77ff91efc64371f362639f3ac1d0dd4f2cf1f630f152ddb3a00051ad841e2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/fighter_ghasts.toml",
-      "hash": "0074c285fb4b121e58a988956d423a758e3c1a50d255fccbd7582a7f9c8cd3e4976ec792abb22f788179bd91fd1eb96c687a7a90c65b8615435039aaf4b318b0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/king_ghasts.toml",
-      "hash": "4dbd96ecc1e9c72fedc68ff3f9427f84f112d68fcaa0b170a76a46a40eae2b1577f76acf5ef1fa07b83fdb7ce9f269815917ff47522d5b71a996d154bf32b21e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/queen_ghasts.toml",
-      "hash": "8e612b9a79a736674dba47477b180e69adcaee92cbeab7577b087946ee4958471e00c7b51b71cfbc438cd159bbbf135aa4a7401e9b6fee9149214ceffaa4f0ad",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/slab_ghasts.toml",
-      "hash": "429dca70f7b0f8a1c70b10d7d6e69d8c61c0a532ab1de32af427c81a0227e35a5fd09c5d85fe90f72db3f36873952d491c1f82462bad5145dc755693e4322cb1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/ghasts/unholy_ghasts.toml",
-      "hash": "7bca811e25c5c48ff6e7ed151eaca9c85fb3e943a0eeee6b6a0be7b8fcbbafc7d5a865c3443d9698f40dde2511f47f24f11c2ee447ea7c1890f1da16e43c00a4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/magma_cubes/_family_of_magma_cubes.toml",
-      "hash": "c80e05eee53aba55291dad6021d8fe5fc2dc211c44162119294a1b47564ded4daf91b586d300750310426572b03f74d6be9862cc319c79398f3e849437ceeec9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/magma_cubes/_normal_magma_cubes.toml",
-      "hash": "9f753ce2514d5d8f7482186d785d8f6cc1aa313226e91994e686591b51cc556b9bf7d3df806384a262dea882269afa5ad3f022eec2e228274c7720208070a194",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/magma_cubes/bouncing_magma_cubes.toml",
-      "hash": "eb3953b9c66615f28c7383ceacc61fbebf086225b415651e3cac96c8b355a0f51b770c0ec76f1bac8f8f57880d244be2d704b7b5de0d457f723c3e3c33eaa9bc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/magma_cubes/hardened_magma_cubes.toml",
-      "hash": "0957af87e7244bc3e847798c2a73bdc03b0c891ab1f4d8e35159e0a33523dc1166d32a8e6ec9bba8255cad2d1830fc843a51914451a98e1f37265752d96fadfc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/magma_cubes/sticky_magma_cubes.toml",
-      "hash": "8f2a795f8688ebc6d7171045942fdc76425a8445c477c3ddedb28d5e7c73164f5063ac20fbc51b372e620ef0f80339587a563c48893bafdcf31fa52bbc60a436",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/magma_cubes/volatile_magma_cubes.toml",
-      "hash": "5157d1cc9ff3e3f5045e14f87844c6a86400726f261b178d0f7db0841c2003339687095db3f93170cc043f1ae71be1aea9373a9257966d92085501288351bda9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/main.toml",
-      "hash": "5910c55fbe09ef0c8551a275d4125f7438c7edc7d70ee2a6e7e79c576fefe59c968eca8b1579f0de027ca8a2985669c29ca49bd226d3f09475d438b67bc200c8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/_family_of_silverfish.toml",
-      "hash": "a057d3dd50ec870e4e6b4ecac15417a2d52e2fa08348093003df11ccd9eae8c3e37a5cf6ae7104fe27e804effb012ec54085ee7b3849eba3df1e7d6b97af7a60",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/_normal_silverfish.toml",
-      "hash": "f2a578a2869c09e1e0afe3a8bcb60a4dee960762c90dd213bc0b1ec02b9d1632cf03700f963dad09238a8b8feaf61455dbc073a7a695a3d390a69474d6a164a7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/albino_silverfish.toml",
-      "hash": "a547d524d9d28985919bdf66352575f197b5c7e5d8f5d8f2d4df60fd0b6941a4958aafe5062a6bea465088c0f9f9019f7c057db2628ea2faf9f86d9ca4db8dd0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/blinding_silverfish.toml",
-      "hash": "9dc405f1d21a7a0d20033fa537aafd392031d6f6390ee5be018a96e65591b62f8eeb818de996695cfdd705ceb959370d7827786c64cfe8fbdb2575bea382a2a6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/desiccated_silverfish.toml",
-      "hash": "e71785df439ba9706b31eaa5a2d0edc9d1bbf5c8189288b51dfc78a766af8ce573549376e01bdb67b675fc791b6d2af759ddfac66b1bf08d253c97596727767c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/fire_silverfish.toml",
-      "hash": "0c6884ee52224ac620c30c1689e87f36918673a863d73fed167586997e2b05b5475a5057f74e216d28f30ac1a1938d9ddac0297462f187b57173528a0b180b66",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/fishing_silverfish.toml",
-      "hash": "40a025c33a05788653a28c161459e9f322624587311aa9b4afe99d5787a825f6189e2a6ae7eb51b838911a954a856c6c3994e8f8bbb571bd9b4574d261e2a68d",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/flying_silverfish.toml",
-      "hash": "fe5a950b3bad1953a394dd24faf7f06bc94dcae4f3262cbfa0c92ee39ac76ac17babc9ddc032b542cb046d025316db662fa96428b304a6c6685b120647db7dd3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/poison_silverfish.toml",
-      "hash": "f472c49e928a94be28f207b042fdec9834827a90f0cdd218042bdc20e14ff068c306870fa24d2d0d93291d534d4b2497316c5f9956d083d21de5b64b7fba6bdc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/puffer_silverfish.toml",
-      "hash": "397325266d23696a7f8eb4380b9d8da1bb058c56f6d3081cb63b941651e0ab08e9df7daf7a3bcb7d0580bc06e88400cbce3e3f95ab63fb4fbde7fb153cfa8ba0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/silverfish/tough_silverfish.toml",
-      "hash": "923b2690f8a8a51ef2d15f7d6e1940b5a9236867995fe78de4fa060dff4146c4bbc9830aa63adce667bb45294124d463509e8deb0cd1d081c2ab2b18f33928cc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/_family_of_skeletons.toml",
-      "hash": "f957c2f9ae7e7ebc0db5464e99b2c5b44816ba012954e172f854811b07906e31ffe351cedd9356ae0d2dcc00e28655b7e8e937a65803dc0d1fce3032a33185a7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/_normal_skeletons.toml",
-      "hash": "66a41bf66e6d6ed4519238669dbd5eeaf35870abf41328fe2a825b3728183490c8c4d61f9777ce303ff4b3f5e61c2417a63529b217271b078bf8e40270c48b3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/brute_skeletons.toml",
-      "hash": "fc1615c5b898f7ff3722f8a9d2bfd07ff5e50c52fc601f2e5ec6570299bb3f8dd6f1705bc8fccb895b2f7f05e49e9f787cf73ab2bb2d8046d547318c970459ac",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/fire_skeletons.toml",
-      "hash": "eb32edbec6c9b114a25d00ffdeaa3c10dcb566dead7f12cd2bd079345208e465fad5779f1a5a0f0fbf6e240b5c970ed9af3f2036e3acef8cf8dfee030f5d2917",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/gatling_skeletons.toml",
-      "hash": "3db4bc307c4b6d334e85d1bd0e220f3344c8e49652cf626fbe653c3a09ec6d7028d7d1c17792ad4f292432c919381cb831ef35cde2a72ffe5ab346ba91e3973b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/giant_skeletons.toml",
-      "hash": "df453390e35b10474e182fcb99aab95e92595c487de2554dea936386298888290bd8cc888f7ee9528458abcda9c9c21f233b3e7029b800d3c2f8aa46f4757c53",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/knight_skeletons.toml",
-      "hash": "f06320c3d4ac23123be9b967ae4b45726d2e8c6c1514801d3013a744c152c319a2f79324aa4e7968025dba01828d5366a9816afec0fa0c2395420f2309188a59",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/ninja_skeletons.toml",
-      "hash": "a150c8ef6db8372136e757c4bd18649f782b98b99ec6ea7f16fe5594a825489e8addddcb28ebcb344296f445c365d2d8907409c0d0de6cb8c4783ed2eb2f4538",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/pirate_skeletons.toml",
-      "hash": "45a619b02b005e0be0ce89a73945f0e4214470de612627f8b3b151877efe38334b4c53942841bd20b85b204a9963f63d9d41873933b009d87ee4944b89a80d36",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/poison_skeletons.toml",
-      "hash": "340a852bbed2d9a17138e48b0b83d9d320f128a85a0b1a6d3ecaa05542d14945c5318644b09d37593599264bca198673cf0a422c5d2a242b126c0b2982d53aff",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/sniper_skeletons.toml",
-      "hash": "7dc4f10e257e7ca331766d56817e49770114b87511c52a6fa781b0165def517ff0ec2e23eec8fbc1631cfaef7c15a711ab4cdfa8486ea38ea61ad0d579847c94",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/spitfire_skeletons.toml",
-      "hash": "452b21eee26e293113ac57e658d8447ea43bc3a2e0b9748607bbed3ca95b3f769081a98dc321700efcd1add4906029b9649071fba808e50867f6595d7a59160b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/stray_skeletons.toml",
-      "hash": "7731e929d804a7528c650d586fa259258c76132486fcec7a52809cf886517ce77f080ca0c357bfddc9b8eb0840026c9be5c55946edc649a40d9a57e16b758fff",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/skeletons/weathered_skeletons.toml",
-      "hash": "ffde353b7771def28cf7797232e671c66a5628fe34a2168c37c469848dc72aa8c985a2d462850610f9ee1e168b7c40e8fe3b0978cb4ad87a3685a9ac5281f8a4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/_family_of_slimes.toml",
-      "hash": "9523374bb99cab0a99b46cbeedf02f0c10e176845ab26c2d34bbdab18652ebf534a3a902b7bac1745d3dc09a829715884272df6b879cbbfd200db3c6140330d2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/_normal_slimes.toml",
-      "hash": "7ab360509f412221eca7175c7dae11943763db0dd4d578e8e93dc739cc360522242d12420777b901992f934a04df5f4eb6636cf66a33bc544d267f0d80efa4b1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/blackberry_slimes.toml",
-      "hash": "dedbd6d21efa667228d3326d638079998e005154080df4a732fbcdfe4d0ed5aa9f6cf464edc1d761ab5891187f76e00884a9440694e73d0e01b6f99edda45680",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/blueberry_slimes.toml",
-      "hash": "ee3ff2190d3049156d002d1cf43522a8ef115aa877a2558f9f20f3e536227ae3ffdaf4aa7ba622b3ea939128da2c3e6509873d4256c415993ee04808fb7bcf1b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/caramel_slimes.toml",
-      "hash": "d526183912e90032ca1bca42930c800ef6846537a0b2940a8b3bcacf258f11cb44a40bf17d950f4415b3758415b9c29836141c3cb3cf7a01b7940ff0db8c5285",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/frozen_slimes.toml",
-      "hash": "2580920e64c288dc9fcdf54260b815768369031072718b7007e53d80d6d1f6b6b682a3387ecb8657ccdfe94a784e9b933502427a4c795ad2b96cf120e58a82af",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/grape_slimes.toml",
-      "hash": "a414193bc59167b0dc7fc05d9c44eaf41eeaed49890f3d2c2285decf355bb5750f2d3a59dec32fae4a8699c737ff07f530ebbdf61d156d9f127a5bcea37ae5c3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/lemon_slimes.toml",
-      "hash": "465330d884373c3d1b3a3b34265a94e74e9cb31cab656543b44f591048da2763edf24a58cd27508c5f159abb98e07c60a0ecc5bcf65fcc8844aef7f634b54565",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/potion_slimes.toml",
-      "hash": "af8d53adbbfddbb623cfa3d98de89f7e9ddcc98c85ab548a6d01dfa020ce4debb3ceaf8f596d927cf4406edc305c2c78ffd6470e267866b804260840a3699d49",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/strawberry_slimes.toml",
-      "hash": "debf39c26a4d9155db367c970228e70173d9a5e5f2cb7268113b73384ace4b96c2d885140541bc07695ff8b991ce1a92fc35a45e28ca909539862812164074c4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/slimes/watermelon_slimes.toml",
-      "hash": "b53658bcb834281940e05186dc9f53f4ecf6955e0cc1aece8ae8a184af414071f6ad43e5cd20b20bc7aa6c5dcc51603e2a54461f9d7e056486fb87a972f45399",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/_family_of_spiders.toml",
-      "hash": "88ce6ec22b17e6747cc02bb15dc98453e79b56d17ab915fe59742897f9577ca41b70d3d8669397b4217af35f7d244fc45cfb18174b5164d99e293a8299087a67",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/_normal_spiders.toml",
-      "hash": "ee6e9332800bd2f5da8319ff91695327a84d9b59ad4137ed79684b256d48b4ac0cfac6aeebaf90f3e31ee0aa36c96f411f8d93df33e0c4cfee1f1ec89aed0e15",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/baby_spiders.toml",
-      "hash": "24b6cf8b4809b33badd826b842211727d9f68463bed7e87b11c3cd0af04d8f691f3c245ec6db12256fb6b6ae5c270b95ac4e7b81a62462bd9b3b4e5245e3f106",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/desert_spiders.toml",
-      "hash": "86f3b57c696682598ffc066f89cd17ed86d6e0f835dd17a1a63b53a7cc4e3c2358553858621c2b8511f9065ecfa86a23a1303ed7945391fbcdee263e1b74f413",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/fire_spiders.toml",
-      "hash": "357f82e181da25b1ab62113cfb30cd10e78a0736b3efc06251893574e1ee9c04e4eef2c936f3c931ab59ff35204aff22a0dcf4aa64be1e7e9583a2a39b1a2d25",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/flying_spiders.toml",
-      "hash": "6bd8b46e6017cacb7bad30e7831866ed7949a7d721685fec3d1bed6e639c16789b632a535d3fee09616f4b9c0f0bebf3f40917dedf137e3e537cdf609b217b49",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/giant_spiders.toml",
-      "hash": "f75df3e0693828222c2bc8471480f0af4f9f934417f7fd27e8919c07e256f489afa9c62bdcb871ed39ba4ab490a3754633bee9fb55216a283508222a6568a0e9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/hungry_spiders.toml",
-      "hash": "cd6aa09ebc96294fa16f8a02594cee11629968bd2f7f56de0df90d0788ff8d0894d07d43ffd33b39ca1496aaed91fa1b344a9dbbb11135eca9a6db816b69c6ae",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/mother_spiders.toml",
-      "hash": "f5b122e5105d7e43a64819943e6a148d9e0c79e6c7060e054baf20ce35c95ae5f70408c9d1b152108ce6e0e25beda3ff8562c5e783bb291191f34574de4dd9aa",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/pale_spiders.toml",
-      "hash": "aa86e16cbe3345f76e0a9977b3d58063c4911954d12f680ba17e5487991936a7b0ae1cfef1e806a81de10e28dffd76adf4f379d6349a31ba87e719817734a5ac",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/poison_spiders.toml",
-      "hash": "f814e23dcda9d3eb9926ac622bba2684ddd26280e9ad7cdafe52875498a5a45053423336f70a577bd5e50b39774a003a6c7b4d833901b194bdf11678619614fb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/water_spiders.toml",
-      "hash": "ba0d2ec446b0fe2cd68ee2d505086cebd8347a43d158ae369438e2e5a27a34a182f0b92aff3d63d8766470638710a0d1bc3c8b01e4e9b65b0796c00bc2efe00b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/web_spiders.toml",
-      "hash": "d06d95a53cf32af5a47b651c52f6adbf43575f8ac268f100a3bb25a25df024efd54eb5021c19a3a7001200d21c243b20bb25354e55d6de42fefa6faad3beffea",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/spiders/witch_spiders.toml",
-      "hash": "ed3734d93842e291e8391eaf4d562bac6519b73a608a81ac094c9b9b4fd85371f47543aeb5041005c95098ee4d9a26e9c8f0fcd663089dd9b1e8f890382193e8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/_family_of_witches.toml",
-      "hash": "8f6490e5d80bd6b4c47ad0e62e2b9903c5603e12144dded4b91252f3532ed417a205a682b31df6d3f99c9d7d746de03edaa9536bec4adbf4e16a5239380ee5c7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/_normal_witches.toml",
-      "hash": "08b345904bebd0d5294d2a06d7e5af626d2f2b35b07bd98c2d731e8e67ab68d675c894af691380cfc89adf728e288778f8f8f06ed274b63b04696d0b782c99d5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/domination_witches.toml",
-      "hash": "972cafd39805ea8cbd4f204636b85164a9b5a02a7bda9f0b99f9db817def01220bfcd2feec1fd902ce338a273d60d7e308df20f29c16e9d15ff2fee318ae0c03",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/ice_witches.toml",
-      "hash": "97f2040eb3aa51249078ad0901b1c13527f8cc6c28a8e9965f5c5ee6304f7f9aa55f7f20eb338237ff1c467796242287cf7acef5c7057efa9d6e392d89c7d698",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/shadows_witches.toml",
-      "hash": "baafaeab0a4474f33ab3d5ecf7f25dfa9c42a1880732902f3bb28006c48ca1230749c6e53b4ac3e9d5da76b341af35c0336fb0f9acff3300d35cdab42fe40d69",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/undead_witches.toml",
-      "hash": "5439ae4c39b6f2298b9f35328d63ec68e26f8a359bda38582066cd403723e2cdf63ad44270cde97a97d1573f2499dde2f3072899bde7f8622fc48ac0ccba0b51",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/wilds_witches.toml",
-      "hash": "a57fb161cdd5ee1caa825f2f0ebb22b8395cf049157c6657398b63f2b2390c1af6833b9b4fac509691c58c62bbde8ba4db736786d7d246713be84d0f6d99fbea",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/witches/wind_witches.toml",
-      "hash": "18c624d5f226472fb540e2594553905836ec7d3c39b8b3bd088d2f9264f9346ff9142e0ba5d75c8a1fa794ee0c149b3dfd3c71b5ddf8102957b3cc399aeeba29",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/_family_of_wither_skeletons.toml",
-      "hash": "eaf582452f89c1002952c6f2af248c048ba71b80980a1b06f17c6fae8399094e663b76ed6b3883939c9a4ff96dc4487744f2fdb333b6058a1eb6db04da49a1aa",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/_normal_wither_skeletons.toml",
-      "hash": "bf48c27e72862a1b0e5cc661622ed9df7004313bf77f3152f2037bfcce1d264084e4c8ca19486c7468c854d4d050e67c824fb38e7e09eb9d5f7e8db71c348413",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/brute_wither_skeletons.toml",
-      "hash": "498bd835e72d96776776fab81b08fa5fc168f69fd2a1a2411becd2aa88c9162d3c90680824aca3b75bb4d980d8dd195a9cec097f1ae5ba670d547c6bdb4d9009",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/gatling_wither_skeletons.toml",
-      "hash": "1ca71713bd73f7dbee2abf79701b100d78d828ad48e4ddb7ad3f422e4ba35079884c7fd6abf2150b4d85a17e55383099e7dccde9e83132806f28ac6cbbe140b3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/giant_wither_skeletons.toml",
-      "hash": "4a57cf8027e45229237daf3c97c9af920500846af8e7aa10b86a3c39290a4044a39ac02a09d4bb5642b4afc3be0c5083a85225ecc1c7f9942c483800630ac468",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/knight_wither_skeletons.toml",
-      "hash": "b479e6836575635f8ee59fc7485a04b25fa05948da9e4bb6f6eae042497f04e0cfbf42419be877340751b1499db4167ee553843f599a1732b4c3aa919fa1aeab",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/ninja_wither_skeletons.toml",
-      "hash": "b9677615c3531ac1f542ae594d3fa6c93252d318d4e6c2727db20727461eb5ae059071a5655a4a86b673a6fe1482b5b060279499e5c257998eaaf5a6bdac4551",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/sniper_wither_skeletons.toml",
-      "hash": "7e294e27d260ca76926120a6cf409031a31d2bd9d8a752626512dcb557d00a87987d2c0826e8d3d93ef8ff36dffa7a933ca84925c4f1211a3652113ad595eb7f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/wither_skeletons/spitfire_wither_skeletons.toml",
-      "hash": "f72cbf8bb9789879a88c026e7ae05fcd430e29c5a70445c698b6e8feae679e9cfd2a45821efd35c9838ede8a9f592b16c93d984d6362c12d676bfd3a4756f215",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/_family_of_zombies.toml",
-      "hash": "871037ac54559f9f073bab4f108cc822319d4481cbd72d26b43b049d73a15081a995101c4f219d5944f9b08cab9f912cc43e342421be0c07d1011000668048f3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/_normal_zombies.toml",
-      "hash": "47df0f30b3112e9c203925f9ce3b72a5a49b659f0fe3e7b0d4950903e08cf7e9cd8ebc69b945441e6801b32da5d62e93fd292f1587fc6850dcd9b0edc645f9c1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/brute_zombies.toml",
-      "hash": "6cfcfe16024e597bceb78d83282120aac77478574da96442d3b2c16656a806ba19c34d431bb2bf9e844288695144a712bf397ab483f982b448146d0fe5db1027",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/fire_zombies.toml",
-      "hash": "d378ca6833e3ca4a4d77acb81875a70d7ab75e1f4cbc6c117034aae7dbad0cf16209de6cfa098731d4d48f3fc9da694e9bc14c16ee247fa098a6c07b37b960a9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/fishing_zombies.toml",
-      "hash": "db91b8fe2d5ebcc8b36d33bdb319ac9d2c53fde685c114b33ffe3d9267150b48edb090fa4c74b92cd8d5dc499129f4caea06835690f54ad346f4807c77d05619",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/frozen_zombies.toml",
-      "hash": "50f5739383231a49d4bf15cbad9f62bc9201de8009b55ed30165481eff89d63b03c9b0a99681b4334400e356e37e74d7b95ace625f9ee46375e8458dd410832b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/giant_zombies.toml",
-      "hash": "73f82692366a6a1db42971ca98aa423b1ddb19c0bfde7576a86dee4ffce07b80b41f1b4d3a41b674192f0c1716dc33f34d25afdb4c069d4c0baa8b6a74b2cf35",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/hungry_zombies.toml",
-      "hash": "2ef268cf7a0df1fb748f625ad5770282e252f8732356c425f35d5f1a1f94a7430f66970fa0f8f26d1267754b7878e9769803084759012b8d38da4c91484b25b6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/husk_zombies.toml",
-      "hash": "7f4cbd45549fde1a90800a32e01e47954c0c1d1f5b5e0a01477158cf2a33c8a0728f10c63af8848dc7c2c7bb6a18e749db6a5ec171706c8088f547bbafc9a087",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/mad_scientist_zombies.toml",
-      "hash": "47b2e52aec6a0dce7f6903ecca792b175b4d5fedefe4144c7682724a077d733ada7dc59bf1c811896fd86930c02a0d2d788f0fdc41557ed2e6bf87ac4955c6ee",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombies/plague_zombies.toml",
-      "hash": "2af0ae26803199e019309b435c8889e61a4c2a23d374a6b5514590deafa5ffd2af035431f82f194152183a6000545cd21a6110fe8a9d10b17a117d1be769fd3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/_family_of_zombified_piglins.toml",
-      "hash": "bb23f34f8be33dfd1bf986724597c825f8d3d36ade7cc19acabf6bef304e487769a427fc3d3bbd956eb0a0afd64daef18e6e92d3c357001da94b8c5a02deaf3c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/_normal_zombified_piglins.toml",
-      "hash": "59e9741992b21f581c89a3d73158673099ef4e5efa3ba2f672084f357016165d8c25b710b9959fa77f5e102222954d3fa2794ef5daac84a461147e23143617d1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/brute_zombified_piglins.toml",
-      "hash": "0c7691224b9c75b1a100d3ae2b6ddaea2d88449b954b6cb9af940d873139dfd15f682fb58330ca4b12f3918a28317513ec752c7d3980032334fedfa38a8823e6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/fishing_zombified_piglins.toml",
-      "hash": "82e6dd17815ffa9aaa3d50509b498ca2838d3a6cd3a31171555c610f37a82a8200578354ae9404d46ccb6248f95a768a78739199ecb204de8555bbbefdcaba84",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/giant_zombified_piglins.toml",
-      "hash": "3222bb479c58f7e6cd1a09ec48b30dbe3b2b72ff3ab925c1199fa219adc4b0c72b9de7cc89d552ef825cd45807f725402f5c6ec50bb316febdc1bd892dcb5f1e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/hungry_zombified_piglins.toml",
-      "hash": "41b37f6107b96fa9eba784360a55e1acaf45b457ad2d02156fa2de575a3589e996606559be0e3e14ddcb7e16a6b4692d22c8fb993158f64aa820927e4a7bd25c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/knight_zombified_piglins.toml",
-      "hash": "728e111594fc3660ac96ef66a725e1826c5e2988cd82e75dffb40d1417d3fce1f5e59cba1658d81b030a849d45b3c49642deeb01a0ed8650d9480fc6831e5957",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/plague_zombified_piglins.toml",
-      "hash": "f60b525711283ef556928f2d613aea359d23bb194e5d3582985f0b6218bc038ad7ea0aa3b257e5366f01736842447941d870e612b753cb50de3751e2061622a1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/SpecialMobs/zombified_piglins/vampire_zombified_piglins.toml",
-      "hash": "397a9f63f40eaa51d16d752ac5ebd72985368a7057e34bb6281e891a904bcb00d0eba89b6676fae4774e967c22d99174e6bcff942e951b350322f8e54e17a021",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/TonsOfEnchants-GlobalConfig.toml",
       "hash": "93bc7d14c9a3d4ed6e6d5ead9d8e729f182cdf6da641bea623fcf2a774cff3c140ee1b2574b38b5662d42e194642945acfaad4136f2f4d596153f13fe26e4d03",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/additionalplacements-client.toml",
-      "hash": "e429af2f252c0cb06300265240843a85b2d72d3d2132dfe09657ece3b2b3c21247f6bd33d0cc05352173dab7ae79a5f2dd14610310f143d3d26af81099b0d925",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/additionalplacements-common.toml",
-      "hash": "608d90cad563fd90e24266bc35c7779f3207c0ca1b1c312ccb62c3a2d3263a45be6e77ff89912484f180ab333302a99293b5017acbf8a3db6d5f9458e8637ae7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/additionalplacements-startup.toml",
-      "hash": "f802ce1fed940e42b4168aa786076d15a0e86cc0e2f8c4be16d38996f119dd198acf3f5665226c6d8549626451e217fc574cd90f4e838ee68f9ee0fbd295031f",
       "hash-format": "sha512"
     },
     {
@@ -5418,31 +4548,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/aether_redux_client.toml",
-      "hash": "7f2ec92e0027508ae24a3fc06a9592c45bde5869cec3d09024667e347a81265b7a66d32ba857f48b186581ac888a6a3e0df378acb0c694cec05c140e6b3a08ec",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/aether_redux_common.toml",
-      "hash": "4f8c54f974b6d196dd4300c3cbab9c9b4e06cf6856f0d787fccee1b5515b90e1ea2d173cbab7e4daa590502d6b6fce4e40e6c4ea408fc0b59ebc6d72b5d5f86e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/aether_redux_pack_config.json",
-      "hash": "c71bbf9468a25423504149c22a297f3da1488dce4f27a37cdba46aedeb0cf0be824df175768423e99f12976b6457f18598aee351f643613c7613012f8a61fd10",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/airstrikes.toml",
-      "hash": "088556821d1f7d669e163179e6a6c9f363c56ece172438182cb58131324b5e13940cfcbf579e81bbee8e162cc691263d14120e8361540be85385e16bef61ff81",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/alexsmobs.toml",
-      "hash": "bdd632255da627792bbd4c70e659daa4b181fde86cad1f5afaee8893c381aa99cd4550a1b55bcc590e72234b3b3d6ecea69a490af9391ef4508b9e0c8b1f6610",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/alltheleaks.json",
       "hash": "24deafda79fa77ff7d72259f93db8269cd25718b1f3b33fd663fc0d7b7a5b5735c39e1120b589f44da2e7f5d6921bcf622284b66d2fcd272b21772f16bc15b3d",
       "hash-format": "sha512"
@@ -5468,16 +4573,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/ancient_aether-client.toml",
-      "hash": "a9f2acde49746a944d14cc0631f27071bb051264c7fa1a7417209d1e5d899e4ff6503b2b62a44851953e3bfa298f0c488feea7a1ac7b149af93c9bea3358c4ca",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/ancient_aether-common.toml",
-      "hash": "b89a26f60cb7b74cdc16ccfa47c4bbc18c8496660e1c58a0a5868dd5dc1c839dfd67d29ba13f038bbaf8eaefa06601d5ed8df2aed99a06349b5546a1131e6d0f",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/ascended_quark-common.toml",
       "hash": "da2a01e2b092832da1028f08384be1259bd42a51b3d0d0c0368da634e5962959e34bfc2900be0afe1f01215b35f24f4e28925e1da8f116dc5ee5648e8d2d0c5d",
       "hash-format": "sha512"
@@ -5493,38 +4588,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/atmospheric-common.toml",
-      "hash": "593d3d8b4e19659070abfb7939fdf9eddc928e9e989b4cb3963b0548dbfc8012cef9219984f9a09e4c23baff0a7a84fb819c00b3bc53c48d5b4131fee5d8d99a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/attributeslib.cfg",
-      "hash": "647ddae673195c1c6aa69848bb0867e48fccfdf41c0b2ca705b12aab591b85151aee003b3bbb2207c6b724e1ae730befb9cb690a4377778d3f3137751d78ec93",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/autumnity-common.toml",
-      "hash": "fbb3884492584325ab01a62c211195bb958a9f615fb4f7e1eefa04523341d101801aa27eff0bd75995f93951d6709584b6084c4894c22c282427cdeff449796d",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/backpacked-client.toml",
-      "hash": "371f1dff92407c696c0cc68036e58b7730cee0b0b7735415d70fca2a9c2a9f49801357b571747d2e44a4a54f36cffbb8b6f7c40a406b4773d76cb7f4383877bd",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/backpacked-common.toml",
-      "hash": "934642affd113aab8df66a0a99121a8aa2dac0611f8db7b57036736f2432d80ed84f2c3919a705aa8a08c01d408387e6e2b918d34241ba4052bc137b3bfb5c0d",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/badmobs-common.toml",
       "hash": "34ec2b53f8560cf9ab16a2e09976ad9a63f43165d96976873d799dcf7a665afae9cf5d4a097c6fc7836e22da20fd8a12a06a49d4d396d360d88f60e503484df6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/badoptimizations.txt",
-      "hash": "7338ee68dac21071d6208f53df9a878c14d537d05683d41583fde8b0797beebc5e2839421699f7bf1c372894a71db1e23348288a8d5a1bc18d2c8c8c2b74015c",
       "hash-format": "sha512"
     },
     {
@@ -5570,36 +4635,6 @@
     {
       "file": "config/betteradvancements-client.toml",
       "hash": "1df5e46757fd7ff64a4af8fbaaf0da5e854c91dfa5efc3e6345573d613d2bd071b538a9f87354858a2c4286fc420505cfa2556145bee5c44b223fa5065a433ac",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterchunkloading.json",
-      "hash": "ff01d856975e61c45e3d97eaa58e159c88495734150aa561d4573814e1561066337c176542ed95c13b0f83319a4c961eb8ee1cf49dae2949225e8a148cb698ec",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterdeserttemples-forge-1_20.toml",
-      "hash": "96c5200788c911b48f43dbf7675673ce5165143ede787c1047936ffe38b6a909a6c6f99cab84a06f05b72e48fab7aa45fa1316257f0114e042e9a2a61a602b66",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterdeserttemples/README.txt",
-      "hash": "15d28ee120be7c681d473ec266bb3fa336c424aaf69b33dafe91c2cd56136279c07562d28feb3e8c1c284f42d471d14cf46ceb187c6eb857346b6cc0ff1727f3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterdeserttemples/forge-1_20/README.txt",
-      "hash": "f6412626d57b07074175a6cface232abae985908a48761e5abce1a0cf80bf38e4598cb20f13a2cd48fdc4f9518cd8f8535cc0a19b0553944737674166669a0eb",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterdeserttemples/forge-1_20/armorstands.json",
-      "hash": "5cab7feb4518bca17c1b306be86c66b9f0bc771d2ff03db70cdc32c70808f7788739c1dc970eea32e0261930854ddd0532d4bbeb00d4318319ad5d1a5bfcf5d4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterdeserttemples/forge-1_20/itemframes.json",
-      "hash": "45993a20a278e6d568630365a44da5fcf9c1228e104725776f214ac29926fb948f3ab11c256802c9699c4a5f9e43c007c3c942c1de6832d91c111f30ff2275fb",
       "hash-format": "sha512"
     },
     {
@@ -5653,146 +4688,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/betterfortresses-forge-1_20.toml",
-      "hash": "16f4115a317b9e955e0ba5839022271c909d25692ba5f1e45ddb23881e9e027cbc5496e3becc198e7df0831a31ddac57ca921b8ddfb807ab4b25bb383c144db5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterfortresses/README.txt",
-      "hash": "ff24216dd0823cb93c914f3c5a7345bf22d316e289cdd2a77387cdc98c1a4dadce61f76c0ee19cae0878250d00ac3b3ae391086cf559ed91dbf9dd56cc5dbf58",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterfortresses/forge-1_20/README.txt",
-      "hash": "b7a3800a03385f3faf8e3698889425d6afe6991b02858ab16a119f106243146face2087c89f78badb653793fc4062a1b25db6a39be10444c8f410996f7841efa",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterfortresses/forge-1_20/itemframes.json",
-      "hash": "55717da5d239cdf1d1dc51ebede049e641247c935375ed04834a901fc05be7c6b7ef45464cfebf14c206d11adf76eda316e7cf8af5cc7474514c7b09a2a460c1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterfpsdist.json",
-      "hash": "225e8c53fb29e9cb4b0d2596da9ce382d0a6b78c9ab38a0a9cf922e9e914403e309a202185f5583449429dbc3a45f435abe05b99aa9b528bccb5fc870173da35",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterjungletemples-forge-1_20.toml",
-      "hash": "b2a7bce2686e39b92c7bae903ac7b5dda63c8149a3acd43a8fe1b9e7ee957ed12271ed5a724e0f5e47a61baa60c57fae8b03c3b8ac5224cee6e69194a85947ce",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/bettermineshafts-forge-1_20.toml",
-      "hash": "e59156a2b62c366c9df1e060882d56e2ac97795e9cdfe304a071f810134ab647093495569e819633b577e0cc8048ab2aeff083eaf2acb6d333ebb957f3176468",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betternether/biomes.json",
-      "hash": "aa5a49e824fbf46a634f3c31f3d16ed6ecc5430b0f5289bdbebec4ea90dd13a361e3078633279bf9300e9a7f72ea1c7a2ed811a19c6e05f9508da94c33919904",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betternether/blocks.json",
-      "hash": "d4f8eab8e204d9d25184fae873e3cf25c2d3ec93627a91421f73768949ec10a6a92a7629a606cb02082f5fe3662c7b1deb0a8003a47ea5c44d4b8d2d340e1cf6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betternether/generator.json",
-      "hash": "1b03e4bc180c0c3ff863cc087440028d79fd1111552e2fbf81b607748163839ecf12da0edf16efe666135f7b2006f14787f4c74c9e4735320d00a549626881a5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betternether/items.json",
-      "hash": "3ecba1c9df435537a85c7fe4eb82caa0eb9836b67419f5f1884e12d4f2911b54ff7c0934d440fc541fc948d5711aae278ab15fd17e34ad3120e3977c6a210d1a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betternether/main.json",
-      "hash": "94a0a172d66505d5c24eb8a22e8867d345bc9fed559d64904f419e067bb68d2bd6b6513d92432dcbcab221636573ab80b43d5d0ce2484c694a1d551d33a239d0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betternether/mobs.json",
-      "hash": "82e09ea64c3c55192cf671407db37fc4436f46a9e7a0aa4b456de3b331d7cc5ee8b73714f2be9ef21cf72a43d63206d96f53824ef753ad80454b91e963256bb0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betteroceanmonuments-forge-1_20.toml",
-      "hash": "c6e6d10a07da0a484eb2f9f05dbc14c57182fbec16c752b570f11d728cc88bb8fdc571b79ad3b31b2bd192b0b3049314df6c1bfa240e43c8763ba656e0452d82",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstairscrafting.json",
-      "hash": "93f22e0726b46ead69ce20bfb465f3410b690983ef49ec2fdc9e61c52df35962fccfe84d1cab5d92f06f258bdd64071126ed85f93e0c66ec31976f68f1deb9f8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds-forge-1_20.toml",
-      "hash": "46a170b11643e8e3631c35b93f5c37180f8b90de212c9cd53bde6fb94a1ede3ffd2ae3d3a3ef65b3c345d443fe128c24456a9e06256987cc901672dfb8285cec",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds/README.txt",
-      "hash": "00694a22df16aec77c3404112fdc47084197b852575ca5e1a7caca62b7f32d1cca2d400c5b8958cbe82a919950d6b68d11dd581a80235f5fc84ab437621bc8f1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds/forge-1_20/README.txt",
-      "hash": "c6bcd104cedb35e02c88786824f1529d9b5db35a8af39b8dbb57c20ffb44640866c48cadb88a7653faf693f7723b135beba590b65c5022e6ec0f3d990c6c79d3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds/forge-1_20/armorstands.json",
-      "hash": "07575155266aa0f28778b08063687d1e1003129d5c55114c473c7808c894b41ed14a48d0ca059956d9708db727be5737654310770118ceacdf56be8f12972148",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds/forge-1_20/itemframes.json",
-      "hash": "b724c47137530c5f481190a4364b17461252836260d5847a9210a9c7a4ba1848920836d980d97b9d697455b1068d4bed309574648c76beb0c99f854234bcd9fe",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds/forge-1_20/ores.json",
-      "hash": "9f54024f723cae427e13a4d0b300c1843b9a2c605e46fd2010b4febb565335f9e2431e5b3d0b04421d10752b189618bc5d219040c860ee9a2fea226aaba442f0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterstrongholds/forge-1_20/rareblocks.json",
-      "hash": "b00bc6c050f82212fa16077d07f172bfa78ed55c8c0136893a59c567bab78f3e17f51b5b525fa83ccf59e28248d15d87fd1746aeb0e6f4455d451911bfebeaa1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/betterwitchhuts-forge-1_20.toml",
-      "hash": "9e626998945b22711b99314609a60e2ba5e3350a12360365c468c403977c77e81d09e6e469677d6e7d1d963e751d28776ad30e8df0ac1decbc082efcd5b04c07",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/biomesoplenty/biome_toggles.json",
-      "hash": "1005f64dcbca042c99c7a8c9c74b7d0d501a7fbb2dd6d2e7ed8d0b00f4129eb62f9fca7aa09c29c2551a59b40279cbfcc26392a15d028232080c129be31ca19b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/biomesoplenty/gameplay.toml",
-      "hash": "78f8b830b00bf70f7be8453af48bcf8cd691cc2c6950933e15a80811c19e9a407db169c9f723ed26dc55f667bf3a7f230c2b3fd1c5c7ac6f966a4e8a9b566435",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/biomesoplenty/generation.toml",
-      "hash": "54b68d67e42532a06b4a88737416a127fdcf1d5c57356fcaaa1554105a29941d22882d605bcb815cc9218eae5433cfde46fe9f883535adaca530dfa4d31860e2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/blockswap/block_swap.json5",
-      "hash": "0045801fbb3c9c6a38ac1fc6eee55acb9428abf9285d969c7d9450dbd25ab39a1bf70ff51fe6d0c4cc2d190f2c2b83dbf70ce8a28d68645e6b43fb7cf59acdcc",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/blockswap/missing_block_ids.json5",
-      "hash": "e2052c66e1d703cb47e1651fe6a90bcaeaaadc369409cd4156cf4a059a7842f79900a39fb5bb2b069b6f3e0f1fbe65f2067ee27922d2b1d3035eab0ffd75ca43",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/blockswapper-common.toml",
       "hash": "7425f58e203db6263feb77e32e853aca5be64f97272f840177f024d12617434362f17c6a0817ba67bdd514dc78be683c11803b8c6213814e7d208347fafb8229",
       "hash-format": "sha512"
@@ -5808,18 +4703,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/bringbackbedrock-common.toml",
-      "hash": "a364c8ca88a06329cc5ecf5d5d0f22ac5cf01f159392c2e23354c35c9a0dad30e71cd0fdde0730d67f5478f41f7dbdaf93c1b522385604241fa7bbdb8b4e3b8f",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/buzzier_bees-common.toml",
       "hash": "2cb3081f202dcb02d7fe3a970f22507aeb226b7fe1de0a07390afc87d52de3adfbfe5c6a9c13715ff5589c80ef9d5ff18246caf5d8bfff1e26b4e3108e1e1bbd",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/canary.properties",
-      "hash": "d4450dbdc3fc839a3bf95a9c52a01c6cb054ea352db1b2659bd061b1342c5d212351ee61cc6d396df1dd59f7317bc68009b0d5e31cfec164990890ad617fb693",
       "hash-format": "sha512"
     },
     {
@@ -5848,31 +4733,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/chloride-client.toml",
-      "hash": "a4e0ca72158a04db1157e3ad84a532f9e78ca8b098f23ff465d2698bfa47fbbf101892c0dafe60ce4bf591c4ac67c043a5b37639d59f0ac4635d5183043f248a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/chloride-client.toml_backup1",
-      "hash": "7927c89465bd8b3db007014db5cb4a6c6cfacc1bdb4a22d5a5e210b996d0615bf10a7f9c52a20bda788657b2828963ba41ef009a32396ad414284d2a9d40c4f4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/chloride-client.toml_backup2",
-      "hash": "4850ce4f55ba4981ca761214fb9a2036fe5f2b7c456a68d1fd90a6ff9013f9f53b21237fca5716ca9ce2fb1c7761932d9f7c8a0191a8d127444482fd00c3a704",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/chunksending.json",
-      "hash": "8e1811bf8ce2ea18f526c7e317981c97f2d9c44e7d6fb73cd0045e154d4af74fdd3d2ca2ad4a89e04f05bf8f9857a5250a199fc8eb259943312a4c41af6b8720",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/cinderscapes.json",
-      "hash": "ba1ca1271fe31cc1e1d4c70779a203416ecf759a47037d5f0f1e9af03445b3847b4ca43a98e71075024ad9e323669813161a6cc5aa45443347245a83308d1122",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/citadel-common.toml",
       "hash": "a31d3d553e5db1365e976f0c6b257af5daff73639be61351ff6e21eaa20d22ccb71b86a7cf983dba6074e2813b0a8f6308c71c63b1b3fba3d0b25858a3c49e28",
       "hash-format": "sha512"
@@ -5880,16 +4740,6 @@
     {
       "file": "config/citresewn.json",
       "hash": "455b92a08d1dee9d51b525958c939d89a85203fdc0e71190d052213ce5f3e999f123df392cf0bd2df6e837238388509d013b86f27eaf77aa5966758da9d22dc1",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/clash-client.toml",
-      "hash": "7cf590c8d1b04e1c1ef529b7c01a54a9f6a0cd3969903d271db075ab61f3b2f68c6e5c719c829ea40a270a0d4bcf4aa32e4ff2f1367fe321dcb9c5eccef74b1f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/classic_achievement-common.toml",
-      "hash": "fb59d53323e60d79a59f54a064775ddaef297e63c231038493ff2a25c50daf8976250ba1e52bbf8bb36e60b8a7edce072b0da773c1b2283f315720b1c62b6ab5",
       "hash-format": "sha512"
     },
     {
@@ -5903,11 +4753,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/collective.json5",
-      "hash": "dd1290b385c86dd9c9549f67946635d5ae681234f76313437e51bf225cfa055616f8e42d7fd753d79fa929ec74b0291f8748cd47b75675ddd23a2c7862ff87fb",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/config_skeleton/config_skeleton.properties",
       "hash": "5fad9053fdcccf34fc45dbbe7ea7ba8fe3aaa3b5b1662aa52d0de418489fa79ef9af6d512861e93ea2a65cd2df42f33d7ac13e1a18039d5c57fbc1f7b91ea621",
       "hash-format": "sha512"
@@ -5915,16 +4760,6 @@
     {
       "file": "config/configured-client.toml",
       "hash": "9bccee5b4ed1683719c34460fc2611f00577122d7c1d79640ab4df6d964382045e2a5a919886d21b8742b7b0c65957506b77b473adcd3c3ff0d70c3fa80e2b0a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/confluence-client.toml",
-      "hash": "49651570f35be463dba92823c7e221c344eedfec93f1c50d8e42483627f916fdb4ce48842a01142f6d4810d7c94797525ec6a9f66fa2ff91bad6964057bc5f83",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/confluence-common.toml",
-      "hash": "d631eedb2e583c65dcfd75c8687fa37c3d04caa0f19d44b4948b2ce44b8364ad964bc41348fc8488cd0669b1053edac768cb08aad586591d0fd73c44c029f7e5",
       "hash-format": "sha512"
     },
     {
@@ -5945,16 +4780,6 @@
     {
       "file": "config/constantmusic.toml",
       "hash": "5d26e009b0bef947cd6ca1695d4b01db468ffe686f11145310052b543d97dfc6a36c78810a79d430328ff91c2fd4ae51464929cd80b306009d765039cbe7ebe0",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/controllable-client.toml",
-      "hash": "fd22a4cf4017d10f0160a47c41a6b005e876aff740639704ed7edd415530a38bd4e7e375393de6ecb95159f2f893bdb39cc948524cd40209a964bfcbe3f612ed",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/controllable/controller.properties",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
       "hash-format": "sha512"
     },
     {
@@ -5980,16 +4805,6 @@
     {
       "file": "config/ctm.toml",
       "hash": "c5fd56f11d9fd76120e85129675b2a7695444f0332dfcd9b0a181f61c475157850412f7a8f60b98d750d253f1f042b3a58c7ea44b95aeb651d1ec8ef97dfd76f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/cubes_without_borders.json",
-      "hash": "2d50e623415a8f9c5cf6943451bfc36a9ff32696de6ad0ffb1e2e876f5777251f3b4b7761b15add128299c956a25dfeaaa00897378118791ee36afa48755838e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/cullleaves.json",
-      "hash": "44a61998ac07ebab8e4fc4b0af97083d0008c8ea81d2838902467ec28f55fffda05a6dc693f38b29c2719a768f79cfef9ccc29cf47c6274fa598c1c60e686eba",
       "hash-format": "sha512"
     },
     {
@@ -6068,38 +4883,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/disable_new_world_screen_1.properties",
-      "hash": "0fb39f11b5209c90520934684d2719baf77978d6baaa1f95399eacb093afd201f160355c6d4d0d5cc88cdc03533ad1321c37a4576899891d7e39c7b1f962a12a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/dldungeonsjbg-common.toml",
-      "hash": "56929ce672c132b7763215b84ec09cfab9f1c7c82ecec6cb6d9147f85dd4b85fc0f56531de443b7d07db712e320959698da28a54339b4983798615e399e46e64",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/doespotatotick-common.toml",
-      "hash": "2b2fa6b21f121c77ff47d99ef584ddaa778f9fda33355f5acf0b80fe3aae3887d1662bf7d08c011507f34355e9d04f3430b246e1208c8e06adc015763b490302",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/drippyloadingscreen/options.txt",
       "hash": "c4b13caa69fe7ee6b9fda86880898f6806ab7d550032e63fb222e9c3102b9a8895f3842b03ea08dbd27eef54dbbb7f58420f50613f7a996ef365f82e0ea07583",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/dungeon_crawl.toml",
-      "hash": "62f01132a498dc518be57f73ceb76f60e360eac697de1fb6a830b8bbc29b2f11aa2a3d4b9e8636a12bdf54dcf7fd46bfae3a56a81c85b0ef514df54d6417cce5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/dungeons-mobs-common.toml",
-      "hash": "fa86a4c4cf21faed677fffc3bc8a96de15b88ccb1c26b184e2647f1d84ab080eaf4920acd92f8cc8a884670af254aa397b365bed719190a7e4f618ed58d1fb0a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/dungeons_gear-common.toml",
-      "hash": "1462a518fb31cd72717d24ae4b9cf7b78591a75f1cdb25e989fb2ab90fc4d7a0011212f0ecfbae505ff79649d0c0b9e299038523bf2b9a837f06d9b003821899",
       "hash-format": "sha512"
     },
     {
@@ -6110,36 +4895,6 @@
     {
       "file": "config/dynamic_fps.json",
       "hash": "ca4b6defb8adcc010050bc8b1bb8f8092c4928b8a0fba32146abcfb256e4d91672f88ca2cdf6210e754e5b8ac5e23fb023806ccd749ac8b701f79a691f03c87a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/e4mc/e4mc.toml",
-      "hash": "483759899618100e7ecd9f5aad49d51e1a11be0ab6d193722a13638b602978016332e2983807d4537febe5be40f434cc29eb0a4f83d27cb59d501c84d03a1050",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/easyanvils-client.toml",
-      "hash": "ac6c6af511b86824c4002aef5e916754e853fa6fd670d36acc771975d8fc97f5c215da833dc709d2cbd38a6afce9669c1eb5a8b373216e4afb0ef3e3b2823c89",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/easyanvils-server.toml",
-      "hash": "0f4dd7dd41fb7784cdcc199f25d5a9cda1756f1d5315be4c33e838115f6f3655805cb35b085752ba0b9d436cee740ec31be518700dcfb4b0f8e155d8741fef2d",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/eechelonsapi-common.toml",
-      "hash": "77d7f4ab0b31ad45ec672f16303e51ff3bc26ffa4c630904e39864a9a4b0f3d2e98be117f577e5d62c04c0adfb04d05d9c9c72b80874166d709dc3cb3b8a7687",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/effortlessbuilding-client.toml",
-      "hash": "b7546f0ed00b1cf6c5a596df19d117bd62cc9c0f00f2bc503cb13a94096e193dccf8ea5cdc3820831b40d1f0e841dda4b3e427bf0e5bf48216d25ce0d71b37f2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/effortlessbuilding-common.toml",
-      "hash": "46be1b7f09927171170dd5610ccc7912ec3511a6e385816877283be49ea75ca97b3bd2c82a44a15e51c6f2edf561d3bd2ec1574510bc56612eb0012afb472037",
       "hash-format": "sha512"
     },
     {
@@ -6163,33 +4918,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/emi_loot_config.toml",
-      "hash": "c722ee5982f421a91ab8ca5bd93852576c2bcc51f0be606a2525ea479ddcf53861062abab2f86ab4ec562a70db0a524f4d857f22ce8c70da7c2e432e2705fb93",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/emi_ores-client.json",
-      "hash": "a5dd6630ee98f99d754aef1201a63a6bfec66adbb7041f117e56776135a8765b9b350480c7dd10d3802e7400b8c9e20d70bf080af2ff759edc331efa9ea4e73f",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/enchant_specifier-client.toml",
       "hash": "3107b0d63f3308f5a0ccb0c326b233fb6fac4a7ce41c6074df0cd588d9e919967ddf3433f1e70db6835fe9d931b6433dc0a5592eef1f8d126a9653e512393c7d",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/enchant_specifier.json",
-      "hash": "d1eafc1a3d26a99794e94d562cdc7d9e8f26340df61d2e59f6d4caa77bc2765f89a8094783f8f0b2241017a2d71cc319b359d7f4ed536cd00f346ff1cf704aa7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/endrem.toml",
-      "hash": "e5b82dd8e406051778c9a3eef11972abcdf7245f788824df0e8efe044ac24e5b8b3ccbb28f70ba08468724ce4da4a47716177d34521d0228afae86d9a5781c99",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/enemyexpansion.toml",
-      "hash": "22684e232ad6f58896a7c39a3a16c8fb844b869d53b3ee5f9557da3aa00394cf4ec072d6554fd2f96204a283087c53b0080fcc5224e11908aa52172d64d2932e",
       "hash-format": "sha512"
     },
     {
@@ -6210,11 +4940,6 @@
     {
       "file": "config/etf_warnings.json",
       "hash": "90da2ea8902edc596d35780dcdf9754f70eef8f5ee88cc119db6b1df7c437c45e0bb34159574ff11a0503cabe1621f9318354fd8fa5c7ed1ca42eb4e772bdd2b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/euphoria_patcher.properties",
-      "hash": "89b01a8c96fc2aff74a024d8f146d1ae3784634185f708d3afdf094ad8c9f6acae80c5a529c765ce49a7440cfc7e1dba9aac8f12bc2928b8ac73aed705c78dc2",
       "hash-format": "sha512"
     },
     {
@@ -6315,16 +5040,6 @@
     {
       "file": "config/fancymenu/assets/remititle.png",
       "hash": "58fe2a71d05b82e2af4a948d74fc4d025bf0838efb5dae01b2257f2f145fbe1ab4516ba7150b0c165e676f01e55b3f47bde7ed0151a1c4ee5cd87781744f94b8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/fancymenu/assets/smallbuttontemplate.png",
-      "hash": "b73fc600b58556f0584a5ff62823ad80c9a7bcf0c56f4f64923382a36e904373e80bd50d11400ec9b236a023df2845e7adf66c6238362630ae08d97ce912c15b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/fancymenu/assets/smallbuttontemplatehover.png",
-      "hash": "ffa7a3ca7cde03670edb767771308081145aa4ff294ee68e19d9c67ed138acffdba0d889e61af0f7f4ad0636c079c180bf9d9fa8a30068f9cc267a9f90921a18",
       "hash-format": "sha512"
     },
     {
@@ -6483,16 +5198,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/farlanders-client.toml",
-      "hash": "b8dded6c44d9554b56d5486059e38f6d516cdb966dee043a355e4244831f56da2969e08f565dc4f535e3354954c2cfae9cee53edb3bba33a367fe719f7598dc7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/farlanders-common.toml",
-      "hash": "bdf57abc49c7c582343ebba3ea5bea753c2dca38e0079e66bebdcd87a6a14cf0b56d0df2f246dbb105fa2f716cd1f2b3bf4da66412c0ac0f6390a9c32256b3e4",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/farmersdelight-client.toml",
       "hash": "3bca4f4be1fa895d17f99ef524ea5b0d19f1ad84be1f06891145da17a0b7135a53fce3af2fbe4136fe79d08b538d39abde1047a4abf7c0acb877e3f2b4e6707d",
       "hash-format": "sha512"
@@ -6510,16 +5215,6 @@
     {
       "file": "config/ferritecore-mixin.toml",
       "hash": "a99dfd0e7280de391df9e0d504097c5c881113150d4d84fab8cf7e2949690d0f050b0cd0dd9d5eac5e1936887a56cd3167fb60a41f97c1b79fc90921872c20a7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/fixedanvilrepaircost.json5",
-      "hash": "023c4f64c548d77cb80ca0fa242ff2c2feea9a2d2399dc2d9289a8c26ae91eb9a400bac1f643c4b38a2171b25bf344a61e247117acb87a52855d227843802b0a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/flywheel-client.toml",
-      "hash": "7eb7f22591270e05882e776d7a95b21930927348079db47790736ed870a288c15aad8e9fdd4c7ac116acdb6027922285061b8cc60b86aaac8393ef08d1b5426e",
       "hash-format": "sha512"
     },
     {
@@ -6583,43 +5278,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/forgivingworld.json",
-      "hash": "dd254c7f00f9cb78f61fbcb761e6ed9a50d4050bf6b309c388f9784d7280f0ae2a5ac4a1638b49eff3950558db4b2aa49fa4f5954bd27a6406ee4c7ed35807cc",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/fzzy_config/keybinds.toml",
       "hash": "d895dbe570376791c8e854f077d6f6dfa822a3a32609dbfdb2b2ffa7a5b4f39d737680e710efd0a01bf873e9b82f0c7dadd9b0537ee36c89bd67c5e6a645e8f5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/gallery-client.toml",
-      "hash": "7ecf98eac7674d92a63769f5dee22a3505e87b3fa17f0f1d435624bdee99a513c0b4f26bd2d289a4eee9e2415246e72a77962c2f6188cb21b8fe23ba1f775e7f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/gallery-common.toml",
-      "hash": "15b06110b8c23f59679c87d5746a1a79b23265d663a064fddff24e1075fb300c6b5cd778a9c4a041d50bb12a9e98fd8d8d6c887e566f29159f3eb5752c5d6639",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/globalgamerules-common.toml",
-      "hash": "4429a9009fd94746f327ccc642e6c426e05b81c814cdf2dca7455e748880e53409176bc4dbe889ded2b3c975b876dcb459d8b4e8bcb893f833e72935f0e9a48c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/gnetum.json",
-      "hash": "89b35cc14aa796307e3acea988dc81534e42e729c8c816f400c3b939672e4aae2bc4313f37f68c2fa1086e9c10a3d3531254a11e99f737f9a6062e23dcb9533e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/gottschcore-common.toml",
-      "hash": "77d7f4ab0b31ad45ec672f16303e51ff3bc26ffa4c630904e39864a9a4b0f3d2e98be117f577e5d62c04c0adfb04d05d9c9c72b80874166d709dc3cb3b8a7687",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/grapplemod.toml",
-      "hash": "833d5c366a88028aada8dfca3bf6588b812c65e01bf19beece6fa79932a12ca22764319ea44284dedd5aa1c93419c9d8661bf53fd8cc9c17afebf70c4930870a",
       "hash-format": "sha512"
     },
     {
@@ -6643,11 +5303,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/immersive_portals.json",
-      "hash": "141b8800902cca70c189db5f541b1dda1c142ca6cf7995e6a5ac4c8f0a957de3735440f859ba24db7f29b5b29cdc197f527d9556ca3ba8276d95114044f96542",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/immersive_weathering-client.toml",
       "hash": "3f5b5a382b728b4de2cfe2fdf345d7561d4d4d717b3e561ccfb85c17c72da857a508ba101333453dd17b827ba73252126b0f28c9649434af351421fabaca44e9",
       "hash-format": "sha512"
@@ -6660,11 +5315,6 @@
     {
       "file": "config/immersiveoverlays.json",
       "hash": "57750bca29db348f70cc8a889814a28c608a420a404480d5641a38287ce579e6c114420cc7c7cb8405243411fb31534c1d2a24047ca77d4630ba17ae385fa3f3",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/impactfulweather-client.toml",
-      "hash": "1f73ae709122a471b51894af30040fb65b481683ad94849e66d7dba197a538255d603e49f672c1ada71913fcc49f044030f11ce1612f7ac6aa9b1b3429bfb4cf",
       "hash-format": "sha512"
     },
     {
@@ -6733,18 +5383,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/infernalexp.json",
-      "hash": "26c51671610a080b63ce95323c9471bec0d3f254411b482bb16cd278eee5054dca62e01152b16806825b6fb8c71286a0892d98466a02f11bf264235aa2d0e212",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/inmis.json",
       "hash": "35b4cbc12523ba56220b780c6668a32527aa4310931893b58ede39cd47ce7d32a1d12670b86d4f555ed81af5528650556ab2b39ecd3779903d542536afae79ca",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/item_obliterator.json5",
-      "hash": "97e0d18367932db24ecd5a98244701eef0002df2248c0e43130c9f514482bea4a6e728a507adcc3168684d769b78c0aa457dab6b5e98e610e120a76aa83d2a60",
       "hash-format": "sha512"
     },
     {
@@ -6795,41 +5435,6 @@
     {
       "file": "config/jei/recipe-category-sort-order.ini",
       "hash": "f8b475cdcc32b79d080f084a3611c7279f1d2e61b9cadd431332f1ddcb9617d5a721f8097cfcb2c81cd6397905a0f41f4998a1642f8deba8e4b09cb1d2d84e43",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/jei/world/local/Materials_lol/bookmarks.ini",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/jei/world/local/New_World/bookmarks.ini",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/jei/world/local/Reminiscence/bookmarks.ini",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/jei/world/local/lethal_league/bookmarks.ini",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/jei/world/local/the_boys_bathroom/bookmarks.ini",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/jei/world/local/yeah/bookmarks.ini",
-      "hash": "76d864063319a4edade5213c1f98b7f1a2d98f161d5b7f25cb2d7c6057da24d2f5d6b2bfc3b1af1e3588524b0bf0f8b2630817d6df4ad0f19afd3161596aac2f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/kleeslabs-common.toml",
-      "hash": "b728b80cbb3fa0204d82f2b833db809c0aed0d3790118b4176228046814972262830f798c5c6b0088c09e8ba8a5c6ea5d4ba824eb097cd4be00c1d41325da3c6",
       "hash-format": "sha512"
     },
     {
@@ -6948,11 +5553,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/modern_beta.json",
-      "hash": "93d9dc1c36a2e883030b9fc7b2384c3638fa7e02ad28b5e3716ec149fbcd70add99bc0232daf80d8cbf4b1ad281d27dca75499c15b630bd282050755229b9a9f",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/moderner_beta.json",
       "hash": "89358bd35fcfd1d1f1a6ed8686ceac12c99f370dc18b957440993382695adfc0c5d97a6d3e9efaece61828ba928cca8380b5ea39e12d8b6be65425dbc87b8a8d",
       "hash-format": "sha512"
@@ -6983,23 +5583,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/mp-utils-config.toml",
-      "hash": "bd670f834ba39f4c25f64faa208141b3931778fbcb7999d7d44b04612a3e18a428e83380c30d4d3591cd8e1773affaa37ecd110acc4be9e01f0efa21b4a24ff8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/naturalist.json",
-      "hash": "4b5419e77c5866e705921593c32aee1a487683ada7bb3ca234e752ccfd986a1ce5ebd4c8dbeada2683c397e03070298fb18d34e4fa63bd94c60f77d501927462",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/naturalist.toml",
       "hash": "391e946d9a171abf9a39de7e2eb52aeef6a9f8f776aa7750f432cf99f6c0a742a1175705d5bfe9760612547faf92f206f5001501c1f9984b08dc0c88532e4657",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/nbtedit.toml",
-      "hash": "82014b1c78e58374e5b190e9fcc9b170780030ccd55eb04a54934eb4554b14f35012b1ac3aebe28fef4645654a7017d85ff1d1f82e87dcd37f67bc9e752f657f",
       "hash-format": "sha512"
     },
     {
@@ -7018,21 +5603,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/nostalgic_tweaks/backup/nostalgic_tweaks-client-backup_jul-31-2024-1215am.json",
-      "hash": "6bc742abb072cd273ca487093ed77f20efe3448427b92441ecddb879d605167d8eb346fcba574fdca417c963ba696cff1e7440a34e39dc2642487d17d6e59aa4",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/nostalgic_tweaks/backup/nostalgic_tweaks-client-startup_backup.json",
-      "hash": "da543bb79fab1df55ae6738dc5dda2590df7b928a6ecc0c6478cfe8ecd4b83388136168594819edea4e917e195040a3e2b0cca5e94e66e35a80d09602d6d154b",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/nostalgic_tweaks/backup/nostalgic_tweaks.json",
-      "hash": "fd4158ea678b1dd480c2d7764d36ee46f9dbed3360d6e1fae19352a478d58fa9c719ddc2a23e3952f4e2b174ad2b371351cf4c0a0009170d40e33114d3c16150",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/nostalgic_tweaks/logo/falling_blocks.json",
       "hash": "311a2304ccb76307500d106ddc11aa12b3d492c344e4be8422c6d8771f86688e0c179c2ce0b46a214a3d3da8e204072c0b1830e11d25c01ff10c7c65530de211",
       "hash-format": "sha512"
@@ -7043,21 +5613,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/oculus.properties",
-      "hash": "8d4ee77beadb78ead7345c6773bca434a1146ac2c08b4e0ba9f379a955bab33794e1c773dc6836fa84acc7e8ea1d44fafe9101186eefeb2908ab25e66d494080",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/oldpotions.toml",
-      "hash": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/openloader/advanced_options.json",
-      "hash": "b29b747b4ec1bfdb75cb56d6962eb4a72258c897efac56cc6af171727de5701c54b457a9869584a2bbecaa1b5d305364653ce76371e91be0060830b934a0898d",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/particle_core_config.toml",
       "hash": "3683988aea9cab83b9ae31a73773a11ec8c9ae7430061bde904551290b40944d44cc8a4f007940dd85b4ae86f7e30a24a46a62a0b70ceb438163ad3de1162934",
       "hash-format": "sha512"
@@ -7065,16 +5620,6 @@
     {
       "file": "config/particle_core_disabled_optimizations_v2.json",
       "hash": "1318141209b7d60072d75e09757c08b5baa7db6a4ef381d839d60a95029fc4bf157fa753eb9d9483d106116fd7e66e340dbd932773c95ac8738a8e92677578f7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/particular-common.toml",
-      "hash": "f973e53a262a2a4a89a1825dcc62792220692a6a2362a1f127d4d1980b59dd2be97127ed6095f56c8e1f31615c351b71f3abd27bd36c46aff3a0054d925f4dfe",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/patchouli-client.toml",
-      "hash": "0a8603263d4a1bb42071d64e72834ac560163067b5f6fb202c0fa83b8eea3e0ffdea5dc7a27568941953fa8cb426d18281114e84d6dc88a0e37b04763bf54857",
       "hash-format": "sha512"
     },
     {
@@ -66583,68 +65128,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/ponder-client.toml",
-      "hash": "133b4ff898cba8e3cc3629cd68e90ddc29d0aaa84bccae095f27961421038a7dccf47cb7d346f3e5cb9d03ff77aa902f86e15c09b34fddf94bac4df3c5114c6d",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/potion-cauldron.json",
-      "hash": "57d7fab8610b801dc42f2b238259d7fc39f53f14fe96a3d62da3ff299c57cb31655bc491ef3d1ed4ac71c9e8ebf0aecc3d69efb3fd5b2f6d10acfbd8146424ae",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/preferred-gamerules.properties",
-      "hash": "1da1d72e1ef334dcf73a42f38a99c3e2d0166bcdaf8b9d2b7e6ba6b3a4bc5a6d634cd4c530113202334d21423df150f48ebeb622c155f3858737439f3d3ada27",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/propertymodifier-common.toml",
-      "hash": "a8ef110b2513fa6ae4564852eb84cc3ec25bc4401bf8f69a52d10abb8ba64a89f24edba68699cfb6386b28eb39457156c3d2c87a183e7edd74f3d030be1c2897",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/propertymodifier_generated.toml",
-      "hash": "b82319d79a041c1045da484e0fb97da206e5efbf2c6d4aa5c98b086455681c0862d7cc013c4bdcdc06c6c3408ead9667f52cd0e54b9c4ed59ea532c5c70abdb2",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/puzzlesapi-iteminteractions-client.toml",
-      "hash": "6abce81e5f85bf55984890cc187d1fb7d7290f7060cffa3add6aecb47b5f5ca04cb3a4128876999e65414d524901d62809e427646d8a28b7108b96ea6cde1ce8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/puzzlesapi-iteminteractions-server.toml",
-      "hash": "4f5007155881175d55f727fc6e9ac1ba7b54a1b5b4e7ead850ed7d11a845c7c0679f1e1c72eb04c776a9efb88fffed86123469b6a861bcd8273c71aa4bbb8a79",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/puzzlesapi-slotcycling-client.toml",
-      "hash": "e7449e7ceb62b50b99d746a395f30bf6d565dde9566e2b00fc10c71de94c5793764db279aed32958d5a47273533717b765b439cb0e3c10c3294d2032afa4e09c",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/quark-common.toml",
       "hash": "09a05091a00ac33e60185b8a2d5a372013dbd02e5b07c50f7a8b83622fb3e8d621e713bf3851ffc1e3b5dc0d2ac108322907399f36939d1d12cb8f4b65a551f7",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/recipeessentials.json",
-      "hash": "60cc4500fea682746d7c579b4f071525c38845fa1d121e97e5801913587daf65ecddf76e50a2582f06a80ec10b89733df55b573afffe9173db5039200e4b4892",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/reliable_recipes/recipe_example.json.disabled",
-      "hash": "d0fd168b7ee3bcf2864b66e9ae8336c2a2179cee6a051603364dc35e6a23a22e53e40a904fb83d1c202fa3dd5dfca7ff4354144e58adf2119b070f2eeff542e6",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/reliable_remover.json",
-      "hash": "f4de46117307555ea704d259e12d2531ede3d7b145b867b6295e1ced1a6faa4aedbc6a31c998419275bb50f58ae04be0397111ebc4bfd2a769754c9c7d1beaea",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/reliable_remover/removal_example.json.disabled",
-      "hash": "df2c5ed2e2c3f9e55b6be427bcee35123d5b3c9c88159c4ba4e2284529e80618f4b0ff76fda9cda5774ed63c5c001ff5a738b111585ecfe4650bdf77b1dfa317",
       "hash-format": "sha512"
     },
     {
@@ -66668,11 +65153,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/replaymod.json",
-      "hash": "1099dee2dc55a46e02d6562198d98991d979101ab62632550f9e3bfc7fe7020f806eb683af9e6c49436c95bc14222d1bbbdf47b25803197ed9aeba4b6ee01a76",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/resourceful-config-web.json",
       "hash": "4fd76aa789416b43fce2625a2cf76ec2a9580e3564a61530f3124fcdb2a6e5538ddd46eabec8ef7584fd6f26578cd90e35746c8758f3a13d8cc0bac093be1aa5",
       "hash-format": "sha512"
@@ -66680,11 +65160,6 @@
     {
       "file": "config/resourcepackoverrides.json",
       "hash": "544c406b0fd01ef1e09e1c34639a18fb32e12512c9dc073521d21719e3738ca1f752f367a45e379398be4365bc7f91b0e5c149ecff5516295c6e46beebcba227",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/saturn-optimizations.toml",
-      "hash": "1ffdf5b27f682cf701ea140cb10cee937b090cda47497ad964fb00fed2815933c03849ba4b7cd2925baf8055f3189a1dceb45dd169b8ba0df9b3e5029c9666d6",
       "hash-format": "sha512"
     },
     {
@@ -66718,11 +65193,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/smoothchunk.json",
-      "hash": "336eaa8064b4e6597ad27703053d23deb2709835dbdf8be2d8b766a897bb6a77693e2f955c0476209f4e6539a7e8acb31aaf27cfa472790af6d963265575271c",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/spark/activity.json",
       "hash": "9e9779268b26af62232786ca4095ffa5184c6fb74cbe2845fca1851b0e39c46ca46c7c797ff3cb805ca5a72ae8565a85dc23ed98c7ed6f64ffa4eff92dba50d8",
       "hash-format": "sha512"
@@ -66743,68 +65213,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/spawnbalanceutility/AllMobEntities.rpt",
-      "hash": "2ed5d2e10be657df4c30018523ef53d99224b42af8eb1ae55a878088c1c55d202ea72cb6c4c60635e8f71fad22df41c83aa389f2d1bce0d332fb5af9bebacab5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/BiomeMobWeight.csv",
-      "hash": "95dfe7c306d2173c37c71a973a31c63787c9c0ca64b2334ac75316074f3f1729905c04a7c49d25c656a8d9dab8ed966a1809111c2d95c9c3876a5624e2f70565",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/BiomeMobWeight.rpt",
-      "hash": "2ce457cdfd78f02e4fcb83dadfee2e4e0159e73fe0c3cd1c18e79868482b080db8819d3d0bfc14ba9e7320169da0dfc7efc3f7cd124bf596740d99956ebec78a",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/BiomeMobWeight.txt",
-      "hash": "7572159c4b7d3ed695a7358990424c8bf3cbb23adb58679360495590d3a958672491441c5d3beb42cfa55c2f46e7254d7b32341b526960ae12916e4767ab6edd",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/MassAdditionMobs.rpt",
-      "hash": "6b1a03bce32078afcca028cd828eb24f140ff5b33e187da898bee9a6208a2b644d5ddc844628db753721ec227c817e5385785b936116ca5b8072345f9913c3a8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/MassAdditionMobs.txt",
-      "hash": "25b68cbfb98d21bffe0e92b3dd4494aeb29cbdfd25a787649558d939ed6796237dc9e69991d05bc6b2927662dc9f417b6b6a82e74ed12c5ae769495fad603456",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/PsuedoMobs.rpt",
-      "hash": "67c7eaaa8d41e863201d3007e2dc3890cc47d8fd3239337707abbaef4909c11fe315ce36e4b9df87a2c98b8ae6612b4a37e91ab6ee246074684e83395cff98f9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/StructMobWeight.rpt",
-      "hash": "529d24df3d111e50c4d6663223f536e5e50fbbe55c0dd6029e8afe96d95f7bce2e2b0dfa386a603290fcd15599180efc0644af170084579832ebeaf34c7a5a64",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spawnbalanceutility/StructMobWeight.txt",
-      "hash": "854ba62ab7c1fb94643f7d71038a191c858315765a69e434ecbdee9e0b7ce3440f1585af4d4f0047eb5f89312c59c2e19c8f562ee5195a744a44953dc0b52f05",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/spyglass-improvements/settings.json",
       "hash": "d0237e923fc2d09766d776f2cc0f3032baf7a6ec78c101fe56b1324ec84b8f9b6170ebd288f2bf81832b9eb43b5d5df7fce2aa51965e3447aab69c5696a7b093",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/spyglass_improvements-client.toml",
-      "hash": "524dd33cf9cb68225b29ba35a21f1571f28e030cb0a13b3576c3fa22b2ed1dad6c78ab4f04ce0057279d5bbddaed1d0c0316fbdbae63a96093f47da908156772",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/structure_gel-client.toml",
-      "hash": "af10815ce62e0cdb50ad4745162f88976d51f96f3fa93af72ddfd2b167ce1b7c79cd14b7724b7bdd858ae0b38ddf599f9fa8f0fd69d9fcac50da64641eea0849",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/structure_gel-common.toml",
-      "hash": "92b5ea3ce334a0a2d83170b9dc383d10bcf5838a9bec47a9acf43d59bf64e48c80b9eb8664124bf51bac935c86bcf4407e2e01a7f49ee1b81ce1fc24b775e12c",
       "hash-format": "sha512"
     },
     {
@@ -66828,16 +65238,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/temp/emi.css",
-      "hash": "698ab8e5cd88b6c59be2265c43a18838e2c7229317a887f0a8623764104c5088b1597cb0c96316ba560b1d78f8cecd5d9ecd633b31e6311744e3c7cebd89dca8",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/terra_entity-common.toml",
-      "hash": "b0ab8476ed6cd4e544fcfe9ecd1c723e782f8afc8a673d4b1f383f667b67ba3a4c4ce9cc39ccff7d83ab20427a9c31b56d4e9d6cb91fd68d256d12cece66a526",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/terrablender.toml",
       "hash": "6516aed7b656059dce864ea55f8713e173b6c53aad0ffb563f149a25a57487cf308d23f90f63fd91f842fd6b4d45ca0b4e0b84743ba528332092d46319840129",
       "hash-format": "sha512"
@@ -66858,16 +65258,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/trimmable_tools.json",
-      "hash": "24ac3b0d15eceba872ffc4bc8bb61d84855d5ca7c92dcef5988c839f18c81c188d618cddd4aede46edbe894840b1e1a1106e601f534e20f98f7262c009f5e98c",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/trowelsfork-common.toml",
-      "hash": "7568ed5f640d70d72681e0747796816eea2aec4e3f2a64263fc36ccfb477b365bb9a96e61a158f2ef286d5ec892e83052a197025003f15fbc9c18c0650718a03",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/upgrade_aquatic-client.toml",
       "hash": "1b171bd7d22323891b8f472971cfcd0f36493a3b2f244a9aa1f85dc0285aa27a6cdb8e9045f6917135ea234b62ce0e35c1fcd10f8b77c1876437db389f63e641",
       "hash-format": "sha512"
@@ -66875,11 +65265,6 @@
     {
       "file": "config/upgrade_aquatic-common.toml",
       "hash": "8d5ca52083bc94f04b4146d201167ccd7f440bd63d4512c952cd948d61715c33d4e4e05a144a3a0e2065324bb1e03756e4d49273964bae47ceaedce1b3b2dbd9",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/usefulbackpacks-common.toml",
-      "hash": "b9285370f4bb787e73d21a56b98f7e8e4a8ba8a6ab3d87fdc39db85b1a2e178888dfb4a3df5fa5eca80aa8eb135998010d87f0c10e838db1c3d9e600b6150304",
       "hash-format": "sha512"
     },
     {
@@ -66898,18 +65283,8 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/waterconfig.toml",
-      "hash": "4025dd765a0029e37dbcc6a68614d3c4a4369312c31370a40e3a3b7c443c21c51e27904ec75f1f39f056b4c125090722bb80401e0f74c9691a11a7f592ef7598",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/worldplaytime/config.json",
       "hash": "c108347d13f07b7132f7ab884d772230611b001d431cb3f60c17bd4e93ea7fda5159ce6e63a195b9c7ea48a1471963f49e3946135527ddf129684728164fd5cf",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/ysns.json",
-      "hash": "eff128e9c2655281d8c905824e851aa947c71eca728a48909c62321cc11d08ca9bfe666aa8ba8e17da960e10dafa3ff53f70e4efc6cd5242d03a6bac12a4be1f",
       "hash-format": "sha512"
     },
     {
@@ -66925,11 +65300,6 @@
     {
       "file": "defaultconfigs/aether-server.toml",
       "hash": "5d010afedaaf62841acd70e7fa8820a59870715a9b0967f2a40d909b42d54fff9eb819393a203b48619166e5bfd89e73764af660f42ca07b1bcf85b486f31e54",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "defaultconfigs/configurabledeath-server.toml",
-      "hash": "43dbdd07910308a2d678a24202e852c7c832a69fe5fdc3d2ec8e1ee8456a26f2d61fd74cfbd795b87ab3f2ea8db5456f74ad8caad506e48b1cfdd6bca41a138d",
       "hash-format": "sha512"
     },
     {
@@ -66950,11 +65320,6 @@
     {
       "file": "defaultconfigs/enchant_specifier-server.toml",
       "hash": "a86cff881d8a38e3dce982a2efd1c2c0d143b24e97060d001ffb361982c9d405ba6eb23c900f7ea436969feafaf54848dc108a49b8ed5eae9ae17aaa9ec2c3fe",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "defaultconfigs/immersive_weathering-server.toml",
-      "hash": "e5169877a93db2ada601cbf07755b61e2effd89c15eb8bf9487c95bb7ecd1e2e509a0d06cc993156bf11536b6d00458e0f9f2e57b9afe871542b59012e8c8d1c",
       "hash-format": "sha512"
     },
     {
@@ -74894,7 +73259,7 @@
     },
     {
       "file": "kubejs/server_scripts/loot/datapack.js",
-      "hash": "7e258cd77c765433c69711bd7c713c058a12c8cb459ed07daca770e1bc099bd2a63940ef39bf97e1f8499488251251d55ebfed2f635e12d53069002020d7a009",
+      "hash": "4861084074189c53c14e3ae1e673045969cc1df622d5cbaa9f707b10e896ac18fd0318b272d1c23574cd8cb29c880566dea990207fe83115d32725b8a87de67e",
       "hash-format": "sha512"
     },
     {
@@ -74919,7 +73284,7 @@
     },
     {
       "file": "kubejs/server_scripts/mechanics/lingering_potions.js",
-      "hash": "98f9e863dadc7c681a345fb3e8b2ae1cad5ef15964acaac3fb5b16bad3b71265b1b797d5c0f5f32b14f6a9833feeac91e57efec6ec02a3d5b1f4ac72cf85db7f",
+      "hash": "58e05bc783de3f7427e09f505414e90a216cb820e3717d9ef63ac8fcfd00261ab7b7c0d0e8922fab629f2a122f03eefb6ea587222d2a57fba62848c0af12d9d0",
       "hash-format": "sha512"
     },
     {
@@ -74934,7 +73299,7 @@
     },
     {
       "file": "kubejs/server_scripts/mechanics/ocelot_taming.js",
-      "hash": "b14ff9720ae55b4f6b8bf2f244e065106719b43b51bbaf5e43cefe3ca8bd7c38c3e164509f4a7d3483a299b3933006efb9d021d27747d36a0ac194867a432608",
+      "hash": "869147d2e034fd3def04ae915ebe006bb4af7de6d8114226149846b66d287a3c32e8b0274908da760ecacfa448ac2b988bef42c4e46e244d0370112eb8a97ff6",
       "hash-format": "sha512"
     },
     {
@@ -75089,12 +73454,12 @@
     },
     {
       "file": "kubejs/server_scripts/tags/datapack/biomes.js",
-      "hash": "c3bb4fd0da59a64407180450797beddbcae98977cb187603b2a640741ba0b1e9bb8409dfa93c6286faae593fed424f088381fe183b3749d82a8658603637227e",
+      "hash": "f8fc32e1383d34baa3f550a24a0e043196b5c43ab971b473b54a107c5bb7189ecc7dcc7210fe120e4d7c97461788a7762bbd7853dd9500615594d880a3543225",
       "hash-format": "sha512"
     },
     {
       "file": "kubejs/server_scripts/tags/datapack/blocks.js",
-      "hash": "ee457be50243712fbeb51cb5fcc4b6c4ec5c3010ed6770f146292ab40272400c7bab6826e6d9aa28cb5dda98e73940c98fa5b16dba6621be5b930b7634f6a3cc",
+      "hash": "82d31f87f3f49801ab2db851a55e8efc70d0c0555c12eeb8860487a474487abaebe0f8915b9c51257be3a54e01963b3765c641f7d7b46f3b232c9f5bbdd44442",
       "hash-format": "sha512"
     },
     {
