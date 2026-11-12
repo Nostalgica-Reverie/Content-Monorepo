@@ -33,7 +33,7 @@
 	prevent_upload_buttons_delay = false
 	#Before uploading the first log, requires the user to accept the privacy policy.
 	#Disabling this option may be illegal in some countries if you are modpack creator. Disable at your own risk.
-	enable_privacy_policy_acceptance = false
+	enable_privacy_policy_acceptance = true
 	#Unfortunately mclogs censoring ip-like versions as has no way to determine if it's version or IP.
 	#This will prevent this by replacing dot's in them to dot-like symbol.
 	#Anti censoring only versions, IP's are kept censored.
@@ -46,6 +46,9 @@
 	#Since many launchers are not saving this info, which is extremely helpful for debugging some crashes.
 	#As only where crash reason is present. Keeps original stream untouched, just logs it to a file.
 	generate_own_launcher_log = true
+	#If true, Crash Assistant will pop up even if the presence of win_event log is the only sign of a crash.
+	#Can be false positive for some users, since they can have some unrelated spam in the windows event error log.
+	win_event_is_crash = false
 	#Here you can change priority for logs.
 	#For example if you want crash report to be shown earlier than latest.log in the available logs list.
 	#Supported values: https://github.com/KostromDan/Crash-Assistant/blob/1.19-1.20.1/app/src/main/java/dev/kostromdan/mods/crash_assistant/app/logs_analyser/LogType.java
@@ -58,7 +61,7 @@
 [simple_mode]
 	#If enabled, the GUI starts in simple mode with logs hidden and a single "Show Logs (Expert Mode)" button.
 	#Disabled by default.
-	enabled = true
+	enabled = false
 	#If true, modpack creators always see the Expert Mode with logs visible, even if simple mode is enabled.
 	prevent_for_modpack_creators = true
 	#If true, hides the mod list changes section while simple mode is active.
@@ -229,7 +232,7 @@
 	#Here you can disable some Analysis tools by class names.
 	#List of them can be found here: dev.kostromdan.mods.crash_assistant.app.gui.analysis
 	#For example "MCreatorModDetectorGUI"
-	blacklisted_tools = ["MCreatorModDetectorGUI"]
+	blacklisted_tools = []
 
 #Settings of '/crash_assistant crash' command feature.
 [crash_command]
@@ -269,6 +272,10 @@
 	ide_enabled = true
 	#By changing this value you can disable creating "scripts" folder and placing example scripts there.
 	generate_scripts_folder_with_example = true
+	#If enabled, "logs/crash_assistant/startup_scripts.log" is added to the logs list only when it contains [ERROR].
+	#If it has no errors, its contents are written into "crash_assistant_app.log" instead.
+	#If app logging is disabled, the startup scripts log is kept as a separate log file.
+	attach_startup_scripts_log_only_on_error = true
 
 #You can customise GUI with this options.
 [gui_customisation]
@@ -307,6 +314,12 @@
 	#Same as upload_all_button_foreground_color, but for Auto-Fix button (in integrated GPU warning).
 	#Default for this button is "0_178_0" (dark green color).
 	auto_fix_button_foreground_color = "0_178_0"
+	#Same as upload_all_button_foreground_color, but for the Yes button in the privacy policy acceptance dialog.
+	#Default for this button is "0_178_0" (dark green color).
+	privacy_policy_yes_button_foreground_color = "0_178_0"
+	#Same as upload_all_button_foreground_color, but for the No button in the privacy policy acceptance dialog.
+	#Default for this button is "255_0_0" (red color).
+	privacy_policy_no_button_foreground_color = "255_0_0"
 	#Color of the animated border for the screenshot notice.
 	#format is "R_G_B", range is 0-255, for example "255_0_0" is red color.
 	#Default for this is "255_0_0" (red color).
@@ -356,3 +369,11 @@
 [debug]
 	#Debug option to crash immediately after Crash Assistant launched its process to conveniently debug it, configure it without need to manually crash.
 	crash_after_init = false
+
+#Options to configure patches made by Crash Assistant.
+[patches]
+	#Fixes vanilla crash MC-307905 during crash report generation when StackTraceElement#getFileName() returns null.
+	#Without this fix, crash report generation itself crashes under some rare conditions, preventing the original crash report from being created.
+	#This patch does not change the report contents; it only allows the crash report to be generated successfully.
+	MC307905 = true
+

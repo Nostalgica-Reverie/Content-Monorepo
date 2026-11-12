@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "70bdfe7e2e379ac6dc42daebbb7dded6913d8ae61e17e2344f4928ca34649ddd9edb3ba8831d5d37fdd9ca2545bd1d63bffc7c4a6ae19bb43aa3ceec917a82eb",
+  "self-sha512": "408d066fea111a0a79f9be26482cf11d8245696808a64150f3344206a8305d5c96e7618957a9bd99164b62fc059fa8b5d83a70f99600e661a8b2b3eeab367aeb",
   "packages": [
     {
       "path": "mods/advancement-screenshot.bun.json",
@@ -426,30 +426,6 @@
             "sha512": "7976d11411babfa3ac0c38898f26ee6192f22a4f595b637eeae3cc5185f326c0e4b9fd7d00b3d7e8d020dd861295f0df52f9a9d7c67e88946d0ba9fff4a9f894"
           },
           "size": 189474
-        }
-      }
-    },
-    {
-      "path": "mods/e4mc.bun.json",
-      "slug": "e4mc",
-      "filename": "e4mc-fabric-6.2.3-modern.jar",
-      "provider": "modrinth",
-      "project-id": "qANg5Jrr",
-      "version-id": "RNDvrMAd",
-      "sha512": "4e5dac0458cd533346d7a9572582a19f2f775371027ff0bfe445e025c2fa16ce22d9da924e73f64806373f82257e32b0e264cb0c29feaaa40fb03b6ff2cae8c9",
-      "sidecar-hash": "c5e6b056305ea106e2b7df7710ab58132a84f9d12a87b1ab6e416d4cbd623ea91a6553d9f8782a06c4f560ffbc0a4ab132104c27def117dee920d3a14a40b65f",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "qANg5Jrr",
-          "version-id": "RNDvrMAd",
-          "filename": "e4mc-fabric-6.2.3-modern.jar",
-          "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/RNDvrMAd/e4mc-fabric-6.2.3-modern.jar",
-          "hashes": {
-            "sha1": "78a4feb50b8cb67a80ca172a56e85c9cd79d9fbb",
-            "sha512": "4e5dac0458cd533346d7a9572582a19f2f775371027ff0bfe445e025c2fa16ce22d9da924e73f64806373f82257e32b0e264cb0c29feaaa40fb03b6ff2cae8c9"
-          },
-          "size": 663905
         }
       }
     },
@@ -1354,6 +1330,35 @@
           "size": 306236
         }
       }
+    },
+    {
+      "path": "mods/smooth-skies.bun.json",
+      "slug": "smooth-skies",
+      "filename": "smoothskies-2.12.2+26.3-fabric.jar",
+      "provider": "modrinth",
+      "project-id": "uvlgIwBD",
+      "version-id": "cRBy7YQU",
+      "sha512": "d00f2b821ab48717abf7fd769d58000634f305fef8fbe3604247a7a015e0d02904d2f596b3a5bc57d4a6ec926d04398de6144f458a894d8579d3d285c8c2cdb7",
+      "sidecar-hash": "52468cc4236b5fa893eed00e25e03f233db66793c707dc337f5997b6bea79223073726a2c54a46e0dd70c9ade405e9e457c98c27765071f3340099750f75ff36",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "uvlgIwBD",
+          "version-id": "cRBy7YQU",
+          "filename": "smoothskies-2.12.2+26.3-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/uvlgIwBD/versions/cRBy7YQU/smoothskies-2.12.2%2B26.3-fabric.jar",
+          "hashes": {
+            "sha1": "702f38da0661d89635dcdea5f89e550b1e62a1e2",
+            "sha512": "d00f2b821ab48717abf7fd769d58000634f305fef8fbe3604247a7a015e0d02904d2f596b3a5bc57d4a6ec926d04398de6144f458a894d8579d3d285c8c2cdb7"
+          },
+          "size": 20847
+        }
+      },
+      "dependencies": [
+        "mods/fabric-api.bun.json",
+        "mods/modmenu.bun.json",
+        "mods/yacl.bun.json"
+      ]
     },
     {
       "path": "mods/sodium-shadowy-path-blocks.bun.json",
@@ -3383,7 +3388,7 @@
     },
     {
       "file": "config/crash_assistant/config.toml",
-      "hash": "edb9d98a6ca762f23ee604b22a22397ff486e24b4bd8b4215dcba47cab9d0ab67c726b1bad0c588808b992b76a5ebb28de840666334a327029c24269ec6f6560",
+      "hash": "978418b8c6cae726938cf60f6c2372fb38926a0953066e5b8ce5e9d5ee35a07c29a0a0588352a532c8fa22f487c111527da3608bb41a6c395717de50d5299287",
       "hash-format": "sha512"
     },
     {
@@ -3438,7 +3443,7 @@
     },
     {
       "file": "config/crash_assistant/modlist.json",
-      "hash": "fb8bde8c8d1a2dbc5b52affeac4997cc1e07cdef30872fe41da31a5870c84f6f85bc481887b6a3c66aa19369098347a80cddeb53d68b96fdc02a591dfd2ab1b1",
+      "hash": "436e52f5751c4d71eb23d1a04685a5af4734c574fd42dc39ad961c7bcb132162dd779142653d6fe7f5ac87cfeb6da85812ed61ad96402502d42a6d4614510802",
       "hash-format": "sha512"
     },
     {
@@ -3539,41 +3544,6 @@
     {
       "file": "config/modpack_defaults/config/craftpresence.json",
       "hash": "fc411015dd40d0bb720ec0bdf1ddb7b269f641f7507caf516d45959e956999c198c3bfdf250eb93c9c80f0e089cc495fb0627635ee7198391f047dc957d13a3f",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/config.toml",
-      "hash": "7e1c14a21b31856aa89ffed4ddc658330268fb13b4af60b83116475248a8b46437e75bac14f3bca7f13258f36754c1ce4dad579c4c634cb37e95598fc6f3a739",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/lang/README.md",
-      "hash": "f82911ca20e6d0e47b091b4fd25088dac2f0ca7226f464f0bc727b924f440eff388d5dca097e8dcf48d4a28361d25ddd186c75d5815c0226597394b5c5714425",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/lang/en_us.json",
-      "hash": "09cd2e4e34035230acbba982ffd91c0de930b7d89c93d6d17f57b9e90a23ad0492053837d15c2a1026ad32b33e626462fe76a5404679a73507b141dca3b98dc5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/lang/ru_ru.json",
-      "hash": "09cd2e4e34035230acbba982ffd91c0de930b7d89c93d6d17f57b9e90a23ad0492053837d15c2a1026ad32b33e626462fe76a5404679a73507b141dca3b98dc5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/lang/zh_cn.json",
-      "hash": "09cd2e4e34035230acbba982ffd91c0de930b7d89c93d6d17f57b9e90a23ad0492053837d15c2a1026ad32b33e626462fe76a5404679a73507b141dca3b98dc5",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/modlist.json",
-      "hash": "816cef526c610b486f22f72f0dbd9ebf524ea60810769e1b8fbd000850ade2f1a661823b88430809b9d578aea0dce668b40efc28e840a1788adfab3f7cf8b879",
-      "hash-format": "sha512"
-    },
-    {
-      "file": "config/modpack_defaults/config/crash_assistant/problematic_mods_config.json",
-      "hash": "322ada5408e5c94aa3678bc741c57d79216431cb49cb9acca56c6f9cfd915cd890f219a7113909d0e0a505e8aad8476abe4a24a3e2a72657e52ad26932c5a462",
       "hash-format": "sha512"
     },
     {
