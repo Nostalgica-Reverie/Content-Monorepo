@@ -10,6 +10,10 @@ Essential fixes this! You can now enjoy stable, safe and secure multiplayer with
 
 Our new additions also massively improve performance! On modern Nvidia GPUs (16xx series and above), you may see a 200-500% increase in performance. Plus, block entities will run far smoother, and your world generates faster through our new mod, Material Rule Compiler.
 
+On my own system (9800x3d, 5070ti), I saw an uplift in some scenarios of >300%. However, as always, your mileage may vary.S
+
+We also have impro
+
 # Changes for Re-Console Main
 - Added Essential Mod
 - Added Optimized Block Entities
@@ -17,9 +21,14 @@ Our new additions also massively improve performance! On modern Nvidia GPUs (16x
 - Added Smooth Skies
 - Added SmoothTextureFix
 - Added Nvidium
-- Fixed log-spam caused by invalid pack.mcmeta declaration
+- Added Krypton
+- Added Quick Pack
+- Fixed log-spam caused by invalid pack.mcmeta declaration (on pack-side)
+- Re-added Iris Shaders
 - Removed e4mc
 - Removed Fast IP Ping (superseded by FastServerPings)
+- Removed Longview
+- Removed Ixeris (Sticky input issues)
 - Updated all mods
 - Updated Fabric Loader to 0.20.1
 
