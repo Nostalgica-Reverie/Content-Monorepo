@@ -1,0 +1,36 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = container_screen
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  element_type = custom_button
+  anchor_point = mid-centered
+  width = 9
+  height = 9
+  x = 74
+  y = -79
+  [loading_requirement:is_menu_title][requirement_mode:if_not][req_id:0] = container.chestDouble
+  backgroundnormal = [source:location]fancymenu:textures/icon/close.png
+  backgroundhovered = [source:location]fancymenu:textures/icon/close_highlighted.png
+  [executable_action_instance:1][action_type:closegui] = 
+}
+
+element {
+  element_type = custom_button
+  anchor_point = mid-centered
+  width = 9
+  height = 9
+  x = 74
+  y = -106
+  [loading_requirement:is_menu_title][requirement_mode:if][req_id:2] = container.chestDouble
+  backgroundnormal = [source:location]fancymenu:textures/icon/close.png
+  backgroundhovered = [source:location]fancymenu:textures/icon/close_highlighted.png
+  [executable_action_instance:3][action_type:closegui] = 
+}

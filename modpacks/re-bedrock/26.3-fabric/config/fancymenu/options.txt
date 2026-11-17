@@ -1,0 +1,20 @@
+##[customization]
+B:modpack_mode = 'true';
+
+##[window]
+B:show_custom_window_icon = 'true';
+S:custom_window_icon_macos = '/config/fancymenu/assets/icon.icns';
+S:custom_window_icon_32 = '/config/fancymenu/assets/icon32x.png';
+S:custom_window_title = 'Minecraft';
+S:custom_window_icon_16 = '/config/fancymenu/assets/icon16x.png';
+
+##[tutorial]
+B:show_welcome_screen = 'false';
+
+##[loading]
+S:preload_resources = '[source:location]minecraft:textures/gui/title/minecraft.png%!source_end!%[source:location]fancymenu:textures/icon/loading.gif%!source_end!%';
+
+##[global_customizations]
+B:global_button_label_shadow = 'false';
+S:global_button_label_hover_color = '#FFFFFFFF';
+S:global_button_label_base_color = '#4c4c4cFF';

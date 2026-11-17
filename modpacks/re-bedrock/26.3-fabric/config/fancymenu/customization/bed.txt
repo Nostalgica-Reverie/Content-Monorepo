@@ -1,0 +1,52 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = in_bed_chat_screen
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+vanilla_button {
+  instance_identifier = 400960
+  anchor_point = bottom-centered
+  width = 225
+  height = 25
+  x = -112
+  y = -112
+  appearance_delay = every_time
+  appearance_delay_seconds = 1
+  fade_in_v2 = every_time
+  fade_in_speed = 1.3
+  backgroundnormal = [source:location]fancymenu:textures/widget/gray_button.png
+  backgroundhovered = [source:location]fancymenu:textures/widget/gray_button_highlighted.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 4
+  label_hover_color = #4c4c4cFF
+}
+
+element {
+  element_type = shape
+  stretch_x = true
+  stretch_y = true
+  color = #00000050
+  fade_in_v2 = every_time
+  fade_in_speed = 1.8
+}
+
+element {
+  instance_identifier = 0
+  element_type = text_v2
+  anchor_point = top-centered
+  stretch_x = true
+  y = 70
+  source = ^^^%n%{"placeholder":"local","values":{"key":"sleep.skipping_night"}}%n%^^^
+  source_mode = direct
+  enable_scrolling = false
+  fade_in_v2 = every_time
+  fade_in_speed = 1.3
+  shadow = false
+}

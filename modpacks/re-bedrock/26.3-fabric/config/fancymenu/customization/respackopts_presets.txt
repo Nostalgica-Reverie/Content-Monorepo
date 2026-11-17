@@ -1,0 +1,19 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = dev.jfronny.libjf.config.impl.ui.tiny.presets.PresetsScreen
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  instance_identifier = 0
+  element_type = image
+  anchor_point = top-centered
+  height = 25
+  stretch_x = true
+  source = [source:location]fancymenu:textures/widget/header.png
+}

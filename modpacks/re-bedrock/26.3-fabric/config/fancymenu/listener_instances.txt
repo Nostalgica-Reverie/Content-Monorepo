@@ -1,0 +1,20 @@
+type = listener_instances
+
+listener_instance {
+  listener_instance_identifier = 0
+  listener_provider_identifier = screen_open
+  listener_instance_action_script_identifier = 1
+  [executable_action_instance:2][action_type:set_variable] = create_world:true
+  [executable_block:3][type:if] = [executables:2;]
+  [if_executable_block_body:3] = 4
+  [loading_requirement_container_meta:4] = [groups:][instances:5;]
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:5] = ["mode":"equals","text":"{"placeholder":"screenid"}","compare_with":"create_world_screen"]$
+  [if_executable_block_collapsed:3] = false
+  [executable_action_instance:6][action_type:set_variable] = create_world:false
+  [executable_block:7][type:if] = [executables:6;]
+  [if_executable_block_body:7] = 8
+  [loading_requirement_container_meta:8] = [groups:][instances:9;]
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:9] = ["mode":"equals","text":"{"placeholder":"screenid"}","compare_with":"options_screen"]$
+  [if_executable_block_collapsed:7] = false
+  [executable_block:1][type:generic] = [executables:3;7;]
+}

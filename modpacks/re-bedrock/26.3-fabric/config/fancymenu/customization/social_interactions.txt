@@ -1,0 +1,112 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = social_interactions_screen
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  instance_identifier = 0
+  element_type = custom_button
+  anchor_point = top-centered
+  width = 19
+  height = 19
+  x = 101
+  y = 40
+  backgroundnormal = [source:location]fancymenu:textures/widget/black_button.png
+  backgroundhovered = [source:location]fancymenu:textures/widget/black_button_highlighted.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 4
+  [executable_action_instance:0][action_type:opengui] = pause_screen
+}
+
+element {
+  element_type = image
+  anchor_point = element
+  anchor_point_element = 0
+  width = 13
+  height = 13
+  x = 3
+  y = 3
+  source = [source:location]fancymenu:textures/icon/close_alt.png
+}
+
+vanilla_button {
+  instance_identifier = 39045
+  anchor_point = mid-centered
+  width = 90
+  height = 30
+  x = 121
+  y = -50
+  backgroundnormal = [source:location]fancymenu:textures/widget/black_button.png
+  backgroundhovered = [source:location]fancymenu:textures/widget/black_button_highlighted.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 4
+  label_base_color = #FFFFFFFF
+}
+
+vanilla_button {
+  instance_identifier = 46445
+  anchor_point = element
+  anchor_point_element = 39045
+  width = 90
+  height = 30
+  y = 34
+  backgroundnormal = [source:location]fancymenu:textures/widget/black_button.png
+  backgroundhovered = [source:location]fancymenu:textures/widget/black_button_highlighted.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 4
+  label_base_color = #FFFFFFFF
+}
+
+vanilla_button {
+  instance_identifier = 53845
+  anchor_point = element
+  anchor_point_element = 46445
+  width = 90
+  height = 30
+  y = 34
+  backgroundnormal = [source:location]fancymenu:textures/widget/black_button.png
+  backgroundhovered = [source:location]fancymenu:textures/widget/black_button_highlighted.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 4
+  label_base_color = #FFFFFFFF
+}
+
+vanilla_button {
+  instance_identifier = 400920
+  anchor_point = bottom-centered
+  width = 200
+  height = 30
+  x = -100
+  y = -50
+  backgroundnormal = [source:location]fancymenu:textures/widget/gray_button.png
+  backgroundhovered = [source:location]fancymenu:textures/widget/gray_button_highlighted.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 4
+  label_hover_color = #4c4c4cFF
+}
+
+vanilla_button {
+  instance_identifier = 400974
+  is_hidden = true
+}
+
+vanilla_button {
+  instance_identifier = 45312
+  is_hidden = true
+}
+
+vanilla_button {
+  instance_identifier = 45212
+  is_hidden = true
+}

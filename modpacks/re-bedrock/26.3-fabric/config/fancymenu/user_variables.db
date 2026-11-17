@@ -1,0 +1,13 @@
+type = user_variables
+
+variable {
+  name = create_world
+  value = false
+  reset_on_launch = true
+}
+
+variable {
+  name = modpack_ver
+  value = 44.0+beta
+  reset_on_launch = false
+}
