@@ -19,7 +19,7 @@
           "target": "26.1.2-fabric"
         }
       ],
-      "pack": "simply-optimized-forked"
+      "pack": "keystone-common"
     }
   },
   "variants": [
@@ -46,6 +46,7 @@
     }
   },
   "automation": {
-    "server_promo": true
+    "server_promo": true,
+    "auto_update": false
   }
 }

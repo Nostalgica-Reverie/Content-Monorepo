@@ -15,7 +15,29 @@
     "curseforge": "1468747",
     "modrinth": "simply-optimized-forked"
   },
-  "role": "base",
+  "role": {
+    "performance_base": {
+      "pack": "keystone-common",
+      "mappings": [
+        {
+          "source": "1.12.2",
+          "target": "1.12.2-forge"
+        },
+        {
+          "source": "1.18.2",
+          "target": "1.18.2-fabric"
+        },
+        {
+          "source": "26.1.2",
+          "target": "26.1.2-fabric"
+        },
+        {
+          "source": "26.3",
+          "target": "26.3-fabric"
+        }
+      ]
+    }
+  },
   "lifecycle": "active",
   "variants": [
     {

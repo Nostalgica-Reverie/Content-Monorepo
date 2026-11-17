@@ -1,2 +1,2 @@
-# LCE Common
-Common library for Re-Console+ and Simply
+# LCE Common / Stratum
+Common core and library-pack for Re-Console & Simply Legacy Main and Evergreen

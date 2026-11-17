@@ -53,7 +53,7 @@ steps:
       {
         echo "Daily automated update, $(date -u +%Y-%m-%d)."
         echo
-        echo "Packs with an \`auto-update-ignore.json\` are skipped. build.yml boot-tests every changed pack on this pull request."
+        echo 'Packs with `"auto_update": false` in their manifest are skipped. build.yml boot-tests every changed pack on this pull request.'
         echo
         echo "| Pack | Changed files |"
         echo "| --- | --- |"

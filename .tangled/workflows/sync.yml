@@ -2,7 +2,6 @@ when:
   - event: ['push']
     branch: ['main']
     paths:
-      - 'modpacks/simply-optimized-forked/**'
       - 'modpacks/.bases/**'
   - event: ['manual']
 

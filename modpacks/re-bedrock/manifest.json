@@ -19,7 +19,7 @@
           "target": "26.3-fabric"
         }
       ],
-      "pack": "simply-optimized-forked"
+      "pack": "keystone-common"
     }
   },
   "variants": [
@@ -52,6 +52,7 @@
     "sync_exclude": [
       "config/modpack_defaults/config/modernfix-mixins.properties",
       "config/modpack_defaults/options.txt"
-    ]
+    ],
+    "auto_update": false
   }
 }
