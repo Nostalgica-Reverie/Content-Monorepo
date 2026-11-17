@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "64ac059ec51fbda2953913a510cbdcf5b03e4e0e1dacdada4ce19801211e52052c2f787e9f6e10d60fe417413549173ef730e5bb3dd9ca35bf358f15607e4ffe",
+  "self-sha512": "e0a664f7d0146a5a415eed78781e5a5a9df4bbadd4d6defe8d4532289ffd301f10a68c5420afb50c181c0dd290e1e7fe97310b478cdbc7d3e4c51ca76203de97",
   "packages": [
     {
       "path": "mods/ai-improvements.bun.json",
@@ -72,28 +72,31 @@
       }
     },
     {
-      "path": "mods/crash-assistant.bun.json",
-      "slug": "crash-assistant",
-      "filename": "!!!CrashAssistant-forge-1.12.2-1.11.12.jar",
-      "provider": "modrinth",
-      "project-id": "ix1qq8Ux",
-      "version-id": "1EzA3xZ5",
-      "sha512": "4f3e62462d1c72fa6059b00464fd1a2bbacae3319f4acecc0e1dacae55e4d5f5dc3197768f5c1d4c1b75405cbdbf32a0c17fa0fbf8633477b6234f1c4afb5e3e",
-      "sidecar-hash": "16217c19d3620331b4cafcee23baa30a39c79347e76c1db85635d6820d0813e35dcb49900f223a423e23cd363bf7b24dbb862990b47b4028a102ed65e9931224",
-      "chosen": "modrinth",
+      "path": "mods/celeritas.bun.json",
+      "slug": "celeritas",
+      "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+      "provider": "github",
+      "project-id": "omo50/celeritas-evergreen",
+      "version-id": "2.5.0-dev",
+      "sha512": "d1c3a633fd91149b16e6620eba770289af62dae3e2da5b4c5289bcbfc534b1e84417c295dee263c0cd4a4dbf209d8d13a6023d27949c3165a4babced12f32c10",
+      "sidecar-hash": "c52057726b7eb571aca069df9880cbe0576f1c9808dc21ee14c9633cb5925b4a7f92b4dfbe2ac1ecd30fff1d25b63ab02e07b7db2820b40461d05b69548c354e",
+      "chosen": "github",
       "providers": {
-        "modrinth": {
-          "project-id": "ix1qq8Ux",
-          "version-id": "1EzA3xZ5",
-          "filename": "!!!CrashAssistant-forge-1.12.2-1.11.12.jar",
-          "url": "https://cdn.modrinth.com/data/ix1qq8Ux/versions/1EzA3xZ5/%21%21%21CrashAssistant-forge-1.12.2-1.11.12.jar",
+        "github": {
+          "project-id": "omo50/celeritas-evergreen",
+          "version-id": "2.5.0-dev",
+          "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+          "url": "https://github.com/omo50/celeritas-evergreen/releases/download/2.5.0-dev/celeritas-forge-mc12.2-2.5.0-dev.jar",
           "hashes": {
-            "sha1": "8a71f76d8c71dbfb4b8f17f659114e4daec47e8d",
-            "sha512": "4f3e62462d1c72fa6059b00464fd1a2bbacae3319f4acecc0e1dacae55e4d5f5dc3197768f5c1d4c1b75405cbdbf32a0c17fa0fbf8633477b6234f1c4afb5e3e"
+            "sha1": "64db9bd4688c16248e3e66a4c9953172140fa466",
+            "sha512": "d1c3a633fd91149b16e6620eba770289af62dae3e2da5b4c5289bcbfc534b1e84417c295dee263c0cd4a4dbf209d8d13a6023d27949c3165a4babced12f32c10"
           },
-          "size": 3695709
+          "size": 1801343
         }
-      }
+      },
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ]
     },
     {
       "path": "mods/entityculling.bun.json",
@@ -215,51 +218,26 @@
       }
     },
     {
-      "path": "mods/mixin-booter.bun.json",
-      "slug": "mixin-booter",
-      "filename": "!mixinbooter-11.18.jar",
-      "provider": "curseforge",
-      "project-id": "419286",
-      "version-id": "9143655",
-      "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149",
-      "sidecar-hash": "a855a6733725b33d0f8b998616c7b6a88c51993489ad4ee6bdf5afb81b26ac3d643f7a79258ff70f0d169f7d24292f5013b69dece99f58582ca4f69fe5689682",
-      "chosen": "curseforge",
-      "providers": {
-        "curseforge": {
-          "project-id": "419286",
-          "version-id": "9143655",
-          "filename": "!mixinbooter-11.18.jar",
-          "hashes": {
-            "md5": "d286a71fa43b1c4e842196dd982cb14a",
-            "murmur2": "1413776300",
-            "sha1": "45898e07afc9ca3791b58fe2f07ede89ec2b332f",
-            "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149"
-          },
-          "size": 2451781
-        }
-      }
-    },
-    {
       "path": "mods/mixinbooter.bun.json",
       "slug": "mixinbooter",
-      "filename": "!mixinbooter-11.18.jar",
+      "filename": "!mixinbooter-12.3.jar",
       "provider": "modrinth",
       "project-id": "G1ckZuWK",
-      "version-id": "mh9NHkIa",
-      "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149",
-      "sidecar-hash": "00d49e7c297917391aedaf54c3c24b67948f1ba4c56939d2510eb7399f3afe2b27c0439c7d1b15e93b36847caa1901f8e2e066a881c3f26c33a498b55475236e",
+      "version-id": "NgQyOl3j",
+      "sha512": "3a7dbc16bbb36b1f986f0c69dabe72f428f923bac3c248f0f08b2d0bab92c6dac13f3885d85a3bb0c7146f63040965ee64f81f8058eaf8420280182b1c48b6bc",
+      "sidecar-hash": "e7735bac05e31ed248c26bd373782a9bd6ec064af5c51a178fe3bce2b243e37bb206c326cf8afc2424555af837914a4b044f8a8ac86b7a979ddcf8c627c9070d",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "G1ckZuWK",
-          "version-id": "mh9NHkIa",
-          "filename": "!mixinbooter-11.18.jar",
-          "url": "https://cdn.modrinth.com/data/G1ckZuWK/versions/mh9NHkIa/%21mixinbooter-11.18.jar",
+          "version-id": "NgQyOl3j",
+          "filename": "!mixinbooter-12.3.jar",
+          "url": "https://cdn.modrinth.com/data/G1ckZuWK/versions/NgQyOl3j/%21mixinbooter-12.3.jar",
           "hashes": {
-            "sha1": "45898e07afc9ca3791b58fe2f07ede89ec2b332f",
-            "sha512": "1536093d4c54521372a65494fae029a3ac343ad16a471c8a3a31383c4afe577e98e3f5d4db1a15daac33c2a7836788fdafdec669ccc92ebfcf3b9b693d64f149"
+            "sha1": "cfc1a2ef3922e8809f245639d1742c5f5ab0afbb",
+            "sha512": "3a7dbc16bbb36b1f986f0c69dabe72f428f923bac3c248f0f08b2d0bab92c6dac13f3885d85a3bb0c7146f63040965ee64f81f8058eaf8420280182b1c48b6bc"
           },
-          "size": 2451781
+          "size": 2539950
         }
       }
     },
@@ -286,34 +264,6 @@
           "size": 1119478
         }
       }
-    },
-    {
-      "path": "mods/nothirium.bun.json",
-      "slug": "nothirium",
-      "filename": "Nothirium-1.12.2-0.4.9-beta.jar",
-      "provider": "modrinth",
-      "project-id": "IhV0znaZ",
-      "version-id": "s9WsUXE1",
-      "sha512": "c7101c7bc166ac1a4824c038643b9052194a36d23ba492f6f1b965b8165c2214b2adb3ec57ed738b067d67c37588c54ba7309123eb8dd0edce97e7e679433941",
-      "sidecar-hash": "ee9aa7c6b19d3a98ec73d012c1c8d7bb0ba2e9b5f07250f1191dee5582b377361586f038ca7a67f87cf142b13b42c9c7a9c8a6a7ef41a4d3f7e90214b54f0a7b",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "IhV0znaZ",
-          "version-id": "s9WsUXE1",
-          "filename": "Nothirium-1.12.2-0.4.9-beta.jar",
-          "url": "https://cdn.modrinth.com/data/IhV0znaZ/versions/s9WsUXE1/Nothirium-1.12.2-0.4.9-beta.jar",
-          "hashes": {
-            "sha1": "b70d60e9ebd5e84962c4ddd6abfd2bbde178cafb",
-            "sha512": "c7101c7bc166ac1a4824c038643b9052194a36d23ba492f6f1b965b8165c2214b2adb3ec57ed738b067d67c37588c54ba7309123eb8dd0edce97e7e679433941"
-          },
-          "size": 208286
-        }
-      },
-      "dependencies": [
-        "mods/mixinbootstrap.bun.json",
-        "mods/renderlib.bun.json"
-      ]
     },
     {
       "path": "mods/renderlib.bun.json",

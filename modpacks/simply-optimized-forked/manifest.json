@@ -3,7 +3,7 @@
   "id": "simply-optimized-forked",
   "name": "Simply Optimized Forked",
   "type": "modpack",
-  "version": "26.10.4",
+  "version": "26.11",
   "release_type": "release",
   "authors": [
     "hsza",
@@ -19,45 +19,36 @@
   "lifecycle": "active",
   "variants": [
     {
-      "mc_version": "1.8.9",
-      "loader": {
-        "name": "forge",
-        "version": "11.15.1.2318"
-      },
-      "name": "1.8.9",
-      "version": "1.0.0"
-    },
-    {
       "mc_version": "1.12.2",
       "loader": {
         "name": "forge",
         "version": "14.23.5.2864"
       },
-      "version": "26.05-mc1.12.2"
+      "version": "26.11"
     },
     {
       "mc_version": "1.18.2",
       "loader": {
         "name": "fabric",
-        "version": "0.19.3"
+        "version": "0.20.1"
       },
-      "version": "26.05-mc1.18.2"
+      "version": "26.11"
     },
     {
       "mc_version": "26.1.2",
       "loader": {
         "name": "fabric",
-        "version": "0.19.5"
+        "version": "0.20.1"
       },
-      "version": "26.05"
+      "version": "26.11"
     },
     {
       "mc_version": "26.3",
       "loader": {
         "name": "fabric",
-        "version": "0.19.5"
+        "version": "0.20.1"
       },
-      "version": "26.05"
+      "version": "26.11"
     }
   ],
   "pack": {
