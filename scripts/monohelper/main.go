@@ -29,6 +29,7 @@ var commands = map[string]struct {
 	"publish":         {publish.Main, "publish every planned pack/mod variant"},
 	"commit-and-push": {gitpush.Main, "commit paths and push to the default branch"},
 	"ci-tag":          {gitpush.TagMain, "mark HEAD as where a workflow last finished (push to main only)"},
+	"open-pr":         {gitpush.PullRequestMain, "commit paths to a branch and open (or update) a Tangled pull request"},
 	"full-auto":       {automation.Main, "run full automation for opted-in packs"},
 }
 

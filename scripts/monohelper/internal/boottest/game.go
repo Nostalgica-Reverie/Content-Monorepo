@@ -276,17 +276,17 @@ func (g *Game) Tail() []string {
 }
 
 // reportFailure prints the log tail and every crash report, and returns them as excerpts for --json.
-func (g *Game) reportFailure(instance string) []Excerpt {
-	fmt.Printf("--- last %d log lines (%s) ---\n", logTail, g.Log)
+func (g *Game) reportFailure(out io.Writer, instance string) []Excerpt {
+	fmt.Fprintf(out, "--- last %d log lines (%s) ---\n", logTail, g.Log)
 	tail := g.Tail()
 	for _, line := range tail {
-		fmt.Print(line)
+		fmt.Fprint(out, line)
 	}
 	excerpts := []Excerpt{{Source: "log", Path: g.Log, Text: strings.ToValidUTF8(strings.Join(tail, ""), "�")}}
 	for _, report := range crashReports(instance) {
-		fmt.Printf("--- %s ---\n", report)
+		fmt.Fprintf(out, "--- %s ---\n", report)
 		text, _ := os.ReadFile(filepath.Join(instance, "crash-reports", report))
-		fmt.Println(strings.ToValidUTF8(string(text), "�"))
+		fmt.Fprintln(out, strings.ToValidUTF8(string(text), "�"))
 		excerpts = append(excerpts, Excerpt{Source: "crash-report", Path: "crash-reports/" + report, Text: strings.ToValidUTF8(string(text), "�")})
 	}
 	return excerpts

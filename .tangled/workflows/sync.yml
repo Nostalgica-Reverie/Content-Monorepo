@@ -3,8 +3,7 @@ when:
     branch: ['main']
     paths:
       - 'modpacks/simply-optimized-forked/**'
-      - 'modpacks/rekindled-common/**'
-      - 'modpacks/lce-common/**'
+      - 'modpacks/.bases/**'
   - event: ['manual']
 
 engine: nixery

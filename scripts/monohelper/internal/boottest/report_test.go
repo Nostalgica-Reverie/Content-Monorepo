@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -117,7 +118,7 @@ func TestReportFailureExcerpts(t *testing.T) {
 	if problem := g.WaitFor(context.Background(), "ready", 10*time.Second); !strings.HasPrefix(problem, "crashed") {
 		t.Fatalf("WaitFor = %q", problem)
 	}
-	excerpts := g.reportFailure(instance)
+	excerpts := g.reportFailure(io.Discard, instance)
 	want := []Excerpt{
 		{Source: "log", Path: g.Log, Text: "---- Minecraft Crash Report ----\n"},
 		{Source: "crash-report", Path: "crash-reports/crash-2026-10-27_12.00.00-server.txt", Text: "first�\n"},

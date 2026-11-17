@@ -9,6 +9,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"os/signal"
@@ -41,6 +42,8 @@ var (
 	clientJoined = regexp.MustCompile(`\]: ` + player + ` joined the game`)
 	// The last step of the first resource reload; the title screen follows.
 	clientLoaded = regexp.MustCompile(`\]: Sound engine started`)
+	// Fabric logs this once the launcher has unpacked its libraries and the vanilla server.
+	loaderStarted = regexp.MustCompile(`Loading Minecraft \S+ with Fabric Loader`)
 )
 
 type Result struct {
@@ -61,12 +64,23 @@ type options struct {
 	settle                       float64
 	serverMemory, clientMemory   string
 	keep                         bool
+	jobs                         int
+	memoryBudget                 string
 }
 
 type tester struct {
 	opts        options
 	cache, work string
 	dl          *Downloader
+	// out is where a pack's progress goes; nil means os.Stdout. Parallel packs each get a buffer.
+	out io.Writer
+}
+
+func (t *tester) w() io.Writer {
+	if t.out == nil {
+		return os.Stdout
+	}
+	return t.out
 }
 
 func Main(args []string) (int, error) {
@@ -81,6 +95,8 @@ func Main(args []string) (int, error) {
 	fs.StringVar(&t.opts.serverMemory, "server-memory", "3G", "server -Xmx")
 	fs.StringVar(&t.opts.clientMemory, "client-memory", "4G", "client -Xmx")
 	fs.BoolVar(&t.opts.keep, "keep", false, "keep instances under "+t.work)
+	fs.IntVar(&t.opts.jobs, "jobs", 0, "packs to boot at once; 0 picks from free memory and cores (always 1 with the client test)")
+	fs.StringVar(&t.opts.memoryBudget, "memory", "", "the runner's total RAM, e.g. 10G, which caps the automatic --jobs")
 	asJSON := fs.Bool("json", false, "print a "+reportSchema+" report on stdout; progress goes to stderr")
 	mrpacks, err := ci.ParseInterspersed(fs, args)
 	if err != nil {
@@ -124,13 +140,7 @@ func Main(args []string) (int, error) {
 		cancel(fmt.Errorf("received %s", sig))
 	}()
 
-	var results []Result
-	for _, mrpack := range mrpacks {
-		if ctx.Err() != nil {
-			break
-		}
-		results = append(results, t.testPack(ctx, mrpack)...)
-	}
+	results := t.testAll(ctx, mrpacks)
 	t.pruneCache()
 
 	fmt.Println("\n=== boot test summary")
@@ -181,7 +191,7 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 	inputs := map[string]string{"mrpack": mrpack}
 	setupFailure := func(err error) []Result {
 		r := Result{Pack: pack, Stage: "setup", Status: "fail", Detail: err.Error(), Cause: "harness", Inputs: inputs}
-		fmt.Printf("%s: %s %s: %s\n", strings.ToUpper(r.Status), pack, r.Stage, r.Detail)
+		fmt.Fprintf(t.w(), "%s: %s %s: %s\n", strings.ToUpper(r.Status), pack, r.Stage, r.Detail)
 		return []Result{r}
 	}
 
@@ -213,7 +223,7 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 		return []Result{{Pack: pack, Stage: "-", Status: "skip", Detail: "loader " + names + " is not supported yet", Inputs: inputs}}
 	}
 	inputs["loader"], inputs["loader_version"] = "fabric", loader
-	fmt.Printf("\n=== %s: Minecraft %s, Fabric Loader %s\n", pack, deps["minecraft"], loader)
+	fmt.Fprintf(t.w(), "\n=== %s: Minecraft %s, Fabric Loader %s\n", pack, deps["minecraft"], loader)
 	dir := filepath.Join(t.work, pack)
 	if err := os.RemoveAll(dir); err != nil {
 		return setupFailure(err)
@@ -235,7 +245,7 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 		if !stage.enabled || ctx.Err() != nil {
 			continue
 		}
-		fmt.Printf("--- %s: %s\n", pack, stage.name)
+		fmt.Fprintf(t.w(), "--- %s: %s\n", pack, stage.name)
 		result := t.runStage(pack, stage.name, func() (Result, error) {
 			if stage.name == "server" {
 				r, w, err := t.testServer(ctx, pack, &zr.Reader, index, version, loader)
@@ -244,7 +254,7 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 			}
 			return t.testClient(ctx, pack, &zr.Reader, index, version, loader, worldDir)
 		})
-		fmt.Printf("%s: %s %s: %s\n", strings.ToUpper(result.Status), pack, stage.name, result.Detail)
+		fmt.Fprintf(t.w(), "%s: %s %s: %s\n", strings.ToUpper(result.Status), pack, stage.name, result.Detail)
 		result.Inputs = inputs
 		results = append(results, result)
 	}
@@ -318,12 +328,17 @@ func (t *tester) testServer(ctx context.Context, pack string, archive *zip.Reade
 	if err := t.dl.Fetch(ctx, Job{URLs: []string{launcherURL}, Dest: launcher}); err != nil {
 		return Result{}, "", err
 	}
-	// Everything the launcher and the vanilla bundler unpack lands in cached directories.
+	// Everything the launcher and the vanilla bundler unpack lands in cached directories. Only
+	// .fabric/remappedJars is shared: the rest of .fabric is per pack, so parallel packs never
+	// write the same files.
 	for _, link := range [][2]string{
 		{"libraries", filepath.Join(t.cache, "libraries")},
 		{"versions", filepath.Join(t.cache, "server-versions")},
-		{".fabric", filepath.Join(t.cache, "fabric-data", "server")},
+		{filepath.Join(".fabric", "remappedJars"), filepath.Join(t.cache, "fabric-data", "server", "remappedJars")},
 	} {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(instance, link[0])), 0o755); err != nil {
+			return Result{}, "", err
+		}
 		if err := linkCache(instance, link[0], link[1]); err != nil {
 			return Result{}, "", err
 		}
@@ -358,14 +373,21 @@ func (t *tester) testServer(ctx context.Context, pack string, archive *zip.Reade
 	}
 	cmd := []string{java, "-Xmx" + t.opts.serverMemory, "-Djava.awt.headless=true", "-jar", launcher, "nogui"}
 	started := time.Now()
-	game, err := startGame(cmd, filepath.Join(t.work, pack, "server.log"), map[string]*regexp.Regexp{"ready": serverReady},
+	game, err := startGame(cmd, filepath.Join(t.work, pack, "server.log"),
+		map[string]*regexp.Regexp{"ready": serverReady, "loader": loaderStarted},
 		gameOptions{dir: instance, stdin: true})
 	if err != nil {
 		return Result{}, "", err
 	}
 	defer game.Kill()
+	// Once Fabric is up, the shared caches hold this version's files, whatever the mods do next.
+	defer func() {
+		if _, ok := game.seenLine("loader"); ok {
+			t.markWarm(mc, loader)
+		}
+	}()
 	fail := func(detail string, seconds float64) (Result, string, error) {
-		excerpts := game.reportFailure(instance)
+		excerpts := game.reportFailure(t.w(), instance)
 		return Result{Pack: pack, Stage: "server", Status: "fail", Detail: detail, Seconds: seconds, Cause: "game", Excerpts: excerpts}, "", nil
 	}
 
@@ -512,7 +534,7 @@ func (t *tester) testClient(ctx context.Context, pack string, archive *zip.Reade
 		}
 	}
 	if problem != "" {
-		excerpts := game.reportFailure(instance)
+		excerpts := game.reportFailure(t.w(), instance)
 		return Result{Pack: pack, Stage: "client", Status: "fail", Detail: problem, Seconds: boot, Cause: "game", Excerpts: excerpts}, nil
 	}
 	where := "reached the title screen"

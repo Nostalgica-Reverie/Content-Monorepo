@@ -1,7 +1,8 @@
-# when:
+when:
   - event: ['schedule']
     schedule:
-      - cron: 'H */6 * * *'
+      - cron: '0 12 * * *'
+        timezone: America/Chicago
   - event: ['manual']
 
 engine: nixery
@@ -12,7 +13,6 @@ cache:
     paths: [packwand-bin]
   - key: lfs-objects
     paths: [.git/lfs/objects]
-  # Go build cache for MonoHelper, which is built from the checkout every run
   - key: monohelper-go
     paths: [.go-cache]
 environment:
@@ -28,20 +28,47 @@ dependencies:
     - git-lfs
     - gnugrep
     - gnused
+    - jdk25
     - jq
-    - openssh
     - go
+    - openssh
 
 steps:
   - name: Build MonoHelper
     command: |
       export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
       go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
+  - name: Check pull request secrets
+    command: ./monohelper-bin/monohelper open-pr --preflight
   - name: Fetch LFS objects
     command: ./monohelper-bin/monohelper lfs-pull --all
   - name: Fetch Packwand CLI
     command: ./monohelper-bin/monohelper fetch-packwand
-  - name: Update opted-in packs and commit
+  - name: Update every pack
+    command: '"$PACKWAND_BIN" batch update'
+  - name: Open or update the auto-update pull request
     command: |
-      "$PACKWAND_BIN" batch update
-      ./monohelper-bin/monohelper commit-and-push -m 'actions: auto-update' modpacks
+      body="${TMPDIR:-/tmp}/pr-body.md"
+      changed=$(git status --porcelain --untracked-files=all -- modpacks | sed 's/^.. //; s/.* -> //')
+      {
+        echo "Daily automated update, $(date -u +%Y-%m-%d)."
+        echo
+        echo "Packs with an \`auto-update-ignore.json\` are skipped. build.yml boot-tests every changed pack on this pull request."
+        echo
+        echo "| Pack | Changed files |"
+        echo "| --- | --- |"
+        printf '%s\n' "$changed" | awk -F/ 'NF >= 3 { print $1 "/" $2 "/" $3 }' | sort | uniq -c |
+          awk '{ print "| `" $2 "` | " $1 " |" }'
+        echo
+        echo "<details><summary>Changed files</summary>"
+        echo
+        printf '%s\n' "$changed" | awk 'NF { print "- `" $0 "`" }'
+        echo
+        echo "</details>"
+      } > "$body"
+      ./monohelper-bin/monohelper open-pr \
+        -m 'actions: auto-update' \
+        -branch actions/auto-update \
+        -title 'actions: daily auto-update' \
+        -body-file "$body" \
+        modpacks

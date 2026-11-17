@@ -19,21 +19,19 @@ clone:
 cache:
   - key: packwand
     paths: [packwand-bin]
-  # Packwand's content store (mod jars by sha512), so `publish build` skips the downloads.
-  # Not pruned yet: `store gc` keeps only registered packs, and an export does not register one.
   - key: packwand-store
     paths: [.packwand-store]
   - key: lfs-objects
     paths: [.git/lfs/objects]
-  # Content-addressed (Mojang assets/libraries, mod jars by sha512); boot-test prunes unused files
   - key: boot-test
     paths: [.boot-test/cache]
-  # Go build cache for MonoHelper, which is built from the checkout every run
   - key: monohelper-go
     paths: [.go-cache]
 environment:
   PACKWAND_BIN: packwand-bin/packwand
   PACKWAND_STORE: .packwand-store
+  # The runner's RAM; the boot test sizes its parallel servers to fit
+  RUNNER_MEMORY: 10G
 dependencies:
   nixpkgs:
     - bash
@@ -45,10 +43,10 @@ dependencies:
     - git-lfs
     - gnugrep
     - gnused
+    - jdk25
     - jq
     - go
-    # Java for the boot test's dedicated server
-    - jdk25
+    - openssh
     # Client boot test (disabled for now): Xvfb + Mesa (llvmpipe/lavapipe)
     # - xorg.xvfb
     # - mesa
@@ -68,7 +66,6 @@ steps:
     command: |
       export GOCACHE="$PWD/.go-cache/build" GOPATH="$PWD/.go-cache/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
       go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
-  # Packwand first: the ci-plan script (.packwandcs/luau/ci-plan.luau) decides what LFS fetches.
   - name: Fetch Packwand CLI
     command: ./monohelper-bin/monohelper fetch-packwand
   - name: Fetch LFS objects
@@ -79,9 +76,7 @@ steps:
     command: ./monohelper-bin/monohelper build validate
   - name: Minify JSON and build
     command: ./monohelper-bin/monohelper build build
-  # Server only for now; drop --no-client (and restore the Xvfb/Mesa deps) to test the client.
   - name: Boot-test built modpacks (dedicated server)
-    command: ./monohelper-bin/monohelper boot-test --no-client
-  # Last, so only a push that built and booted moves the tag the next run compares with.
+    command: ./monohelper-bin/monohelper boot-test --no-client --memory "$RUNNER_MEMORY"
   - name: Mark this commit built
     command: ./monohelper-bin/monohelper ci-tag ci/built-main
