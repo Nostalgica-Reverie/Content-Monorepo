@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "8db31ae88297de0bf266bf33d3ad58fd745fc16451d57dc80c5f7aa4fe4371bc585c11aae04b6584b2eaac01dabd8447cfedb2c72dd45bd4f33a6b791469b7d2",
+  "self-sha512": "7a803662b4a8c0367233f883dfdb1e7119c264f25e11d0cd2172da98a5beb50fc6c15ebe782ebd39b35c5e3af61894bbe9202633ee153c0911e769b81d522635",
   "packages": [
     {
       "path": "mods/adaptive-tooltips.bun.json",
@@ -4795,6 +4795,11 @@
       "hash-format": "sha512"
     },
     {
+      "file": "config/essential-modpack.properties",
+      "hash": "0473a5e2d13e67fb00635ae0ade202427c5d0f10877ddee298dc2bcf5a3e20fbc4b1ffec325d9cc11b236eb05f8e956afd41b2bb43f6eec77f295213d0665f7f",
+      "hash-format": "sha512"
+    },
+    {
       "file": "config/fabric/indigo-renderer.properties",
       "hash": "59ac60770bf6e5d3c5547e4847e8356b9bd740b1b05b2224bb3f6c59140a1e358dac474163bb4936c8d36e5a3867eb4baf7980a760aeaf2a0fb877467bc76931",
       "hash-format": "sha512"
@@ -6887,6 +6892,11 @@
     {
       "file": "config/servercore/optimizations.yml",
       "hash": "a3b03609a0422ce6bebfb502d0a935f7c253695a20729d518633f88714643028134513fc694ee61737d571d101e7eaad73622bc569822deeb8b2204a35f7c9e6",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "essential/config.toml",
+      "hash": "5e386367d06f2574797e8da4fec02f04798a3c68530ff8eeba89757abd3c82ad6abb96793fd84240dacd32a0fe03eae9b352b7c8d256591aa2d333d8caa143d1",
       "hash-format": "sha512"
     },
     {

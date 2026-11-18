@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "408d066fea111a0a79f9be26482cf11d8245696808a64150f3344206a8305d5c96e7618957a9bd99164b62fc059fa8b5d83a70f99600e661a8b2b3eeab367aeb",
+  "self-sha512": "0f74557c1a6abc30fe0d3e06e85426a49fe7177dc49fd86eefddf88312237f1cbfa8df163b21e5ffe513ea93a7f2a2fc20e78ece35f64f96473dbc7e29137c9b",
   "packages": [
     {
       "path": "mods/advancement-screenshot.bun.json",
@@ -504,24 +504,24 @@
     {
       "path": "mods/essential.bun.json",
       "slug": "essential",
-      "filename": "Essential_1-5-1_fabric_26-3.jar",
+      "filename": "Essential_1-5-2_fabric_26-3.jar",
       "provider": "modrinth",
       "project-id": "k2ZPuTBm",
-      "version-id": "WO270Fne",
-      "sha512": "d15d31ac62c2d006de7f6dc63ed7a3fd2a859a6ef04d2459d8f9e925b5761c8cca3ca0434065513719464845e4539a4b040a03d9713192570a2bc19e7af78de1",
-      "sidecar-hash": "b348a91dc9fb1aedff02dcb42ac81afd9e72a2dd5e8fd4bf04cda420271edb5abc3e21721db8ce84d44c2d1bf36f1fef41a0658e0e249f6ac20945acd277ee3b",
+      "version-id": "zwAMiQ2J",
+      "sha512": "f08d074c85958654182d4de0bbb8ad250f7fe4bb1808015799745e9257104f4a0e64d9a844dd0bbc0269d0a86adf462e94c3e7634438b5aa0f34642ce0ada02a",
+      "sidecar-hash": "3d083064efef40ee8b96922439ef6a11856ef08062c1091651461a052f4bc346d96d1563b947c1892dd41f8f2854cdd7617f05f1cde1e9274ac3fa4f2194ca1a",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "k2ZPuTBm",
-          "version-id": "WO270Fne",
-          "filename": "Essential_1-5-1_fabric_26-3.jar",
-          "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/WO270Fne/Essential_1-5-1_fabric_26-3.jar",
+          "version-id": "zwAMiQ2J",
+          "filename": "Essential_1-5-2_fabric_26-3.jar",
+          "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/zwAMiQ2J/Essential_1-5-2_fabric_26-3.jar",
           "hashes": {
-            "sha1": "f63bae5db59f1c6fad84da5530767c5df947521d",
-            "sha512": "d15d31ac62c2d006de7f6dc63ed7a3fd2a859a6ef04d2459d8f9e925b5761c8cca3ca0434065513719464845e4539a4b040a03d9713192570a2bc19e7af78de1"
+            "sha1": "237dfb76c44d98a2adc163e2fce3c48b491da31f",
+            "sha512": "f08d074c85958654182d4de0bbb8ad250f7fe4bb1808015799745e9257104f4a0e64d9a844dd0bbc0269d0a86adf462e94c3e7634438b5aa0f34642ce0ada02a"
           },
-          "size": 51914796
+          "size": 51945163
         }
       }
     },
@@ -1429,30 +1429,6 @@
             "sha512": "c8658ccf8818a258e1160a2d394c80fd52708611570dc28d6bc391671a23e193760766ef77ddc5907e1a3a757cf20f4def67ae2bc184269effa547da1f377667"
           },
           "size": 409480
-        }
-      }
-    },
-    {
-      "path": "mods/whiteout.bun.json",
-      "slug": "whiteout",
-      "filename": "whiteout-0.21.0.jar",
-      "provider": "modrinth",
-      "project-id": "5piZC07n",
-      "version-id": "tHR78Xra",
-      "sha512": "2a3a896698fc621d14d145fc4071633e306bc1e41c81a510d9342cbb7ffa063097773b2d3244a2cf6acdc3f812448726cb05aec923e55cbc289056497360f9df",
-      "sidecar-hash": "3190ae646d48cbaabd91344790b3f1ccff90f81c1ec9d378da7501fd2515bc3e66904ff46ca9904be886a25b4320016fb01af0099c10e531712b89aa51c4380f",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "5piZC07n",
-          "version-id": "tHR78Xra",
-          "filename": "whiteout-0.21.0.jar",
-          "url": "https://cdn.modrinth.com/data/5piZC07n/versions/tHR78Xra/whiteout-0.21.0.jar",
-          "hashes": {
-            "sha1": "61ee0486c7143534094f139d95fb3f9c5e30b808",
-            "sha512": "2a3a896698fc621d14d145fc4071633e306bc1e41c81a510d9342cbb7ffa063097773b2d3244a2cf6acdc3f812448726cb05aec923e55cbc289056497360f9df"
-          },
-          "size": 102685
         }
       }
     },
@@ -3443,7 +3419,7 @@
     },
     {
       "file": "config/crash_assistant/modlist.json",
-      "hash": "436e52f5751c4d71eb23d1a04685a5af4734c574fd42dc39ad961c7bcb132162dd779142653d6fe7f5ac87cfeb6da85812ed61ad96402502d42a6d4614510802",
+      "hash": "f4360d201f6f89409d399c49966d297427544c2c1bbf9f4e45d09909c83b121cb6ed3734be2595e0c940cdfb2d101d7533568c424767d95c1759c3f6ab0c0c35",
       "hash-format": "sha512"
     },
     {
@@ -4014,6 +3990,16 @@
     {
       "file": "config/servercore/optimizations.yml",
       "hash": "a3b03609a0422ce6bebfb502d0a935f7c253695a20729d518633f88714643028134513fc694ee61737d571d101e7eaad73622bc569822deeb8b2204a35f7c9e6",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "essential-modpack.properties",
+      "hash": "0473a5e2d13e67fb00635ae0ade202427c5d0f10877ddee298dc2bcf5a3e20fbc4b1ffec325d9cc11b236eb05f8e956afd41b2bb43f6eec77f295213d0665f7f",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "essential/config.toml",
+      "hash": "5e386367d06f2574797e8da4fec02f04798a3c68530ff8eeba89757abd3c82ad6abb96793fd84240dacd32a0fe03eae9b352b7c8d256591aa2d333d8caa143d1",
       "hash-format": "sha512"
     },
     {
@@ -4758,7 +4744,7 @@
     },
     {
       "file": "global_packs/required_resources/2000s Edition Controller Tips/pack.mcmeta",
-      "hash": "8bc9a5b45785337b11bee08747b09ecc4e80240067f047a147fa011dcd3a2e375c38c5462f914227d161dda404711a5917e2bf82174bf7e3a47046d85afe5d20",
+      "hash": "e4c30b06ba84033a716bbf9bcbc430a4383d86eb9debc74e448acbbee7179637eb12b0829bfdace7b7f9f4bd3a27eba0d3e3084bcf2868fde1174e500ac85476",
       "hash-format": "sha512"
     },
     {
@@ -4958,7 +4944,7 @@
     },
     {
       "file": "global_packs/required_resources/Clean World Loading/pack.mcmeta",
-      "hash": "42c67cf8efe59eaf1af638cae417c08e946d3416666d6875068db038da390bee047951becc09d688f2dd1c27dca962802470167f65c4319fdd2413a7efb23534",
+      "hash": "5ff49e0d750a46e93583876afcb8b4e651159d9571e67da3578d1047f42abc1b65ffd3ba79db28430d0a64daefc51a551ed51704198b8e907f73731ae8735875",
       "hash-format": "sha512"
     },
     {
@@ -4973,7 +4959,7 @@
     },
     {
       "file": "global_packs/required_resources/Community Splashes Pack/pack.mcmeta",
-      "hash": "1dbd9a4768f5ab559c77fa2b6c565bbecf1a5929ef20187536f4cdd7437a555851f4a65c364a4167b302141abadfcc75abec3c302b00f41358ac4e0e1e85a980",
+      "hash": "1b774a00a79ebe225db8d5c32d63d81006fd0bb1660b3b6c06aa0bd615e6ebd8b3979fef2abf7a2ba4fffd0705c386f9f14a619a4f66a47175a387f1ec22fbbc",
       "hash-format": "sha512"
     },
     {
@@ -5008,7 +4994,7 @@
     },
     {
       "file": "global_packs/required_resources/Fixed Chest Models/pack.mcmeta",
-      "hash": "10d627500c162a884255e523bca82167e65accafa4b08f160e313d58a18997a13a246cedd6b941d7ca1c1a97d0cb6479a6310cdfb8eeec86796fcad35edfa983",
+      "hash": "956b77d89906ed925aa7d61b4874787b7d186e2fdd46e95c343803f4c7bdbc2987c23500d20ede417f9081244497e0a8577888e53de38ad5b5b7a260071f1143",
       "hash-format": "sha512"
     },
     {
@@ -5503,7 +5489,7 @@
     },
     {
       "file": "global_packs/required_resources/LCE Common Resources/pack.mcmeta",
-      "hash": "cc6199af17db28a957b162e3a53d0a4e0c2cb9f43fad108e3af1b81c99f5f089100293438ee1a431c17ed04ca35146472538ff98467a16e3a0c2d1e8f6069512",
+      "hash": "31c398f28deecccb9b42297495d21b74b4d06d5b7b1318e81ab480f61e165e2fe638a958fc17193c138c7092ad1028d10e91c6b9b680766473072204757e4754",
       "hash-format": "sha512"
     },
     {
@@ -5543,7 +5529,7 @@
     },
     {
       "file": "global_packs/required_resources/Re-Console Resources/pack.mcmeta",
-      "hash": "7210ca83c2792350eb163b4b7480a64a49344e4a9355f103f44990f2f80aa76d81bcc5eb98cd946bb1fa1eb495d56c09bbecff64a929301656c89ef5d66839d9",
+      "hash": "96042543e209e8f603d40ed81a113277de2c2ee88a8e290becdad7f048f8f99d1eeabd5aa759266b26026e1c360108e6441a00b8c943c3887713b38185cb2447",
       "hash-format": "sha512"
     },
     {
@@ -5758,7 +5744,7 @@
     },
     {
       "file": "resourcepacks/Bare Bones Panorama/pack.mcmeta",
-      "hash": "425b05c68ead8ddfbd0424c1bf906c67304ffd9c78a33678f9efb73c3d280ab952620af5c85481c30b270ced8ad663e97f3b553c9583b4fd6eda918b204229ac",
+      "hash": "d2c86b0c818e2330010a479ca68d8bbd143cc56562877fc60e1c80ff9842181954413c43a49ae483236faba396636a6f98cfbe1dd5ca4f78d94e20417d57e342",
       "hash-format": "sha512"
     },
     {
@@ -5963,7 +5949,7 @@
     },
     {
       "file": "resourcepacks/Clean World Loading/pack.mcmeta",
-      "hash": "acdbe0a87846680fcddb540f208f72d5bab629cad1632714df03d647b636b36cfa791ed820d83853f571fbae7c69f7a037f8c5eb92d4a1ce6eeac0a98b35aeee",
+      "hash": "5ff49e0d750a46e93583876afcb8b4e651159d9571e67da3578d1047f42abc1b65ffd3ba79db28430d0a64daefc51a551ed51704198b8e907f73731ae8735875",
       "hash-format": "sha512"
     },
     {
@@ -7088,7 +7074,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/pack.mcmeta",
-      "hash": "3ce67afcee190ea30a47c529ad32095fb29acb9414351ea70e86fa687bf4cd0637f66bef4e1db3780528079e9bad8d8767736367a49289580d0384fb7e6248bf",
+      "hash": "c8ac942ac0b0b5aea617c4063e4bd6bac009c0cd32fba1a6bfbb5f16d4f404800833a0a89f25d225ae2dd8e2f518adacf1f512e0e600cbf467e097fda29fda61",
       "hash-format": "sha512"
     },
     {
@@ -7123,7 +7109,7 @@
     },
     {
       "file": "resourcepacks/Legacy Panorama/pack.mcmeta",
-      "hash": "eb7fb0e0eb248bf405ffad7ac4aab8e3d69198b5853f378874b4c88709fa8c0d49073006e7b065f1630d39c8c456c8232f0c5fb63162a164134dafdff1404341",
+      "hash": "e932a48ecc40398107ccbf3d1735057750b8af20c7369f47ae0d37037e9bbda80db5c9c01cedffd23b771a71a55eca6695aef24fe3f0896a3428279f48e1eb2c",
       "hash-format": "sha512"
     },
     {
@@ -7148,7 +7134,7 @@
     },
     {
       "file": "resourcepacks/Panorama/pack.mcmeta",
-      "hash": "2441b399afd88d4bd06cc17ba3b8129dcb9ee502e8e260f14784084705e15382aa433e62851e4d7eda60ddc6b87dff8cd1d026a7d6352a6df86473756b6dcc65",
+      "hash": "322acfd64c6e55a67bf0bf183925727427ec21a4aa5c23c8b6d8e8959c56864367f330b5effe6a365d11bb5e49701fcd6c4577c35e5f6a0739cb51f7bcb2a717",
       "hash-format": "sha512"
     },
     {
