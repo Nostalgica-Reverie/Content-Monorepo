@@ -12,7 +12,7 @@ Our new additions also massively improve performance! On modern Nvidia GPUs (16x
 
 On my own system (9800x3d, 5070ti), I saw an uplift in some scenarios of >300%. However, as always, your mileage may vary.S
 
-We also have impro
+We also have improved other things in the modpack.
 
 # Changes for Re-Console Main
 - Added Essential Mod
