@@ -28,7 +28,6 @@
 - [Fzzy Config](https://modrinth.com/mod/hYykXjDp)
 - [Jasione](https://modrinth.com/mod/qlDkBPij)
 - [Lithium](https://modrinth.com/mod/gvQqBUqZ)
-- [Modernica](https://modrinth.com/mod/tIVlpI7w)
 - [No Prying Eyes](https://modrinth.com/mod/LoXPgYhm)
 - [ScalableLux](https://modrinth.com/mod/Ps1zyz6x)
 - [ServerCore](https://modrinth.com/mod/4WWQxlQP)

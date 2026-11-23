@@ -66,7 +66,6 @@
 - [Lithium](https://modrinth.com/mod/gvQqBUqZ)
 - [ModernRegSyncFix](https://modrinth.com/mod/U2w9BZus)
 - [Moderner Beta](https://modrinth.com/mod/xkrdwmh2)
-- [Modernica](https://modrinth.com/mod/tIVlpI7w)
 - [No Prying Eyes](https://modrinth.com/mod/LoXPgYhm)
 - [PneumonoCore](https://modrinth.com/mod/ZLKQjA7t)
 - [Preferred Gamerules](https://modrinth.com/mod/kKib77nY)

@@ -43,7 +43,6 @@
 - [Lithium](https://modrinth.com/mod/gvQqBUqZ)
 - [Minimega](https://modrinth.com/mod/d4zJxq8p)
 - [ModernRegSyncFix](https://modrinth.com/mod/U2w9BZus)
-- [Modernica](https://modrinth.com/mod/tIVlpI7w)
 - [No Prying Eyes](https://modrinth.com/mod/LoXPgYhm)
 - [Preferred Gamerules](https://modrinth.com/mod/kKib77nY)
 - [ScalableLux](https://modrinth.com/mod/Ps1zyz6x)

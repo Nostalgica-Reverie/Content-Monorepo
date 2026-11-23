@@ -1,7 +1,7 @@
 when:
   - event: ['schedule']
     schedule:
-      - cron: '0 12 * * *'
+      - cron: '0 */6 * * *'
         timezone: America/Chicago
   - event: ['manual']
 
@@ -51,7 +51,7 @@ steps:
       body="${TMPDIR:-/tmp}/pr-body.md"
       changed=$(git status --porcelain --untracked-files=all -- modpacks | sed 's/^.. //; s/.* -> //')
       {
-        echo "Daily automated update, $(date -u +%Y-%m-%d)."
+        echo "Automated update, $(date -u '+%Y-%m-%d %H:%M') UTC."
         echo
         echo 'Packs with `"auto_update": false` in their manifest are skipped. build.yml boot-tests every changed pack on this pull request.'
         echo
