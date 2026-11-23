@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
@@ -97,6 +98,9 @@ func defaultBranch() string {
 // sshEnv writes the CI key to a temporary file and returns the environment git pushes with, and
 // a cleanup that removes the key.
 func sshEnv() ([]string, func(), error) {
+	if err := ensurePasswdEntry("/etc/passwd", os.Getuid(), os.Getgid()); err != nil {
+		return nil, func() {}, err
+	}
 	tmp, err := os.MkdirTemp("", "tangled-ci-")
 	if err != nil {
 		return nil, func() {}, err
@@ -108,11 +112,47 @@ func sshEnv() ([]string, func(), error) {
 		cleanup()
 		return nil, func() {}, err
 	}
+	knownHosts := filepath.Join(tmp, "known_hosts")
 	return []string{
-		"GIT_SSH_COMMAND=ssh -i " + shellQuote(key) + " -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new",
+		"GIT_SSH_COMMAND=ssh -i " + shellQuote(key) + " -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" +
+			" -o UserKnownHostsFile=" + shellQuote(knownHosts),
 		// The rebase only needs pointers; smudging would download upstream's new objects one by one.
 		"GIT_LFS_SKIP_SMUDGE=1",
 	}, cleanup, nil
+}
+
+// ensurePasswdEntry adds a passwd line for uid when it has none: OpenSSH exits with "No user exists
+// for uid N" otherwise, and Nixery images run as root without an /etc/passwd entry for it.
+func ensurePasswdEntry(path string, uid, gid int) error {
+	data, err := os.ReadFile(path)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		if fields := strings.Split(line, ":"); len(fields) > 2 && fields[2] == strconv.Itoa(uid) {
+			return nil
+		}
+	}
+	name, home := "ci", "/tmp"
+	if uid == 0 {
+		name, home = "root", "/root"
+	}
+	entry := fmt.Sprintf("%s:x:%d:%d:%s:%s:/bin/sh\n", name, uid, gid, name, home)
+	if len(data) > 0 && !strings.HasSuffix(string(data), "\n") {
+		entry = "\n" + entry
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return fmt.Errorf("ssh needs a passwd entry for uid %d: %w", uid, err)
+	}
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_APPEND|os.O_CREATE, 0o644)
+	if err != nil {
+		return fmt.Errorf("ssh needs a passwd entry for uid %d: %w", uid, err)
+	}
+	if _, err := f.WriteString(entry); err != nil {
+		f.Close()
+		return fmt.Errorf("ssh needs a passwd entry for uid %d: %w", uid, err)
+	}
+	return f.Close()
 }
 
 // TagMain implements `monohelper ci-tag <tag>`: at the end of a workflow that ran on a push to
