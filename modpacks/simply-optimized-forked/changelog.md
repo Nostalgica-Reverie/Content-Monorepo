@@ -1,4 +1,4 @@
-# Simply Optimized Forked 26.11
-Brings the 1.12.2 (Forge) and 1.18.2 (Fabric) versions over from Simply Archaic.
+# Simply Optimized Forked 26.11.2
 
-1.12.2 ships with Celeritas, a fork of Sodium 0.5.8.
+Updates versions 1.12.2, 26.1.2, and 26.3. Patch version is correct this time @omo 
+
