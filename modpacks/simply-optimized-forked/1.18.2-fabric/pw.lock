@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "4d45fa34068a676b26dc651b0ac4cecf1e68c81533888a883e0976ed79efb687aa1482fd70aa4759342566076517e229c474a184ad5fa4f0f4f70ff9cdaff2f4",
+  "self-sha512": "7df1cb018f5e8a0fe671b0eb0fa3547a58639051a9a01f5b3d55e29cd6da50cf3aad65d55e1f4cbb0dd91779edbbc9e6a246a81174d6ed972b8b2fc2ffe3dbce",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -620,6 +620,11 @@
     {
       "file": "modlist.md",
       "hash": "5bc4d87d43d2301eb2bc6e36e315e46615de37a45e83fe5e675a98693fa5f01a3b5eb50b00368a8d6f1ceea0d9ed1ac6006843b60687831f68184320f2746d80",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "sync.json",
+      "hash": "93cc1390727699eb778fefc5ff61a37095aa7afedb7cce15d5e12a38f5df42e103b061d02f81d9c1c2215fdc4500c4915bfc71e81313876194e40a4d1511b22d",
       "hash-format": "sha512"
     }
   ]

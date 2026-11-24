@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "b2a6f2f56ada75d08d5acf7d40210d18e8e15868beb9426cb2d2a914960e723e96a761d0c56f2d427f7316a6f238f1293e7a77e01688f276d359608a7922a062",
+  "self-sha512": "e20baeea5125dba82113d469f5d9c2c07cfdaeb6424a2b26d8ef7c9e46becc881af69cafded32d41fc0da903385d1b0ec511f19801fe1bc8bdc802dc5a03e3aa",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -998,11 +998,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/modernica-mixins.properties",
-      "hash": "263f4083b8beccbd54abce1db1bb1d3a5d9290c78cd89adb1e02e613b0e1328c25811c0896239afb7c1bc1110b3461e62d415249c3361d4a209c2de036b7861f",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/modpack_defaults/config/badoptimizations.txt",
       "hash": "b0ceb59a46fc10eb9fc45c11728efd60c1ae60cfe02565269487eac4d045900ff520758d395501d6b2611b7ca9855076d6aca90ff3dd9671877f709dcbd903d3",
       "hash-format": "sha512"
@@ -1114,7 +1109,12 @@
     },
     {
       "file": "modlist.md",
-      "hash": "fc15939979ae92074dad97a030eafde021e86b73d5563b4f7882a749f707745f7b126a0034c73b2db6fd1ea24869dcf20d791c14c2d74590165f4ec02736237e",
+      "hash": "6fcea6f8e4e61f7d633a4b43f932a582947428683707152962695a158d58ca6677dc0302f69bcabe037f6cd765e54ecb56fc8bdaf2af10819bd88726a8ae28e4",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "sync.json",
+      "hash": "5fdc28b7d2a1d2c61c4d066df807b62b9c4d6d317cd00edfcb5e17feb7d67123d0f4b0e17bedddb34da8457d2672c0174242aa4093b7a2e9304f371848d7189e",
       "hash-format": "sha512"
     }
   ]
