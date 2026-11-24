@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "d7e577caf773aa4ae89b1b22e6f0eaf5927ada3304cff21c216e3d6831924d8cbe71ec353714ced4bfe03ace2ea5e5bbc0592b83d3a62e6cc4a093e6808aaab1",
+  "self-sha512": "15602ef5efb926e1253f4468528579a022cffb798b5c99c14c2a1cf027bc5ddf63035a852a1296394773546b2ec721e19a0bf6e78cf4c03438a1e566d5e2b6f0",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -1055,11 +1055,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/modpack_defaults/config/modernica/modernica/config.toml",
-      "hash": "70d9be2bef6910beafda13740ebdfb8af65caaf46581b6529bf9c8fc0d6cf531b5c8bbe6f78daad6f9897db64ce3a876fac9ec52bd6d974c3b71bf5c88053974",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/modpack_defaults/config/moreculling.toml",
       "hash": "8e528310a6469ed53cc7459c871a6fafc44fa9b989bb9c783241d808bc9befd95b2b170c87948ccef02bdbbbc429645ac86179058a1b88bddde2ae3ed73e5043",
       "hash-format": "sha512"
@@ -1110,11 +1105,6 @@
       "hash-format": "sha512"
     },
     {
-      "file": "config/modpack_defaults/modernica-mixins.properties",
-      "hash": "263f4083b8beccbd54abce1db1bb1d3a5d9290c78cd89adb1e02e613b0e1328c25811c0896239afb7c1bc1110b3461e62d415249c3361d4a209c2de036b7861f",
-      "hash-format": "sha512"
-    },
-    {
       "file": "config/modpack_defaults/options.txt",
       "hash": "d5150c087f8be175b8b41bec3e25c5ef9157b11e749cacd95dad1e01bf2fb6cfc1458814962ae5deca47a5b9d531dcd46d085ce5b69200318ce4dc330807dba9",
       "hash-format": "sha512"
@@ -1127,6 +1117,11 @@
     {
       "file": "modlist.md",
       "hash": "03f230c65ef0ce632ff41bbc56c47bceac796e91b4dbbf9ba2e07fb0975d52d195c847e8fb586cf72f494a4a7482520a3eba718d5028744c6633cea4a00af473",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "sync.json",
+      "hash": "764975de867ed83c9c5fc880bdd4861f948423998a5333ddca06c19bd7f3f9b9744403dae935486f881b49859c03958663555624814614c45047ac6d20692f13",
       "hash-format": "sha512"
     }
   ]
