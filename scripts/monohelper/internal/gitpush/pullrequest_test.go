@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os/exec"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -108,5 +109,64 @@ func TestKnotCallDoesNotRetryARefusal(t *testing.T) {
 	}
 	if err := c.knotCall(knot.URL, "did:plc:repo", "org.tangled.review.submitPatch", map[string]any{}, nil); err == nil || calls != 1 {
 		t.Fatalf("err = %v after %d calls; want one refused call", err, calls)
+	}
+}
+
+func TestPushTransportPrefersTheBotOverSSH(t *testing.T) {
+	for _, name := range append(httpsPushEnv, sshPushEnv...) {
+		t.Setenv(name, "")
+	}
+	if got := pushTransport(); got != "" {
+		t.Fatalf("nothing set: transport = %q", got)
+	}
+	for _, name := range sshPushEnv {
+		t.Setenv(name, "x")
+	}
+	if got := pushTransport(); got != "ssh" {
+		t.Fatalf("SSH secrets only: transport = %q", got)
+	}
+	for _, name := range httpsPushEnv {
+		t.Setenv(name, "x")
+	}
+	if got := pushTransport(); got != "https" {
+		t.Fatalf("bot and SSH secrets: transport = %q", got)
+	}
+}
+
+// A real git push against a fake knot: the token must arrive as a Bearer header, bound to
+// receivePack and addressed to the repo, and a second push must mint a fresh one.
+func TestHTTPSPushSendsAFreshReceivePackToken(t *testing.T) {
+	var minted atomic.Int32
+	pds := fakePDS(t, &minted)
+	var auths []string
+	knot := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		auths = append(auths, r.Header.Get("Authorization"))
+		http.Error(w, "refused", http.StatusForbidden)
+	}))
+	defer knot.Close()
+
+	c := &atClient{http: &http.Client{Timeout: 10 * time.Second}}
+	if err := c.loginAt(pds.URL, "bot.example", "pw"); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	t.Chdir(dir)
+	for _, args := range [][]string{{"init", "-q"}, {"-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x"}} {
+		if out, err := exec.Command("git", args...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	r := httpsRemote(c, knot.URL, "did:plc:repo")
+	for range 2 {
+		if err := r.push(r.url, "HEAD:refs/heads/main"); err == nil {
+			t.Fatal("push to a refusing knot succeeded")
+		}
+	}
+	want := []string{"Bearer tok-1-" + receivePackNSID, "Bearer tok-2-" + receivePackNSID}
+	if len(auths) != 2 || auths[0] != want[0] || auths[1] != want[1] {
+		t.Fatalf("Authorization headers = %q, want %q", auths, want)
+	}
+	if !strings.HasSuffix(r.url, "/did:plc:repo") {
+		t.Fatalf("push URL = %q", r.url)
 	}
 }

@@ -24,7 +24,7 @@ const (
 	xrpcRetries = 3
 )
 
-var pullSecrets = []string{"TANGLED_CI_SSH_KEY", "TANGLED_PUSH_URL", "TANGLED_BOT_HANDLE", "TANGLED_BOT_APP_PASSWORD"}
+var pullSecrets = []string{"TANGLED_BOT_HANDLE", "TANGLED_BOT_APP_PASSWORD"}
 
 func PullRequestMain(args []string) (int, error) {
 	fs := flag.NewFlagSet("open-pr", flag.ContinueOnError)
@@ -107,16 +107,19 @@ func openPullRequest(message, branch, title, body string, paths []string) (int, 
 		return 1, err
 	}
 
-	env, cleanup, err := sshEnv()
+	at, err := loginBot()
 	if err != nil {
 		return 1, err
 	}
-	defer cleanup()
-	pushURL := os.Getenv("TANGLED_PUSH_URL")
+	r, err := openRemote(at)
+	if err != nil {
+		return 1, err
+	}
+	defer r.cleanup()
 	var pushErr error
 	for attempt := 1; attempt <= pushAttempts; attempt++ {
 		// skip-ci: the pull request's own pipeline tests this commit, so the push needn't.
-		if pushErr = git(env, "push", "--force", "-o", "skip-ci", pushURL, "HEAD:refs/heads/"+branch); pushErr == nil {
+		if pushErr = r.push("--force", "-o", "skip-ci", r.url, "HEAD:refs/heads/"+branch); pushErr == nil {
 			break
 		}
 		time.Sleep(time.Duration(attempt) * 5 * time.Second)
@@ -125,11 +128,7 @@ func openPullRequest(message, branch, title, body string, paths []string) (int, 
 		return 1, pushErr
 	}
 
-	at := &atClient{http: &http.Client{Timeout: 60 * time.Second}}
-	if err := at.login(os.Getenv("TANGLED_BOT_HANDLE"), os.Getenv("TANGLED_BOT_APP_PASSWORD")); err != nil {
-		return 1, fmt.Errorf("logging in to the bot's PDS: %w", err)
-	}
-	knot := "https://" + strings.TrimSuffix(strings.TrimPrefix(os.Getenv("TANGLED_REPO_KNOT"), "https://"), "/")
+	knot := knotURL()
 	repo := os.Getenv("TANGLED_REPO_REPO_DID")
 	target := defaultBranch()
 	if len(body) > maxBodyText {
@@ -272,17 +271,24 @@ func (c *atClient) resolvePDS(handle string) (string, error) {
 	return "", fmt.Errorf("%s names no PDS; set TANGLED_PDS_URL", did)
 }
 
+// serviceAuth mints a service-auth token addressed to aud and bound to the lexicon method lxm.
+func (c *atClient) serviceAuth(aud, lxm string) (string, error) {
+	var auth struct{ Token string }
+	q := url.Values{"aud": {aud}, "lxm": {lxm}}
+	err := c.do(http.MethodGet, c.pds+"/xrpc/com.atproto.server.getServiceAuth?"+q.Encode(), c.session, nil, &auth)
+	return auth.Token, err
+}
+
 // knotCall calls a knot procedure with a service-auth token addressed to the repo. The knot
 // takes each token once, so every attempt mints a fresh one.
 func (c *atClient) knotCall(knot, repo, nsid string, input, out any) error {
 	var err error
 	for attempt := 1; attempt <= xrpcRetries; attempt++ {
-		var auth struct{ Token string }
-		q := url.Values{"aud": {repo}, "lxm": {nsid}}
-		if err = c.do(http.MethodGet, c.pds+"/xrpc/com.atproto.server.getServiceAuth?"+q.Encode(), c.session, nil, &auth); err != nil {
-			return err
+		token, authErr := c.serviceAuth(repo, nsid)
+		if authErr != nil {
+			return authErr
 		}
-		if err = c.do(http.MethodPost, knot+"/xrpc/"+nsid, auth.Token, input, out); err == nil || !retryable(err) {
+		if err = c.do(http.MethodPost, knot+"/xrpc/"+nsid, token, input, out); err == nil || !retryable(err) {
 			return err
 		}
 		time.Sleep(time.Duration(attempt) * 5 * time.Second)

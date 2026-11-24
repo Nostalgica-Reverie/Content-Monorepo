@@ -1,5 +1,6 @@
 // Package gitpush commits the given paths and pushes to the default branch. Pushing to main
-// triggers `publish`. Needs the repository secrets TANGLED_CI_SSH_KEY and TANGLED_PUSH_URL.
+// triggers `publish`. It pushes over HTTPS as the bot (secrets TANGLED_BOT_HANDLE and
+// TANGLED_BOT_APP_PASSWORD), or over SSH with TANGLED_CI_SSH_KEY and TANGLED_PUSH_URL.
 // If main moved while the job ran, the commit is rebased onto it and the push retried. It also
 // moves a workflow's tag to the commit the workflow finished on (ci.Base reads it).
 //
@@ -8,14 +9,17 @@
 package gitpush
 
 import (
+	"errors"
 	"flag"
 	"fmt"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
 )
@@ -42,11 +46,9 @@ func Main(args []string) (int, error) {
 
 // CommitAndPush returns 0 when there was nothing to commit or the push landed.
 func CommitAndPush(message string, paths []string) (int, error) {
-	for _, name := range []string{"TANGLED_CI_SSH_KEY", "TANGLED_PUSH_URL"} {
-		if os.Getenv(name) == "" {
-			fmt.Fprintf(os.Stderr, "%s is not set; configure this Tangled repository secret\n", name)
-			return 1, nil
-		}
+	if pushTransport() == "" {
+		fmt.Fprintln(os.Stderr, noPushCredentials)
+		return 1, nil
 	}
 	for _, args := range [][]string{
 		{"config", "user.name", "tangled-ci[bot]"},
@@ -66,21 +68,20 @@ func CommitAndPush(message string, paths []string) (int, error) {
 	}
 
 	branch := defaultBranch()
-	url := os.Getenv("TANGLED_PUSH_URL")
-	env, cleanup, err := sshEnv()
+	r, err := openRemote(nil)
 	if err != nil {
 		return 1, err
 	}
-	defer cleanup()
+	defer r.cleanup()
 	for attempt := 1; attempt <= pushAttempts; attempt++ {
-		if git(env, "push", url, "HEAD:refs/heads/"+branch) == nil {
+		if r.push(r.url, "HEAD:refs/heads/"+branch) == nil {
 			return 0, nil
 		}
 		if attempt == pushAttempts {
 			break
 		}
 		fmt.Fprintf(os.Stderr, "push rejected (attempt %d/%d); rebasing onto %s\n", attempt, pushAttempts, branch)
-		if err := git(env, "pull", "--rebase", url, branch); err != nil {
+		if err := git(r.env, "pull", "--rebase", r.url, branch); err != nil {
 			return 1, err
 		}
 	}
@@ -93,6 +94,120 @@ func defaultBranch() string {
 		return branch
 	}
 	return "main"
+}
+
+const (
+	receivePackNSID   = "org.tangled.git.receivePack"
+	noPushCredentials = "no push credentials: set the Tangled secrets TANGLED_BOT_HANDLE and TANGLED_BOT_APP_PASSWORD" +
+		" (HTTPS push), or TANGLED_CI_SSH_KEY and TANGLED_PUSH_URL (SSH push)"
+)
+
+var (
+	httpsPushEnv = []string{"TANGLED_BOT_HANDLE", "TANGLED_BOT_APP_PASSWORD", "TANGLED_REPO_KNOT", "TANGLED_REPO_REPO_DID"}
+	sshPushEnv   = []string{"TANGLED_CI_SSH_KEY", "TANGLED_PUSH_URL"}
+)
+
+// pushTransport is "https" when the bot account can push, "ssh" when only the SSH key is set,
+// and "" when neither is.
+func pushTransport() string {
+	switch {
+	case allSet(httpsPushEnv):
+		return "https"
+	case allSet(sshPushEnv):
+		return "ssh"
+	}
+	return ""
+}
+
+func allSet(names []string) bool {
+	for _, name := range names {
+		if os.Getenv(name) == "" {
+			return false
+		}
+	}
+	return true
+}
+
+func knotURL() string {
+	return "https://" + strings.TrimSuffix(strings.TrimPrefix(os.Getenv("TANGLED_REPO_KNOT"), "https://"), "/")
+}
+
+func loginBot() (*atClient, error) {
+	at := &atClient{http: &http.Client{Timeout: 60 * time.Second}}
+	if err := at.login(os.Getenv("TANGLED_BOT_HANDLE"), os.Getenv("TANGLED_BOT_APP_PASSWORD")); err != nil {
+		return nil, fmt.Errorf("logging in to the bot's PDS: %w", err)
+	}
+	return at, nil
+}
+
+// remote is where git pushes and how it authenticates there.
+type remote struct {
+	url     string
+	env     []string                 // for every git call against the remote
+	pushEnv func() ([]string, error) // added for one push
+	cleanup func()
+}
+
+// openRemote reuses at, a logged-in bot session, when given one for an HTTPS push.
+func openRemote(at *atClient) (*remote, error) {
+	switch pushTransport() {
+	case "https":
+		if at == nil {
+			var err error
+			if at, err = loginBot(); err != nil {
+				return nil, err
+			}
+		}
+		return httpsRemote(at, knotURL(), os.Getenv("TANGLED_REPO_REPO_DID")), nil
+	case "ssh":
+		env, cleanup, err := sshEnv()
+		if err != nil {
+			return nil, err
+		}
+		noEnv := func() ([]string, error) { return nil, nil }
+		return &remote{url: os.Getenv("TANGLED_PUSH_URL"), env: env, pushEnv: noEnv, cleanup: cleanup}, nil
+	}
+	return nil, errors.New(noPushCredentials)
+}
+
+// httpsRemote mints a token per push, since service-auth tokens expire after a minute.
+// It goes in a header through GIT_CONFIG_*, keeping it out of argv and the remote URL.
+func httpsRemote(at *atClient, knot, repo string) *remote {
+	fmt.Fprintf(os.Stderr, "pushing over HTTPS as %s\n", os.Getenv("TANGLED_BOT_HANDLE"))
+	return &remote{
+		url: knot + "/" + repo,
+		// The rebase only needs pointers; smudging would download upstream's new objects one by one.
+		env: []string{"GIT_LFS_SKIP_SMUDGE=1"},
+		pushEnv: func() ([]string, error) {
+			token, err := at.serviceAuth(repo, receivePackNSID)
+			if err != nil {
+				return nil, fmt.Errorf("minting a push token: %w", err)
+			}
+			return gitConfigEnv(
+				"http."+knot+"/.extraHeader", "Authorization: Bearer "+token,
+				// Lock verification is a separate LFS call the push token isn't bound to.
+				"lfs.locksverify", "false",
+			), nil
+		},
+		cleanup: func() {},
+	}
+}
+
+func (r *remote) push(args ...string) error {
+	extra, err := r.pushEnv()
+	if err != nil {
+		return err
+	}
+	return git(append(append([]string{}, r.env...), extra...), append([]string{"push"}, args...)...)
+}
+
+// gitConfigEnv passes key/value pairs to git as GIT_CONFIG_COUNT/KEY_n/VALUE_n.
+func gitConfigEnv(pairs ...string) []string {
+	env := []string{"GIT_CONFIG_COUNT=" + strconv.Itoa(len(pairs)/2)}
+	for i := 0; i+1 < len(pairs); i += 2 {
+		env = append(env, fmt.Sprintf("GIT_CONFIG_KEY_%d=%s", i/2, pairs[i]), fmt.Sprintf("GIT_CONFIG_VALUE_%d=%s", i/2, pairs[i+1]))
+	}
+	return env
 }
 
 // sshEnv writes the CI key to a temporary file and returns the environment git pushes with, and
@@ -175,18 +290,16 @@ func TagMain(args []string) (int, error) {
 		fmt.Printf("not a push to %s; leaving %s where it is\n", defaultBranch(), tag)
 		return 0, nil
 	}
-	for _, name := range []string{"TANGLED_CI_SSH_KEY", "TANGLED_PUSH_URL"} {
-		if os.Getenv(name) == "" {
-			fmt.Fprintf(os.Stderr, "warning: %s is not set, so %s stays where it is\n", name, tag)
-			return 0, nil
-		}
+	if pushTransport() == "" {
+		fmt.Fprintf(os.Stderr, "warning: %s, so %s stays where it is\n", noPushCredentials, tag)
+		return 0, nil
 	}
-	env, cleanup, err := sshEnv()
+	r, err := openRemote(nil)
 	if err != nil {
 		return 1, err
 	}
-	defer cleanup()
-	if err := git(env, "push", "--force", os.Getenv("TANGLED_PUSH_URL"), "HEAD:refs/tags/"+tag); err != nil {
+	defer r.cleanup()
+	if err := r.push("--force", r.url, "HEAD:refs/tags/"+tag); err != nil {
 		fmt.Fprintf(os.Stderr, "warning: could not move %s: %v\n", tag, err)
 		return 0, nil
 	}
