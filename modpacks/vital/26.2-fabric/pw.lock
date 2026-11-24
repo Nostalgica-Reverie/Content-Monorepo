@@ -1,23 +1,23 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "98ed23db6424450d0c9de1742f0edec5589ca7b403027fe834face8b4474c0ac4f222c5ba33717745f6702af3ff243dba7f977a2c7b7f31d49e632e426891c01",
+  "self-sha512": "165fc1d1a9eaad5af8eeacdf8c90d370f54e08201b3645d99156fb21319276ba5dca4944125220bab552007e2c8272563e94a25b092332227b3afef13c59e854",
   "packages": [
     {
       "path": "mods/asyncparticles.bun.json",
       "slug": "asyncparticles",
-      "filename": "AsyncParticles-26.2.2.10+26.2.jar",
+      "filename": "AsyncParticles-26.2.2.13+26.2.jar",
       "provider": "modrinth",
       "project-id": "c3onkd5k",
-      "version-id": "c6URCSnu",
-      "sha512": "119c55a333bf9b0ec668c6103041382658f91a08718651eb5aac7810c412ff27fadab3aea24308bc2a190cbad69f0775333aed61a59c7c7d0189ced9edee0792",
-      "sidecar-hash": "08768acec399345a22afb2e07929844f7d24566f5ff4ec717eeeea53a6d42514cb63321fcb46aa3044ad124cbd6328a6e7ac4513233d4e44d82a888ef15089fe",
+      "version-id": "ye1PFY8h",
+      "sha512": "ad154683bf33992a2bb8a90be2d91ae8d267249549ea7e1bee271759acea7a6255ea3376c7f2ebfb3f8cba7f28a28f8ac66285939b306955988c54d4c1b770f8",
+      "sidecar-hash": "6f3780de7596e06a0361194e193f2d1b71107c229704b97f3a1617c2551624751901c0f1524b4f1fb9a0adfd7dccedb6851fa9cb7b5372c4939ad3468d63cc70",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1215753",
           "version-id": "8411929",
-          "filename": "AsyncParticles-26.2.2.10+26.2.jar",
+          "filename": "AsyncParticles-26.2.2.13+26.2.jar",
           "hashes": {
             "sha1": "58e695d325627f69c81ba2031aae16a87cdd7042",
             "sha512": "df1958d0f71b9306debef63df9994a416b879c16768b6169241daed4c25da6b6b61f015daabaa44750a1b2ba8925dd6c425f53cfaefcb328415da969a8b30066"
@@ -26,32 +26,32 @@
         },
         "modrinth": {
           "project-id": "c3onkd5k",
-          "version-id": "c6URCSnu",
-          "filename": "AsyncParticles-26.2.2.10+26.2.jar",
-          "url": "https://cdn.modrinth.com/data/c3onkd5k/versions/c6URCSnu/AsyncParticles-26.2.2.10%2B26.2.jar",
+          "version-id": "ye1PFY8h",
+          "filename": "AsyncParticles-26.2.2.13+26.2.jar",
+          "url": "https://cdn.modrinth.com/data/c3onkd5k/versions/ye1PFY8h/AsyncParticles-26.2.2.13%2B26.2.jar",
           "hashes": {
-            "sha1": "df710ef07dbf5a6d79029f0752f0bc005e9c1375",
-            "sha512": "119c55a333bf9b0ec668c6103041382658f91a08718651eb5aac7810c412ff27fadab3aea24308bc2a190cbad69f0775333aed61a59c7c7d0189ced9edee0792"
+            "sha1": "8429eec635aa49cfe55861a6a90f4729b7f4a18b",
+            "sha512": "ad154683bf33992a2bb8a90be2d91ae8d267249549ea7e1bee271759acea7a6255ea3376c7f2ebfb3f8cba7f28a28f8ac66285939b306955988c54d4c1b770f8"
           },
-          "size": 664716
+          "size": 684593
         }
       }
     },
     {
       "path": "mods/better-block-entities.bun.json",
       "slug": "better-block-entities",
-      "filename": "bbe-fabric-1.3.8-beta.1+mc26.2.jar",
+      "filename": "bbe-fabric-1.3.9+mc26.2-mod.jar",
       "provider": "modrinth",
       "project-id": "ONZm0H7Y",
-      "version-id": "Sr2VjbpG",
-      "sha512": "c8b41ee9b3eac297d4e699cfb9b042bbc5895cc9e8fca2c1998743e4a59503ac079b5694704337a1d296e5ac3d418220649d6a50a740b15f21559eb7727b257c",
-      "sidecar-hash": "0749cef1e1642b19bd8423c3738600a8985e3f845b073049264f4ac41622fdc84b36847a1f255a4343c9807ec2f6f749bd0617b6f67688d890b2fee3592ff34c",
+      "version-id": "n5mL5flA",
+      "sha512": "1f9e5c954f6983cf630e4b906815d2af0a818e91cabc65b4b13ddec00589e44e15812458e15d7c0cd003b71a70310ef0a2a4b91c98d0695b07034a3dc96339d8",
+      "sidecar-hash": "22da3667cde3d6e05c0d4d06c330b083df891379ec9e78e819c8733e1cd68f7ddd51d97f0c9b3056df7b8012d224cc1c87e0ac6ac3a4dd7af76c67e6942d5ace",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1434533",
           "version-id": "8440935",
-          "filename": "bbe-fabric-1.3.8-beta.1+mc26.2.jar",
+          "filename": "bbe-fabric-1.3.9+mc26.2-mod.jar",
           "hashes": {
             "sha1": "ec08648cdda68dc05bf8866289c046ddfefb09a2",
             "sha512": "c8b41ee9b3eac297d4e699cfb9b042bbc5895cc9e8fca2c1998743e4a59503ac079b5694704337a1d296e5ac3d418220649d6a50a740b15f21559eb7727b257c"
@@ -60,30 +60,32 @@
         },
         "modrinth": {
           "project-id": "ONZm0H7Y",
-          "version-id": "Sr2VjbpG",
-          "filename": "bbe-fabric-1.3.8-beta.1+mc26.2.jar",
-          "url": "https://cdn.modrinth.com/data/ONZm0H7Y/versions/Sr2VjbpG/bbe-fabric-1.3.8-beta.1%2Bmc26.2.jar",
+          "version-id": "n5mL5flA",
+          "filename": "bbe-fabric-1.3.9+mc26.2-mod.jar",
+          "url": "https://cdn.modrinth.com/data/ONZm0H7Y/versions/n5mL5flA/bbe-fabric-1.3.9%2Bmc26.2-mod.jar",
           "hashes": {
-            "sha512": "c8b41ee9b3eac297d4e699cfb9b042bbc5895cc9e8fca2c1998743e4a59503ac079b5694704337a1d296e5ac3d418220649d6a50a740b15f21559eb7727b257c"
-          }
+            "sha1": "5702ea1a0017c1d8c5da399a4ff333aef9b9720f",
+            "sha512": "1f9e5c954f6983cf630e4b906815d2af0a818e91cabc65b4b13ddec00589e44e15812458e15d7c0cd003b71a70310ef0a2a4b91c98d0695b07034a3dc96339d8"
+          },
+          "size": 206826
         }
       }
     },
     {
       "path": "mods/c2me-fabric.bun.json",
       "slug": "c2me-fabric",
-      "filename": "c2me-fabric-mc26.2-0.4.2-alpha.0.56.jar",
+      "filename": "c2me-fabric-mc26.2-0.4.2-alpha.0.71.jar",
       "provider": "modrinth",
       "project-id": "VSNURh3q",
-      "version-id": "JRbWYiJa",
-      "sha512": "8d4c8ff211928ac1a9a7ce1d6dcad514791a6071827197f81343a7c2640bf1a5c6d34868ef044ed2b7eba07a68fd998fa46dd281047de3dc2f653b4233883b4c",
-      "sidecar-hash": "3c3a3961cbeec53a06a9943191b782f4b170a2349b31030fbbade183b5593bdfbf06f87e6dddd73047df5ba3e03840fa550014942bca0c5846aefa6dcfd2e043",
+      "version-id": "qwS7dYKj",
+      "sha512": "a45125e3eed782aebde7e2d434bd8a5821ac053f5eec3c6f16f75bd7b2fe9f4a4e0e87ee7b403192cba4481a56cc9458e10c682f9013c47eac6bcd3c648fd90e",
+      "sidecar-hash": "60c01bded3002b94a7755f66508ef905536752d2402018d1b444768112d3567935f33778e7b1bb20838253e933e72d742681039e61c80f2874b3701b2fe7e97c",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "533097",
           "version-id": "8452585",
-          "filename": "c2me-fabric-mc26.2-0.4.2-alpha.0.56.jar",
+          "filename": "c2me-fabric-mc26.2-0.4.2-alpha.0.71.jar",
           "hashes": {
             "sha1": "ef5fed173ae8c92d952e9fb8c10dbeb429521385",
             "sha512": "4cc2958249bc3e21e6323773eedb2bad267fa14f69aa16682bf2f671efb25afe5695b08c9be567e67c453417678edda368a0cd134173de60688f694099f0a1dc"
@@ -92,14 +94,14 @@
         },
         "modrinth": {
           "project-id": "VSNURh3q",
-          "version-id": "JRbWYiJa",
-          "filename": "c2me-fabric-mc26.2-0.4.2-alpha.0.56.jar",
-          "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/JRbWYiJa/c2me-fabric-mc26.2-0.4.2-alpha.0.56.jar",
+          "version-id": "qwS7dYKj",
+          "filename": "c2me-fabric-mc26.2-0.4.2-alpha.0.71.jar",
+          "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/qwS7dYKj/c2me-fabric-mc26.2-0.4.2-alpha.0.71.jar",
           "hashes": {
-            "sha1": "bc9ea02dbe14f87ff915c0b24f04698cbb18c165",
-            "sha512": "8d4c8ff211928ac1a9a7ce1d6dcad514791a6071827197f81343a7c2640bf1a5c6d34868ef044ed2b7eba07a68fd998fa46dd281047de3dc2f653b4233883b4c"
+            "sha1": "e107e87c92c3a099aa5f6d46f111ab2a0a90f0d2",
+            "sha512": "a45125e3eed782aebde7e2d434bd8a5821ac053f5eec3c6f16f75bd7b2fe9f4a4e0e87ee7b403192cba4481a56cc9458e10c682f9013c47eac6bcd3c648fd90e"
           },
-          "size": 3842648
+          "size": 4104762
         }
       }
     },
@@ -150,18 +152,18 @@
     {
       "path": "mods/chat-heads.bun.json",
       "slug": "chat-heads",
-      "filename": "chat_heads-1.3.2-fabric-26.1.jar",
+      "filename": "chat_heads-1.3.3-fabric-26.1.jar",
       "provider": "modrinth",
       "project-id": "Wb5oqrBJ",
-      "version-id": "rsO6BV1x",
-      "sha512": "d5e79fefa0d5d597b2c66cd20ab7346daa512e68027995759808520809250f9960cadfa5f71516cd854d84dff2669d3928610145e58c994b0a711031627bd131",
-      "sidecar-hash": "a7df00fac037a5f7b6e2b6f904af6fc57c6ffa84890fd159545b5097ae7182f596c6f327b9ffc0aeea34d4a9e512cd99eb9726f3f04a72c357a3f5c2b702101c",
+      "version-id": "dQkQFVxA",
+      "sha512": "b5687d8898948526aa37ed2e6982a1a1b2d1829a6a2b82aeb11d8cf9148fd2c35e6a329c104eeb5d377b0b353a69635044bd01596a10b5b2be38d9fd5cd11ff9",
+      "sidecar-hash": "746b3f0d551fe7f2aa0b47b997ea9d8f17b5ee681566fbcde0477690cf1291810b389965d780e512cfbece22e72a2b716c29066419367a6db869a29062d0f6ab",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "407206",
           "version-id": "8174615",
-          "filename": "chat_heads-1.3.2-fabric-26.1.jar",
+          "filename": "chat_heads-1.3.3-fabric-26.1.jar",
           "hashes": {
             "sha1": "4a529510d0690adfa94df8e359fa444e2251a657",
             "sha512": "34c330e7f90ced829f9ab00fb476bd697473378efc921068fa0475119fc37bb1da82350d9013be3fe4f8adaffa37d1821a6b66cd9ece49a350bc0940d7cf5d0b"
@@ -170,14 +172,14 @@
         },
         "modrinth": {
           "project-id": "Wb5oqrBJ",
-          "version-id": "rsO6BV1x",
-          "filename": "chat_heads-1.3.2-fabric-26.1.jar",
-          "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/rsO6BV1x/chat_heads-1.3.2-fabric-26.1.jar",
+          "version-id": "dQkQFVxA",
+          "filename": "chat_heads-1.3.3-fabric-26.1.jar",
+          "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/dQkQFVxA/chat_heads-1.3.3-fabric-26.1.jar",
           "hashes": {
-            "sha1": "5f57f341125ec6d5795fc4d60a20b6970b51a22e",
-            "sha512": "d5e79fefa0d5d597b2c66cd20ab7346daa512e68027995759808520809250f9960cadfa5f71516cd854d84dff2669d3928610145e58c994b0a711031627bd131"
+            "sha1": "5f27dbbd4294dcf7fad1fb9528ea69031821f6f9",
+            "sha512": "b5687d8898948526aa37ed2e6982a1a1b2d1829a6a2b82aeb11d8cf9148fd2c35e6a329c104eeb5d377b0b353a69635044bd01596a10b5b2be38d9fd5cd11ff9"
           },
-          "size": 98554
+          "size": 98565
         }
       }
     },
@@ -216,18 +218,18 @@
     {
       "path": "mods/configmanager.bun.json",
       "slug": "configmanager",
-      "filename": "ConfigManager-fabric-26.1_26.2-1.1.3.jar",
+      "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
       "provider": "modrinth",
       "project-id": "jlNms3Jp",
-      "version-id": "W4C08wBC",
-      "sha512": "bfa70defff2530780f0f0aa0de1845dc256d9cab244123e4847a6b24db1f812c47585ed1ddc80b2de91671aada421027b72d44e8b748e2a70ae405af54d94de0",
-      "sidecar-hash": "611647b90743c4408b103a90e4e262ca6a6de0708fa04240294cde4b8a3b314dd7a51dc43905c6bf1d37c81ffad06fbbe94b9c2f7cd467262807ae4f3da45b8a",
+      "version-id": "okecULrz",
+      "sha512": "afa99b575ec46f79929710dbca2b2afab1567a217753a91f33b6d27d35734070cb1af2e509e602850d7848985686284d4dcd7211c7a1b8048bee663b33e24de6",
+      "sidecar-hash": "b1e6a1f6db395b3b4686d6312a71593b6610bf62c75f0af473dedd394b04b5259a5b18f9da5fb9bb76983fb33fe8c1dff9ec10618aadfda4cb4090b334cdb0dd",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1340480",
           "version-id": "8260926",
-          "filename": "ConfigManager-fabric-26.1_26.2-1.1.3.jar",
+          "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
           "hashes": {
             "sha1": "ce2d31f3cb6815fe83c742326430af8dd9f6a479",
             "sha512": "bfa70defff2530780f0f0aa0de1845dc256d9cab244123e4847a6b24db1f812c47585ed1ddc80b2de91671aada421027b72d44e8b748e2a70ae405af54d94de0"
@@ -236,12 +238,14 @@
         },
         "modrinth": {
           "project-id": "jlNms3Jp",
-          "version-id": "W4C08wBC",
-          "filename": "ConfigManager-fabric-26.1_26.2-1.1.3.jar",
-          "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/W4C08wBC/ConfigManager-fabric-26.1_26.2-1.1.3.jar",
+          "version-id": "okecULrz",
+          "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
+          "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/okecULrz/ConfigManager-fabric-26.3-1.1.4.jar",
           "hashes": {
-            "sha512": "bfa70defff2530780f0f0aa0de1845dc256d9cab244123e4847a6b24db1f812c47585ed1ddc80b2de91671aada421027b72d44e8b748e2a70ae405af54d94de0"
-          }
+            "sha1": "13fe50ecc8aba1e684e5d30c0287bfb868d135c0",
+            "sha512": "afa99b575ec46f79929710dbca2b2afab1567a217753a91f33b6d27d35734070cb1af2e509e602850d7848985686284d4dcd7211c7a1b8048bee663b33e24de6"
+          },
+          "size": 87391
         }
       }
     },
@@ -314,18 +318,18 @@
     {
       "path": "mods/cosmetica.bun.json",
       "slug": "cosmetica",
-      "filename": "cosmetica-fabric-2.0.1-26.2.jar",
+      "filename": "cosmetica-fabric-2.0.2-26.2.jar",
       "provider": "modrinth",
       "project-id": "s9hF9QGp",
-      "version-id": "zOiTHheq",
-      "sha512": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa",
-      "sidecar-hash": "dc41f800f34184f4c30ea61160a95d3aadd9ff381884fa7fa1cdb7cdfdb080edbaa440e1b2a67aa09b49e0f7f22f3dcf7979ff0304743b9a5fc3bbe4ca8c1618",
+      "version-id": "jaXJlQXM",
+      "sha512": "c99318056d6376bb8eeb6ab80364d3946f43a5912abcbdb8e942819e22ae9c9337cfcce7b28a30aa0d7e37764abc393e2c3c0a7ec896873c94748a848a4a6cfb",
+      "sidecar-hash": "e4557f64a63a1cb336ac477eb27f95138626311ad9beffcba8b26479f1aa92cca84078aaa1f1a9a3881ac145200e01d35613f905db82adf0dd912c47122ae46d",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "581009",
           "version-id": "8456399",
-          "filename": "cosmetica-fabric-2.0.1-26.2.jar",
+          "filename": "cosmetica-fabric-2.0.2-26.2.jar",
           "hashes": {
             "sha1": "53a7c65b9f6c0b7bbabef2e8e2ddf737831de6b3",
             "sha512": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa"
@@ -334,12 +338,14 @@
         },
         "modrinth": {
           "project-id": "s9hF9QGp",
-          "version-id": "zOiTHheq",
-          "filename": "cosmetica-fabric-2.0.1-26.2.jar",
-          "url": "https://cdn.modrinth.com/data/s9hF9QGp/versions/zOiTHheq/cosmetica-fabric-2.0.1-26.2.jar",
+          "version-id": "jaXJlQXM",
+          "filename": "cosmetica-fabric-2.0.2-26.2.jar",
+          "url": "https://cdn.modrinth.com/data/s9hF9QGp/versions/jaXJlQXM/cosmetica-fabric-2.0.2-26.2.jar",
           "hashes": {
-            "sha512": "775026aef76bd6481100b7fa1f55f9e34b38fe21dd7ec755219ba3f9833e9d7436c5139c7a048c6e26ff95dd8d15ed6554c9c73d6fd5d42e9f2e52d3e9d53bfa"
-          }
+            "sha1": "611b9adf9bbe729661a8aabfde8085b47eb7a479",
+            "sha512": "c99318056d6376bb8eeb6ab80364d3946f43a5912abcbdb8e942819e22ae9c9337cfcce7b28a30aa0d7e37764abc393e2c3c0a7ec896873c94748a848a4a6cfb"
+          },
+          "size": 6029810
         }
       }
     },
@@ -380,18 +386,18 @@
     {
       "path": "mods/cubes-without-borders.bun.json",
       "slug": "cubes-without-borders",
-      "filename": "cwb-4.1.0+26.2.jar",
+      "filename": "cwb-5.0.0+26.2.jar",
       "provider": "modrinth",
       "project-id": "ETlrkaYF",
-      "version-id": "Zn8JbMkF",
-      "sha512": "b63b07080cb6ff69f52afb1e33fc1664b25b04bcda54b482ca76d50851de76491238b4e6e4adaca5ed478dc67ea26ade69908aea268a75aae9d3f62d3cff19eb",
-      "sidecar-hash": "7ea5030109df8e8a200d3324fc6a40be846be50438d0950ef99e2083babed834ed5cec3693143bb0fc8bbbb9e6e4fb04776bcdc0ba7f2bf9259c286a7196ae8f",
+      "version-id": "ZM0HUAhK",
+      "sha512": "ccd86e34dc252d59ec8ef5bbba0fb7f23f04facc4028e07b0bb6e8e0cf19b27c94a4c355886f9addd0a472ede0b21d19f95626fffb0b1ee4ce3d005b210e4cce",
+      "sidecar-hash": "7cecdc25fe3c4f7b8eb6377be5ddd547745291ffd690cedaf70bbac61b9fdf78886b42a12d7f90b8e6fdd7c23617f3e1ecbb2fb6884ad9c46bf718dd62f7acc0",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "975120",
           "version-id": "8294489",
-          "filename": "cwb-4.1.0+26.2.jar",
+          "filename": "cwb-5.0.0+26.2.jar",
           "hashes": {
             "sha1": "9420614dd8f95a9ca1e1b2371f342e92855bb354",
             "sha512": "b63b07080cb6ff69f52afb1e33fc1664b25b04bcda54b482ca76d50851de76491238b4e6e4adaca5ed478dc67ea26ade69908aea268a75aae9d3f62d3cff19eb"
@@ -400,12 +406,14 @@
         },
         "modrinth": {
           "project-id": "ETlrkaYF",
-          "version-id": "Zn8JbMkF",
-          "filename": "cwb-4.1.0+26.2.jar",
-          "url": "https://cdn.modrinth.com/data/ETlrkaYF/versions/Zn8JbMkF/cwb-4.1.0%2B26.2.jar",
+          "version-id": "ZM0HUAhK",
+          "filename": "cwb-5.0.0+26.2.jar",
+          "url": "https://cdn.modrinth.com/data/ETlrkaYF/versions/ZM0HUAhK/cwb-5.0.0%2B26.2.jar",
           "hashes": {
-            "sha512": "b63b07080cb6ff69f52afb1e33fc1664b25b04bcda54b482ca76d50851de76491238b4e6e4adaca5ed478dc67ea26ade69908aea268a75aae9d3f62d3cff19eb"
-          }
+            "sha1": "6114afaa2b54bdc79bf8dba1630ac1221f02522b",
+            "sha512": "ccd86e34dc252d59ec8ef5bbba0fb7f23f04facc4028e07b0bb6e8e0cf19b27c94a4c355886f9addd0a472ede0b21d19f95626fffb0b1ee4ce3d005b210e4cce"
+          },
+          "size": 95279
         }
       }
     },
@@ -534,18 +542,18 @@
     {
       "path": "mods/emotecraft.bun.json",
       "slug": "emotecraft",
-      "filename": "emotecraft-for-MC26.2-3.4.0-b.build.170.jar",
+      "filename": "emotecraft-for-MC26.2-3.4.0-b.build.178.jar",
       "provider": "modrinth",
       "project-id": "pZ2wrerK",
-      "version-id": "Cd1WwA6f",
-      "sha512": "814c8cd251c1d6de00982080a776ee2e85b9470face0f391dffad53eecb02321cdc949297b4a7294aa9c1cbad1e74b48778854e1755e02cdf72869ee8775b02f",
-      "sidecar-hash": "9399e4893c8851f26c629467faedd0b0476714aca72bce525298a11e74af6f749d897217ed9c7cb785b9b2881a19f5d62f8eb357d97a885e934f1a1a60d32d21",
+      "version-id": "w8IkxIFf",
+      "sha512": "162b118901feea2e9cd92993370f177ed3089b636923f82d006b512a5f03de88f9467ae9aa2206bc315eec1f9622a84c2db684a8e900e8886fd806078f1f3508",
+      "sidecar-hash": "b46de150689299550b8d653d60094a90b6fc702a88b6ecbcbc79f1dd7272255d40ebf9ae5c4b588638f3967ee276f6e53e1702e8dbc8a7243438871e11ab919a",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "397809",
           "version-id": "8408538",
-          "filename": "emotecraft-for-MC26.2-3.4.0-b.build.170.jar",
+          "filename": "emotecraft-for-MC26.2-3.4.0-b.build.178.jar",
           "hashes": {
             "sha1": "c8fbcec03484686ea857042954595ad984e02779",
             "sha512": "3315466b6e8dd558eaaca69bc7b5270be6888ed3fe246232ad9a49735fb3425e91262818eb59f53eec4692bb646da24a748754bb2c5e4337ad43bb02261f6cb9"
@@ -554,32 +562,32 @@
         },
         "modrinth": {
           "project-id": "pZ2wrerK",
-          "version-id": "Cd1WwA6f",
-          "filename": "emotecraft-for-MC26.2-3.4.0-b.build.170.jar",
-          "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/Cd1WwA6f/emotecraft-for-MC26.2-3.4.0-b.build.170.jar",
+          "version-id": "w8IkxIFf",
+          "filename": "emotecraft-for-MC26.2-3.4.0-b.build.178.jar",
+          "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/w8IkxIFf/emotecraft-for-MC26.2-3.4.0-b.build.178.jar",
           "hashes": {
-            "sha1": "c389dc10dea7ef72c0500887b0f2c7b1dc393f4c",
-            "sha512": "814c8cd251c1d6de00982080a776ee2e85b9470face0f391dffad53eecb02321cdc949297b4a7294aa9c1cbad1e74b48778854e1755e02cdf72869ee8775b02f"
+            "sha1": "fe526629a0578b84c01bb298991d861d55016de8",
+            "sha512": "162b118901feea2e9cd92993370f177ed3089b636923f82d006b512a5f03de88f9467ae9aa2206bc315eec1f9622a84c2db684a8e900e8886fd806078f1f3508"
           },
-          "size": 1835360
+          "size": 1874925
         }
       }
     },
     {
       "path": "mods/entity-model-features.bun.json",
       "slug": "entity-model-features",
-      "filename": "entity_model_features-3.3.11-26.2-fabric.jar",
+      "filename": "entity_model_features-3.3.12-26.2-fabric.jar",
       "provider": "modrinth",
       "project-id": "4I1XuqiY",
-      "version-id": "tgEvvPhr",
-      "sha512": "7e3d6c76033c60a01f6d89a7d6ee07436f08a1f63ed78f93d8d1623d0f49b6f229bcdc2f24d9e7b70c92fda6179339980f65702132b57aa5f241c006f2113903",
-      "sidecar-hash": "7a547c691d151c5572e8b8fc3292a4f48fbe9713d16ce93f4c0f06754d034ccac04a50f081e0be3694f6acee74cc88eedb92c980ba6de84e9d2633e8309b4ef6",
+      "version-id": "hyDf8pNd",
+      "sha512": "538944a63c2dab5f39d2468a7c977f65c45ed536b8214976dab5a30cc944879fa0bfc3f960233031e4b80f6940edb71edacd17e8949cca7e3ff6bcdf097870ff",
+      "sidecar-hash": "c1e0c988c9ee2fff612217c94193e15bdd1b0e8a88e14810bd996cab446d0b004810796d59661fa2894157bb76adbb58d7f9e39f8c7e77272375a7c41799bb68",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "844662",
           "version-id": "8309557",
-          "filename": "entity_model_features-3.3.11-26.2-fabric.jar",
+          "filename": "entity_model_features-3.3.12-26.2-fabric.jar",
           "hashes": {
             "sha1": "47862c653e419aa6741338b795db841f1086a643",
             "sha512": "9296b5755839062067c9e5e561b8248709c5f9aade53a9eb0c87e0d0dc743f83f1a6b5776dbe1c33c85b0b1a3355544b0da53b0bcdcee5dccc02d6576cb9ef31"
@@ -588,64 +596,64 @@
         },
         "modrinth": {
           "project-id": "4I1XuqiY",
-          "version-id": "tgEvvPhr",
-          "filename": "entity_model_features-3.3.11-26.2-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/tgEvvPhr/entity_model_features-3.3.11-26.2-fabric.jar",
+          "version-id": "hyDf8pNd",
+          "filename": "entity_model_features-3.3.12-26.2-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/hyDf8pNd/entity_model_features-3.3.12-26.2-fabric.jar",
           "hashes": {
-            "sha1": "adac13c5fd8b82819830387cf9c8d8f405bd0ca5",
-            "sha512": "7e3d6c76033c60a01f6d89a7d6ee07436f08a1f63ed78f93d8d1623d0f49b6f229bcdc2f24d9e7b70c92fda6179339980f65702132b57aa5f241c006f2113903"
+            "sha1": "34747e7aaf3b0b9f5b9edc3b9fd57fa0b545b531",
+            "sha512": "538944a63c2dab5f39d2468a7c977f65c45ed536b8214976dab5a30cc944879fa0bfc3f960233031e4b80f6940edb71edacd17e8949cca7e3ff6bcdf097870ff"
           },
-          "size": 664593
+          "size": 665507
         }
       }
     },
     {
       "path": "mods/entityculling.bun.json",
       "slug": "entityculling",
-      "filename": "entityculling-fabric-1.11.2-mc26.2.jar",
+      "filename": "entityculling-fabric-1.12.2-mc26.2.jar",
       "provider": "modrinth",
       "project-id": "NNAgCjsB",
-      "version-id": "RWjup6Jf",
-      "sha512": "4562dd16ce9213959c41fe58a3dd73a95c9ab9095a0fc7fbaa752b6ce3433fbef5063e7f5f2634b1ff34499261f48d31e878306dac8701425af1d50e726e53fd",
-      "sidecar-hash": "f616f616fd933e799ff23de8072ef0be9c149bb3b31da428093f51bc9843ea175a2b85bfffbef961f6012fc861c94d1bec0e588995fa864f27643836132e4485",
+      "version-id": "M8qoBSI5",
+      "sha512": "0b405a6913345e609b299b4b7f11c2835842f8447a6b756632b53cd9634b0294313136067e1dff811b2ceac64d88d44668d84b951fd24ac7a2477bfa23844b38",
+      "sidecar-hash": "d8188138e392abd2ce2879e6ed273da3d35e928bee2dc21a8da6aa5c52d0ebdb635220ca3fca405a30825263dad1c2c478631492826d5ed48ee60d7e21dff77c",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "448233",
           "version-id": "8287118",
-          "filename": "entityculling-fabric-1.11.2-mc26.2.jar",
+          "filename": "entityculling-fabric-1.12.2-mc26.2.jar",
           "hashes": {
             "sha1": "f66f9d8cbb1f76466aaf45e46fb11b18207e3aef"
           }
         },
         "modrinth": {
           "project-id": "NNAgCjsB",
-          "version-id": "RWjup6Jf",
-          "filename": "entityculling-fabric-1.11.2-mc26.2.jar",
-          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/RWjup6Jf/entityculling-fabric-1.11.2-mc26.2.jar",
+          "version-id": "M8qoBSI5",
+          "filename": "entityculling-fabric-1.12.2-mc26.2.jar",
+          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/M8qoBSI5/entityculling-fabric-1.12.2-mc26.2.jar",
           "hashes": {
-            "sha1": "8a379bf40ab7125756afe7bbdf9501324bc37216",
-            "sha512": "4562dd16ce9213959c41fe58a3dd73a95c9ab9095a0fc7fbaa752b6ce3433fbef5063e7f5f2634b1ff34499261f48d31e878306dac8701425af1d50e726e53fd"
+            "sha1": "4dc4395072d3f0b239c918ec20949ef443a97439",
+            "sha512": "0b405a6913345e609b299b4b7f11c2835842f8447a6b756632b53cd9634b0294313136067e1dff811b2ceac64d88d44668d84b951fd24ac7a2477bfa23844b38"
           },
-          "size": 1508311
+          "size": 1522911
         }
       }
     },
     {
       "path": "mods/entitytexturefeatures.bun.json",
       "slug": "entitytexturefeatures",
-      "filename": "entity_texture_features-7.2.5-26.2-fabric.jar",
+      "filename": "entity_texture_features-7.2.7-26.2-fabric.jar",
       "provider": "modrinth",
       "project-id": "BVzZfTc1",
-      "version-id": "b9RlCI9F",
-      "sha512": "0610cb90020e3c38b6a23b1bb6a0e2b819f15c6f5a90dbf10ede8cf955499b48699dc328e91c22fd89a0a126bdc0ce60a6a3fd4f355d5613b9b3d32ee20af6f5",
-      "sidecar-hash": "9abbe0d10f6d86e58eaa70985ef05efce112a5012babdf4673b8f73fc29b4649458a3589acd0cbbd5f702c28eac75308dd6f395f9d8ddad61828189146faf5a5",
+      "version-id": "nJCXY7Tp",
+      "sha512": "7cf853688ed9b4f508591811b348db304eb66af5452d4fd8340b37486c750388f73471cbdd073cec1456817ccf84281cd0256097835211b9042cfeee6258cfd2",
+      "sidecar-hash": "1d1268e480ceb4a458159cf81717622d63e56fe08692db4e56173441baed0b963672a0e642a2c4802c1a18fc811ddfbefb4800fecf282ed1bf3156adf487091b",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "568563",
           "version-id": "8266310",
-          "filename": "entity_texture_features-7.2.5-26.2-fabric.jar",
+          "filename": "entity_texture_features-7.2.7-26.2-fabric.jar",
           "hashes": {
             "sha1": "2d09a60630e8f25a25d9c06d87684c74a843caac",
             "sha512": "4acd478923fac5300fb43cbcc3b6a7501fee473491ee416b5d5a1203bdb8ceeaed04ff34bd1730a9cbff7bc4497265ab129f9eee2ca1d37a70c463203b1a8c20"
@@ -654,14 +662,14 @@
         },
         "modrinth": {
           "project-id": "BVzZfTc1",
-          "version-id": "b9RlCI9F",
-          "filename": "entity_texture_features-7.2.5-26.2-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/b9RlCI9F/entity_texture_features-7.2.5-26.2-fabric.jar",
+          "version-id": "nJCXY7Tp",
+          "filename": "entity_texture_features-7.2.7-26.2-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/nJCXY7Tp/entity_texture_features-7.2.7-26.2-fabric.jar",
           "hashes": {
-            "sha1": "475bc0d85ba188ff4e30ee54700b96bb8b33f846",
-            "sha512": "0610cb90020e3c38b6a23b1bb6a0e2b819f15c6f5a90dbf10ede8cf955499b48699dc328e91c22fd89a0a126bdc0ce60a6a3fd4f355d5613b9b3d32ee20af6f5"
+            "sha1": "b58fd0d4ab88fdd2f2a4fa76783c54d8a9233a88",
+            "sha512": "7cf853688ed9b4f508591811b348db304eb66af5452d4fd8340b37486c750388f73471cbdd073cec1456817ccf84281cd0256097835211b9042cfeee6258cfd2"
           },
-          "size": 792861
+          "size": 798587
         }
       }
     },
@@ -736,18 +744,18 @@
     {
       "path": "mods/fabric-language-kotlin.bun.json",
       "slug": "fabric-language-kotlin",
-      "filename": "fabric-language-kotlin-1.14.1+kotlin.2.4.20.jar",
+      "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
       "provider": "modrinth",
       "project-id": "Ha28R6CL",
-      "version-id": "eRRZzGMc",
-      "sha512": "91404f87774466ce8604aafea791d8cc97b603bc310dce17c8188f94f7783cca6dc14fc726ce871ca317bfe9033c199d8d858d51284106a00754e952147703b8",
-      "sidecar-hash": "12cf2addccb026135c7812a3f3b1c9711348811afb6c17b1b24bb211560a39e90a6a8b52419793c7c320dabf9f647f27003a305814e1d5aa6b3eb4e3ae513137",
+      "version-id": "SKW1BTL3",
+      "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d",
+      "sidecar-hash": "2fe008ace52e6b3fe9c3a940cebedbe61b64795952da3745fbc7bcf077336a2c286540feee29665b807be005237a2363b04ca292fbe7c75dc90d54c764c43d23",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "308769",
           "version-id": "8439967",
-          "filename": "fabric-language-kotlin-1.14.1+kotlin.2.4.20.jar",
+          "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
           "hashes": {
             "sha1": "620cb137a9dc69ce86f3114f19d9eedab16366f5",
             "sha512": "9a63c35a550b0362b7b25ff045d93709c7b0dae08c89076cba422813fdfb9e5f5dd021ed3afac9f82e74e95b88c249e8f68b240717151540ca3e88cc27fb9c77"
@@ -756,32 +764,32 @@
         },
         "modrinth": {
           "project-id": "Ha28R6CL",
-          "version-id": "eRRZzGMc",
-          "filename": "fabric-language-kotlin-1.14.1+kotlin.2.4.20.jar",
-          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/eRRZzGMc/fabric-language-kotlin-1.14.1%2Bkotlin.2.4.20.jar",
+          "version-id": "SKW1BTL3",
+          "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
           "hashes": {
-            "sha1": "62ae40a31b689b52fde399f2143d547a631e942c",
-            "sha512": "91404f87774466ce8604aafea791d8cc97b603bc310dce17c8188f94f7783cca6dc14fc726ce871ca317bfe9033c199d8d858d51284106a00754e952147703b8"
+            "sha1": "f1d4ab6ecd54d9782521333a87eb50724ecb03e0",
+            "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d"
           },
-          "size": 8142858
+          "size": 8142878
         }
       }
     },
     {
       "path": "mods/fancymenu.bun.json",
       "slug": "fancymenu",
-      "filename": "fancymenu_fabric_3.9.14_MC_26.2.jar",
+      "filename": "fancymenu_fabric_3.11.0_MC_26.2.jar",
       "provider": "modrinth",
       "project-id": "Wq5SjeWM",
-      "version-id": "2BXE3l12",
-      "sha512": "79037a685a065fb8999d5953aca00c884d010ad6ad456e449e620736e2a511e4afb70330046ae71fddf959842604440cd5aab7bf6a9b3215f7b8c42d7679121a",
-      "sidecar-hash": "0dea0b52632515fb89c9ff585715381f86c3d10d5eb51d7404f5b8c22dd4f8a54ce2c5e1c831e8797e3e77590a1e14a57489a2f256d8186e08dc496cf56d16fa",
+      "version-id": "CxziVviK",
+      "sha512": "73e711227942bb01d4d233301ebb4fa9302828c4114dae27e73b1308712338db1489e1cf8f4522fdc8b71044152e8b6c759a03bf36eb91b573928f3444acdd29",
+      "sidecar-hash": "975005457e49565bdaf1be86190c6e5d449bc431c6157824a780e8eb51cb6b2dcc774720a5db4815e5f70dd70725a5e9e983ba94d62f9c2235b8390936e35930",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "367706",
           "version-id": "8440249",
-          "filename": "fancymenu_fabric_3.9.14_MC_26.2.jar",
+          "filename": "fancymenu_fabric_3.11.0_MC_26.2.jar",
           "hashes": {
             "sha1": "79bb09897c1e8aed70b7f2dc6cb6b61ac75d0815",
             "sha512": "c1b139c6ae24e7b766fa994c8585d3a88a510be5267f23d8a768b41f71aed8c91bd896b72080de2e7f4d0c3daae5c3713fec86b97d6376df1df8fc21a36a2ce0"
@@ -790,14 +798,14 @@
         },
         "modrinth": {
           "project-id": "Wq5SjeWM",
-          "version-id": "2BXE3l12",
-          "filename": "fancymenu_fabric_3.9.14_MC_26.2.jar",
-          "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/2BXE3l12/fancymenu_fabric_3.9.14_MC_26.2.jar",
+          "version-id": "CxziVviK",
+          "filename": "fancymenu_fabric_3.11.0_MC_26.2.jar",
+          "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/CxziVviK/fancymenu_fabric_3.11.0_MC_26.2.jar",
           "hashes": {
-            "sha1": "fcee5c70ef7a84d8f45f29c64a03019fee7caee3",
-            "sha512": "79037a685a065fb8999d5953aca00c884d010ad6ad456e449e620736e2a511e4afb70330046ae71fddf959842604440cd5aab7bf6a9b3215f7b8c42d7679121a"
+            "sha1": "39f5458e985b027ef2d553ce5ad9de0a221c3453",
+            "sha512": "73e711227942bb01d4d233301ebb4fa9302828c4114dae27e73b1308712338db1489e1cf8f4522fdc8b71044152e8b6c759a03bf36eb91b573928f3444acdd29"
           },
-          "size": 26301936
+          "size": 38234706
         }
       }
     },
@@ -962,18 +970,18 @@
     {
       "path": "mods/immersive-optimization.bun.json",
       "slug": "immersive-optimization",
-      "filename": "immersive_optimization-fabric-26.2-0.2.0.jar",
+      "filename": "immersive_optimization-fabric-26.2-0.3.0.jar",
       "provider": "modrinth",
       "project-id": "vNZgQmjg",
-      "version-id": "ULXQkJab",
-      "sha512": "b9d0a94064b83423ad07573cff6d010d065e9e5d0a7f16126e0f1eea78a81cc5be6ccca1d18546a62542bdc06e9373152551bfde3d354d444b5a02a38464330d",
-      "sidecar-hash": "03687dbc44c984fdeafe15c27fdf973586fb7f2c03b0f7595f8fe54aa70a5c7fcb9c6810444e9ea7258404b0a2b85c488debdfda24944b6eb2a959f9fc723048",
+      "version-id": "7pBp3dxa",
+      "sha512": "f3a214228e69a7eb1118f0757ea27414294a1a3b038ab35f6afcafe386d614f6bf91b5c154417ab234fa48a6e4a8124308766eb1a6da59361f8f30927bb342c9",
+      "sidecar-hash": "d0befeef021369de6e7f7c82e484ff4d352de732dcd0e19f84c766bf1b16db7cf62a0fbcca2a67e378f6046c89e764a541488769eaa49c3576bc06b16d7c2b92",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1163206",
           "version-id": "8429547",
-          "filename": "immersive_optimization-fabric-26.2-0.2.0.jar",
+          "filename": "immersive_optimization-fabric-26.2-0.3.0.jar",
           "hashes": {
             "sha1": "ebcd2570809519f73d7d566c1fc21941ca165a83",
             "sha512": "b9d0a94064b83423ad07573cff6d010d065e9e5d0a7f16126e0f1eea78a81cc5be6ccca1d18546a62542bdc06e9373152551bfde3d354d444b5a02a38464330d"
@@ -982,12 +990,14 @@
         },
         "modrinth": {
           "project-id": "vNZgQmjg",
-          "version-id": "ULXQkJab",
-          "filename": "immersive_optimization-fabric-26.2-0.2.0.jar",
-          "url": "https://cdn.modrinth.com/data/vNZgQmjg/versions/ULXQkJab/immersive_optimization-fabric-26.2-0.2.0.jar",
+          "version-id": "7pBp3dxa",
+          "filename": "immersive_optimization-fabric-26.2-0.3.0.jar",
+          "url": "https://cdn.modrinth.com/data/vNZgQmjg/versions/7pBp3dxa/immersive_optimization-fabric-26.2-0.3.0.jar",
           "hashes": {
-            "sha512": "b9d0a94064b83423ad07573cff6d010d065e9e5d0a7f16126e0f1eea78a81cc5be6ccca1d18546a62542bdc06e9373152551bfde3d354d444b5a02a38464330d"
-          }
+            "sha1": "de3a80d11ece9a920d656a34c0c250ca751de974",
+            "sha512": "f3a214228e69a7eb1118f0757ea27414294a1a3b038ab35f6afcafe386d614f6bf91b5c154417ab234fa48a6e4a8124308766eb1a6da59361f8f30927bb342c9"
+          },
+          "size": 58148
         }
       }
     },
@@ -1062,18 +1072,18 @@
     {
       "path": "mods/ixeris.bun.json",
       "slug": "ixeris",
-      "filename": "Ixeris-4.6.8+26.2-fabric.jar",
+      "filename": "Ixeris-4.6.11+26.2-fabric.jar",
       "provider": "modrinth",
       "project-id": "p8RJPJIC",
-      "version-id": "WykVq5o6",
-      "sha512": "61b3a8436db5574b934692fafdf5731b1ece99b562c56269d593195efa825c3707223befb5ca38ba0ac18a629d2176c709c9415a7fe8d138e0bdb3ec3707505f",
-      "sidecar-hash": "de5642f28fc36085994f2629821a09bc301f5772aff667788216c2e64b6dca7d7c31ea50bc5b7ffb6e002d5f7bb714fbc95d1b3bb1223c2c6183d2f89328ba0c",
+      "version-id": "qXHd9Vb4",
+      "sha512": "cfab4089bc5b14ced83e555c8c675c753217b199cc1e87560d04f5af303fb00fa8f8f041667204553395f91659634f99cd4309e63584e9baad63ff19a0d88adb",
+      "sidecar-hash": "c304694f38621b669e6b23228c7b8e983d1b83378b595ed930ac48b03afd720d75caaa2093b09b75d22865045fc242dfbcb171e4aeb38e81c80cc822530d8b09",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1285307",
           "version-id": "8385058",
-          "filename": "Ixeris-4.6.8+26.2-fabric.jar",
+          "filename": "Ixeris-4.6.11+26.2-fabric.jar",
           "hashes": {
             "sha1": "1cfec7dc36cd16414cec5c50ffe29fcf5de124cb",
             "sha512": "af9cd263f269ef3802e132facba268ee8acdeacd12341da6333e8269362b29ef701320a46de04cfaa106f58e1c1b81242d9012b5734ef262c02f8f3dabeca383"
@@ -1082,14 +1092,14 @@
         },
         "modrinth": {
           "project-id": "p8RJPJIC",
-          "version-id": "WykVq5o6",
-          "filename": "Ixeris-4.6.8+26.2-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/WykVq5o6/Ixeris-4.6.8%2B26.2-fabric.jar",
+          "version-id": "qXHd9Vb4",
+          "filename": "Ixeris-4.6.11+26.2-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/qXHd9Vb4/Ixeris-4.6.11%2B26.2-fabric.jar",
           "hashes": {
-            "sha1": "efa737f5ff00d5b7be7c60dd6e9493c49a7e09e5",
-            "sha512": "61b3a8436db5574b934692fafdf5731b1ece99b562c56269d593195efa825c3707223befb5ca38ba0ac18a629d2176c709c9415a7fe8d138e0bdb3ec3707505f"
+            "sha1": "4163028d374ac1674daed4e317915445faf97c5a",
+            "sha512": "cfab4089bc5b14ced83e555c8c675c753217b199cc1e87560d04f5af303fb00fa8f8f041667204553395f91659634f99cd4309e63584e9baad63ff19a0d88adb"
           },
-          "size": 762557
+          "size": 772000
         }
       }
     },
@@ -1514,18 +1524,18 @@
     {
       "path": "mods/mru.bun.json",
       "slug": "mru",
-      "filename": "mru-1.0.41+26.2-fabric.jar",
+      "filename": "mru-1.0.45+26.2-fabric.jar",
       "provider": "modrinth",
       "project-id": "SNVQ2c0g",
-      "version-id": "bXhWTAZu",
-      "sha512": "3ad629d4f1acf2699b1a3980239ba851e119c90b3da62d80d627b668195d5005c7ebcc7ef137debe0374037a837366d9b9513233c090eb2573f140ec28da1ee1",
-      "sidecar-hash": "67982c9ed85556d621c198e9377a9d1f7d1a4cc223b06befb0f6ed622e8b51b99004d6358a39f5cce75a2bd24178727497b7ff92c111b78187be7931167d15af",
+      "version-id": "YQCP346A",
+      "sha512": "681aae0b11b46f0744ca9ca0bf524df25e43223523a31000cfffc32dd2a8dea354c3b6119c89111b95d3c83e55403aa2bc2819e37601b8d7b8982f0fc8161726",
+      "sidecar-hash": "af946672edb573d2727f7f61371e7d694b6fa2b2f09d71357d23a6b90169e744dfafc8f18f17be0c02261e2967683584738d720bebed08f2533ce65b4187b44b",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "669659",
           "version-id": "8438489",
-          "filename": "mru-1.0.41+26.2-fabric.jar",
+          "filename": "mru-1.0.45+26.2-fabric.jar",
           "hashes": {
             "sha1": "02bff7658469f7f97f70a8619107799e12588caf",
             "sha512": "d5c93f35a23b4c898ee72f16f31acc4fa55e7784345c275a7270a877ea879a5b62157479872ddd6ca12397167fe0fa997975f5eb77f13dff62bb244a9901e316"
@@ -1534,14 +1544,14 @@
         },
         "modrinth": {
           "project-id": "SNVQ2c0g",
-          "version-id": "bXhWTAZu",
-          "filename": "mru-1.0.41+26.2-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/SNVQ2c0g/versions/bXhWTAZu/mru-1.0.41%2B26.2-fabric.jar",
+          "version-id": "YQCP346A",
+          "filename": "mru-1.0.45+26.2-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/SNVQ2c0g/versions/YQCP346A/mru-1.0.45%2B26.2-fabric.jar",
           "hashes": {
-            "sha1": "b495d49611468caf7a7288f550631374480d4f7c",
-            "sha512": "3ad629d4f1acf2699b1a3980239ba851e119c90b3da62d80d627b668195d5005c7ebcc7ef137debe0374037a837366d9b9513233c090eb2573f140ec28da1ee1"
+            "sha1": "b46a02a39ff7fcffd6e68b30dd777573406e3e2d",
+            "sha512": "681aae0b11b46f0744ca9ca0bf524df25e43223523a31000cfffc32dd2a8dea354c3b6119c89111b95d3c83e55403aa2bc2819e37601b8d7b8982f0fc8161726"
           },
-          "size": 155863
+          "size": 168239
         }
       }
     },
@@ -1604,18 +1614,18 @@
     {
       "path": "mods/optigui.bun.json",
       "slug": "optigui",
-      "filename": "optigui-2.3.0-beta.10+26.2.jar",
+      "filename": "optigui-2.3.0-beta.11+26.2.jar",
       "provider": "modrinth",
       "project-id": "JuksLGBQ",
-      "version-id": "FC0X8ap5",
-      "sha512": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b",
-      "sidecar-hash": "fff32ed72321b72ecf22ab5bd1a4b37f809f200ac08225b0be26b48a4e7655cb2f0a3a8409a4b3369ac21cbb3551929015088d22bc1e08f794c25d4b23024f8a",
+      "version-id": "r0vqPhse",
+      "sha512": "e63075dfc7f13e642fc25455668f4cef07991c387f733718d44f2d515af93aab0fc64b767f791426f494242b12a14aa8173acc3033cda395201e60bceffc60fd",
+      "sidecar-hash": "df3e3433c8c60201297490c5bb431363cedd2ed2a2c8d18bebca516e122c323a8ab8c45fd7b70fcf914912b00003410f9bb126b4d4f37300d3a8cf32a7b3ac69",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "619986",
           "version-id": "8342668",
-          "filename": "optigui-2.3.0-beta.10+26.2.jar",
+          "filename": "optigui-2.3.0-beta.11+26.2.jar",
           "hashes": {
             "sha1": "5f83a64181e374222e28815dd95a5cedc902667d",
             "sha512": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b"
@@ -1624,44 +1634,46 @@
         },
         "modrinth": {
           "project-id": "JuksLGBQ",
-          "version-id": "FC0X8ap5",
-          "filename": "optigui-2.3.0-beta.10+26.2.jar",
-          "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/FC0X8ap5/optigui-2.3.0-beta.10%2B26.2.jar",
+          "version-id": "r0vqPhse",
+          "filename": "optigui-2.3.0-beta.11+26.2.jar",
+          "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/r0vqPhse/optigui-2.3.0-beta.11%2B26.2.jar",
           "hashes": {
-            "sha512": "42910eb6bbae735df370418c38f007a075cea79cdceb5c0d95a30c8be49d06938466ff10ae354e5107555540c1c498736da074c028080c44656e02ac286a262b"
-          }
+            "sha1": "abec5309bc6d0dbd98205a6c1c7e28e61dc5ac35",
+            "sha512": "e63075dfc7f13e642fc25455668f4cef07991c387f733718d44f2d515af93aab0fc64b767f791426f494242b12a14aa8173acc3033cda395201e60bceffc60fd"
+          },
+          "size": 609269
         }
       }
     },
     {
       "path": "mods/player-animation-library.bun.json",
       "slug": "player-animation-library",
-      "filename": "PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+      "filename": "PlayerAnimationLibMerged-1.2.9+mc.26.2.jar",
       "provider": "modrinth",
       "project-id": "ha1mEyJS",
-      "version-id": "ZMIJpO9T",
-      "sha512": "6ddb2a1cfd71a5022210c68fcc0524ab4ddd08538b7a5892fa51395fcdbb70ab43ab1d8acad2300ab02065fc068616537b710d4e2ce1576943dc15e208cc4853",
-      "sidecar-hash": "93386d2d7147d8dd7dae101280e1f38e39dc5bf82d0cc3fefa5a8d1a47663ed75c3808fdf640088d460cd87993f6d50cc05899051f9d8653fc87b9f456456949",
+      "version-id": "HehiWi0E",
+      "sha512": "a0722ecc3b823079892747f9766a270f8295fcb02377ceb099f6c34be9c35ee6b971bbbe13580e19373cbe4ab492ce7d797cbb013ed7c2e27ae196fafb48f1aa",
+      "sidecar-hash": "5b578c62c01a96f33ec6e300a5a192bbcd8bb096bf7a25199ad604eebcbc443948fc0571faa2d725d8ed83595815bae5ca1ae669983afc8d43f00cffbb3cb0e4",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1283899",
           "version-id": "8454190",
-          "filename": "PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+          "filename": "PlayerAnimationLibMerged-1.2.9+mc.26.2.jar",
           "hashes": {
             "sha1": "6eed178a0e48a32d055253f9953843e78c843d52"
           }
         },
         "modrinth": {
           "project-id": "ha1mEyJS",
-          "version-id": "ZMIJpO9T",
-          "filename": "PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
-          "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/ZMIJpO9T/PlayerAnimationLibMerged-1.2.8%2Bmc.26.2.jar",
+          "version-id": "HehiWi0E",
+          "filename": "PlayerAnimationLibMerged-1.2.9+mc.26.2.jar",
+          "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/HehiWi0E/PlayerAnimationLibMerged-1.2.9%2Bmc.26.2.jar",
           "hashes": {
-            "sha1": "116f8bf43ed5f86ae2c1abb0f7472946bc794e81",
-            "sha512": "6ddb2a1cfd71a5022210c68fcc0524ab4ddd08538b7a5892fa51395fcdbb70ab43ab1d8acad2300ab02065fc068616537b710d4e2ce1576943dc15e208cc4853"
+            "sha1": "953032aa2095cb67e06a8cc002b17169e746e2a6",
+            "sha512": "a0722ecc3b823079892747f9766a270f8295fcb02377ceb099f6c34be9c35ee6b971bbbe13580e19373cbe4ab492ce7d797cbb013ed7c2e27ae196fafb48f1aa"
           },
-          "size": 420246
+          "size": 401614
         }
       }
     },
@@ -1700,18 +1712,18 @@
     {
       "path": "mods/quick-pack.bun.json",
       "slug": "quick-pack",
-      "filename": "quick-pack-fabric-1.5.1+26.2.jar",
+      "filename": "quick-pack-fabric-1.5.2+26.2.jar",
       "provider": "modrinth",
       "project-id": "pSISfJ4O",
-      "version-id": "8ud7G0oR",
-      "sha512": "5767fa8804022800a2db1db3bebefc9c8133a4b87b3e5f574394599834cfa12855f9246499b80e956ab1e06ec1ce79d032fa140af1e8f705d7b13bc2b0e9e268",
-      "sidecar-hash": "0aa8bd6b1d56e7a444e399bd67099119b2ca066f978c25f09a51bddc053ebc4819cd768f4cc8821e255bbce4996610302dd49750689b4356d2f03c56eccd5ef6",
+      "version-id": "fBl1pT4R",
+      "sha512": "efd4ca5f9645a3042b76a94e08d691ba04784d50a92f74b8cf89f36e02873d74ca295c23f909487d142b61cd52abff03f7678823324771a87e3c9c8c31f43f46",
+      "sidecar-hash": "e30613f0f0e4f118b18ada940df4c8b6fe69304084e7e9d5a95a2208a40bfc16eb10c2f5f8edf9c77099d503b7adaf74bc09026f89c1a5fe464e42d245b52ab9",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1380888",
           "version-id": "8384291",
-          "filename": "quick-pack-fabric-1.5.1+26.2.jar",
+          "filename": "quick-pack-fabric-1.5.2+26.2.jar",
           "hashes": {
             "sha1": "1f9abc421b2deefdef3370f78bfff7d096ddeef3",
             "sha512": "728c4edce745007269d288c2ebda3b1c6f31397639eb973a76a7f17d177a3a5afa0c71f57856d5e81965a2aa612d875637fe4e12dc6c991f196935b10635fa18"
@@ -1720,32 +1732,32 @@
         },
         "modrinth": {
           "project-id": "pSISfJ4O",
-          "version-id": "8ud7G0oR",
-          "filename": "quick-pack-fabric-1.5.1+26.2.jar",
-          "url": "https://cdn.modrinth.com/data/pSISfJ4O/versions/8ud7G0oR/quick-pack-fabric-1.5.1%2B26.2.jar",
+          "version-id": "fBl1pT4R",
+          "filename": "quick-pack-fabric-1.5.2+26.2.jar",
+          "url": "https://cdn.modrinth.com/data/pSISfJ4O/versions/fBl1pT4R/quick-pack-fabric-1.5.2%2B26.2.jar",
           "hashes": {
-            "sha1": "248b1b361b5a2f25bfccc54df6d667ca02cad213",
-            "sha512": "5767fa8804022800a2db1db3bebefc9c8133a4b87b3e5f574394599834cfa12855f9246499b80e956ab1e06ec1ce79d032fa140af1e8f705d7b13bc2b0e9e268"
+            "sha1": "ec1764d4e9d3d6bcdcbcaf54cac8e0ac443cfa1d",
+            "sha512": "efd4ca5f9645a3042b76a94e08d691ba04784d50a92f74b8cf89f36e02873d74ca295c23f909487d142b61cd52abff03f7678823324771a87e3c9c8c31f43f46"
           },
-          "size": 22373
+          "size": 22046
         }
       }
     },
     {
       "path": "mods/reeses-sodium-options.bun.json",
       "slug": "reeses-sodium-options",
-      "filename": "reeses-sodium-options-fabric-2.2.4+mc26.2.jar",
+      "filename": "reeses-sodium-options-fabric-2.2.6+mc26.2.jar",
       "provider": "modrinth",
       "project-id": "Bh37bMuy",
-      "version-id": "nnz8j4Hu",
-      "sha512": "d0d313f1db8f792b3b097dcbce095669c2a638e8995f2ba3dfdc5e517afcbc24de5e4d6c24dd77b3f44558490e7a6b408fa7661a8be52113327a4a560f984edc",
-      "sidecar-hash": "82dc4647dd8a6085ecc2449751876e168cb93f13ebc8acf066f236b24971bc0ca28b6c29cdf0624802cfd688f2f807ed043a1b81b18b513216750edbcbb5df65",
+      "version-id": "py1X8ZGN",
+      "sha512": "408b73cde7ca9d3eec282754e09f758769839dab0734327bc7f0e42e56d0431f52a68e69a59d30e1a7075a32ebcc606b03534d8541db9f2ffcae01c9de75b749",
+      "sidecar-hash": "08c836f390c633523c4d6bac6b9b5d6a340265c300fcd6c0c51ca99054683ddd8645d206101fc442160e0263205078e0f8717232eaf3484433103a094f7a9b96",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "511319",
           "version-id": "8410907",
-          "filename": "reeses-sodium-options-fabric-2.2.4+mc26.2.jar",
+          "filename": "reeses-sodium-options-fabric-2.2.6+mc26.2.jar",
           "hashes": {
             "sha1": "111c74b99d265d0b378ad842dfafdd7c4d6d5445",
             "sha512": "2dbd97ca7013c6e88a475a55b828c50234c6060cc7a20843c9aadecdd561e1a690d7d0ba0ddb9dce30f8ebfdc02e113ffce7c9067ab63cf5c780a2e1d4139aa7"
@@ -1754,14 +1766,14 @@
         },
         "modrinth": {
           "project-id": "Bh37bMuy",
-          "version-id": "nnz8j4Hu",
-          "filename": "reeses-sodium-options-fabric-2.2.4+mc26.2.jar",
-          "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/nnz8j4Hu/reeses-sodium-options-fabric-2.2.4%2Bmc26.2.jar",
+          "version-id": "py1X8ZGN",
+          "filename": "reeses-sodium-options-fabric-2.2.6+mc26.2.jar",
+          "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/py1X8ZGN/reeses-sodium-options-fabric-2.2.6%2Bmc26.2.jar",
           "hashes": {
-            "sha1": "2afa030032453550d89ccdf1f235f85c0166568d",
-            "sha512": "d0d313f1db8f792b3b097dcbce095669c2a638e8995f2ba3dfdc5e517afcbc24de5e4d6c24dd77b3f44558490e7a6b408fa7661a8be52113327a4a560f984edc"
+            "sha1": "c1abe13c8e5c7e559afb71e701fc9c2f62d7261c",
+            "sha512": "408b73cde7ca9d3eec282754e09f758769839dab0734327bc7f0e42e56d0431f52a68e69a59d30e1a7075a32ebcc606b03534d8541db9f2ffcae01c9de75b749"
           },
-          "size": 257483
+          "size": 265337
         }
       }
     },
@@ -1943,18 +1955,18 @@
     {
       "path": "mods/simple-music-control.bun.json",
       "slug": "simple-music-control",
-      "filename": "simple_music_control-fabric-1.5.3+26.2.jar",
+      "filename": "simple_music_control-fabric-1.5.6+26.2.jar",
       "provider": "modrinth",
       "project-id": "8AX2hHnX",
-      "version-id": "D3yprEuc",
-      "sha512": "66e162a2eb2777d4c7a45b428cd147e73a4690f6c9a606af3f92216d51d7bdedce8c83c1b7554b43c055c74fe27c6f2dafb17f8a271d69eb3679d0dd11d9a12d",
-      "sidecar-hash": "30e89f0631a842a5068e3fcf2997b7e880d6f537b533cd4b0ad04d86abd3b6131af95016b63c0753229747f36a9b7df874b5ac0cab90eafb621aa46b01d93211",
+      "version-id": "xAVPeNEK",
+      "sha512": "85aa44eaa079030122dff378f476ad13e4473225d4cb4b8f1bdec697b384bd0418650f3953a441936ab744bb9779add4447aa6a49f18db1d94ebe3669793339a",
+      "sidecar-hash": "25137425a5a17642b93b895878ba9ad5b4638adc383b1766415a2bee75366664ea4123623d63cb90cc707e80cccd00608585056bcf56530013bbfcaf32bdcf00",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1185599",
           "version-id": "8262269",
-          "filename": "simple_music_control-fabric-1.5.3+26.2.jar",
+          "filename": "simple_music_control-fabric-1.5.6+26.2.jar",
           "hashes": {
             "sha1": "faa86e326aa01e209910de9a5dafa3f0b2a6d013",
             "sha512": "466c23b72079909ec41db10ed34d451c384ac5344b116f2aa796ae40d039a4d8f3b569e893448087c39650bafc01f2223f332ead6692b50311531747329935f2"
@@ -1963,14 +1975,14 @@
         },
         "modrinth": {
           "project-id": "8AX2hHnX",
-          "version-id": "D3yprEuc",
-          "filename": "simple_music_control-fabric-1.5.3+26.2.jar",
-          "url": "https://cdn.modrinth.com/data/8AX2hHnX/versions/D3yprEuc/simple_music_control-fabric-1.5.3%2B26.2.jar",
+          "version-id": "xAVPeNEK",
+          "filename": "simple_music_control-fabric-1.5.6+26.2.jar",
+          "url": "https://cdn.modrinth.com/data/8AX2hHnX/versions/xAVPeNEK/simple_music_control-fabric-1.5.6%2B26.2.jar",
           "hashes": {
-            "sha1": "f32a814f8891ddef3990e183b92ad122ed99fdc3",
-            "sha512": "66e162a2eb2777d4c7a45b428cd147e73a4690f6c9a606af3f92216d51d7bdedce8c83c1b7554b43c055c74fe27c6f2dafb17f8a271d69eb3679d0dd11d9a12d"
+            "sha1": "3403bdcfaf49d4a9c963cfa5041ee01b923b3080",
+            "sha512": "85aa44eaa079030122dff378f476ad13e4473225d4cb4b8f1bdec697b384bd0418650f3953a441936ab744bb9779add4447aa6a49f18db1d94ebe3669793339a"
           },
-          "size": 250033
+          "size": 252121
         }
       }
     },
@@ -2035,18 +2047,18 @@
     {
       "path": "mods/sodium-extra.bun.json",
       "slug": "sodium-extra",
-      "filename": "sodium-extra-fabric-0.9.4+mc26.2.jar",
+      "filename": "sodium-extra-fabric-0.9.5+mc26.2.jar",
       "provider": "modrinth",
       "project-id": "PtjYWJkn",
-      "version-id": "kGXOsmfx",
-      "sha512": "7d45a24acc950e57efe5ff59b12d3ab3245733712120e4457b048f71ee856e5cb0d1169bb4bcc02e63000b8e1818b8ce040291a61c23ae7c23f0be2d5810dae7",
-      "sidecar-hash": "d59293588928ade7653dc79b5508b78bb1b5d02cf4b2d37281c87c830422cf4d1c35c26e2dfb4a60a0bc3471cb6ccd14071d23a6b5800f61828e87f93cfa218f",
+      "version-id": "GJjGKm2A",
+      "sha512": "bba7dbd8aeae0c6ae9b2f94f2899b2a6bd05be498c90959727f8e4fc515f85946ebcc9704ae0c29fa34c56ad755a66fd7815e8d27779eddb4decccc1723c7eae",
+      "sidecar-hash": "ca24a5b627d50fe37187a5c0e9a8788e8b4bdb2cb393bc0ff120043f7ab94ec35a93612160baa911e14514c4395aa4bd59ab3ece0e19eba5c240ac2681081461",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "447673",
           "version-id": "8404391",
-          "filename": "sodium-extra-fabric-0.9.4+mc26.2.jar",
+          "filename": "sodium-extra-fabric-0.9.5+mc26.2.jar",
           "hashes": {
             "sha1": "e939d4e9760169d83763e373de6d668b1b303321",
             "sha512": "d8caeb19c0439f06c5e885582b19980019c347a9685a8a41e5a94b9afd390a6b82b21c44541cc58b88a8ae1430f4410dff2e488833c900f7ea4705ae171321d7"
@@ -2055,14 +2067,14 @@
         },
         "modrinth": {
           "project-id": "PtjYWJkn",
-          "version-id": "kGXOsmfx",
-          "filename": "sodium-extra-fabric-0.9.4+mc26.2.jar",
-          "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/kGXOsmfx/sodium-extra-fabric-0.9.4%2Bmc26.2.jar",
+          "version-id": "GJjGKm2A",
+          "filename": "sodium-extra-fabric-0.9.5+mc26.2.jar",
+          "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/GJjGKm2A/sodium-extra-fabric-0.9.5%2Bmc26.2.jar",
           "hashes": {
-            "sha1": "e1a6d6af9081898d79eae0921098f8da2fc4f14a",
-            "sha512": "7d45a24acc950e57efe5ff59b12d3ab3245733712120e4457b048f71ee856e5cb0d1169bb4bcc02e63000b8e1818b8ce040291a61c23ae7c23f0be2d5810dae7"
+            "sha1": "ac099861fd861f5de2b62501f9c3c07ee81c5046",
+            "sha512": "bba7dbd8aeae0c6ae9b2f94f2899b2a6bd05be498c90959727f8e4fc515f85946ebcc9704ae0c29fa34c56ad755a66fd7815e8d27779eddb4decccc1723c7eae"
           },
-          "size": 484469
+          "size": 502161
         }
       }
     },
@@ -2248,18 +2260,18 @@
     {
       "path": "mods/zoomify.bun.json",
       "slug": "zoomify",
-      "filename": "zoomify-2.16.3+26.2.jar",
+      "filename": "zoomify-2.17.0+mc26.2-universal.jar",
       "provider": "modrinth",
       "project-id": "w7ThoJFB",
-      "version-id": "2Qr8jSFc",
-      "sha512": "0bd57f133d3bc6d82703733d73596a530b5ddb709a837b4741fae64ebafbefdad08df133ab386a246f1632add635bf4047fa5ec59c804e4feed57808fe336365",
-      "sidecar-hash": "fa2873e0d85e791f9b04c944032dc298e7fde0fadafb8e848f4e74666eee8e3b15483f25c52307062bf18870280b4234b9e3f5c4806b54251ac6c5d78fd78183",
+      "version-id": "D64cvU6G",
+      "sha512": "0367a44c0cfe0b81e210057cd4464275a34d1dac4653b58facb084c36d5770551fb9f474af69ce05c6f8109be837304ccf6c9dfa83d752de5037bb99fdc54eb3",
+      "sidecar-hash": "21d27f85d5cb893d99232d7e141005f58327d2e08fb03c8e5060f8e6bebd8d1df2ba3e8bbc3044928d8575c245b0b5311de3e5d7190cff19ff86fb1b681efaac",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "574741",
           "version-id": "8301179",
-          "filename": "zoomify-2.16.3+26.2.jar",
+          "filename": "zoomify-2.17.0+mc26.2-universal.jar",
           "hashes": {
             "sha1": "3303552e44587bb10c1d1c91b038dc7ace0fa376",
             "sha512": "0212fc1ded72d027df0d346546f45903b9c6cc37c521379724cf2d28eb8a9867a52f26391e690dcadeedcd32899d22b00b7405b2e6bbefd949fb9df383e3c5b4"
@@ -2268,14 +2280,14 @@
         },
         "modrinth": {
           "project-id": "w7ThoJFB",
-          "version-id": "2Qr8jSFc",
-          "filename": "zoomify-2.16.3+26.2.jar",
-          "url": "https://cdn.modrinth.com/data/w7ThoJFB/versions/2Qr8jSFc/zoomify-2.16.3%2B26.2.jar",
+          "version-id": "D64cvU6G",
+          "filename": "zoomify-2.17.0+mc26.2-universal.jar",
+          "url": "https://cdn.modrinth.com/data/w7ThoJFB/versions/D64cvU6G/zoomify-2.17.0%2Bmc26.2-universal.jar",
           "hashes": {
-            "sha1": "2cce6cffc5f34d0ee311123a89cb7448f96584d0",
-            "sha512": "0bd57f133d3bc6d82703733d73596a530b5ddb709a837b4741fae64ebafbefdad08df133ab386a246f1632add635bf4047fa5ec59c804e4feed57808fe336365"
+            "sha1": "e357d25ee231b6da05393f96baa2b8d76439565a",
+            "sha512": "0367a44c0cfe0b81e210057cd4464275a34d1dac4653b58facb084c36d5770551fb9f474af69ce05c6f8109be837304ccf6c9dfa83d752de5037bb99fdc54eb3"
           },
-          "size": 563034
+          "size": 579144
         }
       }
     },
@@ -2285,21 +2297,21 @@
       "filename": "Chat Reporting Helper.zip",
       "provider": "modrinth",
       "project-id": "tN4E9NfV",
-      "version-id": "fEeReREe",
-      "sha512": "aa96f74c7838cf687fbd175dca07ebc6a012de525701d55ca7867484cfc8e983001db99294de158343b64021df25e280e56a433f33d1bc162181091bc3395970",
-      "sidecar-hash": "6541d1c522bb5665020cd9acbf25bb3cc3348d799a46ad94493e339ee8e02dee50947c35d9a3e897e871b1b56069a1bd7f263d72e8ba722412e2bdfd83f356b4",
+      "version-id": "lUxEuNbH",
+      "sha512": "a153070dee24945c5e4b10682f50499b24a37e10c1dce0f7575293da85893311649f0027d3b87d4b82bc5fdb3fe6a5244649db175b8db3279b4820f9e0bd5fe8",
+      "sidecar-hash": "9c49696bc48c4f0c35164cea1bde00306b973786dab46e7309e70b4032037952deaf4e7907a9b5c8eefb7ce0e083d4a7ffa83091ed58b95ed406cdeab6c39683",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "tN4E9NfV",
-          "version-id": "fEeReREe",
+          "version-id": "lUxEuNbH",
           "filename": "Chat Reporting Helper.zip",
-          "url": "https://cdn.modrinth.com/data/tN4E9NfV/versions/fEeReREe/Chat%20Reporting%20Helper.zip",
+          "url": "https://cdn.modrinth.com/data/tN4E9NfV/versions/lUxEuNbH/Chat%20Reporting%20Helper.zip",
           "hashes": {
-            "sha1": "fe52ddaf19663c0cf6bf8bab12ff17abdf25622f",
-            "sha512": "aa96f74c7838cf687fbd175dca07ebc6a012de525701d55ca7867484cfc8e983001db99294de158343b64021df25e280e56a433f33d1bc162181091bc3395970"
+            "sha1": "541a213fda5fef7ed904f9862ec5c7ded3d828d1",
+            "sha512": "a153070dee24945c5e4b10682f50499b24a37e10c1dce0f7575293da85893311649f0027d3b87d4b82bc5fdb3fe6a5244649db175b8db3279b4820f9e0bd5fe8"
           },
-          "size": 74278
+          "size": 30019
         }
       }
     }
