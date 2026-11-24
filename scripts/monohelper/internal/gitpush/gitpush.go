@@ -112,6 +112,13 @@ func sshEnv() ([]string, func(), error) {
 		cleanup()
 		return nil, func() {}, err
 	}
+	// The fingerprint is public; logging it shows which key the knot must know.
+	if out, err := exec.Command("ssh-keygen", "-lf", key).CombinedOutput(); err != nil {
+		cleanup()
+		return nil, func() {}, fmt.Errorf("TANGLED_CI_SSH_KEY is not a usable private key: %s", strings.TrimSpace(string(out)))
+	} else {
+		fmt.Fprintf(os.Stderr, "pushing with CI key %s\n", strings.TrimSpace(string(out)))
+	}
 	knownHosts := filepath.Join(tmp, "known_hosts")
 	return []string{
 		"GIT_SSH_COMMAND=ssh -i " + shellQuote(key) + " -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" +
