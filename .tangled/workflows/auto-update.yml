@@ -68,7 +68,7 @@ steps:
         echo "</details>"
       } > "$body"
       ./monohelper-bin/monohelper open-pr \
-        -m 'actions: auto-update' \
+        -m 'chore: auto-update' \
         -branch actions/auto-update \
         -title 'actions: daily auto-update' \
         -body-file "$body" \

@@ -4,7 +4,7 @@
 // If main moved while the job ran, the commit is rebased onto it and the push retried. It also
 // moves a workflow's tag to the commit the workflow finished on (ci.Base reads it).
 //
-//	monohelper commit-and-push -m 'actions: sync' modpacks
+//	monohelper commit-and-push -m 'chore: sync' modpacks
 //	monohelper ci-tag ci/built-main
 package gitpush
 
@@ -51,14 +51,20 @@ func CommitAndPush(message string, paths []string) (int, error) {
 		fmt.Fprintln(os.Stderr, noPushCredentials)
 		return 1, nil
 	}
-	for _, args := range [][]string{
-		{"config", "user.name", "tangled-ci[bot]"},
-		{"config", "user.email", "tangled-ci@noreply.invalid"},
-		append([]string{"add", "--"}, paths...),
-	} {
-		if err := ci.Run("git", args...); err != nil {
+	var at *atClient
+	if pushTransport() == "https" {
+		var err error
+		if at, err = loginBot(); err != nil {
 			return 1, err
 		}
+	}
+	unsign, err := setCommitter(at)
+	if err != nil {
+		return 1, err
+	}
+	defer unsign()
+	if err := ci.Run("git", append([]string{"add", "--"}, paths...)...); err != nil {
+		return 1, err
 	}
 	if git(nil, "diff", "--cached", "--quiet") == nil {
 		fmt.Println("nothing to commit")
@@ -69,7 +75,7 @@ func CommitAndPush(message string, paths []string) (int, error) {
 	}
 
 	branch := defaultBranch()
-	r, err := openRemote(nil)
+	r, err := openRemote(at)
 	if err != nil {
 		return 1, err
 	}
@@ -261,31 +267,80 @@ func sshEnv() ([]string, func(), error) {
 	if err := ensurePasswdEntry("/etc/passwd", os.Getuid(), os.Getgid()); err != nil {
 		return nil, func() {}, err
 	}
-	tmp, err := os.MkdirTemp("", "tangled-ci-")
+	key, fingerprint, cleanup, err := writeCIKey()
 	if err != nil {
 		return nil, func() {}, err
 	}
-	cleanup := func() { os.RemoveAll(tmp) }
-	key := filepath.Join(tmp, "id_ed25519")
-	keyText := strings.TrimRight(os.Getenv("TANGLED_CI_SSH_KEY"), "\n") + "\n"
-	if err := os.WriteFile(key, []byte(keyText), 0o600); err != nil {
-		cleanup()
-		return nil, func() {}, err
-	}
-	// The fingerprint is public; logging it shows which key the knot must know.
-	if out, err := exec.Command("ssh-keygen", "-lf", key).CombinedOutput(); err != nil {
-		cleanup()
-		return nil, func() {}, fmt.Errorf("TANGLED_CI_SSH_KEY is not a usable private key: %s", strings.TrimSpace(string(out)))
-	} else {
-		fmt.Fprintf(os.Stderr, "pushing with CI key %s\n", strings.TrimSpace(string(out)))
-	}
-	knownHosts := filepath.Join(tmp, "known_hosts")
+	fmt.Fprintf(os.Stderr, "pushing with CI key %s\n", fingerprint)
+	knownHosts := filepath.Join(filepath.Dir(key), "known_hosts")
 	return []string{
 		"GIT_SSH_COMMAND=ssh -i " + shellQuote(key) + " -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" +
 			" -o UserKnownHostsFile=" + shellQuote(knownHosts),
 		// The rebase only needs pointers; smudging would download upstream's new objects one by one.
 		"GIT_LFS_SKIP_SMUDGE=1",
 	}, cleanup, nil
+}
+
+// writeCIKey writes TANGLED_CI_SSH_KEY to a temporary file and returns its path, its fingerprint
+// (public, so it can be logged to show which key the knot must know) and a cleanup.
+func writeCIKey() (key, fingerprint string, cleanup func(), err error) {
+	tmp, err := os.MkdirTemp("", "tangled-ci-")
+	if err != nil {
+		return "", "", func() {}, err
+	}
+	cleanup = func() { os.RemoveAll(tmp) }
+	key = filepath.Join(tmp, "id_ed25519")
+	keyText := strings.TrimRight(os.Getenv("TANGLED_CI_SSH_KEY"), "\n") + "\n"
+	if err := os.WriteFile(key, []byte(keyText), 0o600); err != nil {
+		cleanup()
+		return "", "", func() {}, err
+	}
+	out, err := exec.Command("ssh-keygen", "-lf", key).CombinedOutput()
+	if err != nil {
+		cleanup()
+		return "", "", func() {}, fmt.Errorf("TANGLED_CI_SSH_KEY is not a usable private key: %s", strings.TrimSpace(string(out)))
+	}
+	return key, strings.TrimSpace(string(out)), cleanup, nil
+}
+
+// setCommitter makes the next commits the bot's: the bot's handle as author name and its DID as
+// email, which Tangled links to the account, and an SSH signature from TANGLED_CI_SSH_KEY, which
+// commit-lint requires. Without a bot login (SSH push only) the author is a placeholder. The
+// cleanup removes the signing key, so call it after the last commit or rebase.
+func setCommitter(at *atClient) (func(), error) {
+	name, email := "tangled-ci[bot]", "tangled-ci@noreply.invalid"
+	if at != nil && at.did != "" {
+		name, email = at.handle, at.did
+	}
+	config := [][2]string{{"user.name", name}, {"user.email", email}}
+	cleanup := func() {}
+	if os.Getenv("TANGLED_CI_SSH_KEY") == "" {
+		fmt.Fprintln(os.Stderr, "warning: TANGLED_CI_SSH_KEY is not set; the commit will be unsigned and fail commit-lint")
+	} else {
+		if err := ensurePasswdEntry("/etc/passwd", os.Getuid(), os.Getgid()); err != nil {
+			return cleanup, err
+		}
+		key, fingerprint, removeKey, err := writeCIKey()
+		if err != nil {
+			return cleanup, err
+		}
+		// Stop signing once the key is gone, so a later commit in the job doesn't fail on it.
+		cleanup = func() {
+			git(nil, "config", "--unset", "commit.gpgsign")
+			git(nil, "config", "--unset", "user.signingkey")
+			removeKey()
+		}
+		fmt.Fprintf(os.Stderr, "signing commits with CI key %s\n", fingerprint)
+		config = append(config, [2]string{"gpg.format", "ssh"}, [2]string{"user.signingkey", key}, [2]string{"commit.gpgsign", "true"})
+	}
+	for _, kv := range config {
+		if err := ci.Run("git", "config", kv[0], kv[1]); err != nil {
+			cleanup()
+			return func() {}, err
+		}
+	}
+	fmt.Fprintf(os.Stderr, "committing as %s <%s>\n", name, email)
+	return cleanup, nil
 }
 
 // ensurePasswdEntry adds a passwd line for uid when it has none: OpenSSH exits with "No user exists

@@ -41,4 +41,4 @@ steps:
   - name: Refresh all packs and commit
     command: |
       "$PACKWAND_BIN" batch refresh
-      ./monohelper-bin/monohelper commit-and-push -m 'actions: bulk refresh' modpacks
+      ./monohelper-bin/monohelper commit-and-push -m 'chore: bulk refresh' modpacks

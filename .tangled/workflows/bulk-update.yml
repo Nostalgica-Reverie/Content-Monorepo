@@ -41,4 +41,4 @@ steps:
   - name: Update all packs and commit
     command: |
       "$PACKWAND_BIN" batch update
-      ./monohelper-bin/monohelper commit-and-push -m 'actions: bulk update' modpacks
+      ./monohelper-bin/monohelper commit-and-push -m 'chore: bulk update' modpacks

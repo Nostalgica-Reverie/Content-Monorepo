@@ -44,4 +44,4 @@ steps:
   - name: Synchronize packs and commit
     command: |
       "$PACKWAND_BIN" batch sync
-      ./monohelper-bin/monohelper commit-and-push -m 'actions: sync' modpacks
+      ./monohelper-bin/monohelper commit-and-push -m 'chore: sync' modpacks

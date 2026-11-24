@@ -40,4 +40,4 @@ steps:
   - name: Update loaders to latest and commit
     command: |
       "$PACKWAND_BIN" batch loader-update latest
-      ./monohelper-bin/monohelper commit-and-push -m 'actions: bulk loader update (latest)' modpacks
+      ./monohelper-bin/monohelper commit-and-push -m 'chore: bulk loader update (latest)' modpacks

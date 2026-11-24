@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -17,7 +19,7 @@ func fakePDS(t *testing.T, minted *atomic.Int32) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/xrpc/com.atproto.server.createSession":
-			json.NewEncoder(w).Encode(map[string]string{"accessJwt": "session"})
+			json.NewEncoder(w).Encode(map[string]string{"accessJwt": "session", "did": "did:plc:bot", "handle": "bot.example"})
 		case "/xrpc/com.atproto.server.getServiceAuth":
 			if r.Header.Get("Authorization") != "Bearer session" {
 				http.Error(w, "no session", http.StatusUnauthorized)
@@ -200,5 +202,73 @@ func TestHTTPSPushReportsEveryRefusal(t *testing.T) {
 	_, err := httpsRemote(c, knot.URL, "did:plc:repo")
 	if err == nil || strings.Count(err.Error(), "HTTP 403 not a collaborator") != 4 {
 		t.Fatalf("err = %v; want all four refusals with the knot's message", err)
+	}
+}
+
+func TestSetCommitterSignsAsTheBot(t *testing.T) {
+	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
+	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
+	keyDir := t.TempDir()
+	key := filepath.Join(keyDir, "k")
+	if out, err := exec.Command("ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key).CombinedOutput(); err != nil {
+		t.Fatalf("ssh-keygen: %v\n%s", err, out)
+	}
+	keyText, err := os.ReadFile(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("TANGLED_CI_SSH_KEY", string(keyText))
+	t.Chdir(t.TempDir())
+	if out, err := exec.Command("git", "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v\n%s", err, out)
+	}
+
+	cleanup, err := setCommitter(&atClient{did: "did:plc:bot", handle: "bot.example"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	signingKey, _ := exec.Command("git", "config", "user.signingkey").Output()
+	commitAndRead := func() string {
+		if out, err := exec.Command("git", "commit", "-q", "--allow-empty", "-m", "chore: x").CombinedOutput(); err != nil {
+			t.Fatalf("git commit: %v\n%s", err, out)
+		}
+		out, err := exec.Command("git", "cat-file", "commit", "HEAD").Output()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(out)
+	}
+	commit := commitAndRead()
+	if !strings.Contains(commit, "\nauthor bot.example <did:plc:bot> ") {
+		t.Errorf("author is not the bot:\n%s", commit)
+	}
+	if !strings.Contains(commit, "\ngpgsig -----BEGIN SSH SIGNATURE-----") {
+		t.Errorf("commit is not SSH-signed:\n%s", commit)
+	}
+
+	cleanup()
+	if _, err := os.Stat(strings.TrimSpace(string(signingKey))); !os.IsNotExist(err) {
+		t.Errorf("signing key %q survived cleanup: %v", signingKey, err)
+	}
+	if strings.Contains(commitAndRead(), "gpgsig") {
+		t.Error("a commit after cleanup was signed with the removed key")
+	}
+}
+
+func TestSetCommitterWithoutALoginUsesThePlaceholder(t *testing.T) {
+	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
+	t.Setenv("TANGLED_CI_SSH_KEY", "")
+	t.Chdir(t.TempDir())
+	if out, err := exec.Command("git", "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v\n%s", err, out)
+	}
+	cleanup, err := setCommitter(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cleanup()
+	out, _ := exec.Command("git", "config", "user.email").Output()
+	if got := strings.TrimSpace(string(out)); got != "tangled-ci@noreply.invalid" {
+		t.Fatalf("user.email = %q", got)
 	}
 }

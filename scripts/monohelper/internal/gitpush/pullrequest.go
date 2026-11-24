@@ -82,14 +82,17 @@ func missingPullEnv() []string {
 }
 
 func openPullRequest(message, branch, title, body string, paths []string) (int, error) {
-	for _, args := range [][]string{
-		{"config", "user.name", "tangled-ci[bot]"},
-		{"config", "user.email", "tangled-ci@noreply.invalid"},
-		append([]string{"add", "--"}, paths...),
-	} {
-		if err := ci.Run("git", args...); err != nil {
-			return 1, err
-		}
+	at, err := loginBot()
+	if err != nil {
+		return 1, err
+	}
+	unsign, err := setCommitter(at)
+	if err != nil {
+		return 1, err
+	}
+	defer unsign()
+	if err := ci.Run("git", append([]string{"add", "--"}, paths...)...); err != nil {
+		return 1, err
 	}
 	if git(nil, "diff", "--cached", "--quiet") == nil {
 		fmt.Println("nothing to commit; no pull request needed")
@@ -107,10 +110,6 @@ func openPullRequest(message, branch, title, body string, paths []string) (int, 
 		return 1, err
 	}
 
-	at, err := loginBot()
-	if err != nil {
-		return 1, err
-	}
 	r, err := openRemote(at)
 	if err != nil {
 		return 1, err
@@ -201,6 +200,7 @@ func lastSegment(uri string) string {
 type atClient struct {
 	http         *http.Client
 	pds, session string
+	did, handle  string // the logged-in account
 }
 
 func (c *atClient) login(handle, password string) error {
@@ -216,13 +216,13 @@ func (c *atClient) login(handle, password string) error {
 
 func (c *atClient) loginAt(pds, handle, password string) error {
 	c.pds = strings.TrimSuffix(pds, "/")
-	var out struct{ AccessJwt string }
+	var out struct{ AccessJwt, Did, Handle string }
 	err := c.do(http.MethodPost, c.pds+"/xrpc/com.atproto.server.createSession", "",
 		map[string]string{"identifier": handle, "password": password}, &out)
 	if err != nil {
 		return err
 	}
-	c.session = out.AccessJwt
+	c.session, c.did, c.handle = out.AccessJwt, out.Did, out.Handle
 	return nil
 }
 
