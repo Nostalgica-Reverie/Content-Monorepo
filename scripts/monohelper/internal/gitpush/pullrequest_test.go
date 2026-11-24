@@ -24,7 +24,8 @@ func fakePDS(t *testing.T, minted *atomic.Int32) *httptest.Server {
 				return
 			}
 			n := minted.Add(1)
-			json.NewEncoder(w).Encode(map[string]string{"token": fmt.Sprintf("tok-%d-%s", n, r.URL.Query().Get("lxm"))})
+			q := r.URL.Query()
+			json.NewEncoder(w).Encode(map[string]string{"token": fmt.Sprintf("tok-%d-%s-%s", n, q.Get("aud"), q.Get("lxm"))})
 		default:
 			http.NotFound(w, r)
 		}
@@ -133,15 +134,26 @@ func TestPushTransportPrefersTheBotOverSSH(t *testing.T) {
 	}
 }
 
-// A real git push against a fake knot: the token must arrive as a Bearer header, bound to
-// receivePack and addressed to the repo, and a second push must mint a fresh one.
-func TestHTTPSPushSendsAFreshReceivePackToken(t *testing.T) {
+// A real git push against a fake knot that takes only did:web push tokens: the probe must find
+// that audience, and every push after it must send a fresh token for it as a Bearer header.
+func TestHTTPSPushFindsTheAudienceAndSendsAFreshTokenPerPush(t *testing.T) {
 	var minted atomic.Int32
 	pds := fakePDS(t, &minted)
-	var auths []string
+	var gitAuths []string
 	knot := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		auths = append(auths, r.Header.Get("Authorization"))
-		http.Error(w, "refused", http.StatusForbidden)
+		auth := r.Header.Get("Authorization")
+		fromGit := strings.HasPrefix(r.UserAgent(), "git/")
+		if fromGit {
+			gitAuths = append(gitAuths, auth)
+		}
+		switch {
+		case !strings.Contains(auth, "-did:web:") || strings.Contains(auth, "#"):
+			http.Error(w, "bad audience", http.StatusUnauthorized)
+		case fromGit:
+			http.Error(w, "refused", http.StatusForbidden) // ends the push; only the header matters
+		default:
+			w.Write([]byte("001f# service=git-receive-pack\n0000"))
+		}
 	}))
 	defer knot.Close()
 
@@ -149,24 +161,44 @@ func TestHTTPSPushSendsAFreshReceivePackToken(t *testing.T) {
 	if err := c.loginAt(pds.URL, "bot.example", "pw"); err != nil {
 		t.Fatal(err)
 	}
-	dir := t.TempDir()
-	t.Chdir(dir)
+	t.Chdir(t.TempDir())
 	for _, args := range [][]string{{"init", "-q"}, {"-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x"}} {
 		if out, err := exec.Command("git", args...).CombinedOutput(); err != nil {
 			t.Fatalf("git %v: %v\n%s", args, err, out)
 		}
 	}
-	r := httpsRemote(c, knot.URL, "did:plc:repo")
+	r, err := httpsRemote(c, knot.URL, "did:plc:repo")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for range 2 {
 		if err := r.push(r.url, "HEAD:refs/heads/main"); err == nil {
 			t.Fatal("push to a refusing knot succeeded")
 		}
 	}
-	want := []string{"Bearer tok-1-" + receivePackNSID, "Bearer tok-2-" + receivePackNSID}
-	if len(auths) != 2 || auths[0] != want[0] || auths[1] != want[1] {
-		t.Fatalf("Authorization headers = %q, want %q", auths, want)
+	web := "did:web:" + strings.ReplaceAll(strings.TrimPrefix(knot.URL, "http://"), ":", "%3A")
+	want := []string{"Bearer tok-4-" + web + "-" + receivePackNSID, "Bearer tok-5-" + web + "-" + receivePackNSID}
+	if len(gitAuths) != 2 || gitAuths[0] != want[0] || gitAuths[1] != want[1] {
+		t.Fatalf("git sent Authorization %q, want %q", gitAuths, want)
 	}
 	if !strings.HasSuffix(r.url, "/did:plc:repo") {
 		t.Fatalf("push URL = %q", r.url)
+	}
+}
+
+func TestHTTPSPushReportsEveryRefusal(t *testing.T) {
+	var minted atomic.Int32
+	pds := fakePDS(t, &minted)
+	knot := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "not a collaborator", http.StatusForbidden)
+	}))
+	defer knot.Close()
+	c := &atClient{http: &http.Client{Timeout: 10 * time.Second}}
+	if err := c.loginAt(pds.URL, "bot.example", "pw"); err != nil {
+		t.Fatal(err)
+	}
+	_, err := httpsRemote(c, knot.URL, "did:plc:repo")
+	if err == nil || strings.Count(err.Error(), "HTTP 403 not a collaborator") != 4 {
+		t.Fatalf("err = %v; want all four refusals with the knot's message", err)
 	}
 }

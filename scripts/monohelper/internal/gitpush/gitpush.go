@@ -12,6 +12,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/exec"
@@ -158,7 +159,7 @@ func openRemote(at *atClient) (*remote, error) {
 				return nil, err
 			}
 		}
-		return httpsRemote(at, knotURL(), os.Getenv("TANGLED_REPO_REPO_DID")), nil
+		return httpsRemote(at, knotURL(), os.Getenv("TANGLED_REPO_REPO_DID"))
 	case "ssh":
 		env, cleanup, err := sshEnv()
 		if err != nil {
@@ -172,14 +173,21 @@ func openRemote(at *atClient) (*remote, error) {
 
 // httpsRemote mints a token per push, since service-auth tokens expire after a minute.
 // It goes in a header through GIT_CONFIG_*, keeping it out of argv and the remote URL.
-func httpsRemote(at *atClient, knot, repo string) *remote {
+func httpsRemote(at *atClient, knot, repo string) (*remote, error) {
 	fmt.Fprintf(os.Stderr, "pushing over HTTPS as %s\n", os.Getenv("TANGLED_BOT_HANDLE"))
+	url := knot + "/" + repo
+	aud, err := probePushAudience(at, url, pushAudiences(repo, knot))
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(os.Stderr, "the knot accepts push tokens addressed to %s\n", aud)
 	return &remote{
-		url: knot + "/" + repo,
+		url: url,
 		// The rebase only needs pointers; smudging would download upstream's new objects one by one.
-		env: []string{"GIT_LFS_SKIP_SMUDGE=1"},
+		// No terminal in CI: a refused token should fail the push, not prompt for a username.
+		env: []string{"GIT_LFS_SKIP_SMUDGE=1", "GIT_TERMINAL_PROMPT=0"},
 		pushEnv: func() ([]string, error) {
-			token, err := at.serviceAuth(repo, receivePackNSID)
+			token, err := at.serviceAuth(aud, receivePackNSID)
 			if err != nil {
 				return nil, fmt.Errorf("minting a push token: %w", err)
 			}
@@ -190,7 +198,44 @@ func httpsRemote(at *atClient, knot, repo string) *remote {
 			), nil
 		},
 		cleanup: func() {},
+	}, nil
+}
+
+// pushAudiences lists the audiences a push token may need. Tangled's docs only call it "a DID
+// service ref for the service", so probePushAudience asks the knot which one it takes.
+func pushAudiences(repo, knot string) []string {
+	web := "did:web:" + strings.ReplaceAll(strings.TrimPrefix(strings.TrimPrefix(knot, "https://"), "http://"), ":", "%3A")
+	return []string{repo, repo + "#tangled_knot", web, web + "#tangled_knot"}
+}
+
+// probePushAudience asks for the receive-pack advertisement, which changes nothing, with a
+// token for each audience in turn, and returns the first the knot accepts. When none is
+// accepted, the error carries every refusal as the knot worded it.
+func probePushAudience(at *atClient, url string, auds []string) (string, error) {
+	var refusals []string
+	for _, aud := range auds {
+		token, err := at.serviceAuth(aud, receivePackNSID)
+		if err != nil {
+			refusals = append(refusals, fmt.Sprintf("%s: the PDS would not mint it: %v", aud, err))
+			continue
+		}
+		req, err := http.NewRequest(http.MethodGet, url+"/info/refs?service=git-receive-pack", nil)
+		if err != nil {
+			return "", err
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		resp, err := at.http.Do(req)
+		if err != nil {
+			return "", fmt.Errorf("asking the knot for the push advertisement: %w", err)
+		}
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, 2048))
+		resp.Body.Close()
+		if resp.StatusCode == http.StatusOK {
+			return aud, nil
+		}
+		refusals = append(refusals, fmt.Sprintf("%s: HTTP %d %s", aud, resp.StatusCode, strings.TrimSpace(string(body))))
 	}
+	return "", fmt.Errorf("the knot refused a push token for every audience:\n  %s", strings.Join(refusals, "\n  "))
 }
 
 func (r *remote) push(args ...string) error {
