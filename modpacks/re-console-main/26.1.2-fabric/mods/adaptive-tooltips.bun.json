@@ -12,6 +12,10 @@
     "size": 559033
   },
   "update": {
+    "curseforge": {
+      "project-id": 704346,
+      "file-id": 8170348
+    },
     "modrinth": {
       "mod-id": "wFv8yCxM",
       "version": "oN9bMKGo"
@@ -20,5 +24,27 @@
   "dependencies": [
     "mods/fabric-api.bun.json",
     "mods/yacl.bun.json"
-  ]
+  ],
+  "downloads": {
+    "curseforge": {
+      "hash-format": "sha512",
+      "hash": "45199f85e36fe93e01d832a3eb5d4bbfc8b7331f23b46a8a6ae7a2f54e228985a09980ffe610628d63a34f67cd5f45cc2679a863c8273f9af80ad968b4713f19",
+      "extra-hashes": {
+        "md5": "02ae4bcb6522d273a33577497e4a626f",
+        "murmur2": "3741260044",
+        "sha1": "25b9a98b04c142e9bda8a66024e731163686b46c"
+      },
+      "size": 559033,
+      "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/wFv8yCxM/versions/oN9bMKGo/AdaptiveTooltips-1.4.0%2B26.1.2-universal.jar",
+      "hash-format": "sha512",
+      "hash": "45199f85e36fe93e01d832a3eb5d4bbfc8b7331f23b46a8a6ae7a2f54e228985a09980ffe610628d63a34f67cd5f45cc2679a863c8273f9af80ad968b4713f19",
+      "extra-hashes": {
+        "sha1": "25b9a98b04c142e9bda8a66024e731163686b46c"
+      },
+      "size": 559033
+    }
+  }
 }

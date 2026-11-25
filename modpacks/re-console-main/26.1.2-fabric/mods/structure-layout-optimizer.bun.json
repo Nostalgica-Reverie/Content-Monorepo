@@ -12,6 +12,10 @@
     "size": 105920
   },
   "update": {
+    "curseforge": {
+      "project-id": 1087831,
+      "file-id": 9619716
+    },
     "modrinth": {
       "mod-id": "ayPU0OHc",
       "version": "x4Rp75wy"
@@ -20,5 +24,27 @@
   "dependencies": [
     "mods/fabric-api.bun.json",
     "mods/resourceful-config.bun.json"
-  ]
+  ],
+  "downloads": {
+    "curseforge": {
+      "hash-format": "sha512",
+      "hash": "cfe734b39dec1f92c534d7eb4903528bcbdaa9bd4b8b0b8a82a58b152d83c37de953d677bca24fb436245461195f347ced6dcef6da962b7bfcbaf9b24741acd9",
+      "extra-hashes": {
+        "md5": "1d3f1fefe634cfada5850908fed27f30",
+        "murmur2": "2088424578",
+        "sha1": "845bd89941a61c3b5a871f6417eade3d5e0b8e1f"
+      },
+      "size": 105920,
+      "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/ayPU0OHc/versions/x4Rp75wy/structure_layout_optimizer-1.1.5%2B26.1-fabric.jar",
+      "hash-format": "sha512",
+      "hash": "cfe734b39dec1f92c534d7eb4903528bcbdaa9bd4b8b0b8a82a58b152d83c37de953d677bca24fb436245461195f347ced6dcef6da962b7bfcbaf9b24741acd9",
+      "extra-hashes": {
+        "sha1": "845bd89941a61c3b5a871f6417eade3d5e0b8e1f"
+      },
+      "size": 105920
+    }
+  }
 }

@@ -12,6 +12,10 @@
     "size": 138997
   },
   "update": {
+    "curseforge": {
+      "project-id": 1672783,
+      "file-id": 9262957
+    },
     "modrinth": {
       "mod-id": "vnpqfrJN",
       "version": "dv2aGfsL"
@@ -19,5 +23,27 @@
   },
   "dependencies": [
     "mods/zconfig.bun.json"
-  ]
+  ],
+  "downloads": {
+    "curseforge": {
+      "hash-format": "sha512",
+      "hash": "79d4917403b2548b676c497d7fddcaaac001e87c36e12d0c110696db160c8a65b59ff71fed545304d60e710c5dfa6d47a2b7d0d4428599e14c6b1308cb50f1d7",
+      "extra-hashes": {
+        "md5": "8e671a740908a40c4c883b64e1cd3f2c",
+        "murmur2": "832676330",
+        "sha1": "4abc82243ef0ed6619490265347a2d070c45fadc"
+      },
+      "size": 138997,
+      "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/vnpqfrJN/versions/dv2aGfsL/zmatcomp-1.1.3%2B26.1.jar",
+      "hash-format": "sha512",
+      "hash": "79d4917403b2548b676c497d7fddcaaac001e87c36e12d0c110696db160c8a65b59ff71fed545304d60e710c5dfa6d47a2b7d0d4428599e14c6b1308cb50f1d7",
+      "extra-hashes": {
+        "sha1": "4abc82243ef0ed6619490265347a2d070c45fadc"
+      },
+      "size": 138997
+    }
+  }
 }
