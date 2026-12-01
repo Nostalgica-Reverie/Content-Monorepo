@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "11aac24bcc1cf8caadd995b3810d54457a0b217730c0d4a80f4f4980cd22d0fe6cadc3ba6260d2d449d4ecf4611baa1b307e9af8729d51151d190c00528eb5c9",
+  "self-sha512": "efef0b0bfc74ea08453cc192761aedc3fb4edbf6a8e31e9ffd3bc5d27094f2942319e05e157a173a381855c066cb70e927f6875d233b59eb305de49171ac6e9b",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -712,13 +712,25 @@
       "path": "mods/obe.bun.json",
       "slug": "obe",
       "filename": "obe+26.1.2-1.2.16.jar",
-      "provider": "modrinth",
-      "project-id": "AtOSAunf",
-      "version-id": "Bv5UAnLA",
+      "provider": "curseforge",
+      "project-id": "1575743",
+      "version-id": "9836850",
       "sha512": "442cd2c9ad0fdb3aad5f501ad922c5c1498d2a38a800702cee8eba8352531ee8062e6bef514d26136df7ff9ed1a3322ba41314288924fb145a619e9782aa6cee",
-      "sidecar-hash": "2e3f5ca261c073b21160b3545eaf93837ad6d6febf25977a6dd4e2bc0178f27742bf5fb959163692abf61260e9ee52f8a60019642b8ba328895612dff68ff7f4",
-      "chosen": "modrinth",
+      "sidecar-hash": "d8ce6820783b6aed9eb1b6bc5a32bd8c075abe34c6513f2631ec63d0f68e55a8d17bf5f217128ab54f5e1b4b9f13200d983bd8114b7f0115317eb5445bf4476b",
+      "chosen": "curseforge",
       "providers": {
+        "curseforge": {
+          "project-id": "1575743",
+          "version-id": "9836850",
+          "filename": "obe+26.1.2-1.2.16.jar",
+          "hashes": {
+            "md5": "3f6c6031c3a2edcfc7b5284f5df4f948",
+            "murmur2": "1556510045",
+            "sha1": "825579ac3e3c61aac8a5a027b0c4ca471d8401eb",
+            "sha512": "442cd2c9ad0fdb3aad5f501ad922c5c1498d2a38a800702cee8eba8352531ee8062e6bef514d26136df7ff9ed1a3322ba41314288924fb145a619e9782aa6cee"
+          },
+          "size": 276857
+        },
         "modrinth": {
           "project-id": "AtOSAunf",
           "version-id": "Bv5UAnLA",
