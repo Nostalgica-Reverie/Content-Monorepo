@@ -1,8 +1,30 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "61d6cb0dbd6714edee53d73dcbebc70021e35b72efc25277ecda0c470b4ea593b8b1933b67a6fa82c83cf87a61c3d14927de7348fbfd6eebc3582ac28871c4f6",
+  "self-sha512": "0a10850e583e23bddd6a97726f138682b5289f356a9fe533d29676607d7feaa29ade5505514bd5ce169d07bb31e5f1368dbe3e5dea727335c6d3dffc74258722",
   "packages": [
+    {
+      "path": "mods/ai-improvements.bun.json",
+      "slug": "ai-improvements",
+      "filename": "AIImprovements-1.12-0.0.1b3.jar",
+      "provider": "modrinth",
+      "project-id": "DSVgwcji",
+      "version-id": "kOyZhvg3",
+      "sha512": "90e12cb0d98cc1003cfee3bc9e97adc27292d9c42ac5447237588bd3705f03a599b55ef060e32e119a9d00eb57fb52426f6e72ec60611de9b2ed7e40b74f1809",
+      "sidecar-hash": "a241528d1c7d48cfd4ed0d2102a431e1fc67e38cb80c83851030dc1bf6f82aa11bec7d4e1f8fc87902e4dbfc7fbc4c10ccc3936d255223ed9c87fbb49fc1c243",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "DSVgwcji",
+          "version-id": "kOyZhvg3",
+          "filename": "AIImprovements-1.12-0.0.1b3.jar",
+          "url": "https://cdn.modrinth.com/data/DSVgwcji/versions/kOyZhvg3/AIImprovements-1.12-0.0.1b3.jar",
+          "hashes": {
+            "sha512": "90e12cb0d98cc1003cfee3bc9e97adc27292d9c42ac5447237588bd3705f03a599b55ef060e32e119a9d00eb57fb52426f6e72ec60611de9b2ed7e40b74f1809"
+          }
+        }
+      }
+    },
     {
       "path": "mods/asynclogger.bun.json",
       "slug": "asynclogger",
@@ -59,7 +81,7 @@
       "project-id": "WfPGKC8F",
       "version-id": "40q9Yeit",
       "sha512": "aaadf3b97ceb905ed21fd495d5176cab38795f73f137b5b00e8d5b42edaf20d247c8d20fa0a0136031e173d4f67f285477a5cfda025d4d8f847530359ed2d682",
-      "sidecar-hash": "9a3ece299c0f34b7d558773d311c361e654973a696b459262c3be65389968d34d771ba7278d680540835344ce45e402a6f7e5efcd470b376fb4a8a88e0934f1c",
+      "sidecar-hash": "e09a934e6a32d196b9c3b891e26132d9d0ed6ec779220edfe92e86652fd4da0eeb22854c0c84f7548aa134dfa369f82ca6117b914c3dfedf58fc7dd2a1713bc9",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
@@ -68,10 +90,8 @@
           "filename": "Born In A Barn 1.8-1.12-1.2.jar",
           "url": "https://cdn.modrinth.com/data/WfPGKC8F/versions/40q9Yeit/Born%20In%20A%20Barn%201.8-1.12-1.2.jar",
           "hashes": {
-            "sha1": "2a19c174eb4989d7ca33e6fcc543f44158ae8949",
             "sha512": "aaadf3b97ceb905ed21fd495d5176cab38795f73f137b5b00e8d5b42edaf20d247c8d20fa0a0136031e173d4f67f285477a5cfda025d4d8f847530359ed2d682"
-          },
-          "size": 4847
+          }
         }
       }
     },
@@ -100,59 +120,152 @@
       }
     },
     {
-      "path": "mods/entity-culling.bun.json",
-      "slug": "entity-culling",
-      "filename": "EntityCulling-1.12.2-6.5.0.jar",
+      "path": "mods/carbon-config.bun.json",
+      "slug": "carbon-config",
+      "filename": "CarbonConfig-1.12.2-2.0.2.1.jar",
       "provider": "modrinth",
-      "project-id": "MwYnBlwK",
-      "version-id": "o94FuFEx",
-      "sha512": "93b7430c45b5ee60fe5284fa998599b1afa1e08abb32a7dba8374daa84a51ecc21c1cca6858e742c042bbb3b2fcfb44ed0b298cddc82803f2fb91f22acfc027c",
-      "sidecar-hash": "80e90c19bf19889bb616aafb36841eb9a0d50b93ee665dfac61476ecb111595799291751b2decdd83c90cccd31c0f4df294b63ad7491fb8027226cd8054d0c94",
+      "project-id": "1jDdpgcc",
+      "version-id": "j6vx2zE2",
+      "sha512": "ec03fc965741325919f341fbe88ff6a6d8703ea5719e989810200b42810cb4ee7362c78b661ee996d5985c660878cf81ee1ab1ebaf42e87809e6f53b2459fc6b",
+      "sidecar-hash": "f41a49cc1e28fed0e71bfb29b6302ad2f5bfac24c0ab60c7c97e439af06535b9e0a7ad01a63da0c7decc3dee54fd7fd9bd94882a2e94b444f3ce178d8a07afc8",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
-          "project-id": "MwYnBlwK",
-          "version-id": "o94FuFEx",
-          "filename": "EntityCulling-1.12.2-6.5.0.jar",
-          "url": "https://cdn.modrinth.com/data/MwYnBlwK/versions/o94FuFEx/EntityCulling-1.12.2-6.5.0.jar",
+          "project-id": "1jDdpgcc",
+          "version-id": "j6vx2zE2",
+          "filename": "CarbonConfig-1.12.2-2.0.2.1.jar",
+          "url": "https://cdn.modrinth.com/data/1jDdpgcc/versions/j6vx2zE2/CarbonConfig-1.12.2-2.0.2.1.jar",
           "hashes": {
-            "sha1": "cf4a4a6b11b1721fbda1edeb32bdc3b1ac3a8560",
-            "sha512": "93b7430c45b5ee60fe5284fa998599b1afa1e08abb32a7dba8374daa84a51ecc21c1cca6858e742c042bbb3b2fcfb44ed0b298cddc82803f2fb91f22acfc027c"
+            "sha1": "534c42c2b3f8c4b2109d85d4951959ed22496584",
+            "sha512": "ec03fc965741325919f341fbe88ff6a6d8703ea5719e989810200b42810cb4ee7362c78b661ee996d5985c660878cf81ee1ab1ebaf42e87809e6f53b2459fc6b"
           },
-          "size": 63926
+          "size": 1378661
         }
-      },
-      "dependencies": [
-        "mods/mixinbootstrap.bun.json",
-        "mods/renderlib.bun.json"
-      ]
+      }
     },
     {
-      "path": "mods/gnetum.bun.json",
-      "slug": "gnetum",
-      "filename": "gnetum-1.4.3.jar",
-      "provider": "modrinth",
-      "project-id": "7MoE34WK",
-      "version-id": "a3gijsQd",
-      "sha512": "feb8cbffaa4523520e46e79676be96e1e978f06f9399c99110e0ac11ae81c839cbdfb7f3891f4d67883cc9a0d01ee54eb27622df56fa9090f0ad076d3022743a",
-      "sidecar-hash": "9d6d1ec68cc63f4017bde9bd6aff347dbbd453acc6b3a0747db5d65f8d2e82c30b40a0079294e2ad9f650033f0ce055498ef601eae7c91e485f2921ea22b4ffd",
-      "chosen": "modrinth",
+      "path": "mods/celeritas.bun.json",
+      "slug": "celeritas",
+      "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+      "provider": "github",
+      "project-id": "omo50/celeritas-evergreen",
+      "version-id": "2.5.0-dev",
+      "sha512": "d1c3a633fd91149b16e6620eba770289af62dae3e2da5b4c5289bcbfc534b1e84417c295dee263c0cd4a4dbf209d8d13a6023d27949c3165a4babced12f32c10",
+      "sidecar-hash": "c52057726b7eb571aca069df9880cbe0576f1c9808dc21ee14c9633cb5925b4a7f92b4dfbe2ac1ecd30fff1d25b63ab02e07b7db2820b40461d05b69548c354e",
+      "chosen": "github",
       "providers": {
-        "modrinth": {
-          "project-id": "7MoE34WK",
-          "version-id": "a3gijsQd",
-          "filename": "gnetum-1.4.3.jar",
-          "url": "https://cdn.modrinth.com/data/7MoE34WK/versions/a3gijsQd/gnetum-1.4.3.jar",
+        "github": {
+          "project-id": "omo50/celeritas-evergreen",
+          "version-id": "2.5.0-dev",
+          "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+          "url": "https://github.com/omo50/celeritas-evergreen/releases/download/2.5.0-dev/celeritas-forge-mc12.2-2.5.0-dev.jar",
           "hashes": {
-            "sha1": "f726eaa6b6a536802ce65cd6b015652456b36c0d",
-            "sha512": "feb8cbffaa4523520e46e79676be96e1e978f06f9399c99110e0ac11ae81c839cbdfb7f3891f4d67883cc9a0d01ee54eb27622df56fa9090f0ad076d3022743a"
+            "sha1": "64db9bd4688c16248e3e66a4c9953172140fa466",
+            "sha512": "d1c3a633fd91149b16e6620eba770289af62dae3e2da5b4c5289bcbfc534b1e84417c295dee263c0cd4a4dbf209d8d13a6023d27949c3165a4babced12f32c10"
           },
-          "size": 122373
+          "size": 1801343
         }
       },
       "dependencies": [
         "mods/mixinbooter.bun.json"
       ]
+    },
+    {
+      "path": "mods/entityculling.bun.json",
+      "slug": "entityculling",
+      "filename": "entityculling-1.12.2-1.6.3.jar",
+      "provider": "modrinth",
+      "project-id": "NNAgCjsB",
+      "version-id": "knltv3Vh",
+      "sha512": "97c4def2a2979a0ba61c0fb016762756cf8361cdff651558dbb91cbe3d8627c388436d31ec2b93ff62df99a7ff589033184db4e6f298f4b8fdd4acf4c83ba202",
+      "sidecar-hash": "614460bd3204dafc13922b1923817d8c05b28a253f372a9ade6b32c7bc12adca2d075d2beeb20251f69a056aa9205b38223f2121be8e0b6f5c5a1f9751161b1c",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "NNAgCjsB",
+          "version-id": "knltv3Vh",
+          "filename": "entityculling-1.12.2-1.6.3.jar",
+          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/knltv3Vh/entityculling-1.12.2-1.6.3.jar",
+          "hashes": {
+            "sha512": "97c4def2a2979a0ba61c0fb016762756cf8361cdff651558dbb91cbe3d8627c388436d31ec2b93ff62df99a7ff589033184db4e6f298f4b8fdd4acf4c83ba202"
+          }
+        }
+      }
+    },
+    {
+      "path": "mods/fps-reducer.bun.json",
+      "slug": "fps-reducer",
+      "filename": "FpsReducer-mc1.12.2-1.20.jar",
+      "provider": "modrinth",
+      "project-id": "iZ10HXDj",
+      "version-id": "UX5XQGgU",
+      "sha512": "b279b1b82495fddff4438515fc1ea71ffa3218761c3495e4d7dbe9af1f4d0dd443d7d55374914799279c34c7a7e42bc80acea2845dc496bdc6e4bae4baaeb174",
+      "sidecar-hash": "e2b2964c753b2819f51cc127782d58f724f7a00acc73a556690660b65db1d1c0bd92e14664e83c3e6501c3f7e2e4a638a073e21ae3615fbc2f609509aad0466b",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "iZ10HXDj",
+          "version-id": "UX5XQGgU",
+          "filename": "FpsReducer-mc1.12.2-1.20.jar",
+          "url": "https://cdn.modrinth.com/data/iZ10HXDj/versions/UX5XQGgU/FpsReducer-mc1.12.2-1.20.jar",
+          "hashes": {
+            "sha1": "50c323de01f2235d351bf5417da6d4ef494b12e6",
+            "sha512": "b279b1b82495fddff4438515fc1ea71ffa3218761c3495e4d7dbe9af1f4d0dd443d7d55374914799279c34c7a7e42bc80acea2845dc496bdc6e4bae4baaeb174"
+          },
+          "size": 79700
+        }
+      }
+    },
+    {
+      "path": "mods/legacy4j.bun.json",
+      "slug": "legacy4j",
+      "filename": "Legacy4J-0.1.0+mc1.12.2-srg.jar",
+      "provider": "modrinth",
+      "project-id": "gHvKJofA",
+      "version-id": "sZ2BVvNI",
+      "sha512": "1d7d35469231fcf03633b97ea3eaf138ead2d584d0a72dc6fa81d93f721494aa07e5f93ab4d32fe73d4e19651aedfa99b94942b52850a6e78536f14b2fbdc198",
+      "sidecar-hash": "861a7eba18b8e64433d3039d5c839f48f7577ac71e478cb34049767e9f3152812f930d433bb1b3456e26b691f6002bdc72a17187a516d59cf7b0bfaeafe68a47",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "gHvKJofA",
+          "version-id": "sZ2BVvNI",
+          "filename": "Legacy4J-0.1.0+mc1.12.2-srg.jar",
+          "url": "https://cdn.modrinth.com/data/gHvKJofA/versions/sZ2BVvNI/Legacy4J-0.1.0%2Bmc1.12.2-srg.jar",
+          "hashes": {
+            "sha1": "65b9956bc97d5dc899317acc0656c553b17e0bf4",
+            "sha512": "1d7d35469231fcf03633b97ea3eaf138ead2d584d0a72dc6fa81d93f721494aa07e5f93ab4d32fe73d4e19651aedfa99b94942b52850a6e78536f14b2fbdc198"
+          },
+          "size": 8106981
+        }
+      },
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ]
+    },
+    {
+      "path": "mods/lmd.bun.json",
+      "slug": "lmd",
+      "filename": "letmedespawn-1.12.2-forge-1.0.2.jar",
+      "provider": "modrinth",
+      "project-id": "vE2FN5qn",
+      "version-id": "aPFboA2d",
+      "sha512": "bb83e0d5290f3ab60be220ec332a055650371fced3a8a2c88bd3cd2b9c85e35bab775318bf327f6d7d8028181e24a254bac7fbdc28a057d7ee67b1c9ebe7853f",
+      "sidecar-hash": "393aa027c8c4b6824ee0310399b8d779cc1b7c5e797c9ca396e77f41513da287912d336412f04632b494f85c9fd4bfcc4a48a6a444a5aa221c25e8979fe5786b",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "vE2FN5qn",
+          "version-id": "aPFboA2d",
+          "filename": "letmedespawn-1.12.2-forge-1.0.2.jar",
+          "url": "https://cdn.modrinth.com/data/vE2FN5qn/versions/aPFboA2d/letmedespawn-1.12.2-forge-1.0.2.jar",
+          "hashes": {
+            "sha1": "89cd0cecbf15bccb5e0d7091b92c71e619f3dd21",
+            "sha512": "bb83e0d5290f3ab60be220ec332a055650371fced3a8a2c88bd3cd2b9c85e35bab775318bf327f6d7d8028181e24a254bac7fbdc28a057d7ee67b1c9ebe7853f"
+          },
+          "size": 10482
+        }
+      }
     },
     {
       "path": "mods/mixinbooter.bun.json",
@@ -203,57 +316,6 @@
       }
     },
     {
-      "path": "mods/pylon.bun.json",
-      "slug": "pylon",
-      "filename": "pylon-0.2.9.jar",
-      "provider": "modrinth",
-      "project-id": "wx17t6U9",
-      "version-id": "AA3yiZws",
-      "sha512": "427612abc416e31cb0a4321d3e320f9c85a99e8aede752b14a415f7a10a5ea8f8edb79b129dce6c06ab1fc22aa1fcd25e1dba299cf8a0583d764716a06cf888e",
-      "sidecar-hash": "9a4c977fa2a424c7d1d7cc22f6d5a27ccd11239a3acb55d208545f64c6a755240c09a1cb4d301eb4802d85a0ac757112b11a2b2670c717064e15ca687a689860",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "wx17t6U9",
-          "version-id": "AA3yiZws",
-          "filename": "pylon-0.2.9.jar",
-          "url": "https://cdn.modrinth.com/data/wx17t6U9/versions/AA3yiZws/pylon-0.2.9.jar",
-          "hashes": {
-            "sha1": "45b54989e76db4d8a0bb3e784db164ef6744efdd",
-            "sha512": "427612abc416e31cb0a4321d3e320f9c85a99e8aede752b14a415f7a10a5ea8f8edb79b129dce6c06ab1fc22aa1fcd25e1dba299cf8a0583d764716a06cf888e"
-          },
-          "size": 15318214
-        }
-      }
-    },
-    {
-      "path": "mods/renderlib.bun.json",
-      "slug": "renderlib",
-      "filename": "RenderLib-1.12.2-1.4.5.jar",
-      "provider": "modrinth",
-      "project-id": "U0xnRzCg",
-      "version-id": "vB2R8SDX",
-      "sha512": "2f766fc57e8d8336ff1b58366d1a182e0f1c7bb8df2043b8110f02d605e180429853fda065e977941d4998b4f04f9b62b766431b46e96f677b1d1e5fff40ff7c",
-      "sidecar-hash": "a4e06944e646291b51231d35bb7d51731bfd57800e49e2408dfaf1a60494248ebdb948edb02fd936fbb03740d281dcb4f927a949e67762e096f12d991108668f",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "U0xnRzCg",
-          "version-id": "vB2R8SDX",
-          "filename": "RenderLib-1.12.2-1.4.5.jar",
-          "url": "https://cdn.modrinth.com/data/U0xnRzCg/versions/vB2R8SDX/RenderLib-1.12.2-1.4.5.jar",
-          "hashes": {
-            "sha1": "da121ecfd63ea615de9a26276614bb0ab9306d95",
-            "sha512": "2f766fc57e8d8336ff1b58366d1a182e0f1c7bb8df2043b8110f02d605e180429853fda065e977941d4998b4f04f9b62b766431b46e96f677b1d1e5fff40ff7c"
-          },
-          "size": 290334
-        }
-      },
-      "dependencies": [
-        "mods/mixinbootstrap.bun.json"
-      ]
-    },
-    {
       "path": "mods/salutation.bun.json",
       "slug": "salutation",
       "filename": "Salutation-1.12.2-1.0.2.jar",
@@ -285,7 +347,7 @@
       "project-id": "e6vNsbAm",
       "version-id": "CutuuVKA",
       "sha512": "2e9e4734e38169c5f2ae815be47d4de5710c019ec70923b2c8f3fcaf7f55672630e4895391fac05c29313b2b592749dfd4b9dee35f353e8e9030ea869a42aac9",
-      "sidecar-hash": "d7061e09bd4f0c636cef0ab4a7ea6968d8227f4cf7d47c60e8c94fd737a97a8f54fcc260087a8d74c5a9bea28bb2f259e748db0cc97c16c799a7891ff22b232b",
+      "sidecar-hash": "cab265fa089013922e2610ec3285bf1f47c3b41c15504bef505b3ee2c1fa7a460d5b492be0a76bd8ac869e3bdc7b968b71ba02450358e94c55a3ef42ea99f1bd",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {

@@ -1,0 +1,25 @@
+{
+  "name": "Celeritas",
+  "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+  "side": "client",
+  "download": {
+    "url": "https://github.com/omo50/celeritas-evergreen/releases/download/2.5.0-dev/celeritas-forge-mc12.2-2.5.0-dev.jar",
+    "hash-format": "sha512",
+    "hash": "d1c3a633fd91149b16e6620eba770289af62dae3e2da5b4c5289bcbfc534b1e84417c295dee263c0cd4a4dbf209d8d13a6023d27949c3165a4babced12f32c10",
+    "extra-hashes": {
+      "sha1": "64db9bd4688c16248e3e66a4c9953172140fa466"
+    },
+    "size": 1801343
+  },
+  "update": {
+    "github": {
+      "slug": "omo50/celeritas-evergreen",
+      "tag": "2.5.0-dev",
+      "branch": "",
+      "regex": "^celeritas-forge-mc12\\.2-.+(?<!-api|-sources)\\.jar$"
+    }
+  },
+  "dependencies": [
+    "mods/mixinbooter.bun.json"
+  ]
+}
