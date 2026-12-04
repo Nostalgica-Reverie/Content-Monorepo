@@ -1,11 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-<<<<<<< HEAD
-  "self-sha512": "6a28517525eb073f81b410754be0df6fd53922eebcc3ac47ca75b10e1de8e7adc8f9bd61c4ca16a61be9f5ad295cc2bb21ac58a9e97fa5287b15a0d6fb863de0",
-=======
-  "self-sha512": "34ece651173f6e11ed2c2f18660d0de8ffbeb57571fec9feeaaf6e888ede2e344d89d4cc83071cba6807d9e1c6f9aadc2091f515559dec3bdcc87ecf82713093",
->>>>>>> f5a5431ebd16d97c683020c11a6d6b1f771090df
+  "self-sha512": "b99073c6c39cd49001a28672896c304298d454ac9f397022c3f5261e0a631e750a4a13fa9e44dc2ec812178bf7ce6ec5716df5deeaa993d6b7472f0bbf4c4917",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -102,40 +98,17 @@
     {
       "path": "mods/c2me-fabric.bun.json",
       "slug": "c2me-fabric",
-<<<<<<< HEAD
-      "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.78.jar",
-      "provider": "curseforge",
-      "project-id": "533097",
-      "version-id": "8480308",
-      "sha512": "425ee9377ff97e7cd580e2580021e8dd29c8a9b78e0a0e7dfc7d8d8b9cf798b763af022633a396ec4395c64af167d578abab4d0488bee9bb98db77b314972907",
-      "sidecar-hash": "c83cc7ff094c365246a9504d263edcf0c8304ff2c726cab1826378148ac66024d2bdcd97b7796254c09e2e5daaad3174e3a3d77fe8afc2d5f9a4bfe162bad1b8",
-=======
       "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.75.jar",
       "provider": "curseforge",
       "project-id": "533097",
       "version-id": "8480308",
       "sha512": "6905f42e0b700a76951129090c43f7b3610d8c28d168f835ef15d512bef83f34b3711a106c8b9f130273beb90733881f08cc2f67b1df33bf8c6b118d55d1db8e",
       "sidecar-hash": "6d9d1e6c93af2c2eae475c62505db92edd3ba12e784293a0b716959b425a05df01f46682ccd2ed3dbc44fe37f0f16929de9deb381f5e15517f7c3aadef88f0a8",
->>>>>>> f5a5431ebd16d97c683020c11a6d6b1f771090df
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "533097",
           "version-id": "8480308",
-<<<<<<< HEAD
-          "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.78.jar",
-          "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/EvkQdUa2/c2me-fabric-mc26.1.2-0.4.0-alpha.0.78.jar",
-          "hashes": {
-            "sha1": "c80199e6829a6e92c08f1001277ffb28c1c1afa2",
-            "sha512": "425ee9377ff97e7cd580e2580021e8dd29c8a9b78e0a0e7dfc7d8d8b9cf798b763af022633a396ec4395c64af167d578abab4d0488bee9bb98db77b314972907"
-          },
-          "size": 4107177
-        },
-        "modrinth": {
-          "project-id": "VSNURh3q",
-          "version-id": "EvkQdUa2",
-          "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.78.jar"
-=======
           "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.75.jar",
           "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/SXLCkqLg/c2me-fabric-mc26.1.2-0.4.0-alpha.0.75.jar",
           "hashes": {
@@ -148,58 +121,35 @@
           "project-id": "VSNURh3q",
           "version-id": "SXLCkqLg",
           "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.75.jar"
->>>>>>> f5a5431ebd16d97c683020c11a6d6b1f771090df
         }
       }
     },
     {
       "path": "mods/c2me-ocl.bun.json",
       "slug": "c2me-ocl",
-<<<<<<< HEAD
-      "filename": "c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.78.jar",
-      "provider": "curseforge",
-      "project-id": "1563823",
-      "version-id": "8480307",
-      "sha512": "6f466cade86d9e4dfab558a17f6f86ab95872c718587ae1e78b02288a23e2d61cd62560a321dcd1a80550e9427496d70f2fba5fbabc20f766e9d2c16607f9a13",
-      "sidecar-hash": "59ce30b0906058e17a0dd800ab4284c91c0568f26210f8dda8df46ae4efeb896f262a793d7f371e2b3e3cdf24d461b3537d2c18a00cc9327c8fd641e13ce768f",
-=======
       "filename": "c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.75.jar",
       "provider": "curseforge",
       "project-id": "1563823",
       "version-id": "8480307",
       "sha512": "752fd237e0d098af4570005506b47408c65d48e84cfff19ce42399921ba55cf78995434d370d34f779468e0aea69a54ff8c37a01efeb990b42a169a5906ad7f0",
-      "sidecar-hash": "060fa7f38e4f1f65b968982449d6d6816cd2a89d4b17e0418de714b5dde9cbd831e92ae0bf533299ace7556226ea43c869ab881ab919f30ff42487934d29268f",
->>>>>>> f5a5431ebd16d97c683020c11a6d6b1f771090df
+      "sidecar-hash": "119c66b41a341cfa6d8709d8f9da179ea6d348f058cc8d7947c4f720b06a08b35d8c2370f3802a8c448ff66af116cfa160e3b7c7658b46452911d2db0b3f41c3",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "1563823",
           "version-id": "8480307",
-<<<<<<< HEAD
-          "filename": "c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.78.jar",
-          "url": "https://cdn.modrinth.com/data/qtPMklut/versions/M0V3BZYW/c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.78.jar",
-          "hashes": {
-            "sha1": "62af70f4e54d42d5c8f3e9443a4b63136d82b420",
-            "sha512": "6f466cade86d9e4dfab558a17f6f86ab95872c718587ae1e78b02288a23e2d61cd62560a321dcd1a80550e9427496d70f2fba5fbabc20f766e9d2c16607f9a13"
-=======
           "filename": "c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.75.jar",
           "url": "https://cdn.modrinth.com/data/qtPMklut/versions/hRFbS8u8/c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.75.jar",
           "hashes": {
             "sha1": "7ce6d6a37b01d1a778ccf89996c8a1743cddf63f",
             "sha512": "752fd237e0d098af4570005506b47408c65d48e84cfff19ce42399921ba55cf78995434d370d34f779468e0aea69a54ff8c37a01efeb990b42a169a5906ad7f0"
->>>>>>> f5a5431ebd16d97c683020c11a6d6b1f771090df
           },
           "size": 3230614
         },
         "modrinth": {
           "project-id": "qtPMklut",
-<<<<<<< HEAD
-          "version-id": "M0V3BZYW",
-          "filename": "c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.78.jar"
-=======
           "version-id": "hRFbS8u8",
           "filename": "c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.75.jar"
->>>>>>> f5a5431ebd16d97c683020c11a6d6b1f771090df
         }
       }
     },
