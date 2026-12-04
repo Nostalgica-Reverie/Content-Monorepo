@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "dfcab51b8e1a3ba22aabbeba7d21e10635b8cde03cd0d73668ce6f8debe2650f5c1b9612b698e4f6b0b025044454b733a38c89979570a7f1cfef9e8180ebc936",
+  "self-sha512": "e3a40eb9fdaf54d9d776de4369568e35f14a828c4dbd3f0585abd619dc8468649cd1ff132ee3d753115267157babf1f0720ac599365205a791ae3ac7a4c55ec3",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -276,25 +276,13 @@
       "path": "mods/entityculling.bun.json",
       "slug": "entityculling",
       "filename": "entityculling-fabric-1.12.2-mc26.3.jar",
-      "provider": "curseforge",
-      "project-id": "448233",
-      "version-id": "9752309",
+      "provider": "modrinth",
+      "project-id": "NNAgCjsB",
+      "version-id": "42iHT1ru",
       "sha512": "501bd756285ebbd887a63d57c4680da5d7b21877b07928ed6cbd33c354ecb7a288f1d62d60d83e6b7ffb22406ee3b1b53ec874a05f0daba790392fbf0a5c7d0c",
-      "sidecar-hash": "27ede57d667d242ca7f2b42817867ac44b9353de6226f03ad0133d7b122cd9dd82d6040dc3184734318e69aef854c23781cec0ba9b8e545d54b70d917a342ff6",
-      "chosen": "curseforge",
+      "sidecar-hash": "c4efe3a3a05a8484e0a53be1db467db644203746c97d91a24a7c874a4f127836a111d411de96bf6fe9d0568a9a913e2416cc19491986b893d63a0253622a5e2c",
+      "chosen": "modrinth",
       "providers": {
-        "curseforge": {
-          "project-id": "448233",
-          "version-id": "9752309",
-          "filename": "entityculling-fabric-1.12.2-mc26.3.jar",
-          "hashes": {
-            "md5": "9c531d2f03ddd2abda70eee57a1b29a0",
-            "murmur2": "2071203375",
-            "sha1": "56c3a85e1e665526861a701e6fcd0d65e922dd11",
-            "sha512": "501bd756285ebbd887a63d57c4680da5d7b21877b07928ed6cbd33c354ecb7a288f1d62d60d83e6b7ffb22406ee3b1b53ec874a05f0daba790392fbf0a5c7d0c"
-          },
-          "size": 1522839
-        },
         "modrinth": {
           "project-id": "NNAgCjsB",
           "version-id": "42iHT1ru",
@@ -865,22 +853,13 @@
       "path": "mods/servercore.bun.json",
       "slug": "servercore",
       "filename": "servercore-fabric-1.5.21+26.3.jar",
-      "provider": "curseforge",
-      "project-id": "550579",
-      "version-id": "8312204",
+      "provider": "modrinth",
+      "project-id": "4WWQxlQP",
+      "version-id": "YNdFPSov",
       "sha512": "6d12803a0d42eb619ac3bbd4b6eab7fc585e3ab9cadf32cee4656c8326a25f110e9952fc59b1356d55b3a252d6e61cf5d983207a0480322580cd4287e536d28e",
-      "sidecar-hash": "d362612461c4b617f436abb7053bce5440f01f99b4dd3e7cea03f6b4045ae9a3f0bac3f91431c870abc25b66d225b55f4c8a97267992e2a11f2dc1268acf0764",
-      "chosen": "curseforge",
+      "sidecar-hash": "0f93de0d26d80260893a920f36ccdabe863e0359ccb3abcebfae649eea4b187c61c2ddd7897d682a4838cb7661f6b8461c76ae3e1f32d08610e2f76cc2c95f0f",
+      "chosen": "modrinth",
       "providers": {
-        "curseforge": {
-          "project-id": "550579",
-          "version-id": "8312204",
-          "filename": "servercore-fabric-1.5.21+26.3.jar",
-          "hashes": {
-            "sha1": "43eda9e44e32e0e736ada0ff125f83cb87cbd59a",
-            "sha512": "6d12803a0d42eb619ac3bbd4b6eab7fc585e3ab9cadf32cee4656c8326a25f110e9952fc59b1356d55b3a252d6e61cf5d983207a0480322580cd4287e536d28e"
-          }
-        },
         "modrinth": {
           "project-id": "4WWQxlQP",
           "version-id": "YNdFPSov",
