@@ -1,4 +1,4 @@
-# Simply Optimized Forked 26.11.2
+# Simply Optimized Forked 26.12
 
-Updates versions 1.12.2, 26.1.2, and 26.3. Patch version is correct this time @omo 
+Updates all versions. Added icon's and bgs to 1.12 and 1.18. Added config to 1.12 
 
