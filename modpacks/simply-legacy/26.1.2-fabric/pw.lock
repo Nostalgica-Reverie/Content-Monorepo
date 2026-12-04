@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "e3d37cda9a1a54d388d04c5243cced47d0e54913c6046cd8012e88536087c830f1de6395dc21a479e3987dd041a44d0cb4efaedd2a556993f1b08f2cfbd87ac7",
+  "self-sha512": "3d813882458b90dafc578da3c41f33fabd4f972a8b31442fd0562ed5132f81bc093457c096f5052fb2503a4841d2c6f31e9e875b38f23df6860fa3eabf652fa3",
   "packages": [
     {
       "path": "mods/animatium.bun.json",
@@ -74,18 +74,18 @@
     {
       "path": "mods/badoptimizations.bun.json",
       "slug": "badoptimizations",
-      "filename": "BadOptimizations-2.4.1-26.1-fabric.jar",
+      "filename": "BadOptimizations-3.0.1-26.1-4.jar",
       "provider": "curseforge",
       "project-id": "949555",
       "version-id": "7833102",
       "sha512": "efba144dec306767da3aceb4b179e093daa60bc4c0ba6295d64c166092b8f62e4a4cc63a5bae76fb4c608f1dffa8ecd70c6884e48c804915e1b37ef042e31a99",
-      "sidecar-hash": "ee995e66335873512f3987c569042e7dea616d7bec550a633baddda5223f504a5d4192f8b5d275188eda215e410e7374ebcd059809b402c040b858b6ff7f357e",
+      "sidecar-hash": "f371b6c4d77d1bd702adf56803fe95fce38f214bd6d411e0656d22e17c0b257ee577d379b246c770f4bc211ee629b8ddcc4f07a735a4179cf9f72ff7ddce1390",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "949555",
           "version-id": "7833102",
-          "filename": "BadOptimizations-2.4.1-26.1-fabric.jar",
+          "filename": "BadOptimizations-3.0.1-26.1-4.jar",
           "hashes": {
             "sha1": "9636073ca8f378ea796b5d13bffac146a7f2f0f3",
             "sha512": "efba144dec306767da3aceb4b179e093daa60bc4c0ba6295d64c166092b8f62e4a4cc63a5bae76fb4c608f1dffa8ecd70c6884e48c804915e1b37ef042e31a99"
@@ -94,12 +94,14 @@
         },
         "modrinth": {
           "project-id": "g96Z4WVZ",
-          "version-id": "gjIvugXc",
-          "filename": "BadOptimizations-2.4.1-26.1-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/gjIvugXc/BadOptimizations-2.4.1-26.1-fabric.jar",
+          "version-id": "J0NMnnFn",
+          "filename": "BadOptimizations-3.0.1-26.1-4.jar",
+          "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/J0NMnnFn/BadOptimizations-3.0.1-26.1-4.jar",
           "hashes": {
-            "sha512": "efba144dec306767da3aceb4b179e093daa60bc4c0ba6295d64c166092b8f62e4a4cc63a5bae76fb4c608f1dffa8ecd70c6884e48c804915e1b37ef042e31a99"
-          }
+            "sha1": "709abbafb29a26a1e5672c286e0bcd27df046e28",
+            "sha512": "e3a467a36337421a54a94c6eee8fcde6a833ee25610861501bcf82742c82d5d1750b08d06d4b95152076e18adf1064cbad187be7c7928b761c0b8805a8cd6a86"
+          },
+          "size": 76190
         }
       }
     },
@@ -261,25 +263,25 @@
     {
       "path": "mods/c2me.bun.json",
       "slug": "c2me",
-      "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.75.jar",
+      "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.78.jar",
       "provider": "curseforge",
       "project-id": "533097",
-      "version-id": "9699826",
-      "sha512": "6905f42e0b700a76951129090c43f7b3610d8c28d168f835ef15d512bef83f34b3711a106c8b9f130273beb90733881f08cc2f67b1df33bf8c6b118d55d1db8e",
-      "sidecar-hash": "ff9f1173ea009cc677ea92a77342272d80c932cc8a9494b7f3b66a178cb07bf918b3ece9cc955f0079c6cbbe138682593e2ad5e65df332d97bd1e3c65c0a590d",
+      "version-id": "9839510",
+      "sha512": "425ee9377ff97e7cd580e2580021e8dd29c8a9b78e0a0e7dfc7d8d8b9cf798b763af022633a396ec4395c64af167d578abab4d0488bee9bb98db77b314972907",
+      "sidecar-hash": "8f3a0474899b34288bb2166323f65d381b66dd6ff77bb38b3eedda0c2638fec3cc1b1279040832251b273b9c5ebdee3ace1a5921ad542f9ef52eaf4f31c17447",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "533097",
-          "version-id": "9699826",
-          "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.75.jar",
+          "version-id": "9839510",
+          "filename": "c2me-fabric-mc26.1.2-0.4.0-alpha.0.78.jar",
           "hashes": {
-            "md5": "fcc2706078478f82bfe1144c8661af75",
-            "murmur2": "3343402160",
-            "sha1": "3de91fd608d97dd8872e62707d8df258f3e8604b",
-            "sha512": "6905f42e0b700a76951129090c43f7b3610d8c28d168f835ef15d512bef83f34b3711a106c8b9f130273beb90733881f08cc2f67b1df33bf8c6b118d55d1db8e"
+            "md5": "d401af21b17499c03414c48739cd4e80",
+            "murmur2": "3455031240",
+            "sha1": "c80199e6829a6e92c08f1001277ffb28c1c1afa2",
+            "sha512": "425ee9377ff97e7cd580e2580021e8dd29c8a9b78e0a0e7dfc7d8d8b9cf798b763af022633a396ec4395c64af167d578abab4d0488bee9bb98db77b314972907"
           },
-          "size": 4104761
+          "size": 4107177
         }
       }
     },
@@ -352,18 +354,18 @@
     {
       "path": "mods/configmanager.bun.json",
       "slug": "configmanager",
-      "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
+      "filename": "ConfigManager-fabric-26.3-1.1.6.jar",
       "provider": "modrinth",
       "project-id": "jlNms3Jp",
-      "version-id": "okecULrz",
-      "sha512": "afa99b575ec46f79929710dbca2b2afab1567a217753a91f33b6d27d35734070cb1af2e509e602850d7848985686284d4dcd7211c7a1b8048bee663b33e24de6",
-      "sidecar-hash": "41493ad8be1812e31cf9cfc110daf6f7032f0b8b2c82927fc23676b0cbbf32f5b5f802b2a9d5bf9a8265325dfa472277b9055b96616941b12849a12bd71e5a06",
+      "version-id": "Y8TbsBtJ",
+      "sha512": "3506c4874fdff7469d70864f2a28782c2286ebc9330531bbb44f65459c2d7895b162e8ddd17adc9b82885262f292e1746144ac0419508750bfd58ac71a3399e8",
+      "sidecar-hash": "945d71a6b61e2b6aa6d01f098a857764cc48b809ba0c77e5b9f839f421c1062908c371966a9bacfeb292152472ffb356a6bafdb3a775e4a90ef5adae11aec3c2",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "1340480",
           "version-id": "8260926",
-          "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
+          "filename": "ConfigManager-fabric-26.3-1.1.6.jar",
           "hashes": {
             "sha1": "ce2d31f3cb6815fe83c742326430af8dd9f6a479",
             "sha512": "bfa70defff2530780f0f0aa0de1845dc256d9cab244123e4847a6b24db1f812c47585ed1ddc80b2de91671aada421027b72d44e8b748e2a70ae405af54d94de0"
@@ -372,14 +374,14 @@
         },
         "modrinth": {
           "project-id": "jlNms3Jp",
-          "version-id": "okecULrz",
-          "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
-          "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/okecULrz/ConfigManager-fabric-26.3-1.1.4.jar",
+          "version-id": "Y8TbsBtJ",
+          "filename": "ConfigManager-fabric-26.3-1.1.6.jar",
+          "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/Y8TbsBtJ/ConfigManager-fabric-26.3-1.1.6.jar",
           "hashes": {
-            "sha1": "13fe50ecc8aba1e684e5d30c0287bfb868d135c0",
-            "sha512": "afa99b575ec46f79929710dbca2b2afab1567a217753a91f33b6d27d35734070cb1af2e509e602850d7848985686284d4dcd7211c7a1b8048bee663b33e24de6"
+            "sha1": "00534e4f2acc8284ebbc360b16b7a867c5f2d4d0",
+            "sha512": "3506c4874fdff7469d70864f2a28782c2286ebc9330531bbb44f65459c2d7895b162e8ddd17adc9b82885262f292e1746144ac0419508750bfd58ac71a3399e8"
           },
-          "size": 87391
+          "size": 87323
         }
       }
     },
@@ -569,18 +571,18 @@
     {
       "path": "mods/entity-model-features.bun.json",
       "slug": "entity-model-features",
-      "filename": "entity_model_features-3.3.12-26.1-fabric.jar",
+      "filename": "entity_model_features-3.3.15-26.1-fabric.jar",
       "provider": "curseforge",
       "project-id": "844662",
       "version-id": "8063578",
       "sha512": "b4b27472517832751200532f0542ada0a8d700039eac1222f9944a42fc965ba361d5119d53593a733cd4807ab4337f2143959762f8a0ea01bc5eb1d98ff3dc6e",
-      "sidecar-hash": "4261190c693e2a2c736f18c71270b6664a0dd1ec43b9be8a40a882ab6e41c5d7f1fa0d014f8f0fbf4820965678f49a7afbcdd3f79576a594171fffd36af0bb87",
+      "sidecar-hash": "23978a147d1f5a34964aeb64f51d4ff39d9d92c564d595324a5fea9781ae5c435909a7ca448a6a8fb04e6fe03b48e468a40e4521ed70e12e631cd51a9ae121e6",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "844662",
           "version-id": "8063578",
-          "filename": "entity_model_features-3.3.12-26.1-fabric.jar",
+          "filename": "entity_model_features-3.3.15-26.1-fabric.jar",
           "hashes": {
             "sha1": "7a43e5c92b87e360bfa0156870f2097549e3732d",
             "sha512": "b4b27472517832751200532f0542ada0a8d700039eac1222f9944a42fc965ba361d5119d53593a733cd4807ab4337f2143959762f8a0ea01bc5eb1d98ff3dc6e"
@@ -589,14 +591,14 @@
         },
         "modrinth": {
           "project-id": "4I1XuqiY",
-          "version-id": "zh2AVI88",
-          "filename": "entity_model_features-3.3.12-26.1-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/zh2AVI88/entity_model_features-3.3.12-26.1-fabric.jar",
+          "version-id": "JGzqFr48",
+          "filename": "entity_model_features-3.3.15-26.1-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/JGzqFr48/entity_model_features-3.3.15-26.1-fabric.jar",
           "hashes": {
-            "sha1": "80814d6182eb5ea23a7ff724b62e3aaf4847d23a",
-            "sha512": "e65d4bda4f655b64e70f8c0cb9491e90181c0e3c511317ba53431db5e36dd405307fa69eb79e53c4b17d9a2d378a99c247fe8730acb90b39ecbfaa0681dd27ea"
+            "sha1": "e423113222d26ddc465a89e92a62938ac3117281",
+            "sha512": "fc7c8b52906ef604f5d88193c2b05fcea0248601760b5e6af88d1f1a4b9c66646710075d8828a8fbb3debee0c0eb6c1fc1da29a64eaad0a6991e1cbd5c1fd49c"
           },
-          "size": 665366
+          "size": 679005
         }
       }
     },
@@ -636,18 +638,18 @@
     {
       "path": "mods/entitytexturefeatures.bun.json",
       "slug": "entitytexturefeatures",
-      "filename": "entity_texture_features-7.2.7-26.1-fabric.jar",
+      "filename": "entity_texture_features-7.2.8-26.1-fabric.jar",
       "provider": "curseforge",
       "project-id": "568563",
       "version-id": "7930641",
       "sha512": "9d740d901f691a5b9fb1eaa4acec488c9ceba2fa90742a8ca66f60a303b28c388cd2da8a6d2aac1aef3b0783bfeea5843657938bd6a5810e468ef7be12bd2b8b",
-      "sidecar-hash": "2799c0d5936f72962fb44b164957c86d549c0f369e7f59ebfc008523260a99150d1f5d10873b6c687892b23cf005769e99e25df3a58b19b8dafbe88a227c8576",
+      "sidecar-hash": "11c62847c88d148ef5ba214fa099a472f9a21fe3e7f704e8717bfb682f9f6a156457e1c77f7dadc7229a14a18f68f4baa977b14add3e6beb294f49bff40a5e9e",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "568563",
           "version-id": "7930641",
-          "filename": "entity_texture_features-7.2.7-26.1-fabric.jar",
+          "filename": "entity_texture_features-7.2.8-26.1-fabric.jar",
           "hashes": {
             "sha1": "ff6284b53ad23e06bc082d1e05e8828e47455126",
             "sha512": "9d740d901f691a5b9fb1eaa4acec488c9ceba2fa90742a8ca66f60a303b28c388cd2da8a6d2aac1aef3b0783bfeea5843657938bd6a5810e468ef7be12bd2b8b"
@@ -656,14 +658,14 @@
         },
         "modrinth": {
           "project-id": "BVzZfTc1",
-          "version-id": "JxWjtiQZ",
-          "filename": "entity_texture_features-7.2.7-26.1-fabric.jar",
-          "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/JxWjtiQZ/entity_texture_features-7.2.7-26.1-fabric.jar",
+          "version-id": "2rDee7vQ",
+          "filename": "entity_texture_features-7.2.8-26.1-fabric.jar",
+          "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/2rDee7vQ/entity_texture_features-7.2.8-26.1-fabric.jar",
           "hashes": {
-            "sha1": "eb2e853369fd19630ec34bdaf14e6c765f0a2591",
-            "sha512": "d9bd6226c17d342104389edb5f8d8037ebaf6b8572fd63acae58906cae792d8f15f23e242bb032337b6b10d53ec121d4fec35746e63392795de12dfa40f677ae"
+            "sha1": "046d1b0adf7dd78f0501fd4214631f77fc46c7e4",
+            "sha512": "ce573e0fe24ffa6191f693d5f71ea0502d3745cfa94896a7877b6d83589268bd2cb9eecdb0387c5c78d7c31df865957c4671dec38392dcb598829d934732c589"
           },
-          "size": 805489
+          "size": 814252
         }
       }
     },
@@ -704,18 +706,18 @@
     {
       "path": "mods/fabric-language-kotlin.bun.json",
       "slug": "fabric-language-kotlin",
-      "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+      "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
       "provider": "curseforge",
       "project-id": "308769",
       "version-id": "8439967",
       "sha512": "9a63c35a550b0362b7b25ff045d93709c7b0dae08c89076cba422813fdfb9e5f5dd021ed3afac9f82e74e95b88c249e8f68b240717151540ca3e88cc27fb9c77",
-      "sidecar-hash": "de3715c510b0d4b6648e8b54c39c24e7b0716c01c0347294869308c844a3f26582e5bd3f556521f6f7c9f646415c12a4db2c21ef686618a8304163ed19fb555c",
+      "sidecar-hash": "44c4c9fad6ad850efc9cf41f98fdd2cbc2aeb9d36caf2a3bc5c3fea282b503fd23c5fc131212cb7e89676ac6a93a47516b8e82dcc69dbc3ab5c3b9a8f214a9d4",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "308769",
           "version-id": "8439967",
-          "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+          "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
           "hashes": {
             "sha1": "620cb137a9dc69ce86f3114f19d9eedab16366f5",
             "sha512": "9a63c35a550b0362b7b25ff045d93709c7b0dae08c89076cba422813fdfb9e5f5dd021ed3afac9f82e74e95b88c249e8f68b240717151540ca3e88cc27fb9c77"
@@ -724,14 +726,14 @@
         },
         "modrinth": {
           "project-id": "Ha28R6CL",
-          "version-id": "SKW1BTL3",
-          "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
-          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
+          "version-id": "5gm6MHc3",
+          "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
           "hashes": {
-            "sha1": "f1d4ab6ecd54d9782521333a87eb50724ecb03e0",
-            "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d"
+            "sha1": "0f6486d270a42d8004139b593fee2367756a3b2b",
+            "sha512": "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7"
           },
-          "size": 8142878
+          "size": 8344584
         }
       }
     },
@@ -1358,18 +1360,18 @@
     {
       "path": "mods/modmenu.bun.json",
       "slug": "modmenu",
-      "filename": "modmenu-18.0.2.jar",
+      "filename": "modmenu-18.1.0-beta.1.jar",
       "provider": "curseforge",
       "project-id": "308702",
       "version-id": "8397574",
       "sha512": "97c565fb980fcf5d735e5d15361ff64d1f72efd7a66b8653da436a6e6135b904a8e859782f25d4462d9cfdc636e2ff67f428fe895ab9ee7c2de80da8012c04c5",
-      "sidecar-hash": "e53f3268c2dd37623b2d2e35c83a4c44191de45e6f97f765777990483ad7a8d4ef23e798979cb31787e70e47ea2b3cf925dacf2291aa8ae0e26ed0c9ae71962f",
+      "sidecar-hash": "d501d032e4e93a0d207f2b3bc713f1cb98ea6cfa016700dbf26390be4bad19ab214b07241c4467dcbf058d4712bfafe91b93a76dfc7df45ef8ef6def8ee1ebb5",
       "chosen": "curseforge",
       "providers": {
         "curseforge": {
           "project-id": "308702",
           "version-id": "8397574",
-          "filename": "modmenu-18.0.2.jar",
+          "filename": "modmenu-18.1.0-beta.1.jar",
           "hashes": {
             "sha1": "0b5cd2531cd3506e431cd2d739da3abceed08ea6",
             "sha512": "97c565fb980fcf5d735e5d15361ff64d1f72efd7a66b8653da436a6e6135b904a8e859782f25d4462d9cfdc636e2ff67f428fe895ab9ee7c2de80da8012c04c5"
@@ -1378,14 +1380,14 @@
         },
         "modrinth": {
           "project-id": "mOgUt4GM",
-          "version-id": "ZJ6YTrMY",
-          "filename": "modmenu-18.0.2.jar",
-          "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/ZJ6YTrMY/modmenu-18.0.2.jar",
+          "version-id": "we5pcIec",
+          "filename": "modmenu-18.1.0-beta.1.jar",
+          "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/we5pcIec/modmenu-18.1.0-beta.1.jar",
           "hashes": {
-            "sha1": "8fa5f0c6e844f44bfd836197b680ee6ea0006bcd",
-            "sha512": "37393e1d4a23a548463e92eb0687af69034ee7c308bd1d2d27d78df0292f124c4463f19d4b53128b59cda4e02d01d7ae09f06456d10abde19b6e450163e50e97"
+            "sha1": "14308ce5aec12ebddda3f4a1c3676edbe74a905b",
+            "sha512": "460d8b9c861ce55fa5e6b44dabed1b8842a2fcfb5511562ec6ea8400b1775e4e673ac630b7b633a90f0caf5720f792f7fce98467575c8a7963ce7a2d4342712e"
           },
-          "size": 859999
+          "size": 850361
         }
       }
     },
@@ -1738,18 +1740,18 @@
     {
       "path": "mods/sodium.bun.json",
       "slug": "sodium",
-      "filename": "sodium-fabric-0.9.2+mc26.1.2.jar",
+      "filename": "sodium-fabric-0.9.4-beta.1+mc26.1.2.jar",
       "provider": "modrinth",
       "project-id": "AANobbMI",
-      "version-id": "tZQ3jqnf",
-      "sha512": "9a3cbc8111979fb2cada74d4df24867f4a8a76053b28d76796f0d1c9156cfc96c4f7d88b07072aea8d9574d46b5bc3ebf3b4d23c09c501f0089ee37681743475",
-      "sidecar-hash": "59ae95ad23ee9170cdb138cddac584160688c56b3bd738af154de5b97d290900988b86da196f50be975d37d6fb0a0bd415ad54826c4b05a3abf813ea954840ad",
+      "version-id": "uuAbsbbF",
+      "sha512": "ce3319bf7edc8c2b93dd9d8194a9431c9cc9ac9c1f88b5ce11dc05539584e500539b77a1e5e5e6125906f6445ec4170cf8612598d353053a220a52ed7fe6b6ab",
+      "sidecar-hash": "e654b9c2f59fe7be2784077380a9e6b0ffbc51fa6c28d1ad51a28b5bb9f7d6054bbdc3e85caa5567639c14adf4d0a10d25643998c8fbebc08f69cb29a7979549",
       "chosen": "modrinth",
       "providers": {
         "curseforge": {
           "project-id": "394468",
           "version-id": "8111041",
-          "filename": "sodium-fabric-0.9.2+mc26.1.2.jar",
+          "filename": "sodium-fabric-0.9.4-beta.1+mc26.1.2.jar",
           "hashes": {
             "sha1": "cd6c6236f0dcff03c7148414db220de32c934b5a",
             "sha512": "402bb945d1f893a72c152c137e08f8a0c045d725a4d6ca2af7bcfe929c4d80338da509094cfe3a8cd162346b78c5069dc3cf1d57bf94a1bce557f6425da7e76f"
@@ -1758,14 +1760,14 @@
         },
         "modrinth": {
           "project-id": "AANobbMI",
-          "version-id": "tZQ3jqnf",
-          "filename": "sodium-fabric-0.9.2+mc26.1.2.jar",
-          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/tZQ3jqnf/sodium-fabric-0.9.2%2Bmc26.1.2.jar",
+          "version-id": "uuAbsbbF",
+          "filename": "sodium-fabric-0.9.4-beta.1+mc26.1.2.jar",
+          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/uuAbsbbF/sodium-fabric-0.9.4-beta.1%2Bmc26.1.2.jar",
           "hashes": {
-            "sha1": "d107b02081262e243e80559192a2de86007155d6",
-            "sha512": "9a3cbc8111979fb2cada74d4df24867f4a8a76053b28d76796f0d1c9156cfc96c4f7d88b07072aea8d9574d46b5bc3ebf3b4d23c09c501f0089ee37681743475"
+            "sha1": "4e72a362c8f80c9575f600b896833f8742705324",
+            "sha512": "ce3319bf7edc8c2b93dd9d8194a9431c9cc9ac9c1f88b5ce11dc05539584e500539b77a1e5e5e6125906f6445ec4170cf8612598d353053a220a52ed7fe6b6ab"
           },
-          "size": 1940135
+          "size": 1965587
         }
       }
     },
@@ -2436,21 +2438,21 @@
       "filename": "PACP_Base_Release.zip",
       "provider": "modrinth",
       "project-id": "gx2HeuWD",
-      "version-id": "2g634pZ0",
-      "sha512": "b4e67b90a71f366eee67261676d06bce19bdda11a579e3e2c276892559b1ab1b2ddf374569df2cc1ebcc8d1c4af501d3e709ddf2cbea323b9107224ad778b62c",
-      "sidecar-hash": "86fd35bb65e91946e2153b526957333cfe06d6891b915747c350e7e19fd152d7309cc21bbded3d6f19dd9e330434154619bef1ef3347c1ae840cd5b40f7c5efb",
+      "version-id": "JgRM95in",
+      "sha512": "0cd4f350a2f3ac89a5aee470e9f1bf66c3673630863f68360efddb40913bca6fe2383fb043807d9f897d537a9f7a179397965833a9076cf76402d9e984753b74",
+      "sidecar-hash": "0703d8e2ed2b2849b3fb77bd9622dd7bfde7b818929ab69bbf636bb1dcb380da51e0f7c8b07ea88a6403eadaf23b84e79eb73cf6ded49fd4a702364f18296ff0",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "gx2HeuWD",
-          "version-id": "2g634pZ0",
+          "version-id": "JgRM95in",
           "filename": "PACP_Base_Release.zip",
-          "url": "https://cdn.modrinth.com/data/gx2HeuWD/versions/2g634pZ0/PACP_Base_Release.zip",
+          "url": "https://cdn.modrinth.com/data/gx2HeuWD/versions/JgRM95in/PACP_Base_Release.zip",
           "hashes": {
-            "sha1": "5a1992338b6a94f6d1611b753449d4403b45b29c",
-            "sha512": "b4e67b90a71f366eee67261676d06bce19bdda11a579e3e2c276892559b1ab1b2ddf374569df2cc1ebcc8d1c4af501d3e709ddf2cbea323b9107224ad778b62c"
+            "sha1": "340b41ed9a1b01d7c208957abf4ab071d04d9224",
+            "sha512": "0cd4f350a2f3ac89a5aee470e9f1bf66c3673630863f68360efddb40913bca6fe2383fb043807d9f897d537a9f7a179397965833a9076cf76402d9e984753b74"
           },
-          "size": 4513045
+          "size": 4518898
         }
       }
     },
@@ -6744,7 +6746,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/block/tall_seagrass_bottom.png",
-      "hash": "5a4ab762df1c24a3430e316fb4ca780cbd139694cd6a5ec83ee54e7ca78d775da19448c0d9d72a7ea1c78366b3fa0d4a73e14906d3c8e3112e7084d5a7f18007",
+      "hash": "32db3fabc9b81e45c92127b49fda6f304341367e4ea1f15e0fa6512ee8d13257599aceb5783fd1f8ed820b5e96540aab7dd4185319026249aee2a3e2641fcc43",
       "hash-format": "sha512"
     },
     {
@@ -6754,7 +6756,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/block/tall_seagrass_top.png",
-      "hash": "5a54668765a890cac5e8bcb57582cfa0be47c10fb608cb533b65988e4adea9e45138394455d2b65ef13494c6e30e9630d63fe448efb190b0ee5ee0a21253b7d7",
+      "hash": "95404bc9a64579af37c3d5c32d874413518ab570c4aae577d852c0c93081af589c4158f708ff4d086e22c0e4b0fa7e564c06ae6c03938565500876e7c3d50596",
       "hash-format": "sha512"
     },
     {
@@ -6784,12 +6786,12 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/block/white_shulker_box.png",
-      "hash": "8be9864528a8bea3855adfa9742464eaa8d16b64ba0008055ba62d6e4a532e1af8626eeadae9c1433414b919d00e9a7990a45bcf7bacf1d1ec8299766a3da5bd",
+      "hash": "9e5931c1679f4d934186b0a7365e52a884e56b938668c8c787998b873b18ba210139360ee3605bd63905c5d530358288e088750d52e9995ee577ad39d5f338c8",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/block/white_stained_glass_pane_top.png",
-      "hash": "5e033281b447637def2a21a215c0b9a2d2953226bc0d96d66104e363f3f61c6cbb6409a7883831086b8877cf24437d36edb3d582ed22679de2aea1e96b740906",
+      "hash": "88b2ee6827b20cceffc8b685dcfe5d45accba4505855e3b11aec450df4b63a384cd786557895aa58fd11adcf7e5dcad2173de1458701d31e5f84b5a1a6269227",
       "hash-format": "sha512"
     },
     {
@@ -6809,7 +6811,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/entity/player/wide/steve.png",
-      "hash": "de5d4277756c44c89e975a4ca3ec7a851eab8930771120782f99795d972e44e13f7f135fe7df62972ee5505ab11293eb5b863dc692ffa2fb948bc7497d35e0a5",
+      "hash": "36ce510eaef8db5e1296aa05d566259d03a15b2d63cab311ef24c1006d4e4546a4b20df0259692daf205dd9ab2c4aea60d0a4c914ec739345b07f48d5b561dbb",
       "hash-format": "sha512"
     },
     {
@@ -6839,7 +6841,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/entity/zombie_villager/type/savanna.png",
-      "hash": "596160290ae2ffc1860002434a3ace9004371de261e6c86e5c2c83d25874d77c6e5f9d8c323f161d0a554376c74e9fbf08c14a861f34a2e839b7e84f4df6ba0a",
+      "hash": "8f38c7b78581451afbf23fa254f361f4b8592eca983b26543734c832680a63715da487f8f599b7ce8b33bb7c90397e8d20fa3e6ccb4834afe0636c3ad1a34537",
       "hash-format": "sha512"
     },
     {
@@ -6849,7 +6851,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/gui/sprites/container/inventory/effect_background_large.png",
-      "hash": "7416c7b601c9b070bd5e037d167a11982582dc2773936467035593b2011dbe95f89ae0f7dfc2424f584d1bd26a5c639c09e40e97e075fc523900a1c83a9d0ae2",
+      "hash": "a2561c23b0f4b53d5620da0116bd31a6f9b3dad1a46e8a5abc44cf8adf10e4e7d7b2861bbd6443a5bc98b52070f9bd3f10dc97df4ebed099679e68310187bbfc",
       "hash-format": "sha512"
     },
     {
@@ -6894,27 +6896,27 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/blue_bed.png",
-      "hash": "181528e85da0dcaf8a05ab58ed8d3f430be3c0526c5ff46aebf7ce7950941685e3df4e617070dd9f37341225350b1ef2beb54b4105c7161e2c8fa8833b4642b7",
+      "hash": "f0f54ed841913296492509b14690aa0f2105d7f262b73a38239dc99e0f95e37d85ae1e817ed1870f959797a5a1ae81638a692c556b8de1b2817a9c74a6ba3262",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/brown_bed.png",
-      "hash": "fff46eaf0c3cc4395693facefabe5e49e037d5290b394b52cc9bea4317883b58de76cdbea00c860976746ae917b1c97a56852a0fa6977836ff6a70196f3031db",
+      "hash": "9bb0594a931485d798e6aad0ed62abe72d4824d6ee97da758c86c7c6b514a4a1853823b0cc64424f4c2bcc27f1e56bda924083faed255892a6c564081625336b",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/cake.png",
-      "hash": "e16569e27479af02ed6e5e961b4b1d3be5be83fe1d0571acbd8bfedd18567764c6f2abaa9a2884a4cbd82a73bcd872b053616d3785fa0a7ffe599e5f002a107c",
+      "hash": "791303c8ab194f986384a096aaf91067878c63aab1b076cb26d0c897c296f4c49831bf06028e6878475cdb2a0fbafa117db0875714daa2ed6e082e0cf28f90ca",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/campfire.png",
-      "hash": "0086fedb731fccb56896b093cb3fc5ab61ba469ba0293df384165df9a32d86521f3603d923399168c8e2a3401815613467b6b84b24b5ecc0d79c58e9f3d2d8ba",
+      "hash": "0dc4613bef74cb32dfb724e21424bcc9327f27004fb739c0f56cc29f5b347d074efba44259b3c89868d78ad867e03dca717d63ff1424a28c911db8f9e4025170",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/cyan_bed.png",
-      "hash": "6dd79e4f1c034fc4be9c47c145a898ffc4f2167ccd209e376940ddb48bd58b2e5d3dca924db3dd7280325588d26581aa7240d9c800ed5aadb84edee95ce21296",
+      "hash": "36375a3f2a353acfc234406a6ac42f855d03d22727f419913f9a9faf43a904f8b1b8369eec0475c021fa36b09d2f833542c3d859d3aca211189b55f96d54e12f",
       "hash-format": "sha512"
     },
     {
@@ -6929,17 +6931,17 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/diamond_helmet.png",
-      "hash": "87a2f5484c5da18bbb49fb1a945e924ada0e364a688ef34e67ff005b6255162f7c2a14a29a1bd6977220eb7662273fb2504098074000c4fee6093a98b4fee954",
+      "hash": "4f48f0837de42bfd0894f9c26bd3d01e95d128dc55d368df46583ac05a7331e13ef36ac44eba65a1220cfa9db3cbdb682183ca1187858371bf765d2277be7ded",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/diamond_hoe.png",
-      "hash": "ccd91220beb6b7c4eebe62a204caa46d549ba5a136cab79575a9367a9300f4cbeaee3d753288b0e449b34c4b384415b1acc44ea4da12d78f3de03e03fefd3e92",
+      "hash": "08962ad2f615927d9239f70497aa3c2d1b7982df11f44814837948a2eeb1786576f593baba5b32108fe2939c67f0d99257411d8f152934b15576cc8f481957ca",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/diamond_leggings.png",
-      "hash": "15a852c46a6510f34d6cad324f0dd41682fd0b2b05976ebb6a7a10fc6c1019e264ea4ef06b1014a7fbda50c40ebd42400c5672c4434d81683d86447f0a7e83f7",
+      "hash": "6b8104076aa9408c88262579d58528ba38eaab22731f61794e6841b04c05ea75a74b0c1eecea33ee6554e58fa8405a30f1b3e3b83e42ab10b3ecfe0d8e0f608f",
       "hash-format": "sha512"
     },
     {
@@ -6954,17 +6956,17 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/diamond_sword.png",
-      "hash": "d31684ebeea537447fb4d20b6a3afb03890817d61cc2e91e0516da94d7e02b114552c2edc7952a21cab9c76523c263a42518519a83c9830b50474608c76762c8",
+      "hash": "38b2166478b8303ed83a9e86746cb945e52934810f74060c486cd017650d2df76ac551c174f941605bc991cc0120ef15bb6fd932e57f0df38fa4c7505ccce443",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/dried_kelp.png",
-      "hash": "acf861cf37ef4a706a3da2d391bdefd8c9b960da8021baf10d24e3278fb9479fa2f90a025fca7860a5635eb7ca8a7b937c031d64d664ae9714231556818efb96",
+      "hash": "438ccec1fcc2a36e64fceca255f270c1748c012af331ce39b65569117f2cddbfbb785758b116c6abae26b72aca8aa42436c32ee961e0eb62d41f4eb3556a14d0",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/emerald.png",
-      "hash": "174d083b680c3cbfc4694f5a5b0dd2c9ea0526e494b68db8af45b4a878d5e59419820c6324267d2bb60da6d28939ed6119068ac2a1e4c6866e2d6dd6bf0b8746",
+      "hash": "9f8915038ff929216979749de0bc251725ec8ea79abc8b7a88754a31577123e6c86d9fbd43e44e124ac4082155164c1fff9bf6467fb5c716fd9c267701c1808d",
       "hash-format": "sha512"
     },
     {
@@ -6979,22 +6981,22 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/golden_leggings.png",
-      "hash": "2233e8779d508def8c5864d77ad6e68ac5bbbdcba500ca88559b75098f73016800dd81e3c5436dc28843313efe9b4bd8cd318a85d52200a7b70207156e846e88",
+      "hash": "599ce865bdac8bc5bdc8ec46ad3cd1370e4e7e7bea19bfd3816158f1306280c3d62fd29c972fe0120c014848e687effbce2d20396fd122be0467e0824da517f1",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/golden_pickaxe.png",
-      "hash": "160df5f32efd49cbed028f2f34bb57957967db4a74431bda404816359c2a573e0e567ae62140b575fa134785fb708edfdc3cda378806ec169322459b2b70548b",
+      "hash": "3e65b8c7ba56f110cf9c4abb598838f06f9de9a1ecf3f454b95b48053447d62e743bf5ae63016e58e954e0cb2ebacc5347086b0845d0327c8d504fdcae4f15d2",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/gray_bed.png",
-      "hash": "43cbb1d28e2220ad381fea1ecfe5d8bbf1e9cef5f518da1ee763ce20772348d528754dbd367b2aebaab9035dc55d18524e3a37f3d2794558a89895e6c94bd9d8",
+      "hash": "1ae0881cfa1fc5a19380edd9ba5c9c19ca29e74faa67c9d374ca94d5db8a5fa98a42496fe43cdd77a2c97d27776920d4fe046c3a1be1924c401315c8f5397833",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/green_bed.png",
-      "hash": "f239dd3175f70a240ac27fa75a0abf467b8ad45f56a3e3b2eeaae49c12e9cf2965c32f4465de71541a0708751190bff9bb73911589ad06019b40a1a1c848cd36",
+      "hash": "d44e9dd654d5cdc03c2970183d667317627482ae5a8c0ff26cb5e67c11624a76122796de749fbc6215f41c66eb9263c399d25d3989f4dd42da9215fdd7b22d2d",
       "hash-format": "sha512"
     },
     {
@@ -7004,17 +7006,17 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/light_blue_bed.png",
-      "hash": "82362f9f50b4f4228e8b855693860df477ac566a3852bd80a14097713af40dd44793e95c9c01151adc59bc9dbe190d486a91d70ca07d3e319ebfd1d6612ff89a",
+      "hash": "2d1261eb9e01abd8b1370d056a79bab5e6b14d95d7be46000d68806de4af5c85a7308e53efc63103835936e0338719234d11e964d56128724747a3d2a5ccf31c",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/light_gray_bed.png",
-      "hash": "3472fbd632d2929dfe03a6804004b9f1a9fdbbce5a556adc2cec12abb8714739c1c61602358622360df918f21777be774d57dec64f328f0c766edc82b10d567a",
+      "hash": "5c1d2a3ac595b8b7869a65a30202dc5bfe216424882a4b00fa125410f157bc04907d2bdc05449af513008028e719f24574122959c65e5dfe43eff4b1decf5163",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/lime_bed.png",
-      "hash": "30d11809f4f51741687b83e356e4020bb4d20f4dc1bbda35d823ec50857a7ff10c016ac8861422f4183c4e7468db9418a412304496587522106b641b2307a74b",
+      "hash": "441f6aa0b0b1058868f73ac5ab395703d3b2198f9489bb644300ec670369c472b0e04f3ca3361e6123e84121bfba4fef4156a833c46fa38a53aff94f31cc13c2",
       "hash-format": "sha512"
     },
     {
@@ -7024,7 +7026,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/melon_seeds.png",
-      "hash": "be6fcf13195002adc82a43159c808f231151a72131a14c93d4022ef8992c49ffad49a20de2eb3043f5f5392465eaa5e2e59d831e56fac8ee3e39b3d24ef5fd97",
+      "hash": "a3c2657f4a18db17d510e4625d3e6bf9e782b7f48a241d5885aacd2587464a8f7a4fdab0005aacca1dc8dc698442758302ed5c98fad29cf2869aca12a99484f8",
       "hash-format": "sha512"
     },
     {
@@ -7034,37 +7036,37 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/phantom_membrane.png",
-      "hash": "b1b29aed3fb188b2d47b984d6ddd62a0cad4b79c3014fd217c28ca45b87626820c4f03e03bd93f1a443cb9adc8a2b44bcaba0780522f4182ef28a193e34ccc46",
+      "hash": "edbcac77731bba99e3b6b0780e30ad4bb270e643d960220ffd1852d31dda39ee24a990320ea83599336d51c3943a5ed6c7784115d60f1f26c1ec6189b0234aa3",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/pink_bed.png",
-      "hash": "20eddedbd549b0643f9f3f19e2b902295232b77d19fb83e31f1a9ec70a35887907ec7bc6d55bd839a1ef44967864b73e443d6c2e698dca83571b97b27f8e44b4",
+      "hash": "6190729d455055a3e74339681e040c24e242444cb7ddfe17e8a71eda58cabf4fc4935e78a6095a8e47a94cf5ad900f84dcfd769fd8835145f6c66010e99086cd",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/potion_overlay.png",
-      "hash": "a1792ae030838fdf87f39b7b3c8c7dc5334605c00007ede64a9f11b2dfa8cd013a6561bbbfc1ce58e67d887c83394934fac0f923ee651b139d8ee34c585d2e2d",
+      "hash": "987b7c69425deac852d672b4a750556388b5ec08e603a92918faafbd9858d7a1b91587837671b787dae8e5d49dc26bacc07f671ede104c4cd7b603b4643f7ce3",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/purple_bed.png",
-      "hash": "f44ac33b23f251808142498d8f89dfc0b6742cbeb189871c577e17dd540609e9f30df0d221bbb8409042e61043638d32b3c05073f2306bc17c447ebea65e9373",
+      "hash": "b5e773a2800e1b356e1af0775703b61f0c9a705754143997da02a115969db07630e175a74b1fc8d25c6fe2644696b75a1f2b6fa8659efa4a59068cce4ec56159",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/red_bed.png",
-      "hash": "c2b40b20f6f2b9c234cd60d83ab0bccd531a0168be578968f8debb392a8800c15f744093702a1795d2bdacfc5fa2e5d05ec2fb303505ac08e7914efafbb547ce",
+      "hash": "9b5fdeaba064c8cac877ae0cb93e6fc5ec51c3122933fc9c44ff8f9b423a1c3a54b974c8eaefb11521ef862dde992cc9a7f0b99d5edba1fab0e20b103623d3c7",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/snowball.png",
-      "hash": "48e44cca25f23a24eb7fe08293cee76770632320b9dc1bb9bc5b509bdba5570bd90554039ed5d40e4736ff865a17f66700092afbb65d8621c83dd46454d967f8",
+      "hash": "f67c40bfb161d0fdec894fb08bebe780ae8d7f1811117c688aa8afdd645edae4fc64f854b333166707a6eb7ec7fc249a25e503a8343fab8af1eb236067e1724b",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/splash_potion.png",
-      "hash": "53ab777e9306fd9bbe6d49241b6002909c227c5b6cb7e5cd3f4507fa70d871afffa399bc7a0032c3dfe023ab892602f39f9dd9d68c7f65e7412bf28df39266c8",
+      "hash": "c6d56dd1c2366c86d10cee792460107dabde50b417d55c35f3bd3ad0fbfe98758df53b2dc7bee2394a9f3ae8f15cc18fd9c3da628ae9e574a2f2e09135714b43",
       "hash-format": "sha512"
     },
     {
@@ -7074,7 +7076,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/tipped_arrow_head.png",
-      "hash": "43339b7b93c34a29945aad7fc975607cd6cc8c7392994bc5beb7e3b58eaa4479f20fa5904a2397e65506af26e91c6e9d60d8f7864992fad3d386642d4a21534e",
+      "hash": "ab0c663ec8b31d2bb195323f4e73ce17e829da6ad77f2d7501215a5d523edb3d65f10bb0a59bd2856eda9026bbf914de7c66e8c4d5bef1e88ccf11fb88190ca5",
       "hash-format": "sha512"
     },
     {
@@ -7089,12 +7091,12 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/wooden_pickaxe.png",
-      "hash": "70c53e2d7df133cb9d4976472b1b03684b7b0d58581c36610e3290033806258c1a816528ecc718f4f7ff17cb867f5167fe91579a713c9270257df9c5689af4a5",
+      "hash": "0269d9ee06fcc12686269489d87ba4363f2b46574d403e724d850780e2b6e6adb7c7b64ec90ab8b664e60db8d94f2b687b27f36545e161decb985b7131440779",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/item/yellow_bed.png",
-      "hash": "4017f10845bdfb679fbedf616cf0d4b0474029d655a84e614642b63bda9ae092cd704f90edf8941ce2431bf0251bb17852a8106c8f20b4005a048b39edcdc98a",
+      "hash": "a1854bba8a55ebaf0f4ce0f5ea6ac5b7d9d14e820d60a50fbab90a8e80d58b838622ad65db3e95e0aadaebd77ab2c7378207731f8157ae7036f03ed0ef1d156f",
       "hash-format": "sha512"
     },
     {
@@ -7104,22 +7106,22 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/mipmap/water_flow/1.png",
-      "hash": "3adac06cfba99dde66b479d3e304aa8d6737bd00731b1657f5b3b69eba9a39d0ab0c81ca5d5860d9e5d351c99296b9f815a8900d681fe118040a101764c35ce5",
+      "hash": "b40b123000e0835695a9f963ccc48205b83f5bf6df09d96c4540e93e1129d7400eee4ace9e9d59819c9a797a5a71f2995e852729eaf81d4c5a2fb2659c18d3ad",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/mipmap/water_flow/2.png",
-      "hash": "be783c10ca15a0aec5ccd02655e8ab8918de3b140c109daceee12e94a62ba8078627a48dd46820ff4cb21fac374e60bec856718036834fafc93f8d9bad0038ca",
+      "hash": "8b37d745ced02ffb98e9f184edfbc700c8bd6ea4fe95e4ff14b45252cbc713c45fe059a87819f0e8a2d10a57085cb21ea010ea53f4fbcbc1b5e6a9f82fc9cbcf",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/mipmap/water_flow/3.png",
-      "hash": "71632a0ee5291952fbd12283635ff60a35d4098c676978d250c01f4325c34477ab4e4ab292dd593803abeef4233a67fda97b8cbc321d3b286a1de82ca8f717b8",
+      "hash": "8f778b179622c5b2e1162f3080a14c1bed1c6c9d02509278c3cf44bc9819b0b4b106c8677cbc9dc6bd21ebf357dbcd00e75ed621faaf865c212b71e8111eb307",
       "hash-format": "sha512"
     },
     {
       "file": "resourcepacks/Hybrid Aspects/assets/minecraft/textures/mipmap/water_flow/4.png",
-      "hash": "e809f0a5c1d3c5ee74015639c96d797f6f4248e2edfdf7b781612fca250361c50581ba34612feaf41500866558af7e6b8b97f26bdd874359b2500131e6438442",
+      "hash": "624cf226f32f3b2dfd0b2e424372cf2d7ccdeb748f3f408e173524fddf2b025fa3ccdb6c20641c875be39873463844dc5c577b8f26755c68c2a5267f96ce1092",
       "hash-format": "sha512"
     },
     {
@@ -7154,7 +7156,7 @@
     },
     {
       "file": "resourcepacks/Hybrid Aspects/pack.png",
-      "hash": "47cd022b459b14db2e789e094823719178547d1a795a8119f34ceeb224d79f0af55cf4bad1a59f95cc8f6197f2d3e8e8de587ce3977209597344ab9e063398d5",
+      "hash": "7cc822f0761ee6ea92fad746a4880064122ccddd7ec9326cf2aa54a97510b876eaf9ea2c20fb0a9d76e1fb0cca13933b9fe06fb8f1cc57a065f888122bef3223",
       "hash-format": "sha512"
     },
     {
@@ -7164,7 +7166,7 @@
     },
     {
       "file": "resourcepacks/Legacy Panorama/assets/legacy/textures/gui/title/panorama_day.png",
-      "hash": "1142c1413e0aa34b3379a115b434a91b1b0b32e603c08bb0cf87f6d1be0167d9595da5d30c7869ca7d217458305e610dd9d8ee487bddf547c9bebcc1675b48fe",
+      "hash": "02b53335ce49a3e28dd83e8debed736e20a013240199d5f1617df1129b7dc6d7e05a756780a7905eca17d6d31fd0a5238b1cd1b1e563b1c758efaf30e30c8f9e",
       "hash-format": "sha512"
     },
     {
@@ -7189,7 +7191,7 @@
     },
     {
       "file": "resourcepacks/Legacy Panorama/pack.png",
-      "hash": "08d251a9ed419ee3327ba2e6e8d01aba3ba16e25ba0d81f6036c24650d94dfb1ad2dabb23dd0850cb9035f4061936d6c0105b79d8299cdc3a42524aeaa74658d",
+      "hash": "a9bffa08d452ef33ef6e75486b4eaf08932019ea5b4e05e9162402353e4ca87732a7474b530adc668c852c589bb7b393d9449472621551cce96d2cfecfece850",
       "hash-format": "sha512"
     },
     {
