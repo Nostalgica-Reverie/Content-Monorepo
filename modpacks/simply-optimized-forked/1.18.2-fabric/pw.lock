@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "e4489e04cdbc2bd1d3a55e602d69996603d5bfc33a04ea3635625e8c2c39fdac8e59560b4f11d21318133d95b1cecadd9130b28a47b9c3feb350556e7328649b",
+  "self-sha512": "a344d21006dfc8ab46e03ccdf753545420c013850c0e89fdcde4ed07701690c8c6e377251b96fafbc3f0e84b43f05037e94fd91bf4363da5d8a5f750476fc9f8",
   "packages": [
     {
       "path": "mods/asynclogger.bun.json",
@@ -573,6 +573,11 @@
   ],
   "overlays": [
     {
+      "file": "bg.png",
+      "hash": "6795977c6759c7b8f7c99641b2f9bdd551de2e4951de747f0654fca3ba4e639eb16bc1370c0c692cb2f63a1ad00179f0919013fdb2dcb032f2f89234aa0cd931",
+      "hash-format": "sha512"
+    },
+    {
       "file": "config/crash_assistant/config.toml",
       "hash": "753277b43443e6ffc189b049eeea4bad09c5a46d8ac39de705fa6a3b6b356e97f50af9a204d7832fb9c28c4b9587dad0b3d92f6862070dd6f3aea3b38140ff1b",
       "hash-format": "sha512"
@@ -615,6 +620,11 @@
     {
       "file": "config/modernfix-mixins.properties",
       "hash": "7b0e8af66df5abdfb8b421b5472e139966a944643ae5cad8c84513e5a672fadd64ef19e3f2c1b20856516c445dbfc7802a0e7b795473107495a0715b43dba6ea",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "icon.png",
+      "hash": "8adfe2288ede844d019c784c544548ccb0ffae3292f960f5c3946bff89ce6e77e78bbdf6aed5f2c3c1a611b96118f67964dffa582699f78ef6f90f47a9f395e8",
       "hash-format": "sha512"
     },
     {

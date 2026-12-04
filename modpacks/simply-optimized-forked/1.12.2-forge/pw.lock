@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "6d57f63f04654ef6ff6e2ba76b66e22762c50a726d94ee991d67c708cd147dbf4c42dd3ba67d88132177bac36ce380293437b13de4256d8fdc0188ad921ddda7",
+  "self-sha512": "00eb8bb3b3eadc2651d2bff91dd3b2551d6667e4594481d40ba82ee165e5f94e18cb871615a2797171ea331adfaea6a28763ab9f9e74ab94c739c8be5fb6782f",
   "packages": [
     {
       "path": "mods/ai-improvements.bun.json",
@@ -318,6 +318,16 @@
     }
   ],
   "overlays": [
+    {
+      "file": "bg.png",
+      "hash": "6795977c6759c7b8f7c99641b2f9bdd551de2e4951de747f0654fca3ba4e639eb16bc1370c0c692cb2f63a1ad00179f0919013fdb2dcb032f2f89234aa0cd931",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "icon.png",
+      "hash": "8adfe2288ede844d019c784c544548ccb0ffae3292f960f5c3946bff89ce6e77e78bbdf6aed5f2c3c1a611b96118f67964dffa582699f78ef6f90f47a9f395e8",
+      "hash-format": "sha512"
+    },
     {
       "file": "modlist.md",
       "hash": "cd00d8bec11abfe44692bf5a333e8ef7b7029a63e4b0e8d87141c83252b9ae8b9da366ba03ab386134b4e2ae9f66d74057056ade6d067c0a81045c1b411a4bcb",
