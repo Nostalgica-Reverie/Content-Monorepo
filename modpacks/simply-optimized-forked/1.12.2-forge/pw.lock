@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "00eb8bb3b3eadc2651d2bff91dd3b2551d6667e4594481d40ba82ee165e5f94e18cb871615a2797171ea331adfaea6a28763ab9f9e74ab94c739c8be5fb6782f",
+  "self-sha512": "dbe18c52aee8948507d14841da7a83b4bf9456acaf580836f76291fb2f03864274fd89de5b7347a261ed2f93ef914f5633177c98cd8443aa5a7d0064dad57c93",
   "packages": [
     {
       "path": "mods/ai-improvements.bun.json",
@@ -321,6 +321,51 @@
     {
       "file": "bg.png",
       "hash": "6795977c6759c7b8f7c99641b2f9bdd551de2e4951de747f0654fca3ba4e639eb16bc1370c0c692cb2f63a1ad00179f0919013fdb2dcb032f2f89234aa0cd931",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/crash_assistant/config.toml",
+      "hash": "753277b43443e6ffc189b049eeea4bad09c5a46d8ac39de705fa6a3b6b356e97f50af9a204d7832fb9c28c4b9587dad0b3d92f6862070dd6f3aea3b38140ff1b",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/crash_assistant/crash_assistant_localization_overrides/README.md",
+      "hash": "f5f98f93f10ba11649c77c3eae696d91d37df6aae4d73f1ac6a88e2185a366aaa4f2934a56faa8390226c23fa7cae7ab5082db8242015df1e27fedcfa37e6649",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/crash_assistant/modlist.json",
+      "hash": "dd8cfe16a4a44a3a294e62366580a8a3469a1cc5f5fcaca689c99e6726bfb18418bdb49781e798b4467d60ad55106bd6a91b807baa1f0098f171a97cd59c842c",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/crash_assistant/scripts/log_analysis/example.jexl",
+      "hash": "503ebb6b2a8ebf150d529087a9e6e7a70580f61adbdcb814c923aab066fd1c61d44bca928ada472dfc6499372724a9e0cf0d47f471a5450529af9273e67b3986",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/crash_assistant/scripts/startup/example.jexl",
+      "hash": "6c6bcec06aa1b70a93dccd01feb3f9b1586133d243b666ae6b5f1179b4948e968e2d9d359daabb77649069ff54635ac90299fe4732352dede7213aac5a576154",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/fabric/indigo-renderer.properties",
+      "hash": "70aa8a62aca9307ef24c792677f3dcd1e9a328dff9f14ff8faff31d39484572cde398421ee2364c17549cb11b7e2eef33a25edb5cd7effa158b0ae5d48de902f",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/ferritecore.mixin.properties",
+      "hash": "d4adeef869d7387700c0307def2414ff701998bb25aa3113a0d234408444b10e671dd195d9ab116dcf1655a218a9cc8f11f48d9a6ba161be2111ac05c0588b38",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/ixeris.toml",
+      "hash": "2b411b4e816e7cff9888cde659674b3d4f1975216a015f1fcfafb345e16063ff73b83c4f98cd428fe162ba8d34336116550d18daec7c57cd507d08413c7cf35b",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "config/modernfix-mixins.properties",
+      "hash": "7b0e8af66df5abdfb8b421b5472e139966a944643ae5cad8c84513e5a672fadd64ef19e3f2c1b20856516c445dbfc7802a0e7b795473107495a0715b43dba6ea",
       "hash-format": "sha512"
     },
     {
