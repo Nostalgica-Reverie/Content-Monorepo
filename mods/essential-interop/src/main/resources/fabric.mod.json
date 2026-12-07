@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "essential_interop",
+  "version": "${version}",
+  "name": "Essential Interop",
+  "description": "Connects Legacy4J's menus to Essential: Essential Store, Social button and a Wardrobe skin-pack entry.",
+  "authors": ["omo50"],
+  "icon": "assets/essential_interop/icon.png",
+  "environment": "client",
+  "mixins": ["essential_interop.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "26.1.2",
+    "fabric-language-kotlin": "*",
+    "legacy": ">=1.9.1"
+  },
+  "suggests": { "essential": "*" }
+}

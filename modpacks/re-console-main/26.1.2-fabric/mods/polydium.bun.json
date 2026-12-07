@@ -1,31 +1,16 @@
 {
   "name": "Polydium (VulkanMod+)",
-  "filename": "polydium-1.4.23+26.1.jar",
+  "filename": "polydium-1.4.33+26.1.jar",
   "side": "client",
   "download": {
-    "url": "https://cdn.modrinth.com/data/hbSfT032/versions/U946F2i1/polydium-1.4.23%2B26.1.jar",
+    "url": "https://cdn.modrinth.com/data/hbSfT032/versions/EvRIslR6/polydium-1.4.33%2B26.1.jar",
     "hash-format": "sha512",
-    "hash": "31722dbbf8ab8991f78dfb99ef450b1139d530ee182f5871d4d8a46acc61d8fce555c7a7023bf98821126314ef6ce52438998aeb151e03b94f19de9e60d85c7a",
+    "hash": "1a717e4495b1c8ead60737d931c764680bd4c9fade7739a4b3f6141ffd4011d0bed7eeba34b207124d43a1a1b95131dfbab2f165ffc04fa1e77f8bab3bd2fb17",
     "extra-hashes": {
-      "sha1": "21ad5a2ffe367e946a3b9236924c917b2cc27bab"
+      "sha1": "dc01f15325a9107aaee9e62ced2c0ded14a078d9"
     },
-    "size": 31211746
+    "size": 31258249
   },
-  "update": {
-    "curseforge": {
-      "project-id": 1740837,
-      "file-id": 9800031
-    },
-    "modrinth": {
-      "mod-id": "hbSfT032",
-      "version": "U946F2i1"
-    }
-  },
-  "dependencies": [
-    "mods/fabric-api.bun.json",
-    "mods/fabric-language-kotlin.bun.json",
-    "mods/oneconfig.bun.json"
-  ],
   "downloads": {
     "curseforge": {
       "hash-format": "sha512",
@@ -39,13 +24,28 @@
       "mode": "metadata:curseforge"
     },
     "modrinth": {
-      "url": "https://cdn.modrinth.com/data/hbSfT032/versions/U946F2i1/polydium-1.4.23%2B26.1.jar",
+      "url": "https://cdn.modrinth.com/data/hbSfT032/versions/EvRIslR6/polydium-1.4.33%2B26.1.jar",
       "hash-format": "sha512",
-      "hash": "31722dbbf8ab8991f78dfb99ef450b1139d530ee182f5871d4d8a46acc61d8fce555c7a7023bf98821126314ef6ce52438998aeb151e03b94f19de9e60d85c7a",
+      "hash": "1a717e4495b1c8ead60737d931c764680bd4c9fade7739a4b3f6141ffd4011d0bed7eeba34b207124d43a1a1b95131dfbab2f165ffc04fa1e77f8bab3bd2fb17",
       "extra-hashes": {
-        "sha1": "21ad5a2ffe367e946a3b9236924c917b2cc27bab"
+        "sha1": "dc01f15325a9107aaee9e62ced2c0ded14a078d9"
       },
-      "size": 31211746
+      "size": 31258249
     }
-  }
+  },
+  "update": {
+    "curseforge": {
+      "project-id": 1740837,
+      "file-id": 9800031
+    },
+    "modrinth": {
+      "mod-id": "hbSfT032",
+      "version": "EvRIslR6"
+    }
+  },
+  "dependencies": [
+    "mods/fabric-api.bun.json",
+    "mods/fabric-language-kotlin.bun.json",
+    "mods/oneconfig.bun.json"
+  ]
 }

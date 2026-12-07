@@ -1,31 +1,16 @@
 {
   "name": "OneConfig",
-  "filename": "OneConfig-26.1-fabric-1.9.4.jar",
+  "filename": "OneConfig-26.1-fabric-1.11.0.jar",
   "side": "client",
   "download": {
-    "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/bZiEPEIz/OneConfig-26.1-fabric-1.9.4.jar",
+    "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/rygzwnCP/OneConfig-26.1-fabric-1.11.0.jar",
     "hash-format": "sha512",
-    "hash": "7ec29031e5cf6e8967562e030e0678d6b29b34952d911d09ba76e10810731f546021fb800f3f1190bedbfd5f4f3323130f7977ab27364cad08f45da8a5fc2497",
+    "hash": "0515d52eb8e1efeb076175e95a0bc5f672ea2e8c971de98894a9789da9d1af62552a004d36aa0559a2d5ac09ea07a4d3cc5516c17cff5f3182ba3308e24eb294",
     "extra-hashes": {
-      "sha1": "8681d669eebba6d0a8061344ecbf4efa2974861f"
+      "sha1": "fd7c8461dcae43a91ae6c32159435936d97391b8"
     },
-    "size": 13837738
+    "size": 14858912
   },
-  "update": {
-    "curseforge": {
-      "project-id": 1148006,
-      "file-id": 9779123
-    },
-    "modrinth": {
-      "mod-id": "AibBIVmj",
-      "version": "bZiEPEIz"
-    }
-  },
-  "dependencies": [
-    "mods/fabric-api.bun.json",
-    "mods/fabric-language-kotlin.bun.json",
-    "mods/polycompose.bun.json"
-  ],
   "downloads": {
     "curseforge": {
       "hash-format": "sha512",
@@ -39,13 +24,28 @@
       "mode": "metadata:curseforge"
     },
     "modrinth": {
-      "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/bZiEPEIz/OneConfig-26.1-fabric-1.9.4.jar",
+      "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/rygzwnCP/OneConfig-26.1-fabric-1.11.0.jar",
       "hash-format": "sha512",
-      "hash": "7ec29031e5cf6e8967562e030e0678d6b29b34952d911d09ba76e10810731f546021fb800f3f1190bedbfd5f4f3323130f7977ab27364cad08f45da8a5fc2497",
+      "hash": "0515d52eb8e1efeb076175e95a0bc5f672ea2e8c971de98894a9789da9d1af62552a004d36aa0559a2d5ac09ea07a4d3cc5516c17cff5f3182ba3308e24eb294",
       "extra-hashes": {
-        "sha1": "8681d669eebba6d0a8061344ecbf4efa2974861f"
+        "sha1": "fd7c8461dcae43a91ae6c32159435936d97391b8"
       },
-      "size": 13837738
+      "size": 14858912
     }
-  }
+  },
+  "update": {
+    "curseforge": {
+      "project-id": 1148006,
+      "file-id": 9779123
+    },
+    "modrinth": {
+      "mod-id": "AibBIVmj",
+      "version": "rygzwnCP"
+    }
+  },
+  "dependencies": [
+    "mods/fabric-api.bun.json",
+    "mods/fabric-language-kotlin.bun.json",
+    "mods/polycompose.bun.json"
+  ]
 }

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.nostalgica.essentialinterop.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractChangeSkinScreenMixin",
+    "ChangeSkinPackListMixin",
+    "MinecraftMixin",
+    "OneConfigPauseMenuButtonMixin",
+    "RenderableVListMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "essential-interop",
+  "filename": "essential-interop-26.12.jar",
+  "side": "both",
+  "download": {
+    "url": "https://github.com/omo50/essential-interop/releases/download/26.12/essential-interop-26.12.jar",
+    "hash-format": "sha512",
+    "hash": "97b8736520f0c940a52edf270ee9743087f9d3ae3ee8a4bd1ac19ed48e02e41ebb465f480c5d258087a7b0341e168eae48a74d454f0dc4b825694656fdc470d2"
+  },
+  "update": {
+    "github": {
+      "slug": "omo50/essential-interop",
+      "tag": "26.12",
+      "branch": "",
+      "regex": "^.+(?<!-api|-dev|-dev-preshadow|-sources)\\.jar$"
+    }
+  }
+}
