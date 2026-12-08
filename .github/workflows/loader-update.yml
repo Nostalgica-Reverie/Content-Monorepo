@@ -1,0 +1,39 @@
+name: Loader update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: loader-update
+  cancel-in-progress: false
+
+env:
+  PACKWAND_BIN: packwand-bin/packwand
+  LFS_URL: ${{ vars.LFS_URL }}
+
+jobs:
+  loader-update:
+    # commit-and-push lands HEAD on main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.BOT_TOKEN || github.token }}
+      - uses: ./.github/actions/monohelper
+        with:
+          packwand: 'true'
+      - uses: ./.github/actions/lfs-pull
+        with:
+          args: --all
+          save-cache: 'true'
+      - name: Update loaders to latest and commit
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CI_SSH_KEY: ${{ secrets.CI_SSH_KEY }}
+        run: |
+          "$PACKWAND_BIN" batch loader-update latest
+          ./monohelper-bin/monohelper commit-and-push -m 'chore: bulk loader update (latest)' modpacks

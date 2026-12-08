@@ -1,8 +1,11 @@
 // Package gitpush commits the given paths and pushes to the default branch. Pushing to main
-// triggers `publish`. It pushes over HTTPS as the bot (secrets TANGLED_BOT_HANDLE and
-// TANGLED_BOT_APP_PASSWORD), or over SSH with TANGLED_CI_SSH_KEY and TANGLED_PUSH_URL.
-// If main moved while the job ran, the commit is rebased onto it and the push retried. It also
-// moves a workflow's tag to the commit the workflow finished on (ci.Base reads it).
+// triggers `publish`. On GitHub Actions it pushes to origin with the credentials actions/checkout
+// left (the BOT_TOKEN secret, as a push with GITHUB_TOKEN starts no workflow). On Tangled it
+// pushes over HTTPS as the bot (secrets TANGLED_BOT_HANDLE and TANGLED_BOT_APP_PASSWORD), or over
+// SSH with TANGLED_CI_SSH_KEY and TANGLED_PUSH_URL. Commits are SSH-signed with CI_SSH_KEY
+// (TANGLED_CI_SSH_KEY on Tangled). If main moved while the job ran, the commit is rebased onto
+// it and the push retried. It also moves a workflow's tag to the commit the workflow finished on
+// (ci.Base reads it).
 //
 //	monohelper commit-and-push -m 'chore: sync' modpacks
 //	monohelper ci-tag ci/built-main
@@ -114,10 +117,13 @@ var (
 	sshPushEnv   = []string{"TANGLED_CI_SSH_KEY", "TANGLED_PUSH_URL"}
 )
 
-// pushTransport is "https" when the bot account can push, "ssh" when only the SSH key is set,
-// and "" when neither is.
+// pushTransport is "github" on GitHub Actions, where origin carries checkout's credentials. On
+// Tangled it is "https" when the bot account can push, "ssh" when only the SSH key is set, and
+// "" when neither is.
 func pushTransport() string {
 	switch {
+	case ci.OnGitHub():
+		return "github"
 	case allSet(httpsPushEnv):
 		return "https"
 	case allSet(sshPushEnv):
@@ -157,7 +163,19 @@ type remote struct {
 
 // openRemote reuses at, a logged-in bot session, when given one for an HTTPS push.
 func openRemote(at *atClient) (*remote, error) {
+	noEnv := func() ([]string, error) { return nil, nil }
 	switch pushTransport() {
+	case "github":
+		if os.Getenv("BOT_TOKEN") == "" {
+			fmt.Fprintln(os.Stderr, "warning: BOT_TOKEN is not set; pushing with GITHUB_TOKEN, which starts no workflow on GitHub")
+		}
+		return &remote{
+			url: "origin",
+			// The rebase only needs pointers; smudging would download upstream's new objects one by one.
+			env:     []string{"GIT_LFS_SKIP_SMUDGE=1", "GIT_TERMINAL_PROMPT=0"},
+			pushEnv: noEnv,
+			cleanup: func() {},
+		}, nil
 	case "https":
 		if at == nil {
 			var err error
@@ -171,7 +189,6 @@ func openRemote(at *atClient) (*remote, error) {
 		if err != nil {
 			return nil, err
 		}
-		noEnv := func() ([]string, error) { return nil, nil }
 		return &remote{url: os.Getenv("TANGLED_PUSH_URL"), env: env, pushEnv: noEnv, cleanup: cleanup}, nil
 	}
 	return nil, errors.New(noPushCredentials)
@@ -281,16 +298,25 @@ func sshEnv() ([]string, func(), error) {
 	}, cleanup, nil
 }
 
-// writeCIKey writes TANGLED_CI_SSH_KEY to a temporary file and returns its path, its fingerprint
-// (public, so it can be logged to show which key the knot must know) and a cleanup.
+// ciSSHKey is the private key CI signs (and on Tangled, pushes) with: CI_SSH_KEY, or Tangled's
+// TANGLED_CI_SSH_KEY.
+func ciSSHKey() string {
+	if key := os.Getenv("CI_SSH_KEY"); key != "" {
+		return key
+	}
+	return os.Getenv("TANGLED_CI_SSH_KEY")
+}
+
+// writeCIKey writes the CI key (ciSSHKey) to a temporary file and returns its path, its
+// fingerprint (public, so it can be logged to show which key the knot must know) and a cleanup.
 func writeCIKey() (key, fingerprint string, cleanup func(), err error) {
-	tmp, err := os.MkdirTemp("", "tangled-ci-")
+	tmp, err := os.MkdirTemp("", "monohelper-ci-")
 	if err != nil {
 		return "", "", func() {}, err
 	}
 	cleanup = func() { os.RemoveAll(tmp) }
 	key = filepath.Join(tmp, "id_ed25519")
-	keyText := strings.TrimRight(os.Getenv("TANGLED_CI_SSH_KEY"), "\n") + "\n"
+	keyText := strings.TrimRight(ciSSHKey(), "\n") + "\n"
 	if err := os.WriteFile(key, []byte(keyText), 0o600); err != nil {
 		cleanup()
 		return "", "", func() {}, err
@@ -298,24 +324,28 @@ func writeCIKey() (key, fingerprint string, cleanup func(), err error) {
 	out, err := exec.Command("ssh-keygen", "-lf", key).CombinedOutput()
 	if err != nil {
 		cleanup()
-		return "", "", func() {}, fmt.Errorf("TANGLED_CI_SSH_KEY is not a usable private key: %s", strings.TrimSpace(string(out)))
+		return "", "", func() {}, fmt.Errorf("the CI SSH key is not a usable private key: %s", strings.TrimSpace(string(out)))
 	}
 	return key, strings.TrimSpace(string(out)), cleanup, nil
 }
 
-// setCommitter makes the next commits the bot's: the bot's handle as author name and its DID as
-// email, which Tangled links to the account, and an SSH signature from TANGLED_CI_SSH_KEY, which
-// commit-lint requires. Without a bot login (SSH push only) the author is a placeholder. The
-// cleanup removes the signing key, so call it after the last commit or rebase.
+// setCommitter makes the next commits the bot's, with an SSH signature from the CI key
+// (ciSSHKey), which commit-lint requires. On GitHub the author is github-actions[bot] (the
+// workflow's GIT_AUTHOR_*/GIT_COMMITTER_* override it); on Tangled it is the bot's handle and
+// its DID as email, which Tangled links to the account, or without a bot login (SSH push only) a
+// placeholder. The cleanup removes the signing key, so call it after the last commit or rebase.
 func setCommitter(at *atClient) (func(), error) {
 	name, email := "tangled-ci[bot]", "tangled-ci@noreply.invalid"
-	if at != nil && at.did != "" {
+	switch {
+	case ci.OnGitHub():
+		name, email = "github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com"
+	case at != nil && at.did != "":
 		name, email = at.handle, at.did
 	}
 	config := [][2]string{{"user.name", name}, {"user.email", email}}
 	cleanup := func() {}
-	if os.Getenv("TANGLED_CI_SSH_KEY") == "" {
-		fmt.Fprintln(os.Stderr, "warning: TANGLED_CI_SSH_KEY is not set; the commit will be unsigned and fail commit-lint")
+	if ciSSHKey() == "" {
+		fmt.Fprintln(os.Stderr, "warning: CI_SSH_KEY is not set; the commit will be unsigned and fail commit-lint")
 	} else {
 		if err := ensurePasswdEntry("/etc/passwd", os.Getuid(), os.Getgid()); err != nil {
 			return cleanup, err
@@ -386,7 +416,7 @@ func TagMain(args []string) (int, error) {
 		return 2, ci.UsageError{Msg: "usage: monohelper ci-tag <tag>"}
 	}
 	tag := args[0]
-	if os.Getenv("TANGLED_PIPELINE_KIND") != "push" || os.Getenv("TANGLED_REF_NAME") != defaultBranch() {
+	if ci.PushedBranch() != defaultBranch() {
 		fmt.Printf("not a push to %s; leaving %s where it is\n", defaultBranch(), tag)
 		return 0, nil
 	}

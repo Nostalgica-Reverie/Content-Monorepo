@@ -38,7 +38,17 @@ func PullRequestMain(args []string) (int, error) {
 	if err != nil {
 		return 2, err
 	}
-	if missing := missingPullEnv(); len(missing) > 0 {
+	if ci.OnGitHub() {
+		if missing := missingGitHubEnv(); len(missing) > 0 {
+			for _, name := range missing {
+				fmt.Fprintf(os.Stderr, "%s is not set; pass it to this step's env in the workflow\n", name)
+			}
+			return 1, nil
+		}
+		if os.Getenv("BOT_TOKEN") == "" {
+			fmt.Fprintln(os.Stderr, "warning: BOT_TOKEN is not set; GitHub runs no workflow on a pull request GITHUB_TOKEN opens or updates")
+		}
+	} else if missing := missingPullEnv(); len(missing) > 0 {
 		for _, name := range missing {
 			if strings.HasPrefix(name, "TANGLED_REPO_") {
 				fmt.Fprintf(os.Stderr, "%s is not set; the spindle sets it, so run this in a Tangled pipeline\n", name)
@@ -82,9 +92,12 @@ func missingPullEnv() []string {
 }
 
 func openPullRequest(message, branch, title, body string, paths []string) (int, error) {
-	at, err := loginBot()
-	if err != nil {
-		return 1, err
+	var at *atClient
+	if !ci.OnGitHub() {
+		var err error
+		if at, err = loginBot(); err != nil {
+			return 1, err
+		}
 	}
 	unsign, err := setCommitter(at)
 	if err != nil {
@@ -115,16 +128,25 @@ func openPullRequest(message, branch, title, body string, paths []string) (int, 
 		return 1, err
 	}
 	defer r.cleanup()
+	pushArgs := []string{"--force"}
+	if !ci.OnGitHub() {
+		// skip-ci: the pull request's own pipeline tests this commit, so the push needn't. GitHub
+		// runs no push workflow on this branch anyway.
+		pushArgs = append(pushArgs, "-o", "skip-ci")
+	}
+	pushArgs = append(pushArgs, r.url, "HEAD:refs/heads/"+branch)
 	var pushErr error
 	for attempt := 1; attempt <= pushAttempts; attempt++ {
-		// skip-ci: the pull request's own pipeline tests this commit, so the push needn't.
-		if pushErr = r.push("--force", "-o", "skip-ci", r.url, "HEAD:refs/heads/"+branch); pushErr == nil {
+		if pushErr = r.push(pushArgs...); pushErr == nil {
 			break
 		}
 		time.Sleep(time.Duration(attempt) * 5 * time.Second)
 	}
 	if pushErr != nil {
 		return 1, pushErr
+	}
+	if ci.OnGitHub() {
+		return openGitHubPull(branch, title, body)
 	}
 
 	knot := knotURL()
@@ -360,6 +382,11 @@ func (c *atClient) getText(u string) (string, error) {
 }
 
 func (c *atClient) do(method, u, token string, input, out any) error {
+	return doJSON(c.http, method, u, token, input, out)
+}
+
+// doJSON sends input as JSON with token as a Bearer header, and decodes a 2xx reply into out.
+func doJSON(hc *http.Client, method, u, token string, input, out any) error {
 	var body io.Reader
 	if input != nil {
 		data, err := json.Marshal(input)
@@ -378,7 +405,7 @@ func (c *atClient) do(method, u, token string, input, out any) error {
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}
-	resp, err := c.http.Do(req)
+	resp, err := hc.Do(req)
 	if err != nil {
 		return err
 	}

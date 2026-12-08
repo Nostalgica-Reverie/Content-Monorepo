@@ -55,6 +55,7 @@ func TestKeepPicksThePlannedVariantsOfWhatPublishLists(t *testing.T) {
 }
 
 func TestBasePrefersAManualRunsInput(t *testing.T) {
+	t.Setenv("GITHUB_ACTIONS", "")
 	t.Setenv("TANGLED_INPUT_BASE", "abc123")
 	if got := Base(BuildTag, 1); got != "abc123" {
 		t.Errorf("Base = %q, want the input", got)

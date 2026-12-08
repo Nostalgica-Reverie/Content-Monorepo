@@ -1,0 +1,39 @@
+name: Lint MonoHelper
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/monohelper/**'
+      - '.github/workflows/lint-go.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/monohelper/**'
+      - '.github/workflows/lint-go.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: scripts/monohelper/go.mod
+          cache-dependency-path: scripts/monohelper/go.mod
+      - name: Check Go formatting
+        run: |
+          unformatted="$(gofmt -l scripts/monohelper)"
+          if [ -n "$unformatted" ]; then
+            echo "gofmt needed:"; echo "$unformatted"; exit 1
+          fi
+      - name: Vet and test MonoHelper
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go vet -C scripts/monohelper ./...
+          go test -C scripts/monohelper ./...

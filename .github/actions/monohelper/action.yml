@@ -1,0 +1,27 @@
+name: Set up MonoHelper
+description: >-
+  Build MonoHelper from the checkout, so a tool change and the workflow using it land in one
+  commit, and optionally fetch the pinned Packwand CLI into packwand-bin.
+inputs:
+  packwand:
+    description: Also fetch the Packwand CLI (PACKWAND_BIN)
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v7
+      with:
+        go-version-file: scripts/monohelper/go.mod
+        cache-dependency-path: scripts/monohelper/go.mod
+    - name: Build MonoHelper
+      shell: bash
+      run: CGO_ENABLED=0 go build -C scripts/monohelper -trimpath -o "$GITHUB_WORKSPACE/monohelper-bin/monohelper" .
+    - if: inputs.packwand == 'true'
+      uses: actions/cache@v6
+      with:
+        path: packwand-bin
+        key: packwand-${{ hashFiles('scripts/monohelper/internal/release/release.go') }}
+    - if: inputs.packwand == 'true'
+      name: Fetch Packwand CLI
+      shell: bash
+      run: ./monohelper-bin/monohelper fetch-packwand

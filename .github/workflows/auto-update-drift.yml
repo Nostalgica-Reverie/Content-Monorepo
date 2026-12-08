@@ -1,0 +1,31 @@
+name: Auto-update drift
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PACKWAND_BIN: packwand-bin/packwand
+  LFS_URL: ${{ vars.LFS_URL }}
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/monohelper
+        with:
+          packwand: 'true'
+      - uses: ./.github/actions/lfs-pull
+        with:
+          args: --all
+          save-cache: 'true'
+      - name: Report update drift on opted-out packs
+        run: |
+          # Report-only: total_updates > 0 is an expected finding and does not fail.
+          "$PACKWAND_BIN" batch update --check --json --ignored-only | tee drift.json
+          jq -r '.subdirs[] | .dir + ": " + (if .error then "ERROR " + .error elif (.updates | length) > 0 then (.updates | length | tostring) + " update(s) behind" else "up to date" end)' drift.json

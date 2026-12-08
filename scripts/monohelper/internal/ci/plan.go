@@ -9,7 +9,8 @@ import (
 )
 
 // The tags a workflow moves to the commit it last finished on, so the next run diffs from there:
-// Tangled's spindle names only a push's new commit, not where the branch was before it.
+// Tangled's spindle names only a push's new commit, not where the branch was before it, and a
+// failed GitHub run would otherwise leave its commits out of the next push's diff.
 // Build and publish keep one each, since both run on the same push.
 const (
 	BuildTag   = "ci/built-main"
@@ -20,17 +21,17 @@ const (
 const emptyTree = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 
 // Base is the revision CI compares HEAD with, the first of:
-//   - TANGLED_INPUT_BASE, a manual run's `base` input;
+//   - a manual run's `base` input (InputBase);
 //   - for a pull request, where its branch left the target branch;
 //   - `tag`, when the remote has it (the commit the workflow last finished on);
 //   - HEAD~back, the first-parent line, so a merge compares with what it merged into, clamped
 //     to the clone's depth, and the empty tree for a root commit.
 func Base(tag string, back int) string {
-	if base := os.Getenv("TANGLED_INPUT_BASE"); base != "" {
+	if base := InputBase(); base != "" {
 		return base
 	}
-	if os.Getenv("TANGLED_PIPELINE_KIND") == "pull_request" {
-		if base := pullRequestBase(os.Getenv("TANGLED_PR_TARGET_BRANCH")); base != "" {
+	if IsPullRequest() {
+		if base := pullRequestBase(PullRequestTarget()); base != "" {
 			return base
 		}
 	}

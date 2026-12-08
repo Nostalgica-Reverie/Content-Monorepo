@@ -1,0 +1,39 @@
+name: Bulk PNG optimization
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bulk-png
+  cancel-in-progress: false
+
+env:
+  LFS_URL: ${{ vars.LFS_URL }}
+
+jobs:
+  bulk-png:
+    # commit-and-push lands HEAD on main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.BOT_TOKEN || github.token }}
+      - uses: ./.github/actions/monohelper
+      - name: Install oxipng
+        # Ubuntu doesn't package it
+        run: cargo install --locked oxipng
+      - uses: ./.github/actions/lfs-pull
+        with:
+          args: --all
+          save-cache: 'true'
+      - name: Optimize PNG assets and commit
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CI_SSH_KEY: ${{ secrets.CI_SSH_KEY }}
+        run: |
+          oxipng -r -o 4 -v --strip all resourcepacks modpacks datapacks
+          ./monohelper-bin/monohelper commit-and-push -m 'chore: bulk png optimization' resourcepacks modpacks datapacks

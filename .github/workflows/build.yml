@@ -1,0 +1,83 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'modpacks/**'
+      - 'datapacks/**'
+      - 'resourcepacks/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'modpacks/**'
+      - 'datapacks/**'
+      - 'resourcepacks/**'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Revision to compare HEAD with (default: where the last build of main finished)'
+        required: false
+
+permissions:
+  # ci-tag moves ci/built-main after a push to main
+  contents: write
+
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  # A skipped push is still covered: the next run diffs from ci/built-main
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PACKWAND_BIN: packwand-bin/packwand
+  PACKWAND_STORE: .packwand-store
+  CI_INPUT_BASE: ${{ inputs.base }}
+  LFS_URL: ${{ vars.LFS_URL }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: ./.github/actions/monohelper
+        with:
+          packwand: 'true'
+      - uses: ./.github/actions/lfs-pull
+        with:
+          args: --changed --tag ci/built-main
+      - name: Restore Packwand store and boot-test caches
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            .packwand-store
+            .boot-test/cache
+          key: build-store-${{ github.run_id }}
+          restore-keys: build-store-
+      - name: Lint changed files (syntax)
+        run: ./monohelper-bin/monohelper build lint
+      - name: Validate changed pack manifests
+        run: ./monohelper-bin/monohelper build validate
+      - name: Minify JSON and build
+        run: ./monohelper-bin/monohelper build build
+      - name: Boot-test built modpacks (dedicated server)
+        run: |
+          # The runner's RAM; the boot test sizes its parallel servers to fit
+          memory="$(awk '/^MemTotal:/ { printf "%dG", $2 / 1048576 }' /proc/meminfo)"
+          ./monohelper-bin/monohelper boot-test --no-client --memory "$memory"
+      - name: Save Packwand store and boot-test caches
+        # Pull requests read main's caches; saving their own would only crowd them out
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            .packwand-store
+            .boot-test/cache
+          key: build-store-${{ github.run_id }}
+      - name: Mark this commit built
+        run: ./monohelper-bin/monohelper ci-tag ci/built-main

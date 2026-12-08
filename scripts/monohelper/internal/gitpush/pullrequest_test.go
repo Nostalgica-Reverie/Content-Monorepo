@@ -116,6 +116,7 @@ func TestKnotCallDoesNotRetryARefusal(t *testing.T) {
 }
 
 func TestPushTransportPrefersTheBotOverSSH(t *testing.T) {
+	t.Setenv("GITHUB_ACTIONS", "")
 	for _, name := range append(httpsPushEnv, sshPushEnv...) {
 		t.Setenv(name, "")
 	}
@@ -206,6 +207,8 @@ func TestHTTPSPushReportsEveryRefusal(t *testing.T) {
 }
 
 func TestSetCommitterSignsAsTheBot(t *testing.T) {
+	t.Setenv("GITHUB_ACTIONS", "")
+	t.Setenv("CI_SSH_KEY", "")
 	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
 	keyDir := t.TempDir()
@@ -256,6 +259,8 @@ func TestSetCommitterSignsAsTheBot(t *testing.T) {
 }
 
 func TestSetCommitterWithoutALoginUsesThePlaceholder(t *testing.T) {
+	t.Setenv("GITHUB_ACTIONS", "")
+	t.Setenv("CI_SSH_KEY", "")
 	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
 	t.Setenv("TANGLED_CI_SSH_KEY", "")
 	t.Chdir(t.TempDir())

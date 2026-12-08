@@ -1,0 +1,76 @@
+name: Auto-update
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+env:
+  PACKWAND_BIN: packwand-bin/packwand
+  LFS_URL: ${{ vars.LFS_URL }}
+
+jobs:
+  auto-update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.BOT_TOKEN || github.token }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: ./.github/actions/monohelper
+        with:
+          packwand: 'true'
+      - name: Check pull request secrets
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./monohelper-bin/monohelper open-pr --preflight
+      - uses: ./.github/actions/lfs-pull
+        with:
+          args: --all
+          save-cache: 'true'
+      - name: Update every pack
+        run: '"$PACKWAND_BIN" batch update'
+      - name: Open or update the auto-update pull request
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SSH_KEY: ${{ secrets.CI_SSH_KEY }}
+        run: |
+          body="${RUNNER_TEMP}/pr-body.md"
+          changed=$(git status --porcelain --untracked-files=all -- modpacks | sed 's/^.. //; s/.* -> //')
+          {
+            echo "Automated update, $(date -u '+%Y-%m-%d %H:%M') UTC."
+            echo
+            # shellcheck disable=SC2016 # the backticks are markdown, not substitutions
+            echo 'Packs with `"auto_update": false` in their manifest are skipped. build.yml boot-tests every changed pack on this pull request.'
+            echo
+            echo "| Pack | Changed files |"
+            echo "| --- | --- |"
+            printf '%s\n' "$changed" | awk -F/ 'NF >= 3 { print $1 "/" $2 "/" $3 }' | sort | uniq -c |
+              awk '{ print "| `" $2 "` | " $1 " |" }'
+            echo
+            echo "<details><summary>Changed files</summary>"
+            echo
+            printf '%s\n' "$changed" | awk 'NF { print "- `" $0 "`" }'
+            echo
+            echo "</details>"
+          } > "$body"
+          ./monohelper-bin/monohelper open-pr \
+            -m 'chore: auto-update' \
+            -branch actions/auto-update \
+            -title 'actions: daily auto-update' \
+            -body-file "$body" \
+            modpacks

@@ -1,0 +1,30 @@
+name: Fetch LFS objects
+description: >-
+  Run `monohelper lfs-pull` over a cached .git/lfs/objects
+inputs:
+  args:
+    description: lfs-pull arguments (--all, or --changed [N] [--tag T])
+    required: true
+  save-cache:
+    description: Save the cache afterwards; only for --all, so a partial pull is never saved
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      run: echo "key=lfs-$(git lfs ls-files --long | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+    - id: restore
+      uses: actions/cache/restore@v6
+      with:
+        path: .git/lfs/objects
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: lfs-
+    - name: Fetch LFS objects
+      shell: bash
+      run: ./monohelper-bin/monohelper lfs-pull ${{ inputs.args }}
+    - if: inputs.save-cache == 'true' && steps.restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: .git/lfs/objects
+        key: ${{ steps.key.outputs.key }}

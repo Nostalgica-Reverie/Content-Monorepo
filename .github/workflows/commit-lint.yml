@@ -1,0 +1,39 @@
+name: Commit lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 100
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Lint commit messages
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_BRANCH: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          lint=.tangled/hooks/commit-msg-lint.sh
+          chmod +x "$lint"
+
+          if [ "$EVENT" = "pull_request" ]; then
+            git fetch --depth=100 origin "$BASE_BRANCH"
+            base="$(git merge-base FETCH_HEAD "$HEAD_SHA" || true)"
+            if [ -n "$base" ]; then
+              exec "$lint" --range "$base" "$HEAD_SHA"
+            fi
+            echo "commit-lint: no merge-base with $BASE_BRANCH; linting tip only" >&2
+          fi
+
+          exec "$lint" --rev "$HEAD_SHA"
