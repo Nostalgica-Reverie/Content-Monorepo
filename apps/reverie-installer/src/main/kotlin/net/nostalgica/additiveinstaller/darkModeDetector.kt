@@ -1,4 +1,4 @@
-package io.github.gaming32.additiveinstaller
+package net.nostalgica.additiveinstaller
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import java.io.BufferedReader

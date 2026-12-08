@@ -1,4 +1,4 @@
-package io.github.gaming32.additiveinstaller
+package net.nostalgica.additiveinstaller
 
 import com.formdev.flatlaf.FlatDarkLaf
 import com.formdev.flatlaf.FlatLightLaf

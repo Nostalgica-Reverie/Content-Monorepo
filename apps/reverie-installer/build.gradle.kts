@@ -7,11 +7,11 @@ plugins {
     id("de.undercouch.download") version "5.7.0"
 }
 
-group = "io.github.gaming32"
+group = "net.nostalgica"
 version = "1.1.0"
 
 application {
-    mainClass.set("io.github.gaming32.additiveinstaller.MainKt")
+    mainClass.set("net.nostalgica.additiveinstaller.MainKt")
 }
 
 repositories {

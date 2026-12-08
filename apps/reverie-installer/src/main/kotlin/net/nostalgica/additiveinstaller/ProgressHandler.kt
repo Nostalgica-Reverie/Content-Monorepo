@@ -1,4 +1,4 @@
-package io.github.gaming32.additiveinstaller
+package net.nostalgica.additiveinstaller
 
 interface ProgressHandler {
     fun prepareNewTaskSet(prepareMessage: String)
