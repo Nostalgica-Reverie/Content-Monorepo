@@ -12,7 +12,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 @Mixin(Minecraft::class)
 abstract class MinecraftMixin {
     @Inject(method = ["setScreen"], at = [At("HEAD")], cancellable = true)
-    private fun redirectStoreToWardrobe(screen: Screen?, ci: CallbackInfo) {
-        if (screen?.javaClass?.name == EssentialInterop.STORE_SCREEN_CLASS && EssentialBridge.openWardrobe()) ci.cancel()
+    private fun redirectToEssential(screen: Screen?, ci: CallbackInfo) {
+        val opened = when (screen?.javaClass?.name) {
+            EssentialInterop.STORE_SCREEN_CLASS -> EssentialBridge.openWardrobe()
+            EssentialInterop.FRIENDS_SCREEN_CLASS ->
+                if ((this as Any as Minecraft).level != null) EssentialBridge.openInviteMenu() else EssentialBridge.openSocialMenu()
+            else -> false
+        }
+        if (opened) ci.cancel()
     }
 }

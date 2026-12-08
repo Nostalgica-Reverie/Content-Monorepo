@@ -1,5 +1,6 @@
 package net.nostalgica.essentialinterop
 
+import net.fabricmc.loader.api.FabricLoader
 import org.slf4j.LoggerFactory
 
 object EssentialBridge {
@@ -11,6 +12,8 @@ object EssentialBridge {
         val companion = platformType.getField("Companion").get(null)
         companion.javaClass.getMethod("getPlatform").invoke(companion)
     }
+
+    val isLoaded: Boolean get() = FabricLoader.getInstance().isModLoaded(EssentialInterop.ESSENTIAL_ID)
 
     fun openWardrobe(): Boolean = attempt("openWardrobe") { callPlatform("openWardrobe", parameterCount = 1) }
     fun openSocialMenu(): Boolean = attempt("openSocialMenu") { callPlatform("openSocialMenu", parameterCount = 2) }

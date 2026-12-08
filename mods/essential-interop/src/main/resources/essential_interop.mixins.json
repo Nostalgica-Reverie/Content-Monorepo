@@ -6,8 +6,10 @@
   "client": [
     "AbstractChangeSkinScreenMixin",
     "ChangeSkinPackListMixin",
+    "GuiGraphicsExtractorMixin",
     "MinecraftMixin",
     "OneConfigPauseMenuButtonMixin",
+    "PublishScreenMixin",
     "RenderableVListMixin"
   ],
   "injectors": { "defaultRequire": 1 }

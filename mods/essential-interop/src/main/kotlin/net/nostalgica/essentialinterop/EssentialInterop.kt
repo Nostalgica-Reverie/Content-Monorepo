@@ -6,7 +6,9 @@ object EssentialInterop {
     const val MOD_ID = "essential_interop"
     const val WARDROBE_PACK_ID = "nostalgica:essential_wardrobe"
     const val MEGA_BUNDLE_PACK_ID = "legacy:skinpack_megabundle"
+    const val ESSENTIAL_ID = "essential"
     const val STORE_SCREEN_CLASS = "wily.legacy.client.screen.Legacy4JStoreScreen"
+    const val FRIENDS_SCREEN_CLASS = "wily.legacy.client.screen.compat.WorldHostFriendsScreen"
     const val MINI_GAMES_KEY = "minimega.menu.minigames"
 
     val miniGamesLabel: Component get() = Component.translatable(MINI_GAMES_KEY)
