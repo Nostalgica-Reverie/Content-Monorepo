@@ -81,6 +81,12 @@ jobs:
       matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
+      - name: Fetch Gradle wrapper jars
+        env:
+          LFS_URL: ${{ vars.LFS_URL }}
+        run: |
+          if [ -n "$LFS_URL" ]; then git config lfs.url "$LFS_URL"; fi
+          git lfs pull --include='**/gradle/wrapper/gradle-wrapper.jar'
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
