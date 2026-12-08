@@ -1,4 +1,4 @@
-ServerEvents.highPriorityData(event => {
+ServerEvents.generateData('last', event => {
   const attr = (attribute, amount, operation) => ({ type: 'neoorigins:attribute_modifier', attribute, amount, operation: operation || 'add_value' })
   const mult = (attribute, amount) => attr(attribute, amount, 'add_multiplied_base')
   const sp = (school, amount) => attr('spell_power:' + school, amount)
@@ -30,9 +30,11 @@ ServerEvents.highPriorityData(event => {
       gear('ranger_bow', 'minecraft:bow', [{ id: 'minecraft:power', level: 2 }, { id: 'minecraft:unbreaking', level: 2 }]),
       speed(0.08), damage(-1.5), { type: 'neoorigins:night_vision' }
     ]],
-    assassin: ['minecraft:fermented_spider_eye', 'medium', 'Assassin', 'Stealth, ambushes and critical hits. Low sustained damage.', [
-      { type: 'neoorigins:sneaky' }, { type: 'neoorigins:stealth', cooldown_icon: 'minecraft:fermented_spider_eye' },
-      damage(1), speed(0.12), hp(-4), dash('minecraft:ender_pearl', 1.4, 100)
+    assassin: ['minecraft:fermented_spider_eye', 'medium', 'Assassin', 'Devastating opening strikes that fade fast. Disengage, reset, strike again.', [
+      { type: 'neoorigins:simple', name: 'Killing Intent', description: 'Your first melee strike deals 100% bonus damage once rearmed. Rearms after 8 seconds without attacking.' },
+      { type: 'neoorigins:simple', name: 'Diminishing Returns', description: 'Follow-up strikes deal 150%, 100%, then 75% of normal damage.' },
+      { type: 'neoorigins:simple', name: 'Overextension', description: 'Sustained attacks settle at 65% of normal damage.' },
+      dash('minecraft:ender_pearl', 1.4, 100), speed(0.1)
     ]],
     sorcerer: ['minecraft:blaze_rod', 'high', 'Sorcerer', 'Offensive magic and elemental spells. Physically fragile.', [
       sp('fire', 0.25), sp('frost', 0.25), sp('lightning', 0.25), sp('haste', 0.1), hp(-6), armor(-2)
@@ -69,13 +71,11 @@ ServerEvents.highPriorityData(event => {
   ids.forEach((id, order) => {
     const [icon, impact, name, description, powers] = classes[id]
     const refs = powers.map((power, i) => {
-      event.addJson('halfblood:origins/powers/' + id + '_' + i, power)
+      event.json('halfblood:origins/powers/' + id + '_' + i, power)
       return 'halfblood:' + id + '_' + i
     })
-    event.addJson('halfblood:origins/origins/' + id, { name, description, icon, impact, order, powers: refs })
+    event.json('halfblood:origins/origins/' + id, { name, description, icon, impact, order, powers: refs })
   })
 
-  event.addJson('halfblood:origins/origin_layers/class', { order: 1, name: 'Class', enabled: true, origins: ids.map(id => 'halfblood:' + id) })
-  event.addJson('neoorigins:origins/origin_layers/origin', { order: 1, name: 'origins.layer.origin', enabled: false, origins: [] })
-  event.addJson('neoorigins:origins/origin_layers/class', { order: 2, name: 'origins.layer.class', enabled: false, origins: [] })
+  event.json('halfblood:origins/origin_layers/half_blood', { order: 1, name: 'Class', enabled: true, standalone: true, origins: ids.map(id => 'halfblood:' + id) })
 })

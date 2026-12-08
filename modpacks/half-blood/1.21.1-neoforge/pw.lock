@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "f7063d3566e104f63ceaa2567dbdfd67ed41a9791be47a919db60973bdb9057bc1f2ec44732c9c746eac8a12bf655a31eaed23122f646e2a7b1f33792d816a2a",
+  "self-sha512": "c269b222ff7a280bc7a824ee5854783dca4bc2c2fd0a97d8aa1aa727982170a7e2f9f96e1d544473c990206c58503ccc2146a9676e54661444499637e5be02e7",
   "packages": [
     {
       "path": "mods/3dskinlayers.bun.json",
@@ -1622,7 +1622,7 @@
       "project-id": "IAzu52kG",
       "version-id": "TsMXDaL7",
       "sha512": "0909f39c1ec6f435eb2a51b95bdc4d48b2b3c31466002f0e36aec1e1315f54079faed084a440e1ef91ac267fdcedc313bd4e6dd0eac81afdd4a7a6e16db162e9",
-      "sidecar-hash": "dd9fa6d9b86ffb6af6885c96a06e0fb616bd4b32fb2df61b3ca67cece7976722acca493257c419b923d54049f6e9c95fdb9184852c4e2470628cbf6cf0ce6ef3",
+      "sidecar-hash": "ed27e6604a69da159b5e64c9bcd2b29207c7ad49a5c17bfc93a6b5ea28dfdf3165048e4cdba0b13b3e55804e49bf3d59ea41dd55328290239784526c80662c6f",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
@@ -4901,13 +4901,28 @@
       "hash-format": "sha512"
     },
     {
+      "file": "config/tectonic.json",
+      "hash": "9dcd93a76fe0fe3177f8c347288ddf469d0d2bb63cfcbf527e8dbc844df4fe319660ca965f3db63ce1eb7af87603f5c0bdf977d833489363fbc9a39c97f80995",
+      "hash-format": "sha512"
+    },
+    {
       "file": "icon.png",
       "hash": "a095ea0e23b9556cd920062e4db4f65d1516e5289a65d24cb762876eca27a3b44125d6e4e4efd9b8be3e32cd7245e184d908a1552fec1bf69767445bd1cd7041",
       "hash-format": "sha512"
     },
     {
+      "file": "kubejs/server_scripts/assassin.js",
+      "hash": "d4c6e32e39f4ab2a5c31f0f89b90d5c726ba925e3a7504d4617fd05cfb9dcf60b41d83a6b384d9fbf4888f4df6017a45dee9bd8d5644f3166f4753d30cc336b9",
+      "hash-format": "sha512"
+    },
+    {
+      "file": "kubejs/server_scripts/disable_default_origins.js",
+      "hash": "9371ad1bf4e6808055184880b43943123ce7774c35f7e988426132cd25407ac5b1cf93e0af9d946342b7a27ccf57536b81f3a740205c78eac531cfbfa4170acf",
+      "hash-format": "sha512"
+    },
+    {
       "file": "kubejs/server_scripts/origins.js",
-      "hash": "de4862ac7101c08c947cee9f671a5bc38dddec4b68f95e1ac72881b9157db00cf45d880c160ca0f621f38a039897b0eb1386d4d3073f3c612af9ab1b248ae76e",
+      "hash": "0ad75207764e73fb2bdeb60c1f664888cebbb9253a37bd2bdb949391d6e02831ac560d7b35aff388148bab3f5735cc96cd2f9d4df95ebc89b3ab9bbbd3cf46d0",
       "hash-format": "sha512"
     }
   ]
