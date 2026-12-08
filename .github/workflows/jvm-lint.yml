@@ -1,0 +1,99 @@
+name: JVM lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.kt'
+      - '**.kts'
+      - '**.java'
+      - '**/gradle/wrapper/gradle-wrapper.properties'
+      - '**/gradle.properties'
+      - '.editorconfig'
+      - '.github/workflows/jvm-lint.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.kt'
+      - '**.kts'
+      - '**.java'
+      - '**/gradle/wrapper/gradle-wrapper.properties'
+      - '**/gradle.properties'
+      - '.editorconfig'
+      - '.github/workflows/jvm-lint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jvm-lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  KTLINT_VERSION: 1.8.0
+  KTLINT_SHA256: a3fd620207d5c40da6ca789b95e7f823c54e854b7fade7f613e91096a3706d75
+
+jobs:
+  ktlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install ktlint
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/ktlint" "https://github.com/pinterest/ktlint/releases/download/$KTLINT_VERSION/ktlint"
+          echo "$KTLINT_SHA256  $RUNNER_TEMP/ktlint" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/ktlint"
+      - name: Lint Kotlin
+        run: '"$RUNNER_TEMP/ktlint" --relative "**/*.kt" "**/*.kts" "!**/build/**" "!**/.gradle/**"'
+
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.find.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: find
+        run: |
+          # Each project's Gradle (from its wrapper) and the JDKs it compiles with (jvmToolchain(N),
+          # JavaLanguageVersion.of(N)). 21 runs Gradle itself and goes last, so it's the default.
+          git ls-files -- ':(glob)**/settings.gradle' ':(glob)**/settings.gradle.kts' | xargs -r -n1 dirname | sort -u |
+            while read -r dir; do
+              gradle="$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-\(bin\|all\)\.zip$/\1/p' "$dir/gradle/wrapper/gradle-wrapper.properties" 2>/dev/null)"
+              jdks="$( (grep -rhoE '(jvmToolchain|JavaLanguageVersion\.of)\([0-9]+\)' "$dir" --include='*.gradle' --include='*.gradle.kts' |
+                grep -oE '[0-9]+' | grep -vx 21 | sort -un; echo 21) )"
+              jq -nc --arg dir "$dir" --arg gradle "${gradle:-current}" --arg jdks "$jdks" '{dir: $dir, gradle: $gradle, jdks: $jdks}'
+            done | jq -sc '{include: .}' > matrix.json
+          cat matrix.json
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  gradle:
+    needs: discover
+    if: fromJSON(needs.discover.outputs.matrix).include[0] != null
+    name: gradle check (${{ matrix.dir }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.jdks }}
+      # The pinned Gradle rather than ./gradlew: not every project commits its wrapper jar
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: ${{ matrix.gradle }}
+      - name: Compile and check
+        working-directory: ${{ matrix.dir }}
+        run: |
+          # Gradle finds the toolchain JDKs setup-java installed through their JAVA_HOME_<N>_X64 variables
+          jdks="$(env | sed -n 's/^\(JAVA_HOME_[0-9]*_X64\)=.*/\1/p' | paste -sd, -)"
+          gradle check \
+            -Porg.gradle.java.installations.fromEnv="$jdks" \
+            -Porg.gradle.java.installations.auto-download=false

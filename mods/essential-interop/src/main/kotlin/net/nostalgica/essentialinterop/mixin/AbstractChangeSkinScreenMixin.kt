@@ -28,6 +28,5 @@ abstract class AbstractChangeSkinScreenMixin {
     }
 
     @ModifyReturnValue(method = ["selectActionLabel"], at = [At("RETURN")])
-    private fun wardrobeActionLabel(original: Component?): Component? =
-        if (wardrobeFocused) EssentialInterop.wardrobeActionLabel else original
+    private fun wardrobeActionLabel(original: Component?): Component? = if (wardrobeFocused) EssentialInterop.wardrobeActionLabel else original
 }

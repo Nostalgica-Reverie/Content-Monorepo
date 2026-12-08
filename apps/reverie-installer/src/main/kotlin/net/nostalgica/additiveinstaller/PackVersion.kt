@@ -23,9 +23,10 @@ class PackVersion(val modpack: Modpack, val data: JsonObject) {
             Triple(
                 versionNumber.substringBefore('+'),
                 it.substringBeforeLast('.'),
-                Loader.valueOf(it.substringAfterLast('.').uppercase())
+                Loader.valueOf(it.substringAfterLast('.').uppercase()),
             )
         }
+
         '-' in versionNumber -> {
             val parts = versionNumber.split('-')
             when (parts.size) {
@@ -34,6 +35,7 @@ class PackVersion(val modpack: Modpack, val data: JsonObject) {
                 else -> Triple(versionNumber, versionNumber, Loader.FABRIC)
             }
         }
+
         else -> Triple(versionNumber, versionNumber, Loader.FABRIC)
     }
 
@@ -41,7 +43,6 @@ class PackVersion(val modpack: Modpack, val data: JsonObject) {
     val launcherVersionId = "${modpack.id}-$packVersion-$gameVersion-$loader"
     val launcherProfileId = "${modpack.id}-$gameVersion-$loader"
 
-    fun install(destination: Path, progressHandler: ProgressHandler) =
-        PackInstaller(this, destination, progressHandler)
-            .use(PackInstaller::install)
+    fun install(destination: Path, progressHandler: ProgressHandler) = PackInstaller(this, destination, progressHandler)
+        .use(PackInstaller::install)
 }

@@ -30,16 +30,22 @@ import kotlin.system.exitProcess
 private val logger = KotlinLogging.logger {}
 
 enum class OperatingSystem {
-    WINDOWS, MACOS, LINUX, SOLARIS, NONE
+    WINDOWS,
+    MACOS,
+    LINUX,
+    SOLARIS,
+    NONE,
 }
 
-val operatingSystem = System.getProperty("os.name").let { when {
-    it.contains("win", ignoreCase = true) -> OperatingSystem.WINDOWS
-    it.contains("mac", ignoreCase = true) -> OperatingSystem.MACOS
-    it.contains("nix", ignoreCase = true) || it.contains("nux", ignoreCase = true) -> OperatingSystem.LINUX
-    it.contains("sunos", ignoreCase = true) -> OperatingSystem.SOLARIS
-    else -> OperatingSystem.NONE
-} }
+val operatingSystem = System.getProperty("os.name").let {
+    when {
+        it.contains("win", ignoreCase = true) -> OperatingSystem.WINDOWS
+        it.contains("mac", ignoreCase = true) -> OperatingSystem.MACOS
+        it.contains("nix", ignoreCase = true) || it.contains("nux", ignoreCase = true) -> OperatingSystem.LINUX
+        it.contains("sunos", ignoreCase = true) -> OperatingSystem.SOLARIS
+        else -> OperatingSystem.NONE
+    }
+}
 
 fun Component.withLabel(label: String? = null) = JPanel().apply {
     layout = BoxLayout(this, BoxLayout.LINE_AXIS)
@@ -66,16 +72,19 @@ fun requestCriticalJson(url: String) = try {
         null,
         I18N.getString("modrinth.access.failed"),
         "Additive Installer",
-        JOptionPane.ERROR_MESSAGE
+        JOptionPane.ERROR_MESSAGE,
     )
     exitProcess(1)
 }
 
 fun String.capitalize() = replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.ROOT) else it.toString() }
 
-fun JsonElement.writeTo(writer: Writer) = Streams.write(this, JsonWriter(writer).apply {
-    formattingStyle = FormattingStyle.PRETTY
-})
+fun JsonElement.writeTo(writer: Writer) = Streams.write(
+    this,
+    JsonWriter(writer).apply {
+        formattingStyle = FormattingStyle.PRETTY
+    },
+)
 
 fun String.hexToByteArray(): ByteArray {
     require((length and 1) == 0) { "$this has an odd number of chars" }

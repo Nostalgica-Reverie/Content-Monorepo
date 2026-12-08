@@ -37,9 +37,9 @@ private fun isGnomeDarkMode() = query("gsettings get org.gnome.desktop.interface
 
 private fun isGnome() = operatingSystem == OperatingSystem.LINUX && (
     queryResultContains("echo \$XDG_CURRENT_DESKTOP", "gnome") ||
-    queryResultContains("echo \$XDG_DATA_DIRS | grep -Eo 'gnome'", "gnome") ||
-    queryResultContains("ps -e | grep -E -i \"gnome\"", "gnome")
-)
+        queryResultContains("echo \$XDG_DATA_DIRS | grep -Eo 'gnome'", "gnome") ||
+        queryResultContains("ps -e | grep -E -i \"gnome\"", "gnome")
+    )
 
 private fun queryResultContains(cmd: String, subResult: String) = query(cmd).contains(subResult, ignoreCase = true)
 

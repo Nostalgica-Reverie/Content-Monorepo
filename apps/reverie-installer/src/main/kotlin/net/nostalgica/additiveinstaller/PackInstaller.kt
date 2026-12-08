@@ -12,12 +12,24 @@ import java.net.URI
 import java.nio.file.FileSystem
 import java.nio.file.FileSystems
 import java.nio.file.Path
-import kotlin.io.path.*
+import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.Path
+import kotlin.io.path.copyTo
+import kotlin.io.path.createDirectories
+import kotlin.io.path.createFile
+import kotlin.io.path.deleteRecursively
+import kotlin.io.path.div
+import kotlin.io.path.reader
+import kotlin.io.path.relativeTo
+import kotlin.io.path.walk
+import kotlin.io.path.writer
 
 private val logger = KotlinLogging.logger {}
 
 class PackInstaller(
-    private val packVersion: PackVersion, private val destination: Path, private val progressHandler: ProgressHandler
+    private val packVersion: PackVersion,
+    private val destination: Path,
+    private val progressHandler: ProgressHandler,
 ) : AutoCloseable {
     companion object {
         val DOT_MINECRAFT = Path(
@@ -25,7 +37,7 @@ class PackInstaller(
                 OperatingSystem.WINDOWS -> "${System.getenv("APPDATA")}\\.minecraft"
                 OperatingSystem.MACOS -> "${System.getProperty("user.home")}/Library/Application Support/minecraft"
                 else -> "${System.getProperty("user.home")}/.minecraft"
-            }
+            },
         )
         val VERSIONS = DOT_MINECRAFT / "versions"
         val LAUNCHER_PROFILES = DOT_MINECRAFT / "launcher_profiles.json"
@@ -116,7 +128,7 @@ class PackInstaller(
 
         progressHandler.newTask(I18N.getString("downloading.client.json"))
         val clientJson = requestJson(
-            "${packVersion.loader.apiRoot}/versions/loader/$gameVersion/$loaderVersion/profile/json"
+            "${packVersion.loader.apiRoot}/versions/loader/$gameVersion/$loaderVersion/profile/json",
         ).asJsonObject
 
         progressHandler.newTask(I18N.getString("patching.client.json"))

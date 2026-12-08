@@ -107,16 +107,16 @@ function monorepo.expected_dirs(manifest): { string }
 		return expected
 	end
 	local stems = {}
-	local function stem(value: string?)
+	local function add_stem(value: string?)
 		if value then
 			table.insert(stems, value)
 		end
 	end
 	if #variants == 0 then
-		stem(text(manifest.mc_version))
+		add_stem(text(manifest.mc_version))
 	else
 		for _, variant in ipairs(variants) do
-			stem(text(variant.id) or text(variant.mc_version))
+			add_stem(text(variant.id) or text(variant.mc_version))
 		end
 	end
 	for _, stem in ipairs(stems) do

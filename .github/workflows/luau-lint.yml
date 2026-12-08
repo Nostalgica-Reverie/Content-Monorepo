@@ -1,0 +1,41 @@
+name: Luau lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.luau'
+      - 'selene.toml'
+      - 'pw.yml'
+      - '.github/workflows/luau-lint.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.luau'
+      - 'selene.toml'
+      - 'pw.yml'
+      - '.github/workflows/luau-lint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SELENE_VERSION: 0.32.0
+  SELENE_SHA256: d3773393578580074386e69337d35b7acddfbaa9fc38964c07fa3e28436ade9b
+
+jobs:
+  selene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install selene
+        run: |
+          zip="$RUNNER_TEMP/selene.zip"
+          curl -fsSL -o "$zip" "https://github.com/Kampfkarren/selene/releases/download/$SELENE_VERSION/selene-$SELENE_VERSION-linux.zip"
+          echo "$SELENE_SHA256  $zip" | sha256sum -c -
+          unzip -q "$zip" -d "$RUNNER_TEMP/selene"
+          chmod +x "$RUNNER_TEMP/selene/selene"
+      - name: Lint Luau
+        # Every tracked .luau file; selene runs from the root, where it finds its config and pw.yml
+        run: git ls-files -z -- '*.luau' | xargs -0 -r "$RUNNER_TEMP/selene/selene"

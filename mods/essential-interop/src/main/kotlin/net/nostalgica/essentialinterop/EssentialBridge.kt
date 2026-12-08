@@ -26,8 +26,7 @@ object EssentialBridge {
         method.invoke(platform, *arrayOfNulls<Any>(parameterCount))
     }
 
-    private inline fun attempt(action: String, block: () -> Unit): Boolean =
-        runCatching(block)
-            .onFailure { logger.warn("Essential action '{}' failed: {}", action, it.toString()) }
-            .isSuccess
+    private inline fun attempt(action: String, block: () -> Unit): Boolean = runCatching(block)
+        .onFailure { logger.warn("Essential action '{}' failed: {}", action, it.toString()) }
+        .isSuccess
 }

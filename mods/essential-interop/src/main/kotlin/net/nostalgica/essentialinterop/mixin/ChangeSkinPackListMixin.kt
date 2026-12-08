@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 import wily.legacy.skins.client.changeskin.ChangeSkinPackList
 import wily.legacy.skins.skin.SkinIdUtil
 
-
 @Mixin(ChangeSkinPackList::class)
 abstract class ChangeSkinPackListMixin {
     @Inject(method = ["normalizeSpecialPackOrder"], at = [At("RETURN")])
@@ -25,17 +24,14 @@ abstract class ChangeSkinPackListMixin {
     }
 
     @ModifyReturnValue(method = ["focusedPackOpensStore"], at = [At("RETURN")])
-    private fun wardrobeCountsAsStoreEntry(original: Boolean): Boolean =
-        original || (this as Any as ChangeSkinPackList).focusedPackId == EssentialInterop.WARDROBE_PACK_ID
+    private fun wardrobeCountsAsStoreEntry(original: Boolean): Boolean = original || (this as Any as ChangeSkinPackList).focusedPackId == EssentialInterop.WARDROBE_PACK_ID
 
     @ModifyReturnValue(method = ["labelForPackId"], at = [At("RETURN")])
-    private fun wardrobeLabel(original: Component, packId: String?): Component =
-        if (packId == EssentialInterop.WARDROBE_PACK_ID) EssentialInterop.wardrobeLabel else original
+    private fun wardrobeLabel(original: Component, packId: String?): Component = if (packId == EssentialInterop.WARDROBE_PACK_ID) EssentialInterop.wardrobeLabel else original
 
     @WrapOperation(
         method = ["orderedPackIds", "firstMovableIndex"],
         at = [At(value = "INVOKE", target = "Lwily/legacy/skins/client/changeskin/ChangeSkinPackList;isSpecialPack(Ljava/lang/String;)Z")],
     )
-    private fun wardrobeIsSpecial(packId: String?, original: Operation<Boolean>): Boolean =
-        packId == EssentialInterop.WARDROBE_PACK_ID || original.call(packId)
+    private fun wardrobeIsSpecial(packId: String?, original: Operation<Boolean>): Boolean = packId == EssentialInterop.WARDROBE_PACK_ID || original.call(packId)
 }
