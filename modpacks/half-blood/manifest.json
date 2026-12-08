@@ -1,0 +1,43 @@
+{
+  "pack_format": "pwf:31",
+  "id": "half-blood",
+  "name": "Half Blood / Aetherial",
+  "type": "modpack",
+  "version": "26.12-beta",
+  "release_type": "release",
+  "authors": [
+    "omo50"
+  ],
+  "providers": {
+    "modrinth": "pSxtDpo0"
+  },
+  "role": "none",
+  "variants": [
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "neoforge",
+        "version": "21.1.268"
+      },
+      "name": "Half Blood Demo",
+      "version": "26.12.1"
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
+  "automation": {
+    "server_promo": true
+  }
+}
