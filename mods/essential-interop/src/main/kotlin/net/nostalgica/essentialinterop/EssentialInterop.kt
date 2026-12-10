@@ -8,6 +8,7 @@ object EssentialInterop {
     const val MEGA_BUNDLE_PACK_ID = "legacy:skinpack_megabundle"
     const val ESSENTIAL_ID = "essential"
     const val STORE_SCREEN_CLASS = "wily.legacy.client.screen.Legacy4JStoreScreen"
+    const val OPTIONS_SECTION_KEY = "$MOD_ID.options.sodium"
     const val FRIENDS_SCREEN_CLASS = "wily.legacy.client.screen.compat.WorldHostFriendsScreen"
     const val MINI_GAMES_KEY = "minimega.menu.minigames"
 

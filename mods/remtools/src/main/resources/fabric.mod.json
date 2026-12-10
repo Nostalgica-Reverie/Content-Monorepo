@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "remtools",
+	"version": "${version}",
+	"name": "remtools",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/remtools/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "net.nostalgica.remtools.Remtools",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "net.nostalgica.remtools.client.RemtoolsClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "net.nostalgica.remtools.client.RemtoolsDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"remtools.mixins.json",
+		{
+			"config": "remtools.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
