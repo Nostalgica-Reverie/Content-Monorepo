@@ -9,11 +9,18 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-go@v7
+    - id: bin
+      uses: actions/cache@v6
+      with:
+        path: monohelper-bin
+        key: monohelper-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/monohelper/**') }}
+    - if: steps.bin.outputs.cache-hit != 'true'
+      uses: actions/setup-go@v7
       with:
         go-version-file: scripts/monohelper/go.mod
         cache-dependency-path: scripts/monohelper/go.mod
-    - name: Build MonoHelper
+    - if: steps.bin.outputs.cache-hit != 'true'
+      name: Build MonoHelper
       shell: bash
       run: CGO_ENABLED=0 go build -C scripts/monohelper -trimpath -o "$GITHUB_WORKSPACE/monohelper-bin/monohelper" .
     - if: inputs.packwand == 'true'

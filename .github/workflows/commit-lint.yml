@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: commit-lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   commit-lint:
     runs-on: blacksmith-4vcpu-ubuntu-2604
@@ -17,6 +21,7 @@ jobs:
         with:
           fetch-depth: 100
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: .tangled/hooks
       - name: Lint commit messages
         env:
           EVENT: ${{ github.event_name }}

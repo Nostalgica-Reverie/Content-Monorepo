@@ -40,7 +40,6 @@ jobs:
       - uses: ./.github/actions/lfs-pull
         with:
           args: --all
-          save-cache: 'true'
       - name: Update every pack
         run: '"$PACKWAND_BIN" batch update'
       - name: Open or update the auto-update pull request

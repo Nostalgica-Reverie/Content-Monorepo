@@ -39,6 +39,12 @@ jobs:
     runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - uses: useblacksmith/checkout@v1
+        with:
+          sparse-checkout: |
+            *.kt
+            *.kts
+            .editorconfig
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -57,6 +63,12 @@ jobs:
       matrix: ${{ steps.find.outputs.matrix }}
     steps:
       - uses: useblacksmith/checkout@v1
+        with:
+          sparse-checkout: |
+            *.gradle
+            *.gradle.kts
+            gradle-wrapper.properties
+          sparse-checkout-cone-mode: false
       - id: find
         run: |
           # Each project's Gradle (from its wrapper) and the JDKs it compiles with (jvmToolchain(N),

@@ -29,7 +29,6 @@ jobs:
       - uses: ./.github/actions/lfs-pull
         with:
           args: --all
-          save-cache: 'true'
       - name: Update all packs and commit
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

@@ -23,7 +23,6 @@ jobs:
       - uses: ./.github/actions/lfs-pull
         with:
           args: --all
-          save-cache: 'true'
       - name: Report update drift on opted-out packs
         run: |
           # Report-only: total_updates > 0 is an expected finding and does not fail.
