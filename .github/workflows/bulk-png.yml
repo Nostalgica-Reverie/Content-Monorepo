@@ -17,9 +17,9 @@ jobs:
   bulk-png:
     # commit-and-push lands HEAD on main
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
-      - uses: actions/checkout@v7
+      - uses: useblacksmith/checkout@v1
         with:
           token: ${{ secrets.BOT_TOKEN || github.token }}
       - uses: ./.github/actions/monohelper

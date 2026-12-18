@@ -14,9 +14,9 @@ env:
 
 jobs:
   drift:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
-      - uses: actions/checkout@v7
+      - uses: useblacksmith/checkout@v1
       - uses: ./.github/actions/monohelper
         with:
           packwand: 'true'
