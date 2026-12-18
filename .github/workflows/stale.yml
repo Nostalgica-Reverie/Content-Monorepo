@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   stale:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - uses: actions/stale@main
         with:
@@ -32,7 +32,7 @@ jobs:
           ascending: 'false'
           enable-statistics: 'true'
   lock:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - uses: dessant/lock-threads@v5.0.1
         with:
