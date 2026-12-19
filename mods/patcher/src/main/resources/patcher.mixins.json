@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.nostalgica.patcher.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractChangeSkinScreenMixin",
+    "ChangeSkinPackListMixin",
+    "GuiGraphicsExtractorMixin",
+    "MinecraftMixin",
+    "OneConfigPauseMenuButtonMixin",
+    "PublishScreenMixin",
+    "RenderableVListMixin",
+    "SodiumCompatMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
