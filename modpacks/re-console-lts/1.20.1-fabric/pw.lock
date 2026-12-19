@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "fca792bcf82f65284fa0f3e4991cbe2627957b9ff4acc8ef3613719d4dd8f2d9c8bf0b1c8aef48d104a7d7009c01641f4afed5dc1a6132dcede9c233f7cfeff3",
+  "self-sha512": "c22d2ecd2d5bce12c00d0dce1937a9002fe4950014765c094be20c71e46aaa411c90d7c6f1c19759fdaf5eff29a032c880eb37a59e947d0ff69ebc9182687e75",
   "packages": [
     {
       "path": "mods/architectury-api.bun.json",
@@ -418,7 +418,7 @@
       "project-id": "qANg5Jrr",
       "version-id": "8wsUJ306",
       "sha512": "de52773df77c5653500b139781173386e4e779bcfae79a91c93e4c3cd31ba412c3b1110360701efa6433733a6f6cf7738c11cbdafc88fccad786ef7412eabf1a",
-      "sidecar-hash": "6bf5d7d0f4eb644fbe13dde90ee6e8f2d121170e9fab333b22db1b6ba180df63b76067beeb6c81b444e71615b0a914e90c99115873e47c14a2e6d6ba1db82e1e",
+      "sidecar-hash": "6ce83e8276151f2260988f00b31c49bb096f00607e93d16b39759aff91df0ed903c1003d4e6101e6dc08bd33cc788682dd4691da46386e4ebc70beddab68d7ba",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
@@ -671,24 +671,27 @@
     {
       "path": "mods/figura.bun.json",
       "slug": "figura",
-      "filename": "figura-0.1.6+1.20.1-fabric-mc.jar",
+      "filename": "figura-0.1.5+1.20.1-fabric-mc.jar",
       "provider": "modrinth",
       "project-id": "s9gIPDom",
-      "version-id": "7WXBplQj",
-      "sha512": "b8f1ead1b8e9c3dc3e8ef45b194fb2980f45f8ce4497cba450137bb980f1310108488e95170e3c59c57327ff2ef54d4d6ba0ab583a4f59268cf85da43a6100ae",
-      "sidecar-hash": "e4e85efa8eceabd83780527566c26e0693547af492af29362ae871f39552329d1dbd08ead1860d2e0fc4f87f3564650da3eec8e45cca073be060de19c66c637e",
+      "version-id": "r3bPBsmg",
+      "sha512": "a842ae03f4477873934ad2a3bfeb50dcd75a668a91c072550c7db30dcd8825307bb74cfc26b3ae4a9ae933253a768eaed58ed7267221f2654ac2a93955a601ec",
+      "sidecar-hash": "550c317a244533e6928ed0ed03772a90b936a69b86f966f4314bcde48455320eebe4eab5fe3f444037f6e2a9a90c5fea307c5c24a5b7e421d55bdd1f1dbcf914",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "s9gIPDom",
-          "version-id": "7WXBplQj",
-          "filename": "figura-0.1.6+1.20.1-fabric-mc.jar",
-          "url": "https://cdn.modrinth.com/data/s9gIPDom/versions/7WXBplQj/figura-0.1.6%2B1.20.1-fabric-mc.jar",
+          "version-id": "r3bPBsmg",
+          "filename": "figura-0.1.5+1.20.1-fabric-mc.jar",
+          "url": "https://cdn.modrinth.com/data/s9gIPDom/versions/r3bPBsmg/figura-0.1.5%2B1.20.1-fabric-mc.jar",
           "hashes": {
-            "sha512": "b8f1ead1b8e9c3dc3e8ef45b194fb2980f45f8ce4497cba450137bb980f1310108488e95170e3c59c57327ff2ef54d4d6ba0ab583a4f59268cf85da43a6100ae"
-          }
+            "sha1": "1fcd7415221f081d00dece0083155862bcc7b09b",
+            "sha512": "a842ae03f4477873934ad2a3bfeb50dcd75a668a91c072550c7db30dcd8825307bb74cfc26b3ae4a9ae933253a768eaed58ed7267221f2654ac2a93955a601ec"
+          },
+          "size": 2462747
         }
-      }
+      },
+      "pinned": true
     },
     {
       "path": "mods/fix-keyboard-on-linux.bun.json",

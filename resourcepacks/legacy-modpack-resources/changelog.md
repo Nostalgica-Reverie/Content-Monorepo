@@ -1,2 +1,2 @@
-# Legacy Modpack Resources 7.1.0
-- migrates back into monorepo
+# Legacy Modpack Resources 8.0.0
+Updates to utilize Packopt compression to save file-size
