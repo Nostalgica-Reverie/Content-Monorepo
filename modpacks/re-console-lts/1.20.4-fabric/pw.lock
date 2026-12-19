@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "88245e82f6ce6b774d360885d77cb84df0bc9da76f368ba1dae209e3465a15fabbe2d026a8eec4b34985779a6bf778f989e4054f0bb533e6a897082062c55bd0",
+  "self-sha512": "959391cae3a0211c4d875647dbb2dd8325cb2c1964273db3df6291ca81950820122dd4b6f471b462ef555875ae53678212f18ec3f060ea8e2b03c09e4e42b300",
   "packages": [
     {
       "path": "mods/architectury-api.bun.json",
@@ -250,24 +250,27 @@
     {
       "path": "mods/configured.bun.json",
       "slug": "configured",
-      "filename": "Configured-mc1.20.4-v1.4.1.jar",
+      "filename": "Configurable-mc1.20.1-v1.3.1.jar",
       "provider": "modrinth",
       "project-id": "HlpEBg3R",
-      "version-id": "LqP2Ofjk",
-      "sha512": "ae028ca1dfdfc0203b402a963c72bfed53a73e53555ccfe2b95e6d4a1b4f956d2f4b20f86f1ca8d844f6c925a102c69570291c3433d88502f2f09933f7de2b22",
-      "sidecar-hash": "150f0f665a854cd59de5e6d2781607610140f9e5934f003c46500319fdf4ece5c3256ba1cf8a3347bc21881422a98211250c8b50b625d01ebcbd0d4638c68f77",
+      "version-id": "ebkJUAO4",
+      "sha512": "4be8abcdb427b7601375fba3271a9124805021bcfb68817092f1fad87c04bcf777be87e6b4ddd1dc4dacfb936278bdad4fc8e75fd3b12f119d84664e14b818f5",
+      "sidecar-hash": "10cb1ee10743c8791eb8ad0ce6d8610cab9d8a489ee3222e2f9bf0e1d999925b8439f4441d6654e3a07b2269b3e35df0b557edd7d158ffde72c98f93783683da",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "HlpEBg3R",
-          "version-id": "LqP2Ofjk",
-          "filename": "Configured-mc1.20.4-v1.4.1.jar",
-          "url": "https://cdn.modrinth.com/data/HlpEBg3R/versions/LqP2Ofjk/Configured-mc1.20.4-v1.4.1.jar",
+          "version-id": "ebkJUAO4",
+          "filename": "Configurable-mc1.20.1-v1.3.1.jar",
+          "url": "https://cdn.modrinth.com/data/HlpEBg3R/versions/ebkJUAO4/Configurable-mc1.20.1-v1.3.1.jar",
           "hashes": {
-            "sha512": "ae028ca1dfdfc0203b402a963c72bfed53a73e53555ccfe2b95e6d4a1b4f956d2f4b20f86f1ca8d844f6c925a102c69570291c3433d88502f2f09933f7de2b22"
-          }
+            "sha1": "7b753921547c6f415b9282a36c37ddd405cefbf7",
+            "sha512": "4be8abcdb427b7601375fba3271a9124805021bcfb68817092f1fad87c04bcf777be87e6b4ddd1dc4dacfb936278bdad4fc8e75fd3b12f119d84664e14b818f5"
+          },
+          "size": 66774
         }
-      }
+      },
+      "pinned": true
     },
     {
       "path": "mods/continuity.bun.json",
@@ -1167,28 +1170,6 @@
           "url": "https://cdn.modrinth.com/data/LoXPgYhm/versions/Is2u0NnU/NoPryingEyes-1.20.4-%20v1.5.5.jar",
           "hashes": {
             "sha512": "9938218480d712126221a95c83c1df87d9f3ca963648855086878e377ca1d53cf2018199ea2f3233978cc7d458500afd72a30a2c87632c01617249a782bdc3af"
-          }
-        }
-      }
-    },
-    {
-      "path": "mods/noisium.bun.json",
-      "slug": "noisium",
-      "filename": "noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar",
-      "provider": "modrinth",
-      "project-id": "KuNKN7d2",
-      "version-id": "RmNpWBtf",
-      "sha512": "249cf90051e808a224a22b6d45812831793368297c5873512a25a7e5f4b866c3d2a625b04f74ed8d9987b6171e7cca085ed8d7a100336f395cc037f1493e0e2b",
-      "sidecar-hash": "8186211ec33ba248c39fdcc14a827d0e0fbef53529d0967bdaf66607d925894d50752268777987cf6bc68962b7e7a77c1da198b7de97cd6c465fed242b718b81",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "KuNKN7d2",
-          "version-id": "RmNpWBtf",
-          "filename": "noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar",
-          "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/RmNpWBtf/noisium-fabric-2.3.0%2Bmc1.20.2-1.20.4.jar",
-          "hashes": {
-            "sha512": "249cf90051e808a224a22b6d45812831793368297c5873512a25a7e5f4b866c3d2a625b04f74ed8d9987b6171e7cca085ed8d7a100336f395cc037f1493e0e2b"
           }
         }
       }

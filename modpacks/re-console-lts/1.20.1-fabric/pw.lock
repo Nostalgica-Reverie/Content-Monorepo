@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "2ba00436a14f62ecf596f9d0fa9436babcb745d670e18cd807cc21a66438a8320fd90abff19e8a64b5a55483ccea4287b22fa0a363e6f7f08ec7a702213ae315",
+  "self-sha512": "fca792bcf82f65284fa0f3e4991cbe2627957b9ff4acc8ef3613719d4dd8f2d9c8bf0b1c8aef48d104a7d7009c01641f4afed5dc1a6132dcede9c233f7cfeff3",
   "packages": [
     {
       "path": "mods/architectury-api.bun.json",
@@ -252,24 +252,27 @@
     {
       "path": "mods/configured.bun.json",
       "slug": "configured",
-      "filename": "Configured-mc1.20.4-v1.4.1.jar",
+      "filename": "Configurable-mc1.20.1-v1.3.1.jar",
       "provider": "modrinth",
       "project-id": "HlpEBg3R",
-      "version-id": "LqP2Ofjk",
-      "sha512": "ae028ca1dfdfc0203b402a963c72bfed53a73e53555ccfe2b95e6d4a1b4f956d2f4b20f86f1ca8d844f6c925a102c69570291c3433d88502f2f09933f7de2b22",
-      "sidecar-hash": "150f0f665a854cd59de5e6d2781607610140f9e5934f003c46500319fdf4ece5c3256ba1cf8a3347bc21881422a98211250c8b50b625d01ebcbd0d4638c68f77",
+      "version-id": "ebkJUAO4",
+      "sha512": "4be8abcdb427b7601375fba3271a9124805021bcfb68817092f1fad87c04bcf777be87e6b4ddd1dc4dacfb936278bdad4fc8e75fd3b12f119d84664e14b818f5",
+      "sidecar-hash": "10cb1ee10743c8791eb8ad0ce6d8610cab9d8a489ee3222e2f9bf0e1d999925b8439f4441d6654e3a07b2269b3e35df0b557edd7d158ffde72c98f93783683da",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "HlpEBg3R",
-          "version-id": "LqP2Ofjk",
-          "filename": "Configured-mc1.20.4-v1.4.1.jar",
-          "url": "https://cdn.modrinth.com/data/HlpEBg3R/versions/LqP2Ofjk/Configured-mc1.20.4-v1.4.1.jar",
+          "version-id": "ebkJUAO4",
+          "filename": "Configurable-mc1.20.1-v1.3.1.jar",
+          "url": "https://cdn.modrinth.com/data/HlpEBg3R/versions/ebkJUAO4/Configurable-mc1.20.1-v1.3.1.jar",
           "hashes": {
-            "sha512": "ae028ca1dfdfc0203b402a963c72bfed53a73e53555ccfe2b95e6d4a1b4f956d2f4b20f86f1ca8d844f6c925a102c69570291c3433d88502f2f09933f7de2b22"
-          }
+            "sha1": "7b753921547c6f415b9282a36c37ddd405cefbf7",
+            "sha512": "4be8abcdb427b7601375fba3271a9124805021bcfb68817092f1fad87c04bcf777be87e6b4ddd1dc4dacfb936278bdad4fc8e75fd3b12f119d84664e14b818f5"
+          },
+          "size": 66774
         }
-      }
+      },
+      "pinned": true
     },
     {
       "path": "mods/continuity.bun.json",

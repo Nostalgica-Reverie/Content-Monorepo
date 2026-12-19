@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "06e8301f050d11034eccb6ed9492fcb4c807e177d53ba40012e207803fd1f96392d2507652a301cf483699338a353045bcabc16ec8f7a25d318195ab465318b4",
+  "self-sha512": "1b68393534abe553d037e868deca2ae1815221f9a021473259cc0ebe36e4bc0f356815c948b59664b533cdc3c17ff1438bf76673c81012a7dd2986c9a6538e6b",
   "packages": [
     {
       "path": "mods/animatica.bun.json",
@@ -1520,22 +1520,24 @@
     {
       "path": "mods/sodium.bun.json",
       "slug": "sodium",
-      "filename": "sodium-fabric-0.6.13+mc1.21.1.jar",
+      "filename": "sodium-fabric-0.8.13+mc1.21.1.jar",
       "provider": "modrinth",
       "project-id": "AANobbMI",
-      "version-id": "u1OEbNKx",
-      "sha512": "13032e064c554fc8671573dadb07bc70e6ea2f68706c65c086c4feb1d2f664346a3414cbf9d1367b42b8d063a35e40f2f967ef9af31642e1f0093b852161fe91",
-      "sidecar-hash": "cb61498a44aaba56466b0559b40e526f2e2d7da90b0486d5823d98f047f4e9c4359573978dcf4b8090f3a20193ec4d429e91afee445beb3e99d801f0a16efd09",
+      "version-id": "SMxNOGZ6",
+      "sha512": "8614a374593698069a80ac74de8cd9c28f3928d16819a0e0d6320b538e823f7e54e8be06d5ea5a9c268beb0e02073209d1f831a02dede851588b972367680853",
+      "sidecar-hash": "024b1ff71f793292d04a169eb5bd032b3a5f3cfa5b63312cf42866a7e06dd7fccf823670aa5ac7682837b08910bbc47eb420c080173fe4e89222866008da329c",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "AANobbMI",
-          "version-id": "u1OEbNKx",
-          "filename": "sodium-fabric-0.6.13+mc1.21.1.jar",
-          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/u1OEbNKx/sodium-fabric-0.6.13%2Bmc1.21.1.jar",
+          "version-id": "SMxNOGZ6",
+          "filename": "sodium-fabric-0.8.13+mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/SMxNOGZ6/sodium-fabric-0.8.13%2Bmc1.21.1.jar",
           "hashes": {
-            "sha512": "13032e064c554fc8671573dadb07bc70e6ea2f68706c65c086c4feb1d2f664346a3414cbf9d1367b42b8d063a35e40f2f967ef9af31642e1f0093b852161fe91"
-          }
+            "sha1": "003c114c85ca88ef3362e018deb6aca0c682d6a1",
+            "sha512": "8614a374593698069a80ac74de8cd9c28f3928d16819a0e0d6320b538e823f7e54e8be06d5ea5a9c268beb0e02073209d1f831a02dede851588b972367680853"
+          },
+          "size": 1574609
         }
       },
       "pinned": true
@@ -1625,6 +1627,30 @@
           "hashes": {
             "sha512": "353169f85fa63e73ce9bdd0d4ddce54e3cbc4d71153a93c982f74c68fd93325986663f94fc2f2b10f4427e8b15a0485c608c5587b3840d933204b50ea4cb6d4c"
           }
+        }
+      }
+    },
+    {
+      "path": "mods/zconfig.bun.json",
+      "slug": "zconfig",
+      "filename": "zconfig-1.0.0+1.21.x.jar",
+      "provider": "modrinth",
+      "project-id": "4qmvXRB9",
+      "version-id": "yD19P1nG",
+      "sha512": "706819e56672a79a814a6b04a96cf5be585679c093a3027f5a2652ca60678c9bd24d5596fa7e373447e582a1360ab4c8540b023ca744ebabca1be426166d0b84",
+      "sidecar-hash": "34a4cac69739507f58367738b14aff82e4e4a262c88246a53f023d9427230f93e63fda08fd31e474a0d73cd6fbc789de3e6f577386fe450e1116e7a2d9fbcb0e",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "4qmvXRB9",
+          "version-id": "yD19P1nG",
+          "filename": "zconfig-1.0.0+1.21.x.jar",
+          "url": "https://cdn.modrinth.com/data/4qmvXRB9/versions/yD19P1nG/zconfig-1.0.0%2B1.21.x.jar",
+          "hashes": {
+            "sha1": "cb9fe03e6f64b900317d7edf305c1d7d43412a60",
+            "sha512": "706819e56672a79a814a6b04a96cf5be585679c093a3027f5a2652ca60678c9bd24d5596fa7e373447e582a1360ab4c8540b023ca744ebabca1be426166d0b84"
+          },
+          "size": 405552
         }
       }
     },

@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "8b322f2930f629255878f84eba7c8d399ac1dcbb9d6f52504ecd61bb2be11c6fc78da3159c10e59595faa599a30c3a9e724c6cdbe954043e13df6c7f47f86a43",
+  "self-sha512": "8e72e7503a1bbf3237909d8d391ff432f63bd37bd01431b35e9d9b22513f0d9bbaf1a963343400fcbb9b61617d8580c74970134f9b46faaa08cbb6c01215ea53",
   "packages": [
     {
       "path": "mods/animatium.bun.json",
@@ -1246,28 +1246,6 @@
       }
     },
     {
-      "path": "mods/noisium.bun.json",
-      "slug": "noisium",
-      "filename": "noisium-fabric-2.5.0+mc1.21.4.jar",
-      "provider": "modrinth",
-      "project-id": "KuNKN7d2",
-      "version-id": "9NHdQfkN",
-      "sha512": "3119f9325a9ce13d851d4f6eddabade382222c80296266506a155f8e12f32a195a00a75c40a8d062e4439f5a7ef66f3af9a46f9f3b3cb799f3b66b73ca2edee8",
-      "sidecar-hash": "c5ff07301d8a9d6e9a71cd82405f9d7f5e57a820157fced31858d97e20ecf78bfb9c31d64f21813ca6433379e417fb938041e05333da945af0763dde5bc3173f",
-      "chosen": "modrinth",
-      "providers": {
-        "modrinth": {
-          "project-id": "KuNKN7d2",
-          "version-id": "9NHdQfkN",
-          "filename": "noisium-fabric-2.5.0+mc1.21.4.jar",
-          "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/9NHdQfkN/noisium-fabric-2.5.0%2Bmc1.21.4.jar",
-          "hashes": {
-            "sha512": "3119f9325a9ce13d851d4f6eddabade382222c80296266506a155f8e12f32a195a00a75c40a8d062e4439f5a7ef66f3af9a46f9f3b3cb799f3b66b73ca2edee8"
-          }
-        }
-      }
-    },
-    {
       "path": "mods/nuit.bun.json",
       "slug": "nuit",
       "filename": "nuit-fabric-1.0.0-beta.1+mc1.21.4.jar",
@@ -1707,6 +1685,30 @@
           "hashes": {
             "sha512": "4c44736033fe6a662155fb46c0e65e1e4d5011d397c671a2ba86ddb8d0cc3e196cd17d01c4270cec465e0d90664b56054f0d6f9cf743a4fa909c984355194df5"
           }
+        }
+      }
+    },
+    {
+      "path": "mods/zconfig.bun.json",
+      "slug": "zconfig",
+      "filename": "zconfig-1.0.0+1.21.x.jar",
+      "provider": "modrinth",
+      "project-id": "4qmvXRB9",
+      "version-id": "yD19P1nG",
+      "sha512": "706819e56672a79a814a6b04a96cf5be585679c093a3027f5a2652ca60678c9bd24d5596fa7e373447e582a1360ab4c8540b023ca744ebabca1be426166d0b84",
+      "sidecar-hash": "34a4cac69739507f58367738b14aff82e4e4a262c88246a53f023d9427230f93e63fda08fd31e474a0d73cd6fbc789de3e6f577386fe450e1116e7a2d9fbcb0e",
+      "chosen": "modrinth",
+      "providers": {
+        "modrinth": {
+          "project-id": "4qmvXRB9",
+          "version-id": "yD19P1nG",
+          "filename": "zconfig-1.0.0+1.21.x.jar",
+          "url": "https://cdn.modrinth.com/data/4qmvXRB9/versions/yD19P1nG/zconfig-1.0.0%2B1.21.x.jar",
+          "hashes": {
+            "sha1": "cb9fe03e6f64b900317d7edf305c1d7d43412a60",
+            "sha512": "706819e56672a79a814a6b04a96cf5be585679c093a3027f5a2652ca60678c9bd24d5596fa7e373447e582a1360ab4c8540b023ca744ebabca1be426166d0b84"
+          },
+          "size": 405552
         }
       }
     },
