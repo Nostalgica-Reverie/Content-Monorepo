@@ -337,6 +337,34 @@ func TestCheckAllowsAForgeModMadeForTheMinorRelease(t *testing.T) {
 	}
 }
 
+func TestCheckFollowsTheVersionSupportMatrix(t *testing.T) {
+	neoforgeDep := func(r string) []Dep {
+		return []Dep{{ID: "neoforge", Kind: Required, Want: must(parseMavenRange(r)), Sides: "both"}}
+	}
+	minecraftDep := func(r string) []Dep {
+		return []Dep{{ID: "minecraft", Kind: Required, Want: must(parseMavenRange(r)), Sides: "both"}}
+	}
+	cases := []struct {
+		name   string
+		loader Loader
+		deps   []Dep
+		ok     bool
+	}{
+		{"neoforge range made for 1.21 on 1.21.1", Loader{Name: "neoforge", Minecraft: "1.21.1", LoaderVersion: "21.1.268"}, neoforgeDep("[21.0,21.1]"), true},
+		{"neoforge range below the matrix entry", Loader{Name: "neoforge", Minecraft: "1.21.1", LoaderVersion: "21.1.268"}, neoforgeDep("[20.4,21.0.100]"), false},
+		{"minecraft 1.21.7 on 1.21.8", Loader{Name: "neoforge", Minecraft: "1.21.8", LoaderVersion: "21.8.40"}, minecraftDep("[1.21.7]"), true},
+		{"minecraft 1.21 is not accepted on 1.21.8", Loader{Name: "neoforge", Minecraft: "1.21.8", LoaderVersion: "21.8.40"}, minecraftDep("[1.21]"), false},
+		{"forge 1.20.1 has no minecraft entry", Loader{Name: "forge", Minecraft: "1.20.1", LoaderVersion: "47.4.0"}, minecraftDep("[1.20]"), false},
+	}
+	for _, c := range cases {
+		mods := []Mod{{ID: "m", Version: "1", Jar: "mods/m.jar", Sides: "both", Deps: c.deps}}
+		got, _ := Check(c.loader, "client", mods, nil)
+		if (len(got) == 0) != c.ok {
+			t.Errorf("%s: got %q, want ok=%v", c.name, messages(got), c.ok)
+		}
+	}
+}
+
 func TestReadJarFindsModsInALibrarysJarJar(t *testing.T) {
 	neo := Loader{Name: "neoforge", Minecraft: "1.21.1", LoaderVersion: "21.1.268"}
 	kff := jar(t, map[string]string{"META-INF/neoforge.mods.toml": "[[mods]]\nmodId=\"kotlinforforge\"\nversion=\"5.13.0\"\n"})

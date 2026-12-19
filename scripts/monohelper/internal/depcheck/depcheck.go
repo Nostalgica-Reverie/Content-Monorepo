@@ -178,8 +178,10 @@ func depProblems(loader Loader, side string, m Mod, providers map[string][]candi
 		matched, mismatched := false, false
 		for _, c := range providers[d.ID] {
 			ok, known := d.Want.match(c.version)
-			if !ok && d.ID == "minecraft" && loader.Name != "fabric" {
-				ok, known = d.Want.match(minorRelease(loader.Minecraft))
+			if alt, listed := supportMatrix[loader.Name][loader.Minecraft][d.ID]; !ok && listed {
+				if altOK, _ := d.Want.match(alt); altOK {
+					ok = true
+				}
 			}
 			have = append(have, describe(d.ID, c))
 			switch {
@@ -218,15 +220,19 @@ func depProblems(loader Loader, side string, m Mod, providers map[string][]candi
 	return problems
 }
 
-// minorRelease drops a Minecraft version's patch: 1.21.1 is 1.21. FML's VersionSupportMatrix
-// lets mods made for 1.21 load on 1.21.1 (and Forge's did the same for 1.20.1), whatever range
-// they declare; the check allows that on every version rather than track which.
-func minorRelease(mc string) string {
-	parts := strings.Split(mc, ".")
-	if len(parts) < 3 {
-		return mc
-	}
-	return parts[0] + "." + parts[1]
+// supportMatrix mirrors (Neo)Forge's VersionSupportMatrix, by loader, Minecraft version and
+// dependency id: a dependency whose range misses the real version still passes when it contains
+// the version listed here. 1.21.1 accepts mods made for 1.21, for example.
+var supportMatrix = map[string]map[string]map[string]string{
+	"neoforge": {
+		"1.21.1": {"minecraft": "1.21", "neoforge": "21.0.166"},
+		"1.21.8": {"minecraft": "1.21.7", "neoforge": "21.7.26-beta"},
+	},
+	"forge": {
+		"1.19.2": {"minecraft": "1.19.1", "forge": "42.0.9"},
+		"1.20.1": {"forge": "47.1.79"},
+		"1.21.1": {"minecraft": "1.21", "forge": "51.0.33"},
+	},
 }
 
 // candidate is a mod that answers to an id: as itself, or by providing it.

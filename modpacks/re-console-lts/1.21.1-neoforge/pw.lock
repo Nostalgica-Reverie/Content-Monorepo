@@ -1,7 +1,7 @@
 {
   "version": 3,
   "pack-format": "pwf:31",
-  "self-sha512": "3c538a1fde70c28ab5348094cd1a679e89a952e2693c8d804e630f6e2f1847170cc51f31cc27493076660e5a7d98fdaa2ab9aab74c64bca64d10f5f3b56ed3ae",
+  "self-sha512": "827bca8d437a3cd73b82303428431381ae6b559e55b4270c1e7ba31fc1dd96371eff0d4b1475a4dec5d19d79e0555ce60151888a7ddc52202905a119cedd398f",
   "packages": [
     {
       "path": "mods/architectury-api.bun.json",
@@ -333,7 +333,7 @@
       "project-id": "qANg5Jrr",
       "version-id": "HXD8kS5O",
       "sha512": "6d029c61c71503dbf03710a0a944b462fc0351a862db773d4ffe39ffe8d8a205d12a4f031361d82867d365a2335abbdc91859a2777108ca4c9c14fe243b92197",
-      "sidecar-hash": "de87bc35c9c0fbe7464c40bd977f76255be965fb15524369e8a52546e13f49829960d24de3aef9135c09486681b4284ae21d1afa10de45ebdf3055f0832b579c",
+      "sidecar-hash": "00c97c38569f1e09af9eacf048f7ff10ca5d78053eed77bb9ec3c7e5c98eaa1ef4eb65e2b7104658c13ad27e69f197245d0e346d36298e77cfe434a7bfdfa4f4",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
@@ -821,7 +821,7 @@
       "project-id": "4UNJZ4cX",
       "version-id": "27MMxJyP",
       "sha512": "5522392d96fa05d5ba9ac39e138c866eef444efd11d49e6877195932d58f7ef3e275bbe8d58e149550a4ea3b07c96947919960a5a70e9b05f03985b47da3a6f0",
-      "sidecar-hash": "ee62f7a942f34ee1b1d528f1be385a9a6acde916dd421042a78705d564296fe4f83accb02bc86349c243ae42b09aa678979f3ac9868683bde5f218c1a902e39a",
+      "sidecar-hash": "49d80f6a09df6b4fa38753d4f92f14e4052e49ef630e6f525e7d6f7c30f73057240ac28054685b2e4804865d1e14877c0bd83bafbed187e3afa852a943ac098e",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
@@ -1208,22 +1208,24 @@
     {
       "path": "mods/sodium.bun.json",
       "slug": "sodium",
-      "filename": "sodium-neoforge-0.6.13+mc1.21.1.jar",
+      "filename": "sodium-neoforge-0.8.13+mc1.21.1.jar",
       "provider": "modrinth",
       "project-id": "AANobbMI",
-      "version-id": "Pb3OXVqC",
-      "sha512": "ce58f34d05d96c0a109a5cea23c741f6bdb2e6be31fc087c5989274cefca5f10ba0c08c62083cf554a51f2c7667bf46e4164383f675c844e77633aef2659996b",
-      "sidecar-hash": "1ed0a40a03972a836bfc4c8daabdbe58e662d18a347e2c5792d82d322813cfcc5e3f610da71451f1d61ad1cfb42e99367345b6bdc514c119d94f7f63f04e1bcc",
+      "version-id": "uMOpc5uV",
+      "sha512": "4f537696af95411e9daf15795fb5fcbc49913d488a96fa912fa8f1d7db408710995e8a1461190f3cd0f8217bf9e35e9539176592428ed587ca2d7aa84450a390",
+      "sidecar-hash": "aedb4e8c7e4b4eea45d257e9a102df2862c16df7c3f8bf01904d0d8fba8ebe304e91f522ac333535f3c055799e5be201c73e273eaabd0daf9479bb1672f18cff",
       "chosen": "modrinth",
       "providers": {
         "modrinth": {
           "project-id": "AANobbMI",
-          "version-id": "Pb3OXVqC",
-          "filename": "sodium-neoforge-0.6.13+mc1.21.1.jar",
-          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar",
+          "version-id": "uMOpc5uV",
+          "filename": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+          "url": "https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
           "hashes": {
-            "sha512": "ce58f34d05d96c0a109a5cea23c741f6bdb2e6be31fc087c5989274cefca5f10ba0c08c62083cf554a51f2c7667bf46e4164383f675c844e77633aef2659996b"
-          }
+            "sha1": "1757289be21ed18db5b0d90703fa3db1b2de5693",
+            "sha512": "4f537696af95411e9daf15795fb5fcbc49913d488a96fa912fa8f1d7db408710995e8a1461190f3cd0f8217bf9e35e9539176592428ed587ca2d7aa84450a390"
+          },
+          "size": 1292934
         }
       },
       "pinned": true

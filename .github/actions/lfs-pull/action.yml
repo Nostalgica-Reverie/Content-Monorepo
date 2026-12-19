@@ -18,4 +18,6 @@ runs:
       run: git config lfs.storage "$HOME/lfs-storage"
     - name: Fetch LFS objects
       shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: ./monohelper-bin/monohelper lfs-pull ${{ inputs.args }}

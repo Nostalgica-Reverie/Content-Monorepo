@@ -2,6 +2,7 @@
 package lfs
 
 import (
+	"encoding/base64"
 	"fmt"
 	"os"
 	"os/exec"
@@ -139,7 +140,37 @@ func configure() error {
 			return err
 		}
 	}
+	return useJobTokenForLFS()
+}
+
+// useJobTokenForLFS gives GitHub's LFS endpoint the job's own token. A checkout made with
+// BOT_TOKEN (so its pushes start workflows) sends that personal access token to every github.com
+// URL, and GitHub's LFS refuses it; the most specific http.<url>.extraheader wins, so git and its
+// pushes keep BOT_TOKEN and only LFS requests change.
+func useJobTokenForLFS() error {
+	key, value, ok := jobTokenHeader(os.Getenv)
+	if !ok {
+		return nil
+	}
+	fmt.Println("::add-mask::" + strings.TrimPrefix(value, "AUTHORIZATION: basic "))
+	cmd := exec.Command("git", "config", key, value)
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("git config %s: %w", key, err)
+	}
 	return nil
+}
+
+// jobTokenHeader is the extraheader setting for the repository's GitHub LFS endpoint, from
+// GITHUB_TOKEN; ok is false off GitHub Actions or without a token.
+func jobTokenHeader(env func(string) string) (key, value string, ok bool) {
+	token, server, repo := env("GITHUB_TOKEN"), env("GITHUB_SERVER_URL"), env("GITHUB_REPOSITORY")
+	if env("GITHUB_ACTIONS") != "true" || token == "" || server == "" || repo == "" {
+		return "", "", false
+	}
+	key = "http." + strings.TrimSuffix(server, "/") + "/" + repo + ".git/info/lfs.extraheader"
+	value = "AUTHORIZATION: basic " + base64.StdEncoding.EncodeToString([]byte("x-access-token:"+token))
+	return key, value, true
 }
 
 var (

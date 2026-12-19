@@ -60,3 +60,20 @@ func TestParseArgsTakesAWorkflowTag(t *testing.T) {
 		t.Error("parseArgs accepted a tag with --all, which plans nothing")
 	}
 }
+
+func TestJobTokenHeaderTargetsOnlyTheLFSEndpoint(t *testing.T) {
+	env := map[string]string{
+		"GITHUB_ACTIONS":    "true",
+		"GITHUB_TOKEN":      "abc",
+		"GITHUB_SERVER_URL": "https://github.com",
+		"GITHUB_REPOSITORY": "Owner/Repo",
+	}
+	key, value, ok := jobTokenHeader(func(k string) string { return env[k] })
+	if !ok || key != "http.https://github.com/Owner/Repo.git/info/lfs.extraheader" || value != "AUTHORIZATION: basic eC1hY2Nlc3MtdG9rZW46YWJj" {
+		t.Errorf("got %q, %q, %v", key, value, ok)
+	}
+	delete(env, "GITHUB_TOKEN")
+	if _, _, ok := jobTokenHeader(func(k string) string { return env[k] }); ok {
+		t.Error("set a header without a token")
+	}
+}

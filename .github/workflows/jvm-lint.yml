@@ -72,12 +72,13 @@ jobs:
       - id: find
         run: |
           # Each project's Gradle (from its wrapper) and the JDKs it compiles with (jvmToolchain(N),
-          # JavaLanguageVersion.of(N)). 21 runs Gradle itself and goes last, so it's the default.
+          # JavaLanguageVersion.of(N), options.release = N, JavaVersion.VERSION_N, JvmTarget.JVM_N),
+          # plus 21. The highest goes last, so it's the default that runs Gradle itself.
           git ls-files -- ':(glob)**/settings.gradle' ':(glob)**/settings.gradle.kts' | xargs -r -n1 dirname | sort -u |
             while read -r dir; do
               gradle="$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-\(bin\|all\)\.zip$/\1/p' "$dir/gradle/wrapper/gradle-wrapper.properties" 2>/dev/null)"
-              jdks="$( (grep -rhoE '(jvmToolchain|JavaLanguageVersion\.of)\([0-9]+\)' "$dir" --include='*.gradle' --include='*.gradle.kts' |
-                grep -oE '[0-9]+' | grep -vx 21 | sort -un; echo 21) )"
+              jdks="$( (grep -rhoE '(jvmToolchain|JavaLanguageVersion\.of)\([0-9]+\)|options\.release *= *[0-9]+|JavaVersion\.VERSION_[0-9_]+|JvmTarget\.JVM_[0-9_]+' "$dir" --include='*.gradle' --include='*.gradle.kts' |
+                sed -E 's/.*[^0-9]([0-9]+)\)?$/\1/'; echo 21) | sort -un)"
               jq -nc --arg dir "$dir" --arg gradle "${gradle:-current}" --arg jdks "$jdks" '{dir: $dir, gradle: $gradle, jdks: $jdks}'
             done | jq -sc '{include: .}' > matrix.json
           cat matrix.json
