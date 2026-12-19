@@ -104,15 +104,11 @@ func Check(loader Loader, side string, mods []Mod, overrides []byte) ([]Problem,
 		if loaded, err = applyFabricOverrides(loaded, overrides); err != nil {
 			return nil, err
 		}
+		loaded = pickNestedAlternatives(loader, side, loaded)
 	}
-
-	providers := map[string][]candidate{}
+	providers := providerMap(loaded)
 	jars := map[string][]string{}
 	for _, m := range loaded {
-		providers[m.ID] = append(providers[m.ID], candidate{m.ID, m.Version})
-		for _, id := range m.Provides {
-			providers[id] = append(providers[id], candidate{m.ID, m.Version})
-		}
 		if !m.Nested && m.Jar != "" && !slices.Contains(jars[m.ID], m.Jar) {
 			jars[m.ID] = append(jars[m.ID], m.Jar)
 		}
@@ -127,54 +123,99 @@ func Check(loader Loader, side string, mods []Mod, overrides []byte) ([]Problem,
 		}
 	}
 	for _, m := range loaded {
-		for _, d := range m.Deps {
-			if d.Sides != "both" && d.Sides != side {
-				continue
-			}
-			var have []string
-			matched, mismatched := false, false
-			for _, c := range providers[d.ID] {
-				ok, known := d.Want.match(c.version)
-				if !ok && d.ID == "minecraft" && loader.Name != "fabric" {
-					ok, known = d.Want.match(minorRelease(loader.Minecraft))
-				}
-				have = append(have, describe(d.ID, c))
-				switch {
-				case ok:
-					matched = true
-				case known:
-					mismatched = true
-				}
-			}
-			present := len(providers[d.ID]) > 0
-			who := m.ID
-			if m.Jar != "" {
-				who = fmt.Sprintf("%s (%s)", m.ID, m.Jar)
-			}
-			var message string
-			switch d.Kind {
-			case Required:
-				if !present {
-					message = fmt.Sprintf("%s requires %s %s, which the %s doesn't have", who, d.ID, d.Want, side)
-				} else if !matched && mismatched {
-					message = fmt.Sprintf("%s requires %s %s, but the %s has %s", who, d.ID, d.Want, side, strings.Join(have, ", "))
-				}
-			case Optional:
-				if present && !matched && mismatched {
-					message = fmt.Sprintf("%s only works with %s %s, but the %s has %s", who, d.ID, d.Want, side, strings.Join(have, ", "))
-				}
-			case Breaks:
-				if matched {
-					message = fmt.Sprintf("%s is incompatible with %s %s, but the %s has %s", who, d.ID, d.Want, side, strings.Join(have, ", "))
-				}
-			}
-			if message != "" {
-				problems = append(problems, Problem{Side: side, Mod: m.ID, Jar: m.Jar, Message: message})
-			}
-		}
+		problems = append(problems, depProblems(loader, side, m, providers)...)
 	}
 	sort.Slice(problems, func(i, j int) bool { return problems[i].Message < problems[j].Message })
 	return problems, nil
+}
+
+// pickNestedAlternatives drops the nested copies of a mod Fabric would not load. A jar may bundle
+// one copy per Minecraft version under the same id (macos-input-fixes does); Fabric's resolver
+// loads a copy whose dependencies hold, so only when none of them does is every copy kept.
+func pickNestedAlternatives(loader Loader, side string, loaded []Mod) []Mod {
+	copies := map[string]int{}
+	for _, m := range loaded {
+		if m.Nested {
+			copies[m.ID]++
+		}
+	}
+	providers := providerMap(loaded)
+	clean := map[string]bool{}
+	for _, m := range loaded {
+		if m.Nested && copies[m.ID] > 1 && len(depProblems(loader, side, m, providers)) == 0 {
+			clean[m.ID] = true
+		}
+	}
+	var kept []Mod
+	for _, m := range loaded {
+		if m.Nested && clean[m.ID] && len(depProblems(loader, side, m, providers)) > 0 {
+			continue
+		}
+		kept = append(kept, m)
+	}
+	return kept
+}
+
+func providerMap(loaded []Mod) map[string][]candidate {
+	providers := map[string][]candidate{}
+	for _, m := range loaded {
+		providers[m.ID] = append(providers[m.ID], candidate{m.ID, m.Version})
+		for _, id := range m.Provides {
+			providers[id] = append(providers[id], candidate{m.ID, m.Version})
+		}
+	}
+	return providers
+}
+
+// depProblems checks one mod's dependencies against what the side loads.
+func depProblems(loader Loader, side string, m Mod, providers map[string][]candidate) []Problem {
+	var problems []Problem
+	for _, d := range m.Deps {
+		if d.Sides != "both" && d.Sides != side {
+			continue
+		}
+		var have []string
+		matched, mismatched := false, false
+		for _, c := range providers[d.ID] {
+			ok, known := d.Want.match(c.version)
+			if !ok && d.ID == "minecraft" && loader.Name != "fabric" {
+				ok, known = d.Want.match(minorRelease(loader.Minecraft))
+			}
+			have = append(have, describe(d.ID, c))
+			switch {
+			case ok:
+				matched = true
+			case known:
+				mismatched = true
+			}
+		}
+		present := len(providers[d.ID]) > 0
+		who := m.ID
+		if m.Jar != "" {
+			who = fmt.Sprintf("%s (%s)", m.ID, m.Jar)
+		}
+		var message string
+		switch d.Kind {
+		case Required:
+			if !present {
+				message = fmt.Sprintf("%s requires %s %s, which the %s doesn't have", who, d.ID, d.Want, side)
+			} else if !matched && mismatched {
+				message = fmt.Sprintf("%s requires %s %s, but the %s has %s", who, d.ID, d.Want, side, strings.Join(have, ", "))
+			}
+		case Optional:
+			if present && !matched && mismatched {
+				message = fmt.Sprintf("%s only works with %s %s, but the %s has %s", who, d.ID, d.Want, side, strings.Join(have, ", "))
+			}
+		case Breaks:
+			if matched {
+				message = fmt.Sprintf("%s is incompatible with %s %s, but the %s has %s", who, d.ID, d.Want, side, strings.Join(have, ", "))
+			}
+		}
+		if message != "" {
+			problems = append(problems, Problem{Side: side, Mod: m.ID, Jar: m.Jar, Message: message})
+		}
+	}
+	return problems
 }
 
 // minorRelease drops a Minecraft version's patch: 1.21.1 is 1.21. FML's VersionSupportMatrix

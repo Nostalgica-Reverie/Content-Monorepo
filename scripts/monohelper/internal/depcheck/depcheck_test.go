@@ -350,3 +350,22 @@ func TestReadJarFindsModsInALibrarysJarJar(t *testing.T) {
 		t.Errorf("mods = %+v", mods)
 	}
 }
+
+func TestCheckLetsFabricPickANestedCopyThatFits(t *testing.T) {
+	mc := func(want string) []Dep {
+		return []Dep{{ID: "minecraft", Kind: Required, Want: must(parseFabricRange(json.RawMessage(`"` + want + `"`))), Sides: "both"}}
+	}
+	helper := Mod{ID: "macos_input_fixes_helper", Version: "1.16", Jar: "mods/mif.jar", Sides: "both"}
+	old := Mod{ID: "macos_input_fixes", Version: "1.16+1.21.11", Jar: "mods/mif.jar > META-INF/jars/old.jar", Nested: true, Sides: "both", Deps: mc("<26.1")}
+	current := Mod{ID: "macos_input_fixes", Version: "1.16+26.3", Jar: "mods/mif.jar > META-INF/jars/new.jar", Nested: true, Sides: "both", Deps: mc(">=26.1")}
+	loader := Loader{Name: "fabric", Minecraft: "26.1.2", LoaderVersion: "0.20.1"}
+	if problems, err := Check(loader, "client", []Mod{helper, old, current}, nil); err != nil || len(problems) != 0 {
+		t.Errorf("one copy fits: %q, %v", messages(problems), err)
+	}
+	future := current
+	future.Deps = mc(">=26.3")
+	problems, _ := Check(loader, "client", []Mod{helper, old, future}, nil)
+	if len(problems) != 2 {
+		t.Errorf("no copy fits, want both reported: %q", messages(problems))
+	}
+}

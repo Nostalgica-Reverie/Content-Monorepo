@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "keytrace",
+  "version": "0.1",
+  "name": "Key Trace (debug)",
+  "description": "Logs key events and dumps a trace to latest.log when a key binding stays down after its key was released.",
+  "environment": "client",
+  "mixins": ["keytrace.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "26.1.2" }
+}

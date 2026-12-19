@@ -20,6 +20,7 @@ Monorepo3 hosts the project source, handles development for;
 - Vital
   
 Plus;
+- KeyTrace, a debug mod that logs key events and catches stuck key bindings
 - Monohelper, our helper Golang program for the monorepo
 - Patcher, the Re-Console compatibility mod 
 - REMTools, the moderation tooling add-on for Reverie's minigame server
