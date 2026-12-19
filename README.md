@@ -6,23 +6,24 @@ Please open an issue if you have a problem with any of our packs. For suggestion
 
 ## What's included?
 Monorepo3 hosts the project source, handles development for;
-- Re-Console (Main, LTS, Fly & Evergreen)
-- Re-Console SMP (Modpack)
-- Simply Legacy (Main, Fly & Evergreen)
-- Simply Optimized Forked
-- Legacy4Server
-- Rekindled Legacy
-- Vital
-- Minigame Client
-- Reimagined Legacy
-- Silver Lining
 - Half Blood
 - Legacy Modpack Resources
+- Legacy4Server
+- Minigame Client
+- Re-Console (Main, LTS, Fly & Evergreen)
+- Re-Console SMP (Modpack)
+- Reimagined Legacy
+- Rekindled Legacy
+- Silver Lining
+- Simply Legacy (Main, Fly & Evergreen)
+- Simply Optimized Forked
+- Vital
   
 Plus;
+- Monohelper, our helper Golang program for the monorepo
 - Patcher, the Re-Console compatibility mod 
 - REMTools, the moderation tooling add-on for Reverie's minigame server
 - Reverie Installer, the Kotlin installer for Reverie modpacks into the vanilla launcher
-- Monohelper, our helper Golang program for the monorepo
   
-#
+# CI/CD
+Monorepo3 uses Blacksmith machines for CI/CD, allowing us to build/publish/test on high-power machine
