@@ -54,7 +54,7 @@ jobs:
             echo "Automated update, $(date -u '+%Y-%m-%d %H:%M') UTC."
             echo
             # shellcheck disable=SC2016 # the backticks are markdown, not substitutions
-            echo 'Packs with `"auto_update": false` in their manifest are skipped. build.yml boot-tests every changed pack on this pull request.'
+            echo 'Packs with `"auto_update": false` in their manifest are skipped. build.yml checks the mod dependencies of every changed pack and boot-tests it on this pull request.'
             echo
             echo "| Pack | Changed files |"
             echo "| --- | --- |"

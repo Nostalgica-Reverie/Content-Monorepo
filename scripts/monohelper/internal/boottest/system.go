@@ -179,6 +179,10 @@ func headlessEnv(display string) []string {
 	if _, ok := env["LP_NUM_THREADS"]; !ok {
 		env["LP_NUM_THREADS"] = strconv.Itoa(clientCores)
 	}
+	// Minecraft 26.4 opens its window with SDL, which finds no matching GLX visual on Xvfb; EGL works.
+	if _, ok := env["SDL_VIDEO_FORCE_EGL"]; !ok {
+		env["SDL_VIDEO_FORCE_EGL"] = "1"
+	}
 	dirs := nonEmpty(strings.Split(os.Getenv("BOOT_TEST_LIBRARY_PATH"), ":"))
 	for _, d := range libraryDirs {
 		if _, err := os.Stat(filepath.Join(d, "libGL.so.1")); err == nil {

@@ -11,13 +11,14 @@ import (
 const (
 	outcomePass      = "pass"
 	outcomeSkipped   = "skipped"
+	outcomeDeps      = "deps"    // the mods' own metadata says a side won't load: see deps.go
 	outcomeSetup     = "setup"   // the harness couldn't run the game: Java, Xvfb, a download, an installer
 	outcomeGame      = "game"    // the game crashed, exited, or left a crash report
 	outcomeTimeout   = "timeout" // the game never reached its milestone, or never stopped
 	outcomeCancelled = "cancelled"
 )
 
-var failOutcomes = []string{outcomeSetup, outcomeGame, outcomeTimeout, outcomeCancelled}
+var failOutcomes = []string{outcomeDeps, outcomeSetup, outcomeGame, outcomeTimeout, outcomeCancelled}
 
 func (r Result) outcome() string {
 	switch {

@@ -32,7 +32,9 @@ const (
 	cancelledPrefix  = "cancelled: "
 	noStopPrefix     = "did not stop within"
 	serverDownPrefix = "the server went down: "
-	noOpenGLPrefix   = "no OpenGL: "
+	// A kicked client sits on the disconnected screen and stays up; only the server log says so.
+	disconnectedPrefix = "the client was disconnected: "
+	noOpenGLPrefix     = "no OpenGL: "
 )
 
 // noOpenGL is a client that can't get an OpenGL context: LWJGL 3's GLFW, or LWJGL 2. NeoForge
@@ -237,6 +239,9 @@ func waitJoined(ctx context.Context, client, server *Game, timeout time.Duration
 	for {
 		if _, ok := server.seenLine("joined"); ok {
 			return ""
+		}
+		if line, ok := server.seenLine("left"); ok {
+			return disconnectedPrefix + line
 		}
 		if problem := client.Problem(); problem != "" {
 			return problem

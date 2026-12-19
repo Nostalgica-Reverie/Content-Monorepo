@@ -187,7 +187,7 @@ func TestMainJSONOnlyReportOnStdout(t *testing.T) {
 	// boot-test resolves symlinks in the paths it is given.
 	forge, broken = ci.Resolve(forge), ci.Resolve(broken)
 
-	code, data := runJSON(t, forge, broken)
+	code, data := runJSON(t, "--no-deps", forge, broken)
 	if code != 1 {
 		t.Errorf("exit code = %d, want 1 for the setup failure", code)
 	}
@@ -203,5 +203,64 @@ func TestMainJSONOnlyReportOnStdout(t *testing.T) {
 	if setup.Pack != "broken" || setup.Stage != "setup" || setup.Status != "fail" || setup.Cause != "harness" ||
 		!reflect.DeepEqual(setup.Inputs, map[string]string{"mrpack": broken}) {
 		t.Errorf("setup = %+v", setup)
+	}
+}
+
+func modJar(t *testing.T, fabricModJSON string) []byte {
+	t.Helper()
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	w, err := zw.Create("fabric.mod.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.Write([]byte(fabricModJSON))
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
+}
+
+// The dependency check reads the jars each side installs; here the library is client-only.
+func TestDepCheckFailsTheSideMissingALibrary(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "fabric-pack.mrpack")
+	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	zw := zip.NewWriter(f)
+	for name, body := range map[string][]byte{
+		"modrinth.index.json":                              []byte(`{"dependencies":{"minecraft":"1.21.1","fabric-loader":"0.16.14"},"files":[]}`),
+		"overrides/mods/caves.jar":                         modJar(t, `{"id":"caves","version":"1.0","depends":{"geckolib":">=4.7","minecraft":"~1.21"}}`),
+		"client-overrides/mods/geckolib.jar":               modJar(t, `{"id":"geckolib","version":"4.7.6"}`),
+		"overrides/config/fabric_loader_dependencies.json": []byte(`{"version":1,"overrides":{"caves":{"-depends":{"minecraft":""}}}}`),
+	} {
+		w, err := zw.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		w.Write(body)
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	f.Close()
+	path = ci.Resolve(path)
+
+	code, data := runJSON(t, "--no-server", "--no-client", path)
+	if code != 1 {
+		t.Errorf("exit code = %d, want 1", code)
+	}
+	r := decodeReport(t, data)
+	if len(r.Results) != 1 {
+		t.Fatalf("results = %+v", r.Results)
+	}
+	got := r.Results[0]
+	want := "server: caves (mods/caves.jar) requires geckolib >=4.7, which the server doesn't have"
+	if got.Stage != "deps" || got.Status != "fail" || got.Outcome != outcomeDeps || got.Cause != "pack" || got.Detail != want {
+		t.Errorf("result = %+v", got)
+	}
+	if len(got.Evidence.LogExcerpts) != 1 || got.Evidence.LogExcerpts[0].Text != want {
+		t.Errorf("excerpts = %+v", got.Evidence.LogExcerpts)
 	}
 }

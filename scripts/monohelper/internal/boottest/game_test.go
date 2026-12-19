@@ -41,6 +41,10 @@ func fakeGame(mode string) {
 				return
 			}
 		}
+	case "rejected":
+		fmt.Println("[12:00:01] [Server thread/INFO]: Done (1.234s)! For help, type \"help\"")
+		fmt.Println("[12:00:03] [Server thread/INFO]: com.mojang.authlib.GameProfile@5e1f[id=<null>,name=BootTest,properties={},legacy=false] (/127.0.0.1:41234) lost connection: Mod rejections")
+		time.Sleep(time.Hour)
 	case "joined":
 		fmt.Println("[12:00:01] [Server thread/INFO]: Done (1.234s)! For help, type \"help\"")
 		fmt.Println("[12:00:03] [Server thread/INFO] [minecraft/DedicatedServer]: BootTest joined the game")
@@ -224,7 +228,7 @@ func childPid(t *testing.T, g *Game) int {
 func startFakeServer(t *testing.T, mode string) *Game {
 	t.Helper()
 	g, err := startGame([]string{os.Args[0]}, filepath.Join(t.TempDir(), mode+"-server.log"),
-		map[string]*regexp.Regexp{"ready": serverReady, "joined": clientJoined},
+		map[string]*regexp.Regexp{"ready": serverReady, "joined": clientJoined, "left": clientLeft},
 		gameOptions{env: append(os.Environ(), fakeGameEnv+"="+mode)})
 	if err != nil {
 		t.Fatal(err)
@@ -238,6 +242,8 @@ func TestWaitJoined(t *testing.T) {
 		name, server, client, want string
 	}{
 		{"the server logs the join", "joined", "hang", ""},
+		{"the server turns the client away", "rejected", "hang", disconnectedPrefix +
+			"[12:00:03] [Server thread/INFO]: com.mojang.authlib.GameProfile@5e1f[id=<null>,name=BootTest,properties={},legacy=false] (/127.0.0.1:41234) lost connection: Mod rejections"},
 		{"the client crashes", "hang", "crash", "crashed: ---- Minecraft Crash Report ----"},
 		{"the server exits", "exit3", "hang", serverDownPrefix + "exited (3)"},
 		{"nobody joins", "hang", "hang", timedOutPrefix + " 0s"},
@@ -300,6 +306,20 @@ func TestNoOpenGLFailsFast(t *testing.T) {
 	} {
 		if !noOpenGL.MatchString(line) {
 			t.Errorf("noOpenGL misses %q", line)
+		}
+	}
+}
+
+func TestClientLeftMatchesOnlyTheTestPlayer(t *testing.T) {
+	for line, want := range map[string]bool{
+		"[12:00:04] [Server thread/INFO]: BootTest lost connection: Disconnected":                                 true,
+		"[12:00:04] [Server thread/INFO]: BootTest (/127.0.0.1:41234) lost connection: Timed out":                 true,
+		"[12:00:04] [Server thread/INFO]: GameProfile@5e1f[name=BootTest,legacy=false] lost connection: Rejected": true,
+		"[12:00:04] [Server thread/INFO]: BootTester lost connection: Disconnected":                               false,
+		"[12:00:04] [Server thread/INFO]: BootTest joined the game":                                               false,
+	} {
+		if got := clientLeft.MatchString(line); got != want {
+			t.Errorf("clientLeft(%q) = %v, want %v", line, got, want)
 		}
 	}
 }

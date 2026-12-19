@@ -40,6 +40,8 @@ const (
 var (
 	serverReady  = regexp.MustCompile(`\]: Done \(\d`)
 	clientJoined = regexp.MustCompile(`\]: ` + player + ` joined the game`)
+	// Before joining, older servers name the player inside a GameProfile: name=BootTest,...
+	clientLeft = regexp.MustCompile(`\b` + player + `\b.*\blost connection\b`)
 	// The last step of the first resource reload; the title screen follows.
 	clientLoaded = regexp.MustCompile(`\]: Sound engine started`)
 	// Fabric logs this once the launcher has unpacked its libraries and the vanilla server.
@@ -61,7 +63,7 @@ type Result struct {
 }
 
 type options struct {
-	server, client               bool
+	deps, server, client         bool
 	serverTimeout, clientTimeout float64
 	settle                       float64
 	serverMemory, clientMemory   string
@@ -87,10 +89,16 @@ func (t *tester) w() io.Writer {
 	return t.out
 }
 
+// DepCheckMain runs only the dependency check: no Java, no game.
+func DepCheckMain(args []string) (int, error) {
+	return Main(append([]string{"--no-server", "--no-client"}, args...))
+}
+
 func Main(args []string) (int, error) {
 	root := ci.Resolve(".boot-test")
 	t := &tester{cache: filepath.Join(root, "cache"), work: filepath.Join(root, "work"), dl: NewDownloader(), shared: &sharedState{}}
 	fs := flag.NewFlagSet("boot-test", flag.ContinueOnError)
+	noDeps := fs.Bool("no-deps", false, "skip the dependency check of each side's mods")
 	noServer := fs.Bool("no-server", false, "skip the dedicated-server test")
 	noClient := fs.Bool("no-client", false, "skip the client test")
 	fs.Float64Var(&t.opts.serverTimeout, "server-timeout", 600, "seconds for the server to finish booting")
@@ -113,7 +121,7 @@ func Main(args []string) (int, error) {
 		os.Stdout = os.Stderr
 		defer func() { os.Stdout = reportOut }()
 	}
-	t.opts.server, t.opts.client = !*noServer, !*noClient
+	t.opts.deps, t.opts.server, t.opts.client = !*noDeps, !*noServer, !*noClient
 	if t.opts.clientLauncher != launcherBuiltin && t.opts.clientLauncher != launcherPortablemc {
 		return 2, ci.UsageError{Msg: "--client-launcher: want builtin or portablemc, got " + t.opts.clientLauncher}
 	}
@@ -224,6 +232,23 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 	inputs["minecraft"] = deps["minecraft"]
 	loader, loaderVersion, loaderTitle := packLoader(deps)
 	portable := t.opts.client && t.opts.clientLauncher == launcherPortablemc
+	report := func(r Result) {
+		fmt.Fprintf(t.w(), "%s: %s %s: %s\n", strings.ToUpper(r.Status), pack, r.Stage, r.Detail)
+	}
+	var results []Result
+	if loader != "" && t.opts.deps {
+		inputs["loader"], inputs["loader_version"] = loader, loaderVersion
+		fmt.Fprintf(t.w(), "\n=== %s: Minecraft %s, %s %s\n--- %s: deps\n", pack, deps["minecraft"], loaderTitle, loaderVersion, pack)
+		result := t.runStage(pack, "deps", func() (Result, error) {
+			return t.testDeps(ctx, pack, &zr.Reader, index, loader, loaderVersion)
+		})
+		result.Inputs = inputs
+		report(result)
+		results = append(results, result)
+	}
+	if !t.opts.server && !t.opts.client {
+		return results
+	}
 	if loader != "fabric" && (loader == "" || !portable) {
 		var loaders []string
 		for name := range deps {
@@ -236,14 +261,18 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 		if names == "" {
 			names = "none"
 		}
-		inputs["loader"] = names
-		return []Result{{Pack: pack, Stage: "-", Status: "skip", Detail: "loader " + names + " is not supported yet", Inputs: inputs}}
+		if _, set := inputs["loader"]; !set {
+			inputs["loader"] = names
+		}
+		return append(results, Result{Pack: pack, Stage: "-", Status: "skip", Detail: "loader " + names + " is not supported yet", Inputs: inputs})
 	}
 	inputs["loader"], inputs["loader_version"] = loader, loaderVersion
 	if portable {
 		inputs["client_launcher"] = launcherPortablemc
 	}
-	fmt.Fprintf(t.w(), "\n=== %s: Minecraft %s, %s %s\n", pack, deps["minecraft"], loaderTitle, loaderVersion)
+	if !t.opts.deps {
+		fmt.Fprintf(t.w(), "\n=== %s: Minecraft %s, %s %s\n", pack, deps["minecraft"], loaderTitle, loaderVersion)
+	}
 	dir := filepath.Join(t.work, pack)
 	if err := os.RemoveAll(dir); err != nil {
 		return setupFailure(err)
@@ -256,7 +285,6 @@ func (t *tester) testPack(ctx context.Context, mrpack string) []Result {
 		return setupFailure(err)
 	}
 
-	var results []Result
 	var worldDir string
 	var live *liveServer
 	serverAt := -1
@@ -450,6 +478,7 @@ type liveServer struct {
 func (t *tester) bootServer(ctx context.Context, pack, instance string, port int, cmd []string, patterns map[string]*regexp.Regexp, keep bool, done func(*Game)) (Result, string, *liveServer, error) {
 	// Every version's server logs a player joining, unlike the joining client.
 	patterns["joined"] = clientJoined
+	patterns["left"] = clientLeft
 	started := time.Now()
 	game, err := startGame(cmd, filepath.Join(t.work, pack, "server.log"), patterns,
 		gameOptions{dir: instance, stdin: true})
@@ -651,7 +680,9 @@ func (t *tester) runClient(ctx context.Context, pack, instance string, cmd []str
 		problem = game.Survive(ctx, seconds(t.opts.settle))
 	}
 	if problem == "" && server != nil {
-		if p := server.Problem(); p != "" {
+		if line, left := server.seenLine("left"); left {
+			problem = disconnectedPrefix + line
+		} else if p := server.Problem(); p != "" {
 			problem = serverDownPrefix + p
 		}
 	}

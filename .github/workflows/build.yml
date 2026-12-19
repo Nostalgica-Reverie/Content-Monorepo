@@ -68,9 +68,9 @@ jobs:
       - name: Install Xvfb and software OpenGL
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends xvfb libgl1-mesa-dri libglx-mesa0 \
+          sudo apt-get install -y -qq --no-install-recommends xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 \
             libxtst6 libxcursor1 libxrandr2 libxxf86vm1 libxi6 libxinerama1
-      - name: Boot-test built modpacks (server, then a client joining it)
+      - name: Boot-test built modpacks (dependency check, server, then a client joining it)
         run: |
           # The runner's RAM; the boot test sizes its parallel packs to fit
           memory="$(awk '/^MemTotal:/ { printf "%dG", $2 / 1048576 }' /proc/meminfo)"

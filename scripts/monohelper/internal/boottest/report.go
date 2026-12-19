@@ -14,7 +14,7 @@ const reportSchema = "boot-test/1"
 
 // Excerpt is a failed game's log tail or one of its crash reports.
 type Excerpt struct {
-	Source string `json:"source"` // log | crash-report
+	Source string `json:"source"` // log | crash-report | dep-check
 	Path   string `json:"path"`   // the log file; a crash report relative to the instance
 	Text   string `json:"text"`
 }
@@ -32,10 +32,11 @@ type reportHarness struct {
 
 type reportResult struct {
 	Pack  string `json:"pack"`
-	Stage string `json:"stage"`          // server | client | setup | -
+	Stage string `json:"stage"`          // deps | server | client | setup | -
 	Rung  string `json:"rung,omitempty"` // V5 for the server, V6 for the client
-	// pass | fail | skip. A fail's cause is "game" when the game itself failed, "harness" when
-	// boot-test could not run it (no Java or Xvfb, a download, a panic).
+	// pass | fail | skip. A fail's cause is "game" when the game itself failed, "pack" when the
+	// dependency check failed it, "harness" when boot-test could not run it (no Java or Xvfb, a
+	// download, a panic).
 	Status     string            `json:"status"`
 	Outcome    string            `json:"outcome"` // see outcome()
 	Cause      string            `json:"cause,omitempty"`
