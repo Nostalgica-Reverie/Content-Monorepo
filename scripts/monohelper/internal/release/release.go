@@ -1,4 +1,4 @@
-// Package release fetches pinned Tangled release binaries. Each archive's SHA-256 is pinned
+// Package release fetches pinned release binaries. Each archive's SHA-256 is pinned
 // here rather than read from the release's .sha256, which sits beside the archive and would
 // change along with it.
 package release
@@ -21,9 +21,10 @@ import (
 )
 
 // Spec is one pinned release binary; Out is a Tangled `cache` path keyed in-file by tag + digest.
+// Member is the binary's path inside the archive, when it isn't Binary at the top level.
 type Spec struct {
 	Tag, SHA256, Archive, URL string
-	Out, Binary               string
+	Out, Binary, Member       string
 }
 
 const packwandDir = "packwand-bin"
@@ -40,6 +41,21 @@ func packwandSpec() Spec {
 		URL:     "https://tangled.org/omoso.tngl.sh/packtools/tags/" + tagID + "/download/" + archive,
 		Out:     packwandDir,
 		Binary:  "packwand",
+	}
+}
+
+// PortablemcSpec is the PortableMC CLI the client boot test launches the game with, installed into out.
+func PortablemcSpec(out string) Spec {
+	const version = "5.0.6"
+	archive := "portablemc-" + version + "-linux-x86_64-gnu.tar.gz"
+	return Spec{
+		Tag:     "v" + version,
+		SHA256:  "9b55d0d75b4e5a30d697109869a301009c5927883d34746ce212605e8a61ecad",
+		Archive: archive,
+		URL:     "https://github.com/theorzr/portablemc/releases/download/v" + version + "/" + archive,
+		Out:     out,
+		Binary:  "portablemc",
+		Member:  strings.TrimSuffix(archive, ".tar.gz") + "/portablemc",
 	}
 }
 
@@ -86,7 +102,11 @@ func (s Spec) Fetch() (cached bool, err error) {
 		return false, fmt.Errorf("%s has sha256 %s, expected %s", s.Archive, digest, s.SHA256)
 	}
 	extracted := filepath.Join(tmp, "extracted")
-	if err := extractMember(archive, s.Binary, extracted); err != nil {
+	member := s.Member
+	if member == "" {
+		member = s.Binary
+	}
+	if err := extractMember(archive, member, extracted); err != nil {
 		return false, err
 	}
 	if err := os.RemoveAll(s.Out); err != nil {

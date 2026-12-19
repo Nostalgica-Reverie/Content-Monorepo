@@ -26,6 +26,19 @@ var drainTimeout = 5 * time.Second
 // killGrace is how long a game gets to exit after SIGTERM before SIGKILL.
 var killGrace = 20 * time.Second
 
+// Detail prefixes outcome() classifies by.
+const (
+	timedOutPrefix   = "timed out after"
+	cancelledPrefix  = "cancelled: "
+	noStopPrefix     = "did not stop within"
+	serverDownPrefix = "the server went down: "
+	noOpenGLPrefix   = "no OpenGL: "
+)
+
+// noOpenGL is a client that can't get an OpenGL context: LWJGL 3's GLFW, or LWJGL 2. NeoForge
+// and Forge then show an error window and keep running, so it would otherwise wait out the timeout.
+var noOpenGL = regexp.MustCompile(`Failed to find (?:any )?(?:a )?valid GLFW profile|GLX: Failed to load GLX|Pixel format not accelerated|Could not create context`)
+
 var crash = regexp.MustCompile(`---- Minecraft Crash Report ----|Caught error loading resourcepacks`)
 
 // Game is a process whose output goes to a log file while patterns are watched for. Exit is
@@ -179,6 +192,9 @@ func (g *Game) Problem() string {
 	if line, crashed := g.seenLine("crash"); crashed {
 		return "crashed: " + line
 	}
+	if line, ok := g.seenLine("nogl"); ok {
+		return noOpenGLPrefix + line
+	}
 	if g.hasExited() {
 		return g.exitDesc
 	}
@@ -206,9 +222,43 @@ func (g *Game) WaitFor(ctx context.Context, name string, timeout time.Duration) 
 			if problem := g.Problem(); problem != "" {
 				return problem
 			}
-			return fmt.Sprintf("timed out after %.0fs", timeout.Seconds())
+			return fmt.Sprintf(timedOutPrefix+" %.0fs", timeout.Seconds())
 		case <-ctx.Done():
-			return "cancelled: " + context.Cause(ctx).Error()
+			return cancelledPrefix + context.Cause(ctx).Error()
+		}
+	}
+}
+
+// waitJoined returns "" once the server logs the player joining, else why it never will: the
+// client or the server went down, or time ran out.
+func waitJoined(ctx context.Context, client, server *Game, timeout time.Duration) string {
+	deadline := time.NewTimer(timeout)
+	defer deadline.Stop()
+	for {
+		if _, ok := server.seenLine("joined"); ok {
+			return ""
+		}
+		if problem := client.Problem(); problem != "" {
+			return problem
+		}
+		if problem := server.Problem(); problem != "" {
+			return serverDownPrefix + problem
+		}
+		select {
+		case <-client.changed:
+		case <-client.exited:
+		case <-server.changed:
+		case <-server.exited:
+		case <-deadline.C:
+			if _, ok := server.seenLine("joined"); ok {
+				return ""
+			}
+			if problem := client.Problem(); problem != "" {
+				return problem
+			}
+			return fmt.Sprintf(timedOutPrefix+" %.0fs", timeout.Seconds())
+		case <-ctx.Done():
+			return cancelledPrefix + context.Cause(ctx).Error()
 		}
 	}
 }
@@ -227,7 +277,7 @@ func (g *Game) Survive(ctx context.Context, d time.Duration) string {
 		case <-deadline.C:
 			return g.Problem()
 		case <-ctx.Done():
-			return "cancelled: " + context.Cause(ctx).Error()
+			return cancelledPrefix + context.Cause(ctx).Error()
 		}
 	}
 }
@@ -290,6 +340,41 @@ func (g *Game) reportFailure(out io.Writer, instance string) []Excerpt {
 		excerpts = append(excerpts, Excerpt{Source: "crash-report", Path: "crash-reports/" + report, Text: strings.ToValidUTF8(string(text), "�")})
 	}
 	return excerpts
+}
+
+// withCrashCause appends what the instance's first crash report says went wrong to detail: its
+// description, then up to three mod-loading failure messages.
+func withCrashCause(detail, instance string) string {
+	reports := crashReports(instance)
+	if len(reports) == 0 {
+		return detail
+	}
+	lines, err := readLines(filepath.Join(instance, "crash-reports", reports[0]))
+	if err != nil {
+		return detail
+	}
+	var description string
+	var failures []string
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		if d, ok := strings.CutPrefix(line, "Description: "); ok && description == "" {
+			description = d
+		} else if f, ok := strings.CutPrefix(line, "Failure message: "); ok {
+			failures = append(failures, f)
+		}
+	}
+	cause := description
+	if len(failures) > 0 {
+		shown := failures[:min(3, len(failures))]
+		cause += ": " + strings.Join(shown, "; ")
+		if more := len(failures) - len(shown); more > 0 {
+			cause += fmt.Sprintf("; and %d more", more)
+		}
+	}
+	if cause == "" {
+		return detail
+	}
+	return detail + " (" + reports[0] + ": " + cause + ")"
 }
 
 func crashReports(instance string) []string {

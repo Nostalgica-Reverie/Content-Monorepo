@@ -43,6 +43,19 @@ func javaMajor(java string) int {
 // that is new enough. The installed-JDK fallback is for the Nixery image, where JAVA_HOME is unset
 // and `java` is not on PATH (nixpkgs' openjdk ships `bin` as a symlink to `lib/openjdk/bin`).
 func findJava(major int) (string, error) {
+	return pickJava(major, false, nil)
+}
+
+// findJavaExact returns a Java of exactly this major version, also trying the runner's
+// JAVA_HOME_<major>_X64 and the extra candidates (such as PortableMC's Mojang runtimes).
+func findJavaExact(major int, extra []string) (string, error) {
+	if home := os.Getenv(fmt.Sprintf("JAVA_HOME_%d_X64", major)); home != "" {
+		extra = append([]string{filepath.Join(home, "bin", "java")}, extra...)
+	}
+	return pickJava(major, true, extra)
+}
+
+func pickJava(major int, exact bool, extra []string) (string, error) {
 	var javas []string
 	for _, home := range []string{os.Getenv(fmt.Sprintf("JAVA_HOME_%d", major)), os.Getenv("JAVA_HOME")} {
 		if home != "" {
@@ -56,6 +69,7 @@ func findJava(major int) (string, error) {
 		installed, _ := filepath.Glob(pattern)
 		javas = append(javas, installed...)
 	}
+	javas = append(javas, extra...)
 	var tried []string
 	seen := map[string]bool{}
 	for _, java := range javas {
@@ -67,7 +81,7 @@ func findJava(major int) (string, error) {
 			continue
 		}
 		found := javaMajor(java)
-		if found >= major {
+		if found == major || (!exact && found > major) {
 			return java, nil
 		}
 		tried = append(tried, fmt.Sprintf("%s (Java %d)", java, found))
@@ -75,6 +89,9 @@ func findJava(major int) (string, error) {
 	detail := ""
 	if len(tried) > 0 {
 		detail = "; tried " + strings.Join(tried, ", ")
+	}
+	if exact {
+		return "", fmt.Errorf("no Java %d found (set JAVA_HOME_%d or put it on PATH)%s", major, major, detail)
 	}
 	return "", fmt.Errorf("no Java %d+ found (set JAVA_HOME_%d or put it on PATH)%s", major, major, detail)
 }
@@ -157,6 +174,10 @@ func headlessEnv(display string) []string {
 		"ALSOFT_DRIVERS":            "null",
 	} {
 		env[k] = v
+	}
+	// llvmpipe otherwise starts a render thread per host core in every client running at once.
+	if _, ok := env["LP_NUM_THREADS"]; !ok {
+		env["LP_NUM_THREADS"] = strconv.Itoa(clientCores)
 	}
 	dirs := nonEmpty(strings.Split(os.Getenv("BOOT_TEST_LIBRARY_PATH"), ":"))
 	for _, d := range libraryDirs {

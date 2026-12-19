@@ -18,14 +18,75 @@ import (
 const (
 	maxAutoJobs   = 6
 	budgetReserve = 3 << 29 // 1.5 GiB of --memory kept for everything but the servers
+	// A client's JVM holds GL buffers and the integrated server outside its heap.
+	clientOverhead = 3 << 29
+	// Cores one pack keeps busy: a server alone, or a client with the server it joins (llvmpipe
+	// gets clientCores render threads, see headlessEnv).
+	serverCores = 2
+	clientCores = 4
 )
 
+// sharedState is what parallel packs share; tester copies point at one.
+type sharedState struct {
+	installs sync.Mutex
+	mu       sync.Mutex
+	keys     map[string]*sync.Mutex
+}
+
+// lockKey serializes work on one loader version's shared server cache.
+func (t *tester) lockKey(key string) func() {
+	if t.shared == nil {
+		return func() {}
+	}
+	t.shared.mu.Lock()
+	if t.shared.keys == nil {
+		t.shared.keys = map[string]*sync.Mutex{}
+	}
+	m, ok := t.shared.keys[key]
+	if !ok {
+		m = &sync.Mutex{}
+		t.shared.keys[key] = m
+	}
+	t.shared.mu.Unlock()
+	m.Lock()
+	return m.Unlock
+}
+
+// lockInstalls serializes installs into PortableMC's shared main dir.
+func (t *tester) lockInstalls() func() {
+	if t.shared == nil {
+		return func() {}
+	}
+	t.shared.installs.Lock()
+	return t.shared.installs.Unlock
+}
+
+// jobShape is the memory one pack needs at its peak and the cores it keeps busy. With PortableMC
+// the server stays up while its client joins, so both heaps count.
+func (t *tester) jobShape() (perJob int64, cores int) {
+	server := parseMemory(t.opts.serverMemory) + 1<<30
+	if !t.opts.client {
+		return server, serverCores
+	}
+	perJob = parseMemory(t.opts.clientMemory) + clientOverhead
+	if t.opts.server {
+		if t.opts.clientLauncher == launcherPortablemc {
+			perJob += server
+		} else {
+			perJob = max(perJob, server)
+		}
+	}
+	return perJob, clientCores
+}
+
 func (t *tester) testAll(ctx context.Context, mrpacks []string) []Result {
+	if t.shared == nil {
+		t.shared = &sharedState{}
+	}
 	jobs := t.opts.jobs
-	if t.opts.client {
-		jobs = 1 // one Xvfb display and the client's memory: keep it simple
-	} else if jobs <= 0 {
-		jobs = autoJobs(len(mrpacks), t.opts.serverMemory, parseMemory(t.opts.memoryBudget))
+	if jobs <= 0 {
+		perJob, cores := t.jobShape()
+		jobs = autoJobsFor(len(mrpacks), perJob, cores, parseMemory(t.opts.memoryBudget))
 	}
 	perPack := make([][]Result, len(mrpacks))
 	if jobs <= 1 || len(mrpacks) == 1 {
@@ -101,7 +162,8 @@ func packName(mrpack string) string {
 }
 
 // versionKey names the shared caches a Fabric pack's server writes to. A pack that can't be read
-// or isn't Fabric gets no key; testPack reports it without touching those caches.
+// or isn't Fabric gets no key; testPack reports it without touching those caches. Forge-family
+// servers keep a cache per loader version and lock it while installing instead (lockKey).
 func versionKey(mrpack string) (string, bool) {
 	zr, err := zip.OpenReader(mrpack)
 	if err != nil {
@@ -138,12 +200,16 @@ func (t *tester) isWarm(key string) bool {
 // bundler unpacked are never fetched through the Downloader, so nothing else refreshes their
 // mtimes; touching them here keeps pruning from removing them while the marker says warm.
 func (t *tester) markWarm(mc, loader string) {
-	key := warmKey(mc, loader)
+	t.markWarmKey(warmKey(mc, loader), "libraries", "server-versions", filepath.Join("fabric-data", "server"))
+}
+
+// markWarmKey marks key warm, touching the files under the cache dirs it vouches for.
+func (t *tester) markWarmKey(key string, dirs ...string) {
 	if t.isWarm(key) {
 		return
 	}
 	now := time.Now()
-	for _, dir := range []string{"libraries", "server-versions", filepath.Join("fabric-data", "server")} {
+	for _, dir := range dirs {
 		filepath.WalkDir(filepath.Join(t.cache, dir), func(path string, d fs.DirEntry, err error) error {
 			if err == nil && d.Type().IsRegular() {
 				os.Chtimes(path, now, now)
@@ -161,9 +227,13 @@ func (t *tester) markWarm(mc, loader string) {
 // each) and half the cores allow, since world generation keeps several threads busy. A budget
 // (--memory) caps free memory, since a container doesn't always expose its runner's limit.
 func autoJobs(packs int, heap string, budget int64) int {
-	perJob := parseMemory(heap) + 1<<30
+	return autoJobsFor(packs, parseMemory(heap)+1<<30, serverCores, budget)
+}
+
+// autoJobsFor fits jobs of perJob bytes and cores CPUs each into free memory and the CPU quota.
+func autoJobsFor(packs int, perJob int64, cores int, budget int64) int {
 	// GOMAXPROCS follows the container's CPU quota (Go 1.25+), unlike NumCPU.
-	jobs := min(packs, maxAutoJobs, max(1, runtime.GOMAXPROCS(0)/2))
+	jobs := min(packs, maxAutoJobs, max(1, runtime.GOMAXPROCS(0)/cores))
 	avail := availableMemory()
 	if budget > 0 && (avail == 0 || budget-budgetReserve < avail) {
 		avail = max(0, budget-budgetReserve)

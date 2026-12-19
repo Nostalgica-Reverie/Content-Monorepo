@@ -79,3 +79,48 @@ func TestMarkWarmTouchesUnpackedFilesAndExpiresBeforePruning(t *testing.T) {
 		t.Error("a marker about to outlive what it vouches for still counts as warm")
 	}
 }
+
+func TestJobShapeCountsWhatRunsAtOnce(t *testing.T) {
+	server := &tester{opts: options{server: true, serverMemory: "3G", clientMemory: "4G"}}
+	if perJob, cores := server.jobShape(); perJob != 4<<30 || cores != serverCores {
+		t.Errorf("server only = %d, %d", perJob, cores)
+	}
+	builtin := &tester{opts: options{server: true, client: true, serverMemory: "3G", clientMemory: "4G", clientLauncher: launcherBuiltin}}
+	if perJob, cores := builtin.jobShape(); perJob != 4<<30+clientOverhead || cores != clientCores {
+		t.Errorf("builtin client = %d, %d", perJob, cores)
+	}
+	// A server PortableMC's client joins stays up beside it.
+	portable := &tester{opts: options{server: true, client: true, serverMemory: "3G", clientMemory: "4G", clientLauncher: launcherPortablemc}}
+	if perJob, _ := portable.jobShape(); perJob != 4<<30+clientOverhead+4<<30 {
+		t.Errorf("portablemc client = %d", perJob)
+	}
+}
+
+func TestLockKeySerializesOneKeyOnly(t *testing.T) {
+	tt := &tester{shared: &sharedState{}}
+	unlockA := tt.lockKey("forge-1.20.1-47.3.0")
+	unlockB := tt.lockKey("neoforge-1.21.1-21.1.268") // a different key doesn't wait
+	acquired := make(chan struct{})
+	go func() {
+		defer close(acquired)
+		tt.lockKey("forge-1.20.1-47.3.0")()
+	}()
+	select {
+	case <-acquired:
+		t.Fatal("a second lock on the same key didn't wait")
+	case <-time.After(50 * time.Millisecond):
+	}
+	unlockA()
+	<-acquired
+	unlockB()
+}
+
+func TestAutoJobsForFitsClientsInTheBudget(t *testing.T) {
+	perJob := int64(4<<30 + clientOverhead)
+	if got := autoJobsFor(100, perJob, clientCores, 12<<30); got > 2 {
+		t.Fatalf("autoJobsFor(12G budget) = %d, want at most 2", got)
+	}
+	if got := autoJobsFor(100, perJob, clientCores, 4<<30); got != 1 {
+		t.Fatalf("autoJobsFor(4G budget) = %d, want 1", got)
+	}
+}

@@ -65,11 +65,16 @@ jobs:
         run: ./monohelper-bin/monohelper build validate
       - name: Minify JSON and build
         run: ./monohelper-bin/monohelper build build
-      - name: Boot-test built modpacks (dedicated server)
+      - name: Install Xvfb and software OpenGL
         run: |
-          # The runner's RAM; the boot test sizes its parallel servers to fit
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends xvfb libgl1-mesa-dri libglx-mesa0 \
+            libxtst6 libxcursor1 libxrandr2 libxxf86vm1 libxi6 libxinerama1
+      - name: Boot-test built modpacks (server, then a client joining it)
+        run: |
+          # The runner's RAM; the boot test sizes its parallel packs to fit
           memory="$(awk '/^MemTotal:/ { printf "%dG", $2 / 1048576 }' /proc/meminfo)"
-          ./monohelper-bin/monohelper boot-test --no-client --memory "$memory"
+          ./monohelper-bin/monohelper boot-test --client-launcher portablemc --memory "$memory"
       - name: Save Packwand store and boot-test caches
         # Pull requests read main's caches; saving their own would only crowd them out
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}

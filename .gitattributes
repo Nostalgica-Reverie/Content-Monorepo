@@ -20,6 +20,7 @@
 *.wav filter=lfs diff=lfs merge=lfs -text
 *.flac filter=lfs diff=lfs merge=lfs -text
 *.nbt filter=lfs diff=lfs merge=lfs -text
+*.cpmmodel filter=lfs diff=lfs merge=lfs -text
 
 # fix commit signing on windows
 .tangled/hooks/* text eol=lf

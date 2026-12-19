@@ -37,6 +37,7 @@ type reportResult struct {
 	// pass | fail | skip. A fail's cause is "game" when the game itself failed, "harness" when
 	// boot-test could not run it (no Java or Xvfb, a download, a panic).
 	Status     string            `json:"status"`
+	Outcome    string            `json:"outcome"` // see outcome()
 	Cause      string            `json:"cause,omitempty"`
 	Detail     string            `json:"detail"`
 	Seconds    float64           `json:"seconds"`
@@ -71,6 +72,7 @@ func writeReport(w io.Writer, results []Result) error {
 			Stage:      res.Stage,
 			Rung:       stageRungs[res.Stage],
 			Status:     res.Status,
+			Outcome:    res.outcome(),
 			Cause:      res.Cause,
 			Detail:     res.Detail,
 			Seconds:    res.Seconds,

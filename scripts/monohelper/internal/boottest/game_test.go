@@ -41,6 +41,13 @@ func fakeGame(mode string) {
 				return
 			}
 		}
+	case "joined":
+		fmt.Println("[12:00:01] [Server thread/INFO]: Done (1.234s)! For help, type \"help\"")
+		fmt.Println("[12:00:03] [Server thread/INFO] [minecraft/DedicatedServer]: BootTest joined the game")
+		time.Sleep(time.Hour)
+	case "nogl":
+		fmt.Println("[19:05:06] [main] [ERROR] Failed to find any valid GLFW profile. Trying 4.6: GLFW error: [0x10006]GLX: Failed to load GLX")
+		time.Sleep(time.Hour)
 	case "crash":
 		fmt.Println("---- Minecraft Crash Report ----")
 		time.Sleep(time.Hour)
@@ -212,4 +219,87 @@ func childPid(t *testing.T, g *Game) int {
 	}
 	t.Fatalf("no child pid in output %q", g.Tail())
 	return 0
+}
+
+func startFakeServer(t *testing.T, mode string) *Game {
+	t.Helper()
+	g, err := startGame([]string{os.Args[0]}, filepath.Join(t.TempDir(), mode+"-server.log"),
+		map[string]*regexp.Regexp{"ready": serverReady, "joined": clientJoined},
+		gameOptions{env: append(os.Environ(), fakeGameEnv+"="+mode)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(g.Kill)
+	return g
+}
+
+func TestWaitJoined(t *testing.T) {
+	for _, tc := range []struct {
+		name, server, client, want string
+	}{
+		{"the server logs the join", "joined", "hang", ""},
+		{"the client crashes", "hang", "crash", "crashed: ---- Minecraft Crash Report ----"},
+		{"the server exits", "exit3", "hang", serverDownPrefix + "exited (3)"},
+		{"nobody joins", "hang", "hang", timedOutPrefix + " 0s"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			server := startFakeServer(t, tc.server)
+			client := startFake(t, tc.client, false)
+			if got := waitJoined(context.Background(), client, server, 300*time.Millisecond); got != tc.want {
+				t.Errorf("waitJoined = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestWithCrashCause(t *testing.T) {
+	instance := t.TempDir()
+	if got := withCrashCause("crashed: x", instance); got != "crashed: x" {
+		t.Errorf("without a report = %q", got)
+	}
+	report := filepath.Join(instance, "crash-reports", "crash-2026-12-18_18.58.04-fml.txt")
+	os.MkdirAll(filepath.Dir(report), 0o755)
+	os.WriteFile(report, []byte(`---- Minecraft Crash Report ----
+Description: Mod loading failures have occurred; consult the issue messages for more details
+
+-- Mod loading issue for: a --
+	Failure message: Mod a requires geckolib 4.7.6 or above
+-- Mod loading issue for: b --
+	Failure message: Mod b requires geckolib 4.9.3 or above
+-- Mod loading issue for: c --
+	Failure message: Mod c requires geckolib 4.7 or above
+-- Mod loading issue for: d --
+	Failure message: Mod d requires geckolib 4.8.0 or above
+`), 0o644)
+	want := "crashed: x (crash-2026-12-18_18.58.04-fml.txt: Mod loading failures have occurred; consult the issue messages for more details: " +
+		"Mod a requires geckolib 4.7.6 or above; Mod b requires geckolib 4.9.3 or above; Mod c requires geckolib 4.7 or above; and 1 more)"
+	if got := withCrashCause("crashed: x", instance); got != want {
+		t.Errorf("withCrashCause =\n%q\nwant\n%q", got, want)
+	}
+}
+
+func TestNoOpenGLFailsFast(t *testing.T) {
+	g, err := startGame([]string{os.Args[0]}, filepath.Join(t.TempDir(), "nogl.log"),
+		map[string]*regexp.Regexp{"loaded": portablemcLoaded, "nogl": noOpenGL},
+		gameOptions{env: append(os.Environ(), fakeGameEnv+"=nogl")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(g.Kill)
+	started := time.Now()
+	problem := g.WaitFor(context.Background(), "loaded", time.Minute)
+	if !strings.HasPrefix(problem, noOpenGLPrefix) || time.Since(started) > 10*time.Second {
+		t.Fatalf("WaitFor = %q after %s, want a fast %q failure", problem, time.Since(started), noOpenGLPrefix)
+	}
+	if got := (Result{Status: "fail", Cause: "harness", Detail: problem}).outcome(); got != outcomeSetup {
+		t.Errorf("outcome = %q, want %q", got, outcomeSetup)
+	}
+	for _, line := range []string{
+		"[Client thread/ERROR]: org.lwjgl.LWJGLException: Pixel format not accelerated",
+		"Failed to find a valid GLFW profile.",
+	} {
+		if !noOpenGL.MatchString(line) {
+			t.Errorf("noOpenGL misses %q", line)
+		}
+	}
 }
