@@ -1,0 +1,50 @@
+{
+  "name": "Debugify",
+  "filename": "debugify-1.21.11+1.2.jar",
+  "side": "both",
+  "download": {
+    "url": "https://cdn.modrinth.com/data/QwxR6Gcd/versions/eY6cliLn/debugify-1.21.11%2B1.2.jar",
+    "hash-format": "sha512",
+    "hash": "763d64b7ae392e19384fbc5d70cfd48f6444d49ef38a43174c98406e741b305eff0bbe35652364b68a4ae489dfb376f919e9c963117633261bcd18a7f214ff74",
+    "extra-hashes": {
+      "sha1": "996ddc157481f3350310fde42da3fb89bab067bc"
+    },
+    "size": 379984
+  },
+  "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "996ddc157481f3350310fde42da3fb89bab067bc",
+      "extra-hashes": {
+        "md5": "0c6add27f456501adeb69f13caeac41a",
+        "murmur2": "4218685128"
+      },
+      "size": 379984,
+      "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/QwxR6Gcd/versions/eY6cliLn/debugify-1.21.11%2B1.2.jar",
+      "hash-format": "sha512",
+      "hash": "763d64b7ae392e19384fbc5d70cfd48f6444d49ef38a43174c98406e741b305eff0bbe35652364b68a4ae489dfb376f919e9c963117633261bcd18a7f214ff74",
+      "extra-hashes": {
+        "sha1": "996ddc157481f3350310fde42da3fb89bab067bc"
+      },
+      "size": 379984
+    }
+  },
+  "update": {
+    "curseforge": {
+      "project-id": 596224,
+      "file-id": 8999746
+    },
+    "modrinth": {
+      "mod-id": "QwxR6Gcd",
+      "version": "eY6cliLn"
+    }
+  },
+  "chosen": "modrinth",
+  "dependencies": [
+    "mods/fabric-api.bun.json",
+    "mods/yacl.bun.json"
+  ]
+}
