@@ -108,10 +108,14 @@ func writeCIKey() (key, fingerprint string, cleanup func(), err error) {
 		cleanup()
 		return "", "", func() {}, err
 	}
-	out, err := exec.Command("ssh-keygen", "-lf", key).CombinedOutput()
+	// -y needs the private key; -lf alone also takes a public one, which then fails at the commit.
+	out, err := exec.Command("ssh-keygen", "-y", "-P", "", "-f", key).CombinedOutput()
+	if err == nil {
+		out, err = exec.Command("ssh-keygen", "-lf", key).CombinedOutput()
+	}
 	if err != nil {
 		cleanup()
-		return "", "", func() {}, fmt.Errorf("the CI SSH key is not a usable private key: %s", strings.TrimSpace(string(out)))
+		return "", "", func() {}, fmt.Errorf("CI_SSH_KEY must be a private key without a passphrase: %s", strings.TrimSpace(string(out)))
 	}
 	return key, strings.TrimSpace(string(out)), cleanup, nil
 }

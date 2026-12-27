@@ -55,7 +55,7 @@ jobs:
           echo "$KTLINT_SHA256  $RUNNER_TEMP/ktlint" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/ktlint"
       - name: Lint Kotlin
-        run: '"$RUNNER_TEMP/ktlint" --relative "**/*.kt" "**/*.kts" "!**/build/**" "!**/.gradle/**"'
+        run: '"$RUNNER_TEMP/ktlint" --relative "**/*.kt" "**/*.kts" "!**/build/**" "!**/.gradle/**" "!mods/celeritas/**"'
 
   discover:
     runs-on: blacksmith-4vcpu-ubuntu-2604

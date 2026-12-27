@@ -86,6 +86,23 @@ func TestCommitAndPushSignsAndRebasesOntoAMovedMain(t *testing.T) {
 	run(t, "", "git", "commit", "-q", "--allow-empty", "-m", "chore: later")
 }
 
+func TestCommitAndPushRefusesAKeyThatCannotSign(t *testing.T) {
+	job(t)
+	dir := t.TempDir()
+	run(t, dir, "ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", "plain")
+	run(t, dir, "ssh-keygen", "-q", "-t", "ed25519", "-N", "secret", "-f", "locked")
+	for _, file := range []string{"plain.pub", "locked"} {
+		keyText, err := os.ReadFile(filepath.Join(dir, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("CI_SSH_KEY", string(keyText))
+		if code, err := CommitAndPush("chore: sync", []string{"first.txt"}); code != 1 || err == nil || !strings.Contains(err.Error(), "CI_SSH_KEY") {
+			t.Errorf("%s: code %d, %v", file, code, err)
+		}
+	}
+}
+
 func TestCommitAndPushWithNothingToCommit(t *testing.T) {
 	origin := job(t)
 	before := run(t, origin, "git", "rev-parse", "main")

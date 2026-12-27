@@ -1,5 +1,3 @@
-import groovy.json.JsonOutput
-
 plugins {
     id("dev.kikugie.stonecutter")
     kotlin("jvm") version "2.3.0" apply false
@@ -28,8 +26,8 @@ val bundleJar = tasks.register<Jar>("bundleJar") {
 
     val properties = mapOf(
         "version" to modVersion,
-        "minecraft" to JsonOutput.toJson(minecraftVersions),
-        "jars" to JsonOutput.toJson(versionJars.values.map { mapOf("file" to "META-INF/jars/$it") }),
+        "minecraft" to minecraftVersions.joinToString("""", """"),
+        "jars" to versionJars.values.joinToString("""" }, { "file": """") { "META-INF/jars/$it" },
     )
     inputs.properties(properties)
     from("src/bundle") { expand(properties) }

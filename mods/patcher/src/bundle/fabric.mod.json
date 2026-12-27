@@ -8,11 +8,11 @@
   "icon": "icon.png",
   "environment": "client",
   "depends": {
-    "minecraft": ${minecraft},
+    "minecraft": ["${minecraft}"],
     "fabric-language-kotlin": "*",
     "legacy": "*",
     "patcher": "*"
   },
-  "jars": ${jars},
+  "jars": [{ "file": "${jars}" }],
   "custom": { "modmenu": { "badges": ["library"] } }
 }
