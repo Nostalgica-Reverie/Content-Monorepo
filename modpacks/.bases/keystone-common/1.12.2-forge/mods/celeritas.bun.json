@@ -2,6 +2,7 @@
   "name": "Celeritas",
   "filename": "celeritas-forge-mc12.2-2.6.0-dev.3+reverie.2.jar",
   "side": "client",
+  "pin": true,
   "download": {
     "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v2.6.0-dev-celeritas/celeritas-forge-mc12.2-2.6.0-dev.3%2Breverie.2.jar",
     "hash-format": "sha512",
@@ -16,7 +17,7 @@
       "slug": "Nostalgica-Reverie/Content-Monorepo",
       "tag": "v2.6.0-dev-celeritas",
       "branch": "",
-      "regex": "^celeritas-forge-mc12\\.2-.+(?<!-api|-sources)\\.jar$"
+      "regex": "^celeritas-forge-mc12\\.2-[0-9.]+(-dev\\.[0-9]+)?(\\+reverie\\.[0-9]+)?\\.jar$"
     }
   },
   "dependencies": [
