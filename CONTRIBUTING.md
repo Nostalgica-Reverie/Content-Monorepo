@@ -17,22 +17,27 @@ Every commit must be signed with an SSH key. GPG signatures are rejected, since 
 Install the repo's hooks once per clone:
 
 ```sh
-./.tangled/hooks/install.sh
+./.github/hooks/install.sh
 ```
 
-The `commit-msg` hook checks the Conventional Commits format and that SSH signing is enabled; the `pre-push` hook checks every commit you push is actually SSH-signed. The `commit-lint` CI workflow runs the same checks, so `--no-verify` won't get a commit merged. jj users (which skips git hooks) can lint on demand with `.tangled/hooks/commit-msg-lint.sh --rev @`.
+The `commit-msg` hook checks the Conventional Commits format and that SSH signing is enabled; the `pre-push` hook checks every commit you push is actually SSH-signed. The `commit-lint` CI workflow runs the same checks, so `--no-verify` won't get a commit merged. jj users (which skips git hooks) can lint on demand with `.github/hooks/commit-msg-lint.sh --rev @`.
 
-`pre-push` also previews what CI will do with the projects you changed: what `validate` will reject, what publishes (only projects whose `version` changed), and pack folders nothing builds. It only warns and never stops a push. Run it yourself with `packwand run pre-push -- origin/main`.
+`pre-push` also previews what CI will do with the projects you changed: what `validate` will reject, what publishes (only projects whose `version` changed), and pack folders nothing builds. It only warns and never stops a push. Run it yourself with `monohelper-bin/monohelper pre-push origin/main`. It needs MonoHelper and CI's Packwand, which you build and fetch from the repo root (again whenever `scripts/monohelper` changes):
+
+```sh
+CGO_ENABLED=0 go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
+./monohelper-bin/monohelper fetch-packwand
+```
 
 VSCodium will suggest the Conventional Commits extension from `.vscode/extensions.json`. If a commit is rejected, click "Show Command Output" on the error to see why.
 
 ### LFS
 Utilize Git LFS for all images or large binary files whenever possible.  
 
-[git-lfs](https://git-lfs.com) must be installed to push. `install.sh` points `core.hooksPath` at `.tangled/hooks`, which hides the hooks `git lfs install` writes to `.git/hooks`, so the repo's own hooks call git-lfs instead (`pre-push` uploads LFS objects after the commit lint passes). If you cloned before installing git-lfs, re-run `install.sh` to enable the LFS filters and fetch the real files. Don't run plain `git lfs install` in this clone; it tries to write hooks into `.tangled/hooks`.
+[git-lfs](https://git-lfs.com) must be installed to push. `install.sh` points `core.hooksPath` at `.github/hooks`, which hides the hooks `git lfs install` writes to `.git/hooks`, so the repo's own hooks call git-lfs instead (`pre-push` uploads LFS objects after the commit lint passes). If you cloned before installing git-lfs, re-run `install.sh` to enable the LFS filters and fetch the real files. Don't run plain `git lfs install` in this clone; it tries to write hooks into `.github/hooks`.
 
 # Tooling
-Monorepo3 runs Packwand, a Zig based tool that manages modpacks as packages. This is a CLI tool you can install [here](https://tangled.org/omoso.tngl.sh/packtools).
+Monorepo3 runs Packwand, a Rust based tool that manages modpacks as packages. CI uses Packwand 27, which only takes packs in the `pwf:41` format: run `packwand lift` in an older pack first. This is a CLI tool you can install [here](https://tangled.org/omoso.tngl.sh/packtools).
 
 We recommend using VSCode or VSCodium for development. These editors are intuitive and easy to work with, so you can get started quickly with a terminal and an editor.
 

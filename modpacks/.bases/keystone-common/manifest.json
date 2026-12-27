@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "keystone-common",
   "name": "Keystone Common",
   "type": "modpack",
@@ -67,5 +67,8 @@
   "automation": {
     "auto_update": true,
     "server_promo": true
+  },
+  "deploy": {
+    "targets": {}
   }
 }

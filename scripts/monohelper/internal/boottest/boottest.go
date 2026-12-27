@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"time"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
 )
 
 const (
@@ -189,24 +189,38 @@ func Main(args []string) (int, error) {
 	return 0, nil
 }
 
-// builtMrpacks lists the Modrinth artifacts of the modpack targets `build build` produced, as the
-// workspace's boot-plan script reads them (.packwandcs/luau/boot-plan.luau).
+// builtMrpacks lists the Modrinth artifacts of the modpack targets `build build` produced.
 func builtMrpacks() ([]string, error) {
-	data, err := ci.RunScript(ci.PackwandBin(), "boot-plan")
+	data, err := os.ReadFile(ci.BuildTargets)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, fmt.Errorf("%s not found: run `monohelper build build` first or pass mrpacks to test", ci.BuildTargets)
+	}
 	if err != nil {
 		return nil, err
 	}
-	var plan struct {
-		Built   bool     `json:"built"`
-		Mrpacks []string `json:"mrpacks"`
+	var targets []struct {
+		ProjectType string `json:"projectType"`
+		Artifacts   []struct {
+			Path     string `json:"path"`
+			Platform string `json:"platform"`
+			Exists   bool   `json:"exists"`
+		} `json:"artifacts"`
 	}
-	if err := json.Unmarshal(data, &plan); err != nil {
-		return nil, fmt.Errorf("parsing the boot-plan data: %w", err)
+	if err := json.Unmarshal(data, &targets); err != nil {
+		return nil, fmt.Errorf("parsing %s: %w", ci.BuildTargets, err)
 	}
-	if !plan.Built {
-		return nil, fmt.Errorf("%s not found: run `monohelper build build` first or pass mrpacks to test", ci.BuildTargets)
+	var mrpacks []string
+	for _, target := range targets {
+		if target.ProjectType != "modpack" {
+			continue
+		}
+		for _, artifact := range target.Artifacts {
+			if artifact.Platform == "modrinth" && artifact.Exists {
+				mrpacks = append(mrpacks, artifact.Path)
+			}
+		}
 	}
-	return plan.Mrpacks, nil
+	return mrpacks, nil
 }
 
 // testPack runs every enabled stage for one mrpack; any failure becomes a Result, never an abort.

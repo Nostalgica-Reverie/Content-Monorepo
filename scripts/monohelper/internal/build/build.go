@@ -1,6 +1,5 @@
-// Package build holds the validation and build steps of the `build` workflow. What to lint,
-// validate and build is decided by the workspace's ci-plan script on Packwand's packluau
-// (.packwandcs/luau/ci-plan.luau, which runs `@pw/ci`); Go runs what it decides.
+// Package build holds the validation and build steps of the `build` workflow, over what the push
+// changed (ci.LoadPlan).
 //
 //	monohelper build lint       syntax-lint the files the push changed
 //	monohelper build validate   validate the manifests of the projects the push changed
@@ -16,7 +15,7 @@ import (
 	"path/filepath"
 	"slices"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
 )
 
 // lintBatch keeps one `packwand lint` command line well under the system's argument limit.
@@ -39,15 +38,15 @@ func Main(args []string) (int, error) {
 
 // plan is the build workflow's plan: base..HEAD, where base is the commit the last successful
 // build finished on (ci.BuildTag), or HEAD's first parent.
-func plan(pw string) (ci.Plan, error) {
+func plan() (ci.Plan, error) {
 	base := ci.Base(ci.BuildTag, 1)
 	fmt.Printf("planning %s..HEAD\n", base)
-	return ci.LoadPlan(pw, base)
+	return ci.LoadPlan(base)
 }
 
 func lint() (int, error) {
 	pw := ci.PackwandBin()
-	p, err := plan(pw)
+	p, err := plan()
 	if err != nil {
 		return 1, err
 	}
@@ -67,9 +66,12 @@ func lint() (int, error) {
 
 func validate() (int, error) {
 	pw := ci.PackwandBin()
-	p, err := plan(pw)
+	p, err := plan()
 	if err != nil {
 		return 1, err
+	}
+	for _, dir := range p.Unsupported {
+		ci.WarnUnsupported(dir, "validated or built")
 	}
 	if len(p.Projects) == 0 {
 		fmt.Println("no pack manifests to validate.")
@@ -94,18 +96,15 @@ func build() (int, error) {
 	}
 	os.Setenv("GITHUB_SHA", sha)
 	pw := ci.PackwandBin()
-	p, err := plan(pw)
+	p, err := plan()
 	if err != nil {
 		return 1, err
 	}
 	// `publish build` is what publish ships; `publish list` names every variant it builds, and
 	// the plan picks the ones the push changed.
-	listed, err := ci.ListTargets(pw, p.Directories())
-	if err != nil {
-		return 1, err
-	}
+	listed, listErr := ci.ListTargets(pw, p.Directories())
 	targets := p.Keep(listed)
-	if len(targets) == 0 {
+	if len(targets) == 0 && listErr == nil {
 		fmt.Println("no pack variants to build.")
 		// An empty list tells boot-test there is nothing to test; a missing file means build never ran.
 		return 0, os.WriteFile(ci.BuildTargets, []byte("[]\n"), 0o644)
@@ -117,8 +116,10 @@ func build() (int, error) {
 			packs = append(packs, dir)
 		}
 	}
-	if err := ci.Run(pw, append([]string{"json", "minify"}, packs...)...); err != nil {
-		return 1, err
+	for _, dir := range packs {
+		if err := ci.MinifyJSON(pw, dir); err != nil {
+			return 1, err
+		}
 	}
 	// Build every target so one failure doesn't hide the others.
 	built := []json.RawMessage{}
@@ -138,18 +139,20 @@ func build() (int, error) {
 	if err := os.WriteFile(ci.BuildTargets, data.Bytes(), 0o644); err != nil {
 		return 1, err
 	}
+	if listErr != nil {
+		return 1, listErr
+	}
 	if len(built) != len(targets) {
 		return 1, nil
 	}
 	return 0, nil
 }
 
-// buildTarget runs `publish build` for one target and returns its resolved target (with artifact paths).
+// buildTarget fetches one target's mods, runs `publish build` for it and returns its resolved
+// target (with artifact paths).
 func buildTarget(pw string, t ci.Target) (json.RawMessage, bool) {
-	args := []string{"publish", "build", t.Manifest}
-	if t.Variant != "" {
-		args = append(args, t.Variant)
-	}
+	ci.Fetch(pw, t)
+	args := []string{"publish", "build", t.Manifest, t.Variant}
 	var stdout bytes.Buffer
 	cmd := exec.Command(pw, args...)
 	cmd.Stdout, cmd.Stderr = &stdout, os.Stderr

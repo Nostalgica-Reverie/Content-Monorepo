@@ -8,13 +8,11 @@ import (
 
 func TestHTTPSEndpoint(t *testing.T) {
 	for remote, want := range map[string]string{
-		"git@knot.nostalgica.net:did:plc:7fglpcnhg7cr4w4k2xgtwvb7":       "https://knot.nostalgica.net/did:plc:7fglpcnhg7cr4w4k2xgtwvb7/info/lfs",
-		"ssh://git@knot.nostalgica.net/did:plc:7fglpcnhg7cr4w4k2xgtwvb7": "https://knot.nostalgica.net/did:plc:7fglpcnhg7cr4w4k2xgtwvb7/info/lfs",
-		"ssh://git@example.org:2222/owner/repo.git":                      "https://example.org/owner/repo/info/lfs",
-		"git@example.org:owner/repo.git":                                 "https://example.org/owner/repo/info/lfs",
-		"https://knot.nostalgica.net/did:plc:7fglpcnhg7cr4w4k2xgtwvb7":   "",
-		"/home/me/repo":        "",
-		"file:///home/me/repo": "",
+		"ssh://git@example.org:2222/owner/repo.git": "https://example.org/owner/repo/info/lfs",
+		"git@example.org:owner/repo.git":            "https://example.org/owner/repo/info/lfs",
+		"https://example.org/owner/repo.git":        "",
+		"/home/me/repo":                             "",
+		"file:///home/me/repo":                      "",
 	} {
 		if got := httpsEndpoint(remote); got != want {
 			t.Errorf("httpsEndpoint(%q) = %q, want %q", remote, got, want)
@@ -42,8 +40,6 @@ func TestParseArgs(t *testing.T) {
 	}
 }
 
-// Replaces TestPacksAndInclude: the changed projects now come from the ci-plan script (`@pw/ci`,
-// whose test in packwandzig pins the path-to-project mapping); Go only joins its globs.
 func TestIncludeJoinsThePlansGlobs(t *testing.T) {
 	globs := []string{"modpacks/.bases/lce-common/**", "modpacks/re-console-main/**"}
 	if got := includeFor(globs); got != "modpacks/.bases/lce-common/**,modpacks/re-console-main/**" {

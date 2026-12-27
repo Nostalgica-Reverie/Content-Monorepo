@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "gold-not-old",
   "name": "Gold Not Old",
   "type": "modpack",
@@ -16,7 +16,7 @@
       "pack": "keystone-common",
       "mappings": [
         {
-          "source": "26.1.2",
+          "source": "26.1.2-fabric",
           "target": "26.1.2-fabric"
         }
       ]
@@ -48,5 +48,8 @@
   },
   "automation": {
     "server_promo": true
+  },
+  "deploy": {
+    "targets": {}
   }
 }

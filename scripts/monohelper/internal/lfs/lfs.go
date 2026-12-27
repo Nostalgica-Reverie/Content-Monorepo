@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
 )
 
 const (
@@ -26,9 +26,8 @@ type options struct {
 	tag     string // the workflow's tag (ci.Base); "" means ci.BuildTag
 }
 
-// Main implements `monohelper lfs-pull --changed [N] [--tag T] | --all`. With --changed, the
-// ci-plan script (`@pw/ci`) names the projects base..HEAD touched, bases' consumers included,
-// so Packwand must be fetched first.
+// Main implements `monohelper lfs-pull --changed [N] [--tag T] | --all`. --changed pulls for the
+// projects base..HEAD touched, bases' consumers included.
 func Main(args []string) (int, error) {
 	opts, err := parseArgs(args)
 	if err != nil {
@@ -37,7 +36,7 @@ func Main(args []string) (int, error) {
 	if opts.tag == "" {
 		opts.tag = ci.BuildTag
 	}
-	// The knot rejects the detached "HEAD" ref that shallow clones leave us on.
+	// git-lfs names the current ref in its requests, so leave the detached HEAD of a pull request.
 	if err := checkoutMain(); err != nil {
 		return 1, err
 	}
@@ -50,7 +49,7 @@ func Main(args []string) (int, error) {
 
 	pull := []string{"lfs", "pull"}
 	if !opts.all {
-		plan, err := ci.LoadPlan(ci.PackwandBin(), ci.Base(opts.tag, opts.changed))
+		plan, err := ci.LoadPlan(ci.Base(opts.tag, opts.changed))
 		switch {
 		case err != nil:
 			fmt.Fprintf(os.Stderr, "could not plan the changed projects (%v); pulling everything\n", err)
@@ -115,7 +114,7 @@ func parseArgs(args []string) (options, error) {
 }
 
 // configure sets transfer options, and an HTTPS endpoint when the remote is SSH: pure-SSH
-// transfers drop out mid-pull, and the knot serves read-only LFS over anonymous HTTPS.
+// transfers drop out mid-pull.
 func configure() error {
 	concurrency := os.Getenv("LFS_CONCURRENT_TRANSFERS")
 	if concurrency == "" {

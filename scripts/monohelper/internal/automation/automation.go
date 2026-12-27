@@ -1,6 +1,5 @@
 // Package automation runs full automation for every opted-in pack and pushes each version bump.
-// Serialized: each bump is pushed to main, which triggers `publish`. Which packs opted in is the
-// workspace's full-auto script's answer (.packwandcs/luau/full-auto.luau).
+// Serialized: each bump is pushed to main, which triggers `publish`.
 package automation
 
 import (
@@ -10,8 +9,8 @@ import (
 	"fmt"
 	"os"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/gitpush"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/gitpush"
 )
 
 const report = "automate-report.json"
@@ -20,18 +19,14 @@ func Main(args []string) (int, error) {
 	if len(args) > 0 {
 		return 2, ci.UsageError{Msg: "full-auto takes no arguments"}
 	}
-	data, err := ci.RunScript(ci.PackwandBin(), "full-auto")
+	projects, err := ci.Projects()
 	if err != nil {
 		return 1, err
 	}
-	var packs []struct {
-		ID        string `json:"id"`
-		Directory string `json:"directory"`
-	}
-	if err := json.Unmarshal(data, &packs); err != nil {
-		return 1, fmt.Errorf("parsing the full-auto data: %w", err)
-	}
-	for _, pack := range packs {
+	for _, pack := range projects {
+		if !pack.FullAuto() {
+			continue
+		}
 		r, err := automate(pack.Directory)
 		if err != nil {
 			return 1, err

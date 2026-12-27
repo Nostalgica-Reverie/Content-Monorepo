@@ -16,6 +16,8 @@ concurrency:
 
 env:
   PACKWAND_BIN: packwand-bin/packwand
+  # No background engine left running after a step
+  MPM_NO_ENGINE: '1'
   LFS_URL: ${{ vars.LFS_URL }}
 
 jobs:

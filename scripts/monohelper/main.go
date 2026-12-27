@@ -8,14 +8,15 @@ import (
 	"os"
 	"sort"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/automation"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/boottest"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/build"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/gitpush"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/lfs"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/publish"
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/release"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/automation"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/boottest"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/build"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/gitpush"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/lfs"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/prepush"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/publish"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/release"
 )
 
 var commands = map[string]struct {
@@ -27,10 +28,11 @@ var commands = map[string]struct {
 	"build":           {build.Main, "lint | validate | build what the push changed (ci-plan)"},
 	"boot-test":       {boottest.Main, "boot-test built modpacks (dependency check, server, then client under Xvfb)"},
 	"dep-check":       {boottest.DepCheckMain, "check built modpacks' mod dependencies on each side, without booting"},
-	"publish":         {publish.Main, "publish every planned pack/mod variant"},
+	"publish":         {publish.Main, "publish every planned modpack variant"},
 	"commit-and-push": {gitpush.Main, "commit paths and push to the default branch"},
+	"pre-push":        {prepush.Main, "preview what CI will do with <base> [head] (the pre-push hook)"},
 	"ci-tag":          {gitpush.TagMain, "mark HEAD as where a workflow last finished (push to main only)"},
-	"open-pr":         {gitpush.PullRequestMain, "commit paths to a branch and open (or update) a GitHub or Tangled pull request"},
+	"open-pr":         {gitpush.PullRequestMain, "commit paths to a branch and open (or update) its pull request"},
 	"full-auto":       {automation.Main, "run full automation for opted-in packs"},
 }
 

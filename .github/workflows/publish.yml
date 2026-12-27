@@ -23,7 +23,7 @@ concurrency:
 
 env:
   PACKWAND_BIN: packwand-bin/packwand
-  PACKWAND_STORE: .packwand-store
+  MPM_STORE: .mpm-store
   CI_INPUT_BASE: ${{ inputs.base }}
   LFS_URL: ${{ vars.LFS_URL }}
 
@@ -49,7 +49,7 @@ jobs:
       - name: Restore Packwand store cache
         uses: actions/cache/restore@v6
         with:
-          path: .packwand-store
+          path: .mpm-store
           key: publish-store-${{ github.run_id }}
           restore-keys: publish-store-
       - name: Publish planned content sequentially
@@ -61,7 +61,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v6
         with:
-          path: .packwand-store
+          path: .mpm-store
           key: publish-store-${{ github.run_id }}
       - name: Mark this commit published
         run: ./monohelper-bin/monohelper ci-tag ci/published-main

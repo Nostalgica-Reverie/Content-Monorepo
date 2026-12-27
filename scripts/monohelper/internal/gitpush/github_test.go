@@ -4,8 +4,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"os"
-	"os/exec"
 	"strings"
 	"testing"
 	"time"
@@ -74,32 +72,5 @@ func TestSyncPullDoesNotRetryARefusal(t *testing.T) {
 	c.token = "wrong"
 	if _, _, err := c.syncPull("b", "main", "t", ""); err == nil || len(got) != 1 {
 		t.Fatalf("err = %v after %d requests; want one refused request", err, len(got))
-	}
-}
-
-func TestOnGitHubPushesToOriginAsTheActionsBot(t *testing.T) {
-	t.Setenv("GITHUB_ACTIONS", "true")
-	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
-	t.Setenv("CI_SSH_KEY", "")
-	t.Setenv("TANGLED_CI_SSH_KEY", "")
-	if got := pushTransport(); got != "github" {
-		t.Fatalf("transport = %q", got)
-	}
-	r, err := openRemote(nil)
-	if err != nil || r.url != "origin" {
-		t.Fatalf("remote = %+v, %v", r, err)
-	}
-	t.Chdir(t.TempDir())
-	if out, err := exec.Command("git", "init", "-q").CombinedOutput(); err != nil {
-		t.Fatalf("git init: %v\n%s", err, out)
-	}
-	cleanup, err := setCommitter(nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer cleanup()
-	out, _ := exec.Command("git", "config", "user.name").Output()
-	if got := strings.TrimSpace(string(out)); got != "github-actions[bot]" {
-		t.Fatalf("user.name = %q", got)
 	}
 }

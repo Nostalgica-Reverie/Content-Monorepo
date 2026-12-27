@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "reminiscence",
   "name": "Reminiscence",
   "type": "modpack",
@@ -37,7 +37,10 @@
     }
   },
   "automation": {
-    "server_promo": false,
-    "auto_update": false
+    "auto_update": false,
+    "server_promo": false
+  },
+  "deploy": {
+    "targets": {}
   }
 }

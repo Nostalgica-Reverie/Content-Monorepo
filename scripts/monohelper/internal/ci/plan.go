@@ -2,15 +2,15 @@ package ci
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
-	"strings"
 )
 
 // The tags a workflow moves to the commit it last finished on, so the next run diffs from there:
-// Tangled's spindle names only a push's new commit, not where the branch was before it, and a
-// failed GitHub run would otherwise leave its commits out of the next push's diff.
+// a failed run would otherwise leave its commits out of the next push's diff.
 // Build and publish keep one each, since both run on the same push.
 const (
 	BuildTag   = "ci/built-main"
@@ -88,20 +88,20 @@ type Target struct {
 // Project is a project the plan touches: its directory, its id, why (changed, or a base it is
 // built from changed), and the variants that need building.
 type Project struct {
-	Directory string   `json:"directory"`
-	ID        string   `json:"id"`
-	Reasons   []string `json:"reasons"`
-	Variants  []string `json:"variants"`
+	Directory string
+	ID        string
+	Reasons   []string
+	Variants  []string
 }
 
-// Plan is what `@pw/ci` decided for base..HEAD (packwandzig's packages/stdlib/ci.luau).
+// Plan is what CI does for base..HEAD.
 type Plan struct {
-	Base       string    `json:"base"`
-	Head       string    `json:"head"`
-	Projects   []Project `json:"projects"`
-	Targets    []Target  `json:"targets"`
-	LFSInclude []string  `json:"lfs_include"`
-	LintFiles  []string  `json:"lint_files"`
+	Projects []Project
+	// Unsupported lists touched projects that Packwand 27 can't build (anything but a modpack).
+	Unsupported []string
+	Targets     []Target
+	LFSInclude  []string
+	LintFiles   []string
 }
 
 // Directories lists the plan's project directories, in its order.
@@ -113,88 +113,73 @@ func (p Plan) Directories() []string {
 	return dirs
 }
 
-// LoadPlan runs the workspace's ci-plan script (.packwandcs/luau/ci-plan.luau) over base..HEAD
-// at the repository root and reads the plan from its report.
-func LoadPlan(pw, base string) (Plan, error) {
-	data, err := RunScript(pw, "ci-plan", base, "HEAD")
+// LoadPlan plans base..HEAD at the repository root.
+func LoadPlan(base string) (Plan, error) {
+	paths, changes, err := Changes(base, "HEAD")
 	if err != nil {
 		return Plan{}, err
 	}
-	return decodePlan(data)
-}
-
-// ParsePlan reads the plan from `run ci-plan --json` output: the report's one data item.
-func ParsePlan(out string) (Plan, error) {
-	data, err := DataItem("ci-plan", out)
-	if err != nil {
-		return Plan{}, err
-	}
-	return decodePlan(data)
-}
-
-func decodePlan(data json.RawMessage) (Plan, error) {
 	var plan Plan
-	if err := json.Unmarshal(data, &plan); err != nil {
-		return Plan{}, fmt.Errorf("parsing the ci-plan data: %w", err)
+	for _, c := range changes {
+		directory := c.Project.Directory
+		plan.LFSInclude = append(plan.LFSInclude, directory+"/**")
+		if !c.Project.Supported() {
+			plan.Unsupported = append(plan.Unsupported, directory)
+			continue
+		}
+		variants := c.Variants()
+		plan.Projects = append(plan.Projects, Project{Directory: directory, ID: c.Project.Manifest.ID, Reasons: c.Reasons(), Variants: variants})
+		for _, variant := range variants {
+			plan.Targets = append(plan.Targets, Target{Manifest: directory + "/manifest.json", Variant: variant})
+		}
+	}
+	for _, file := range paths {
+		// A deleted file is gone, and a symlink's target is linted under its own name.
+		if info, err := os.Lstat(file); err == nil && info.Mode().IsRegular() {
+			plan.LintFiles = append(plan.LintFiles, file)
+		}
 	}
 	return plan, nil
 }
 
-// RunScript runs the workspace script .packwandcs/luau/<name>.luau at the repository root, with
-// args as its `...`, and returns the data item it reported: the scripts decide, Go runs what they
-// decide (scripts/monohelper/PACKLUAU.md).
-func RunScript(pw, name string, args ...string) (json.RawMessage, error) {
-	cmd := []string{"run", name, "--json"}
-	if len(args) > 0 {
-		cmd = append(append(cmd, "--"), args...)
-	}
-	out, err := Output(pw, cmd...)
-	if err != nil {
-		return nil, err
-	}
-	return DataItem(name, out)
+// WarnUnsupported says, as a GitHub annotation, that CI leaves a project out.
+func WarnUnsupported(directory, step string) {
+	fmt.Printf("::warning file=%s/manifest.json::not %s: Packwand 27 handles modpacks only; use packwand-old (26.12.0) by hand\n", directory, step)
 }
 
-// DataItem returns the first data item of a script's report, from `run <name> --json` output.
-func DataItem(name, out string) (json.RawMessage, error) {
-	var run struct {
-		Report struct {
-			Items []struct {
-				Kind  string          `json:"kind"`
-				Value json.RawMessage `json:"value"`
-			} `json:"items"`
-		} `json:"report"`
-	}
-	if err := json.Unmarshal([]byte(strings.TrimSpace(out)), &run); err != nil {
-		return nil, fmt.Errorf("parsing `run %s --json` output: %w", name, err)
-	}
-	for _, item := range run.Report.Items {
-		if item.Kind == "data" {
-			return item.Value, nil
-		}
-	}
-	return nil, fmt.Errorf("%s reported no data", name)
-}
-
-// ListTargets runs `publish list` over the projects' manifests: every variant `publish build`
-// builds, by absolute manifest path.
+// ListTargets runs `publish list` for each project: every variant `publish build` builds, by
+// absolute manifest path. A project that can't be listed (one not lifted to pwf:41, say) doesn't
+// hide the others: the error joins each failure, and the targets are the rest's.
 func ListTargets(pw string, dirs []string) ([]Target, error) {
-	if len(dirs) == 0 {
-		return nil, nil
-	}
-	manifests := make([]string, len(dirs))
-	for i, dir := range dirs {
-		manifests[i] = dir + "/manifest.json"
-	}
-	out, err := Output(pw, append([]string{"publish", "list"}, manifests...)...)
-	if err != nil {
-		return nil, err
-	}
 	var targets []Target
-	if err := json.Unmarshal([]byte(out), &targets); err != nil {
-		return nil, fmt.Errorf("parsing `publish list` output: %w", err)
+	var failures []error
+	for _, dir := range dirs {
+		out, err := Output(pw, "publish", "list", dir+"/manifest.json")
+		if err != nil {
+			failures = append(failures, err)
+			continue
+		}
+		var listed []Target
+		if err := json.Unmarshal([]byte(out), &listed); err != nil {
+			failures = append(failures, fmt.Errorf("parsing `publish list` output for %s: %w", dir, err))
+			continue
+		}
+		targets = append(targets, listed...)
 	}
-	return targets, nil
+	return targets, errors.Join(failures...)
+}
+
+// Fetch downloads a target's mods, which `publish build` reads from the store. A failure is only
+// reported: the build is the judge of whether it needed the missing file, and names it if so.
+func Fetch(pw string, t Target) {
+	if err := Run(pw, "-C", filepath.Join(filepath.Dir(t.Manifest), t.Variant), "fetch"); err != nil {
+		fmt.Fprintf(os.Stderr, "warning: %v\n", err)
+	}
+}
+
+// MinifyJSON minifies a project's JSON; Packwand updates the locks that hash the files.
+func MinifyJSON(pw, dir string) error {
+	return Run(pw, "-C", dir, "json", "minify", ".")
 }
 
 // Keep returns the targets of `listed` (what `publish list` builds) that the plan names, in

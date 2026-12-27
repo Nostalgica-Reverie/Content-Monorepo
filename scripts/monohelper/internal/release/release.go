@@ -13,34 +13,40 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
 )
 
-// Spec is one pinned release binary; Out is a Tangled `cache` path keyed in-file by tag + digest.
-// Member is the binary's path inside the archive, when it isn't Binary at the top level.
+// Spec is one pinned release binary; Out is a cached path keyed in-file by tag + digest.
+// Member is the binary's path inside the archive, when it isn't Binary at the top level. Tree
+// installs the archive's one top-level directory as Out, for a binary that needs the files beside
+// it; Out/Binary is then a link to Member, a path in that directory.
 type Spec struct {
 	Tag, SHA256, Archive, URL string
 	Out, Binary, Member       string
+	Tree                      bool
 }
 
 const packwandDir = "packwand-bin"
 
 func packwandSpec() Spec {
-	tag := envOr("PACKWAND_TAG", "packwand-v26.11.1")
+	tag := envOr("PACKWAND_TAG", "packwand-v27.0.0")
 	// Download path segment Tangled gives the tag's artifacts (the tag object's id).
-	tagID := envOr("PACKWAND_TAG_ID", "b0b266804c41d8d2a6fe1167ebf26c2be7424f9a")
+	tagID := envOr("PACKWAND_TAG_ID", "99dd5b8c7de6bc906fcf703c8ed79e0b518334d3")
 	archive := "packwand-cli-linux-x64.tar.gz"
 	return Spec{
 		Tag:     tag,
-		SHA256:  envOr("PACKWAND_SHA256", "14f3ba32d604a736d3e8eba10e38554a831bbba219ba5760f228b03098e47c38"),
+		SHA256:  envOr("PACKWAND_SHA256", "8a4031a63015def84b8be71ca189e9bb54e8c3fd2ed9d60920931bddcf874440"),
 		Archive: archive,
 		URL:     "https://tangled.org/omoso.tngl.sh/packtools/tags/" + tagID + "/download/" + archive,
 		Out:     packwandDir,
 		Binary:  "packwand",
+		Member:  "bin/packwand",
+		Tree:    true,
 	}
 }
 
@@ -60,7 +66,7 @@ func PortablemcSpec(out string) Spec {
 }
 
 // PackwandMain implements `monohelper fetch-packwand`: the static Packwand CLI in packwand-bin,
-// which bundles Packopt.
+// with the worker programs and data it runs from beside it.
 func PackwandMain(args []string) (int, error) {
 	if len(args) > 0 {
 		return 2, ci.UsageError{Msg: "fetch-packwand takes no arguments"}
@@ -101,6 +107,12 @@ func (s Spec) Fetch() (cached bool, err error) {
 	} else if digest != s.SHA256 {
 		return false, fmt.Errorf("%s has sha256 %s, expected %s", s.Archive, digest, s.SHA256)
 	}
+	if s.Tree {
+		if err := s.installTree(archive); err != nil {
+			return false, err
+		}
+		return false, os.WriteFile(revFile, []byte(stamp+"\n"), 0o644)
+	}
 	extracted := filepath.Join(tmp, "extracted")
 	member := s.Member
 	if member == "" {
@@ -119,6 +131,23 @@ func (s Spec) Fetch() (cached bool, err error) {
 		return false, err
 	}
 	return false, os.WriteFile(revFile, []byte(stamp+"\n"), 0o644)
+}
+
+// installTree replaces Out with the archive's top-level directory and links Binary to Member.
+func (s Spec) installTree(archive string) error {
+	if err := os.RemoveAll(s.Out); err != nil {
+		return err
+	}
+	if err := os.Mkdir(s.Out, 0o755); err != nil {
+		return err
+	}
+	if err := extractTree(archive, s.Out); err != nil {
+		return err
+	}
+	if !ci.IsFile(filepath.Join(s.Out, s.Member)) {
+		return fmt.Errorf("%s has no %s", s.Archive, s.Member)
+	}
+	return os.Symlink(s.Member, filepath.Join(s.Out, s.Binary))
 }
 
 // download fetches url to dest, retrying transient failures like `curl --retry 3`.
@@ -166,6 +195,65 @@ func sha256File(path string) (string, error) {
 		return "", err
 	}
 	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+// extractTree unpacks a .tar.gz into dest without each entry's first path segment. os.Root keeps
+// every write inside dest.
+func extractTree(archive, dest string) error {
+	root, err := os.OpenRoot(dest)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	f, err := os.Open(archive)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	gz, err := gzip.NewReader(f)
+	if err != nil {
+		return err
+	}
+	tr := tar.NewReader(gz)
+	for {
+		hdr, err := tr.Next()
+		if errors.Is(err, io.EOF) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		_, name, _ := strings.Cut(strings.TrimPrefix(hdr.Name, "./"), "/")
+		if name = strings.TrimSuffix(name, "/"); name == "" {
+			continue
+		}
+		if err := extractEntry(root, tr, hdr, name); err != nil {
+			return fmt.Errorf("%s: %s: %w", filepath.Base(archive), hdr.Name, err)
+		}
+	}
+}
+
+func extractEntry(root *os.Root, r io.Reader, hdr *tar.Header, name string) error {
+	if err := root.MkdirAll(path.Dir(name), 0o755); err != nil {
+		return err
+	}
+	switch hdr.Typeflag {
+	case tar.TypeDir:
+		return root.MkdirAll(name, 0o755)
+	case tar.TypeSymlink:
+		return root.Symlink(hdr.Linkname, name)
+	case tar.TypeReg:
+		out, err := root.OpenFile(name, os.O_CREATE|os.O_WRONLY|os.O_EXCL, hdr.FileInfo().Mode().Perm())
+		if err != nil {
+			return err
+		}
+		if _, err := io.Copy(out, r); err != nil {
+			out.Close()
+			return err
+		}
+		return out.Close()
+	}
+	return fmt.Errorf("unexpected entry type %q", hdr.Typeflag)
 }
 
 // extractMember writes the regular-file member `name` of a .tar.gz to dest.

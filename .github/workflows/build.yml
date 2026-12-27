@@ -30,7 +30,7 @@ concurrency:
 
 env:
   PACKWAND_BIN: packwand-bin/packwand
-  PACKWAND_STORE: .packwand-store
+  MPM_STORE: .mpm-store
   CI_INPUT_BASE: ${{ inputs.base }}
   LFS_URL: ${{ vars.LFS_URL }}
 
@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: |
-            .packwand-store
+            .mpm-store
             .boot-test/cache
           key: build-store-${{ github.run_id }}
           restore-keys: build-store-
@@ -81,7 +81,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: |
-            .packwand-store
+            .mpm-store
             .boot-test/cache
           key: build-store-${{ github.run_id }}
       - name: Mark this commit built

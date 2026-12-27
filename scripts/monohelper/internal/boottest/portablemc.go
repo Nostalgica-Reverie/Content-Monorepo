@@ -15,7 +15,7 @@ import (
 	"syscall"
 	"time"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/release"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/release"
 )
 
 const (

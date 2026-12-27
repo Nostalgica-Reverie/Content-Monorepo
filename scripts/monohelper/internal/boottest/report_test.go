@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/ci"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/ci"
 )
 
 func decodeReport(t *testing.T, data []byte) report {

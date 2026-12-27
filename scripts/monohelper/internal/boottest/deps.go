@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"tangled.org/nostalgica.net/monorepo3/scripts/monohelper/internal/depcheck"
+	"github.com/Nostalgica-Reverie/Content-Monorepo/scripts/monohelper/internal/depcheck"
 )
 
 const fabricOverridesFile = "config/fabric_loader_dependencies.json"

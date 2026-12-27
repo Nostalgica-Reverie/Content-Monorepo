@@ -4,6 +4,7 @@
 *.packwand
 packwand-bin/
 .packwand-store/
+.mpm-store/
 # Packwand runtime state (pwf:31 write lock and transaction journal); .packwandcs/helpers/ stays tracked
 **/.packwandcs/write.lock
 **/.packwandcs/tx/

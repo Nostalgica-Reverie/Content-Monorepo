@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 100
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          sparse-checkout: .tangled/hooks
+          sparse-checkout: .github/hooks
       - name: Lint commit messages
         env:
           EVENT: ${{ github.event_name }}
@@ -29,7 +29,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -eu
-          lint=.tangled/hooks/commit-msg-lint.sh
+          lint=.github/hooks/commit-msg-lint.sh
           chmod +x "$lint"
 
           if [ "$EVENT" = "pull_request" ]; then

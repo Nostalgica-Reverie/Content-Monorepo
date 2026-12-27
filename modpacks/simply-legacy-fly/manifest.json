@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "simply-legacy-fly",
   "name": "Simply Legacy Fly",
   "type": "modpack",
@@ -19,8 +19,7 @@
         "name": "fabric",
         "version": "0.20.1"
       },
-      "version": "26.10",
-      "datapack-folder": "./resources/datapack/required/"
+      "version": "26.10"
     }
   ],
   "pack": {
@@ -39,5 +38,8 @@
   },
   "automation": {
     "server_promo": false
+  },
+  "deploy": {
+    "targets": {}
   }
 }

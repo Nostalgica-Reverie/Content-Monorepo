@@ -22,10 +22,17 @@ type UsageError struct{ Msg string }
 
 func (e UsageError) Error() string { return e.Msg }
 
-// Init makes PACKWAND_STORE absolute so it survives the working-directory changes of children.
+// Init sets up the environment Packwand runs in: an absolute MPM_STORE (it refuses a relative
+// one), and none of the background processes it would leave writing to the store while CI saves
+// the store's cache.
 func Init() {
-	if store := os.Getenv("PACKWAND_STORE"); store != "" {
-		os.Setenv("PACKWAND_STORE", Resolve(store))
+	if store := os.Getenv("MPM_STORE"); store != "" {
+		os.Setenv("MPM_STORE", Resolve(store))
+	}
+	for _, name := range []string{"MPM_NO_ENGINE", "MPM_NO_FETCH_SEAL", "MPM_NO_EXPORT_SEAL"} {
+		if os.Getenv(name) == "" {
+			os.Setenv(name, "1")
+		}
 	}
 }
 

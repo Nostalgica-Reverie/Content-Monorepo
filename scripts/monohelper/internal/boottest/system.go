@@ -17,7 +17,7 @@ import (
 )
 
 // libraryDirs is where software GL/Vulkan and the X client libraries LWJGL dlopen may live:
-// NixOS, Nixery's symlinked root, then FHS distros.
+// NixOS, then FHS distros.
 var libraryDirs = []string{"/run/opengl-driver/lib", "/lib", "/usr/lib64", "/usr/lib/x86_64-linux-gnu", "/usr/lib"}
 
 var javaVersion = regexp.MustCompile(`version "(\d+)(?:\.(\d+))?`)
@@ -40,8 +40,7 @@ func javaMajor(java string) int {
 }
 
 // findJava tries JAVA_HOME_<major>, JAVA_HOME, PATH, then installed JDKs, and returns the first
-// that is new enough. The installed-JDK fallback is for the Nixery image, where JAVA_HOME is unset
-// and `java` is not on PATH (nixpkgs' openjdk ships `bin` as a symlink to `lib/openjdk/bin`).
+// that is new enough.
 func findJava(major int) (string, error) {
 	return pickJava(major, false, nil)
 }

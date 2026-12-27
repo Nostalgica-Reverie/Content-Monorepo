@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "rekindled",
   "name": "Rekindled Legacy",
   "type": "modpack",
@@ -21,15 +21,15 @@
       "pack": "rekindled-common",
       "mappings": [
         {
-          "source": "26.1.2",
+          "source": "26.1.2-fabric",
           "target": "26.1.2-neoforge"
         },
         {
-          "source": "26.1.2",
+          "source": "26.1.2-fabric",
           "target": "1.21.1-neoforge"
         },
         {
-          "source": "26.1.2",
+          "source": "26.1.2-fabric",
           "target": "26.1.2-fabric"
         }
       ]
@@ -51,11 +51,11 @@
         "name": "neoforge",
         "version": "21.1.234"
       },
+      "name": "TU3",
       "version": "25.0.3-TU3",
       "options": {
         "acceptable-game-versions": []
-      },
-      "name": "TU3"
+      }
     },
     {
       "mc_version": "26.1.2",
@@ -82,7 +82,10 @@
     }
   },
   "automation": {
-    "server_promo": true,
-    "auto_update": false
+    "auto_update": false,
+    "server_promo": true
+  },
+  "deploy": {
+    "targets": {}
   }
 }

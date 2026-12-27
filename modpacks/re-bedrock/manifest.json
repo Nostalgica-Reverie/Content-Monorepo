@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "re-bedrock",
   "name": "Re-Bedrock",
   "type": "modpack",
@@ -15,7 +15,7 @@
     "performance_base": {
       "mappings": [
         {
-          "source": "26.3",
+          "source": "26.3-fabric",
           "target": "26.3-fabric"
         }
       ],
@@ -48,11 +48,14 @@
     }
   },
   "automation": {
+    "auto_update": false,
     "server_promo": false,
     "sync_exclude": [
       "config/modpack_defaults/config/modernfix-mixins.properties",
       "config/modpack_defaults/options.txt"
-    ],
-    "auto_update": false
+    ]
+  },
+  "deploy": {
+    "targets": {}
   }
 }

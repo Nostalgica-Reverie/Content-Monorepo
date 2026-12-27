@@ -1,5 +1,5 @@
 {
-  "pack_format": "pwf:31",
+  "pack_format": "pwf:41",
   "id": "qualt",
   "name": "qualt",
   "type": "modpack",
@@ -15,7 +15,7 @@
     "performance_base": {
       "mappings": [
         {
-          "source": "26.1.2",
+          "source": "26.1.2-fabric",
           "target": "26.1.2-fabric"
         }
       ],
@@ -46,7 +46,10 @@
     }
   },
   "automation": {
-    "server_promo": true,
-    "auto_update": false
+    "auto_update": false,
+    "server_promo": true
+  },
+  "deploy": {
+    "targets": {}
   }
 }

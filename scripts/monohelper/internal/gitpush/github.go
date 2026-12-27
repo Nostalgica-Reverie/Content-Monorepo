@@ -9,11 +9,14 @@ import (
 	"time"
 )
 
-// GitHub's side of open-pr: one pull request per branch, opened through the REST API and given
+// open-pr keeps one pull request per branch, opened through the REST API and given
 // the new title and body on every later run. The token is BOT_TOKEN when set: GitHub runs no
 // workflow for a pull request that GITHUB_TOKEN opens or pushes to, so build.yml would not test it.
 
-const githubMaxBody = 60_000 // GitHub refuses a body over 65536 characters
+const (
+	githubMaxBody = 60_000 // GitHub refuses a body over 65536 characters
+	apiAttempts   = 3
+)
 
 func missingGitHubEnv() []string {
 	var missing []string
@@ -51,10 +54,10 @@ func newGitHubClient() *githubClient {
 	}
 }
 
-// call retries rate limits, server errors and network errors, as knotCall does.
+// call retries rate limits, server errors and network errors.
 func (c *githubClient) call(method, path string, input, out any) error {
 	var err error
-	for attempt := 1; attempt <= xrpcRetries; attempt++ {
+	for attempt := 1; attempt <= apiAttempts; attempt++ {
 		if err = doJSON(c.http, method, c.api+path, c.token, input, out); err == nil || !retryable(err) {
 			return err
 		}
@@ -98,7 +101,7 @@ func (c *githubClient) syncPull(branch, target, title, body string) (githubPull,
 }
 
 func openGitHubPull(branch, title, body string) (int, error) {
-	pull, created, err := newGitHubClient().syncPull(branch, defaultBranch(), title, body)
+	pull, created, err := newGitHubClient().syncPull(branch, defaultBranch, title, body)
 	if err != nil {
 		return 1, err
 	}
