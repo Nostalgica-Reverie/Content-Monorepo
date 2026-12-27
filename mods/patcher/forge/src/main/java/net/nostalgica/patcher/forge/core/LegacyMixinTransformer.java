@@ -15,7 +15,9 @@ import org.objectweb.asm.tree.MethodNode;
 public final class LegacyMixinTransformer implements IClassTransformer {
     private static final Set<String> MIXINS = new HashSet<>(Arrays.asList(
         "wily.legacy.mixin.client.GameSettingsMixin",
-        "wily.legacy.mixin.client.ResourcePackRepositoryMixin"
+        "wily.legacy.mixin.client.ResourcePackRepositoryMixin",
+        "com.sumirelabs.pulsar.mixin.MixinSPacketChunkData",
+        "com.sumirelabs.pulsar.mixin.MixinTerrainBuilderPool"
     ));
     private static final String INJECT = "Lorg/spongepowered/asm/mixin/injection/Inject;";
 

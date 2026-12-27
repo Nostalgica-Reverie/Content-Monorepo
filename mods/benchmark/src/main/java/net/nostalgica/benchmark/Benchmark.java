@@ -42,6 +42,8 @@ public final class Benchmark {
             planModels();
         } else if (kind.equals("hud")) {
             planHud();
+        } else if (kind.equals("light")) {
+            planLight();
         } else {
             planPatches();
         }
@@ -103,6 +105,22 @@ public final class Benchmark {
         startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
         steps.add(() -> new HudBenchmarks(mc).run());
         steps.add(this::leaveWorld);
+    }
+
+    private void planLight() {
+        startWorld(new WorldSettings(FLIGHT_SEED, GameType.CREATIVE, true, false, WorldType.DEFAULT));
+        steps.add(() -> {
+            LightBenchmarks light = new LightBenchmarks(mc.getIntegratedServer());
+            light.start();
+            steps.addFirst(() -> waitForLight(light));
+        });
+        steps.add(this::leaveWorld);
+    }
+
+    private void waitForLight(LightBenchmarks light) {
+        if (light.isAlive()) {
+            steps.addFirst(() -> waitForLight(light));
+        }
     }
 
     private void planPatches() {

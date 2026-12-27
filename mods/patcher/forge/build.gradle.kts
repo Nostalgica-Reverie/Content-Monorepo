@@ -27,6 +27,7 @@ repositories {
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:1.12.2-14.23.5.2864"))
     compileOnly("maven.modrinth:legacy4j:sZ2BVvNI")
+    compileOnly("maven.modrinth:mixinbooter:fnOYL1bW")
 }
 
 tasks.jar {
