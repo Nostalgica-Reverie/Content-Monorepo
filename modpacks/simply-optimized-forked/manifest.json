@@ -32,6 +32,10 @@
           "target": "26.1.2-fabric"
         },
         {
+          "source": "1.21.11-fabric",
+          "target": "1.21.11-fabric"
+        },
+        {
           "source": "26.3-fabric",
           "target": "26.3-fabric"
         }
@@ -65,7 +69,23 @@
       "version": "26.11"
     },
     {
+      "mc_version": "1.21.11",
+      "loader": {
+        "name": "fabric",
+        "version": "0.20.1"
+      },
+      "version": "26.11"
+    },
+    {
       "mc_version": "26.3",
+      "loader": {
+        "name": "fabric",
+        "version": "0.20.1"
+      },
+      "version": "26.11"
+    },
+    {
+      "mc_version": "26.4.1",
       "loader": {
         "name": "fabric",
         "version": "0.20.1"
