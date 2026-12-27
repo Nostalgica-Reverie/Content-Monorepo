@@ -132,6 +132,27 @@
       "sidecar_sha512": "c52057726b7eb571aca069df9880cbe0576f1c9808dc21ee14c9633cb5925b4a7f92b4dfbe2ac1ecd30fff1d25b63ab02e07b7db2820b40461d05b69548c354e"
     },
     {
+      "path": "mods/chat-heads-legacy.bun.json",
+      "slug": "chat-heads-legacy",
+      "filename": "chat_heads-0.1.3.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "chat_heads-0.1.3.jar",
+          "hashes": {
+            "sha1": "cde206816e5bb677085b712d2a5554c0057ed0aa",
+            "sha512": "11732b887fc2bc3e1e390fd997639e6d6a015b1a2b5be05f074c421a60030abaaa8591b3b47af2f3072e8dec3b0b72b50a2ea7765b04702b95b304e06bba3e02"
+          },
+          "project_id": "khN4yZlX",
+          "size": "83247",
+          "url": "https://cdn.modrinth.com/data/khN4yZlX/versions/Z4UTwIQc/chat_heads-0.1.3.jar",
+          "version_id": "Z4UTwIQc"
+        }
+      },
+      "sidecar_sha512": "575067d21a331c56b59ff2bb988daa7a7af2d3373cf4c9ba2d75d874bc7154671affc12dacee258a2b38d0c1f0efadb104c23fdb7927268b53463b3c3d8123e2"
+    },
+    {
       "path": "mods/entityculling.bun.json",
       "slug": "entityculling",
       "filename": "entityculling-1.12.2-1.6.3.jar",
@@ -366,5 +387,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "ec3cda7933eb8279c8b64a1a651d2d08302c4a2a9efffe7c7313aa2b52b8c9867d47c7e0a54b054543ed9c7aad53790ae96ed5571e3955674b334aa5d05968f2"
+  "self_sha512": "9ff133f43a4f7524f9580122e59d81629bc257e2ebdf1eb0d9a0508ffd7c5dc9798318d85b294c0bc06edc7465ecd50e0243625f7c039b3c1e7d7d465659869a"
 }
