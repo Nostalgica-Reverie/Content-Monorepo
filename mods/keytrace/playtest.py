@@ -44,7 +44,7 @@ def collect(natives):
     return [*jars, PRISM / "libraries/com/mojang/minecraft/1.12.2/minecraft-1.12.2-client.jar"]
 
 
-def prism_environment():
+def prism_environment(java_version=8):
     env = dict(os.environ)
     wrapper = Path(shutil.which("prismlauncher") or "/dev/null").resolve().read_bytes().decode("latin-1")
     values = {}
@@ -53,8 +53,8 @@ def prism_environment():
     if "LD_LIBRARY_PATH" in values:
         env["LD_LIBRARY_PATH"] = values["LD_LIBRARY_PATH"]
         env["PATH"] += ":" + values.get("PATH", "")
-    java = next((path for path in values.get("PRISMLAUNCHER_JAVA_PATHS", "").split(":") if "jdk-8" in path), None)
-    return env, env.get("JAVA8") or java or "java"
+    java = next((path for path in values.get("PRISMLAUNCHER_JAVA_PATHS", "").split(":") if f"jdk-{java_version}" in path), None)
+    return env, env.get(f"JAVA{java_version}") or java or "java"
 
 
 def main():
@@ -86,4 +86,5 @@ def main():
             print(line)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -10,4 +10,6 @@ rootProject.name = "keytrace"
 
 if (providers.gradleProperty("forge").isPresent) {
     rootProject.buildFileName = "forge.gradle.kts"
+} else if (providers.gradleProperty("fabric").isPresent) {
+    rootProject.buildFileName = "fabric.gradle.kts"
 }

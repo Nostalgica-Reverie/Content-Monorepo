@@ -1,0 +1,38 @@
+lobotomize-villagers:
+  enabled: true
+  tick-interval: 20
+
+features:
+  item-merge-radius: 0.8
+  xp-merge-radius: 0.8
+
+commands:
+  status-enabled: false
+  mobcaps-enabled: false
+
+activation-range:
+  enabled: true
+  tick-new-entities: false
+  use-vertical-range: true
+  excluded-entity-types:
+    - 'minecraft:hopper_minecart'
+    - 'minecraft:warden'
+    - 'minecraft:ghast'
+    - 'minecraft:boat'
+    - 'minecraft:chest_boat'
+  default-activation-type:
+    activation-range: 16
+    tick-interval: 20
+    wakeup-interval: -1
+    extra-height-up: false
+    extra-height-down: false
+
+  custom-activation-types:
+    - name: 'mob'
+      activation-range: 20
+      tick-interval: 6
+      wakeup-interval: -1
+      extra-height-up: false
+      extra-height-down: false
+      entity-matcher:
+        - 'typeof:mob'

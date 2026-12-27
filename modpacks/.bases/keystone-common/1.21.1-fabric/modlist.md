@@ -29,7 +29,6 @@
 - [Immersive Optimization](https://modrinth.com/mod/vNZgQmjg)
 - [Jasione](https://modrinth.com/mod/qlDkBPij)
 - [Lithium](https://modrinth.com/mod/gvQqBUqZ)
-- [Material Rule Compiler](https://modrinth.com/mod/vnpqfrJN)
 - [ModernFix-mVUS](https://modrinth.com/mod/TjSm1wrD)
 - [No Prying Eyes](https://modrinth.com/mod/LoXPgYhm)
 - [ScalableLux](https://modrinth.com/mod/Ps1zyz6x)

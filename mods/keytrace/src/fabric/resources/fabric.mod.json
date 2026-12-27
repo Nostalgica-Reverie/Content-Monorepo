@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "keytrace",
+  "version": "${version}",
+  "name": "KeyTrace",
+  "description": "Plays through menus, a new world and all three dimensions, and logs the results.",
+  "environment": "client",
+  "entrypoints": { "client": ["net.nostalgica.keytrace.fabric.Playtest"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "${minecraft}" }
+}

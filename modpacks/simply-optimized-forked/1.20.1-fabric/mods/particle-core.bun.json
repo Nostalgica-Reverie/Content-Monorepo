@@ -1,0 +1,51 @@
+{
+  "name": "Particle Core",
+  "filename": "particle_core-0.3.3+1.20.1.jar",
+  "side": "client",
+  "download": {
+    "url": "https://cdn.modrinth.com/data/RSeLon5O/versions/6es9W10B/particle_core-0.3.3%2B1.20.1.jar",
+    "hash-format": "sha512",
+    "hash": "80c841acdf2931ba0d4c367e235928d9476e69199974311ce429ec4f12bacb7c121d7655abe9bdc117f1f46d2ec18647068ee251f661210859d2a3c771d9073b",
+    "extra-hashes": {
+      "sha1": "d4ae5e3b9583106782e2bb009ff3d426f381f493"
+    },
+    "size": 148084
+  },
+  "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "d4ae5e3b9583106782e2bb009ff3d426f381f493",
+      "extra-hashes": {
+        "md5": "ca3084116c6743c9df6906172bfb2548",
+        "murmur2": "1201271233"
+      },
+      "size": 148084,
+      "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/RSeLon5O/versions/6es9W10B/particle_core-0.3.3%2B1.20.1.jar",
+      "hash-format": "sha512",
+      "hash": "80c841acdf2931ba0d4c367e235928d9476e69199974311ce429ec4f12bacb7c121d7655abe9bdc117f1f46d2ec18647068ee251f661210859d2a3c771d9073b",
+      "extra-hashes": {
+        "sha1": "d4ae5e3b9583106782e2bb009ff3d426f381f493"
+      },
+      "size": 148084
+    }
+  },
+  "update": {
+    "curseforge": {
+      "project-id": 985426,
+      "file-id": 7581167
+    },
+    "modrinth": {
+      "mod-id": "RSeLon5O",
+      "version": "6es9W10B"
+    }
+  },
+  "chosen": "modrinth",
+  "dependencies": [
+    "mods/fabric-api.bun.json",
+    "mods/fabric-language-kotlin.bun.json",
+    "mods/fzzy-config.bun.json"
+  ]
+}
