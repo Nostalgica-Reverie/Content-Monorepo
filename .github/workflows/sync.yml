@@ -24,9 +24,10 @@ jobs:
   sync:
     # commit-and-push lands HEAD on main
     if: github.ref == 'refs/heads/main'
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
-      - uses: useblacksmith/checkout@v1
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.BOT_TOKEN || github.token }}
       - uses: ./.github/actions/monohelper
@@ -35,6 +36,7 @@ jobs:
       - uses: ./.github/actions/lfs-pull
         with:
           args: --all
+          save-cache: 'true'
       - name: Synchronize packs and commit
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

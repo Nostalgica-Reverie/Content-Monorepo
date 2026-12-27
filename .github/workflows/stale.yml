@@ -14,6 +14,7 @@ concurrency:
 jobs:
   stale:
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
     steps:
       - uses: actions/stale@main
         with:
@@ -33,6 +34,7 @@ jobs:
           enable-statistics: 'true'
   lock:
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
     steps:
       - uses: dessant/lock-threads@v6.0.2
         with:

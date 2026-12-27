@@ -31,6 +31,7 @@ env:
 jobs:
   selene:
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
     steps:
       - uses: useblacksmith/checkout@v1
       - name: Install selene

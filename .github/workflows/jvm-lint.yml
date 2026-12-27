@@ -37,6 +37,7 @@ env:
 jobs:
   ktlint:
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
     steps:
       - uses: useblacksmith/checkout@v1
         with:
@@ -59,6 +60,7 @@ jobs:
 
   discover:
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
     outputs:
       matrix: ${{ steps.find.outputs.matrix }}
     steps:
@@ -89,6 +91,7 @@ jobs:
     if: fromJSON(needs.discover.outputs.matrix).include[0] != null
     name: gradle check (${{ matrix.dir }})
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}

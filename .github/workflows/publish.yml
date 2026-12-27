@@ -31,9 +31,11 @@ jobs:
   publish:
     # A manual run on another branch would publish what main hasn't merged
     if: github.ref == 'refs/heads/main'
-    runs-on: blacksmith-16vcpu-ubuntu-2604
+    # Not Blacksmith: its kernel is too old for the sandbox Packwand downloads in (Landlock ABI 4)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
     steps:
-      - uses: useblacksmith/checkout@v1
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 5
       - uses: actions/setup-java@v6

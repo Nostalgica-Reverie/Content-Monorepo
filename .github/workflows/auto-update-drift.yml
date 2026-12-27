@@ -16,15 +16,17 @@ env:
 
 jobs:
   drift:
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
-      - uses: useblacksmith/checkout@v1
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/monohelper
         with:
           packwand: 'true'
       - uses: ./.github/actions/lfs-pull
         with:
           args: --all
+          save-cache: 'true'
       - name: Report update drift on opted-out packs
         run: |
           # Report-only: total_updates > 0 is an expected finding and does not fail.

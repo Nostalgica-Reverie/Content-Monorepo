@@ -23,6 +23,7 @@ concurrency:
 jobs:
   lint-go:
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 10
     steps:
       - uses: useblacksmith/checkout@v1
       - uses: actions/setup-go@v7
