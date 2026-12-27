@@ -16,7 +16,7 @@ func git(t *testing.T, args ...string) {
 	}
 }
 
-func TestPlanPublishesBumpedModpacksAndNeverABase(t *testing.T) {
+func TestPlanPublishesBumpedProjectsAndNeverABase(t *testing.T) {
 	t.Chdir(t.TempDir())
 	write := func(dir, kind, version, role string) {
 		t.Helper()
@@ -47,7 +47,7 @@ func TestPlanPublishesBumpedModpacksAndNeverABase(t *testing.T) {
 	git(t, "commit", "-q", "-m", "two")
 
 	got, err := plan("HEAD~1", "HEAD")
-	if want := []string{"modpacks/bumped", "modpacks/new"}; err != nil || !reflect.DeepEqual(got, want) {
+	if want := []string{"modpacks/bumped", "modpacks/new", "resourcepacks/res"}; err != nil || !reflect.DeepEqual(got, want) {
 		t.Errorf("plan = %q, %v; want %q", got, err, want)
 	}
 	if got, err := plan("HEAD", "HEAD"); err != nil || len(got) != 0 {

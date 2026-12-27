@@ -33,7 +33,7 @@ func Main(args []string) (int, error) {
 		for _, line := range lines {
 			fmt.Printf("%s: %s\n", c.Project.Directory, line)
 		}
-		if c.Project.Supported() {
+		if c.Project.Manifest.IsModpack() {
 			manifests = append(manifests, filepath.Join(c.Project.Directory, "manifest.json"))
 		}
 	}
@@ -61,10 +61,6 @@ func preview(c *ci.Change, paths []string, base, head string) ([]string, error) 
 			lines = append(lines, fmt.Sprintf("warning: changed, but version is still %s: CI will not publish it", p.Manifest.Version))
 			break
 		}
-		if !p.Supported() {
-			lines = append(lines, "warning: version bumped, but Packwand 27 handles modpacks only: CI will not publish it")
-			break
-		}
 		from := bump.From
 		if from == "" {
 			from = "(new)"
@@ -74,9 +70,6 @@ func preview(c *ci.Change, paths []string, base, head string) ([]string, error) 
 		if (source == "" || source == "file") && !slices.Contains(paths, p.Directory+"/changelog.md") {
 			lines = append(lines, "warning: version bumped, but changelog.md did not change")
 		}
-	}
-	if !p.Supported() {
-		return lines, nil
 	}
 	unlisted, err := ci.UnlistedDirs(p)
 	if err != nil {

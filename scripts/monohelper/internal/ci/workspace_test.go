@@ -82,11 +82,12 @@ func TestPlanRebuildsTheVariantsAChangeTouches(t *testing.T) {
 	// An old mapping names a bare Minecraft version.
 	f.project("modpacks/c", "1", consumes("common", "1.21.1-fabric>1.21.1-fabric", "26.1.2>26.1.2-fabric"), "1.21.1", "26.1.2")
 	f.write("modpacks/a/gone.txt", "x")
-	f.write("resourcepacks/r/manifest.json", `{"id":"r","type":"resourcepack","version":"1"}`)
+	f.write("resourcepacks/r/manifest.json", `{"id":"r","type":"resourcepack","version":"1","variants":[{"mc_version":"1.21.1"},{"mc_version":"26.1.2"}]}`)
+	f.write("resourcepacks/r/1.21.1/pack.mcmeta", "{}")
 	f.commit()
 	f.write("modpacks/a/26.1.2-fabric/config/ünï code.txt", "a2\n")
 	f.write("modpacks/.bases/common/26.1.2-fabric/config/a.txt", "common2\n")
-	f.write("resourcepacks/r/pack.mcmeta", "{}")
+	f.write("resourcepacks/r/26.1.2/pack.mcmeta", "{}")
 	f.commit()
 
 	plan := mustPlan(t, "HEAD~1")
@@ -95,15 +96,16 @@ func TestPlanRebuildsTheVariantsAChangeTouches(t *testing.T) {
 			{Directory: "modpacks/.bases/common", ID: "common", Reasons: []string{"changed"}, Variants: []string{"26.1.2-fabric"}},
 			{Directory: "modpacks/a", ID: "a", Reasons: []string{"changed"}, Variants: []string{"26.1.2-fabric"}},
 			{Directory: "modpacks/c", ID: "c", Reasons: []string{"base"}, Variants: []string{"26.1.2-fabric"}},
+			{Directory: "resourcepacks/r", ID: "r", Reasons: []string{"changed"}, Variants: []string{"26.1.2"}},
 		},
-		Unsupported: []string{"resourcepacks/r"},
 		Targets: []Target{
 			{"modpacks/.bases/common/manifest.json", "26.1.2-fabric"},
 			{"modpacks/a/manifest.json", "26.1.2-fabric"},
 			{"modpacks/c/manifest.json", "26.1.2-fabric"},
+			{"resourcepacks/r/manifest.json", "26.1.2"},
 		},
 		LFSInclude: []string{"modpacks/.bases/common/**", "modpacks/a/**", "modpacks/c/**", "resourcepacks/r/**"},
-		LintFiles:  []string{"modpacks/.bases/common/26.1.2-fabric/config/a.txt", "modpacks/a/26.1.2-fabric/config/ünï code.txt", "resourcepacks/r/pack.mcmeta"},
+		LintFiles:  []string{"modpacks/.bases/common/26.1.2-fabric/config/a.txt", "modpacks/a/26.1.2-fabric/config/ünï code.txt", "resourcepacks/r/26.1.2/pack.mcmeta"},
 	}
 	if !reflect.DeepEqual(plan, want) {
 		t.Errorf("plan = %+v\nwant   %+v", plan, want)
@@ -120,7 +122,7 @@ func TestPlanRebuildsTheVariantsAChangeTouches(t *testing.T) {
 	if plan := mustPlan(t, "HEAD"); !reflect.DeepEqual(plan, Plan{}) {
 		t.Errorf("an unchanged range planned %+v", plan)
 	}
-	if plan := mustPlan(t, emptyTree); len(plan.Targets) != 7 {
+	if plan := mustPlan(t, emptyTree); len(plan.Targets) != 9 {
 		t.Errorf("from the empty tree: %+v", plan.Targets)
 	}
 }

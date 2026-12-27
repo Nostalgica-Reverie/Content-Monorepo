@@ -86,8 +86,6 @@ func plan(base, head string) ([]string, error) {
 		switch {
 		case bump == nil:
 			fmt.Printf("not publishing %s: no version bump\n", directory)
-		case !c.Project.Supported():
-			ci.WarnUnsupported(directory, "published")
 		default:
 			fmt.Printf("publishing %s %s -> %s\n", directory, bump.From, bump.To)
 			dirs = append(dirs, directory)
@@ -118,17 +116,28 @@ func configureEnv() error {
 }
 
 func publishTarget(pw string, t ci.Target) error {
-	if err := ci.Run(pw, "validate", t.Manifest); err != nil {
+	dir := filepath.Dir(t.Manifest)
+	modpack, err := ci.IsModpack(dir)
+	if err != nil {
 		return err
 	}
-	if err := ci.MinifyJSON(pw, filepath.Dir(t.Manifest)); err != nil {
-		return err
+	notes := filepath.Join(dir, "changelog.md")
+	if modpack {
+		notes = releaseNotes
+		if err := ci.Run(pw, "validate", t.Manifest); err != nil {
+			return err
+		}
+		if err := ci.MinifyJSON(pw, dir); err != nil {
+			return err
+		}
+		ci.Fetch(pw, t)
+		if err := ci.Run(pw, "changelog", "generate", t.Manifest, notes); err != nil {
+			return err
+		}
 	}
-	ci.Fetch(pw, t)
 	for _, args := range [][]string{
-		{"changelog", "generate", t.Manifest, releaseNotes},
 		{"publish", "build", t.Manifest, t.Variant},
-		{"publish", "upload", "--live", "--changelog-file", releaseNotes, t.Manifest, t.Variant},
+		{"publish", "upload", "--live", "--changelog-file", notes, t.Manifest, t.Variant},
 		{"publish", "verify", t.Manifest, t.Variant},
 	} {
 		if err := ci.Run(pw, args...); err != nil {

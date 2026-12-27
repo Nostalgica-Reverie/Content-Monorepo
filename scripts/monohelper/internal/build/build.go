@@ -70,18 +70,21 @@ func validate() (int, error) {
 	if err != nil {
 		return 1, err
 	}
-	for _, dir := range p.Unsupported {
-		ci.WarnUnsupported(dir, "validated or built")
-	}
-	if len(p.Projects) == 0 {
-		fmt.Println("no pack manifests to validate.")
-		return 0, nil
-	}
 	// `validate` checks the whole workspace (a base and its consumers together) and reports the
 	// projects named.
-	manifests := make([]string, len(p.Projects))
-	for i, dir := range p.Directories() {
-		manifests[i] = filepath.Join(dir, "manifest.json")
+	var manifests []string
+	for _, dir := range p.Directories() {
+		modpack, err := ci.IsModpack(dir)
+		if err != nil {
+			return 1, err
+		}
+		if modpack {
+			manifests = append(manifests, filepath.Join(dir, "manifest.json"))
+		}
+	}
+	if len(manifests) == 0 {
+		fmt.Println("no modpack manifests to validate.")
+		return 0, nil
 	}
 	if !ci.Succeeds(pw, append([]string{"validate"}, manifests...)...) {
 		return 1, nil
@@ -110,20 +113,29 @@ func build() (int, error) {
 		return 0, os.WriteFile(ci.BuildTargets, []byte("[]\n"), 0o644)
 	}
 	// Only the packs being built need minifying, as in publish.
-	var packs []string
+	modpacks := map[string]bool{}
 	for _, t := range targets {
-		if dir := filepath.Dir(t.Manifest); !slices.Contains(packs, dir) {
-			packs = append(packs, dir)
+		dir := filepath.Dir(t.Manifest)
+		if _, seen := modpacks[dir]; seen {
+			continue
 		}
-	}
-	for _, dir := range packs {
-		if err := ci.MinifyJSON(pw, dir); err != nil {
+		modpack, err := ci.IsModpack(dir)
+		if err != nil {
 			return 1, err
+		}
+		modpacks[dir] = modpack
+		if modpack {
+			if err := ci.MinifyJSON(pw, dir); err != nil {
+				return 1, err
+			}
 		}
 	}
 	// Build every target so one failure doesn't hide the others.
 	built := []json.RawMessage{}
 	for _, t := range targets {
+		if modpacks[filepath.Dir(t.Manifest)] {
+			ci.Fetch(pw, t)
+		}
 		if resolved, ok := buildTarget(pw, t); ok {
 			built = append(built, resolved)
 		}
@@ -148,10 +160,8 @@ func build() (int, error) {
 	return 0, nil
 }
 
-// buildTarget fetches one target's mods, runs `publish build` for it and returns its resolved
-// target (with artifact paths).
+// buildTarget runs `publish build` for one target and returns it resolved (with artifact paths).
 func buildTarget(pw string, t ci.Target) (json.RawMessage, bool) {
-	ci.Fetch(pw, t)
 	args := []string{"publish", "build", t.Manifest, t.Variant}
 	var stdout bytes.Buffer
 	cmd := exec.Command(pw, args...)

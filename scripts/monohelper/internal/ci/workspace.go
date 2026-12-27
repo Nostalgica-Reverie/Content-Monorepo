@@ -47,9 +47,13 @@ type Variant struct {
 	Tail string `json:"tail"`
 }
 
-// Key is the variant's directory and its name in `publish list`: `<mc_version>-<loader>[-<tail>]`.
+// Key is the variant's directory and its name in `publish list`: `<mc_version>-<loader>[-<tail>]`,
+// without the loader for a resource pack or datapack.
 func (v Variant) Key() string {
-	key := v.MCVersion + "-" + v.Loader.Name
+	key := v.MCVersion
+	if v.Loader.Name != "" {
+		key += "-" + v.Loader.Name
+	}
 	if v.Tail != "" {
 		key += "-" + v.Tail
 	}
@@ -67,18 +71,29 @@ func (p WorkspaceProject) IsBase() bool {
 	return strings.Contains(p.Directory, "/"+basesFolder+"/")
 }
 
-// Supported reports whether Packwand 27 builds and publishes this type of project.
-func (p WorkspaceProject) Supported() bool { return p.Manifest.Type == "modpack" }
+// IsModpack reports whether the project is a modpack. Packwand builds and publishes resource packs
+// and datapacks too, but validates, minifies, fetches and generates changelogs for modpacks only.
+func (m Manifest) IsModpack() bool { return m.Type == "modpack" }
+
+// IsModpack reads the type of the project in a directory.
+func IsModpack(directory string) (bool, error) {
+	data, err := os.ReadFile(filepath.Join(directory, "manifest.json"))
+	if err != nil {
+		return false, err
+	}
+	manifest, err := parseManifest(directory, data)
+	return manifest.IsModpack(), err
+}
 
 // FullAuto reports whether the project opted in to full automation, with exactly `true`.
 func (p WorkspaceProject) FullAuto() bool {
 	return string(p.Manifest.Automation.FullAuto.Enabled) == "true"
 }
 
-// hasVariants reports whether each variant has a directory of its own, named by its key: the
-// project declares a named pack format (pwf:31 or later).
+// hasVariants reports whether each variant has a directory of its own, named by its key: always,
+// except for a modpack that declares no named pack format (pwf:31 or later).
 func (p WorkspaceProject) hasVariants() bool {
-	return strings.HasPrefix(string(p.Manifest.PackFormat), `"`)
+	return !p.Manifest.IsModpack() || strings.HasPrefix(string(p.Manifest.PackFormat), `"`)
 }
 
 func (p WorkspaceProject) keys() []string {

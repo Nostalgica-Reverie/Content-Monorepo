@@ -96,12 +96,10 @@ type Project struct {
 
 // Plan is what CI does for base..HEAD.
 type Plan struct {
-	Projects []Project
-	// Unsupported lists touched projects that Packwand 27 can't build (anything but a modpack).
-	Unsupported []string
-	Targets     []Target
-	LFSInclude  []string
-	LintFiles   []string
+	Projects   []Project
+	Targets    []Target
+	LFSInclude []string
+	LintFiles  []string
 }
 
 // Directories lists the plan's project directories, in its order.
@@ -123,10 +121,6 @@ func LoadPlan(base string) (Plan, error) {
 	for _, c := range changes {
 		directory := c.Project.Directory
 		plan.LFSInclude = append(plan.LFSInclude, directory+"/**")
-		if !c.Project.Supported() {
-			plan.Unsupported = append(plan.Unsupported, directory)
-			continue
-		}
 		variants := c.Variants()
 		plan.Projects = append(plan.Projects, Project{Directory: directory, ID: c.Project.Manifest.ID, Reasons: c.Reasons(), Variants: variants})
 		for _, variant := range variants {
@@ -140,11 +134,6 @@ func LoadPlan(base string) (Plan, error) {
 		}
 	}
 	return plan, nil
-}
-
-// WarnUnsupported says, as a GitHub annotation, that CI leaves a project out.
-func WarnUnsupported(directory, step string) {
-	fmt.Printf("::warning file=%s/manifest.json::not %s: Packwand 27 handles modpacks only; use packwand-old (26.12.0) by hand\n", directory, step)
 }
 
 // ListTargets runs `publish list` for each project: every variant `publish build` builds, by
