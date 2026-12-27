@@ -281,6 +281,27 @@
       "sidecar_sha512": "59b835433d21735e29407fbfffeed8f67444bee1e42b28c894e0ba62e4dd5d9ba00e2b4aeeaf935d8bd8df603ef478a1a75d6218115e98476ff71fc57d4cf044"
     },
     {
+      "path": "mods/patcher.bun.json",
+      "slug": "patcher",
+      "filename": "patcher-26.12.1.jar",
+      "chosen": "github",
+      "fetch": "url",
+      "providers": {
+        "github": {
+          "filename": "patcher-26.12.1.jar",
+          "hashes": {
+            "sha1": "69d4b7b776b70155be4bf49c874aa194dc39f050",
+            "sha512": "388676cbd78a17f0613f26e5a0bba8153cb14b7fdbfec1c8c05b29f389d2eb055999ded0650d674a7a50bf7d111dd4cf929bbf8466a4c3a8f393bdcb18d422ce"
+          },
+          "project_id": "Nostalgica-Reverie/Content-Monorepo",
+          "size": "197872",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.1-patcher/patcher-26.12.1.jar",
+          "version_id": "v26.12.1-patcher"
+        }
+      },
+      "sidecar_sha512": "24399e3a1de9e73e291e43d57f30f2f6467c7d48c665a5748ca42326de7701f0859f2f19afaa5ff84046755359f3b447f3656574afebe4b8ebede587816e7f6b"
+    },
+    {
       "path": "mods/salutation.bun.json",
       "slug": "salutation",
       "filename": "Salutation-1.12.2-1.0.2.jar",
@@ -345,5 +366,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "675645df39cc045f79bb6fb5d93f33937fa56df9426a222082ef90886fdf14bf48a8c79b9f68d8251e85db43618d064ac38a8169a51ff4734769df88fcb15d6c"
+  "self_sha512": "ec3cda7933eb8279c8b64a1a651d2d08302c4a2a9efffe7c7313aa2b52b8c9867d47c7e0a54b054543ed9c7aad53790ae96ed5571e3955674b334aa5d05968f2"
 }

@@ -6369,25 +6369,6 @@
       "sidecar_sha512": "a1bfa272d99ec5f336fe4f0130ec0f193e973cf10703a17c5e8254bcf6c5518f87028d0115b0cf587b6d245cf8620adee744b3212af3a09ce04bdf3987fca205"
     },
     {
-      "path": "mods/essential-interop.bun.json",
-      "slug": "essential-interop",
-      "filename": "essential-interop-26.12.jar",
-      "chosen": "github",
-      "fetch": "url",
-      "providers": {
-        "github": {
-          "filename": "essential-interop-26.12.jar",
-          "hashes": {
-            "sha512": "97b8736520f0c940a52edf270ee9743087f9d3ae3ee8a4bd1ac19ed48e02e41ebb465f480c5d258087a7b0341e168eae48a74d454f0dc4b825694656fdc470d2"
-          },
-          "project_id": "omo50/essential-interop",
-          "url": "https://github.com/omo50/essential-interop/releases/download/26.12/essential-interop-26.12.jar",
-          "version_id": "26.12"
-        }
-      },
-      "sidecar_sha512": "7c9ae4a70567cc9846ed1ef43d180d4d2ca2bfc42bb24f103dbb611716e0bc31641b47227ac889d597c07ae9a4f45c76db49d991c83ba8752fe76d61da70ba21"
-    },
-    {
       "path": "mods/essential.bun.json",
       "slug": "essential",
       "filename": "Essential_1-5-3_fabric_26-1-2.jar",
@@ -7478,6 +7459,27 @@
         }
       },
       "sidecar_sha512": "b7029046d612b78d111b874fd7d0e8ca1ebc4b06adc250870329b6faf66b5029649619616dd287cd0c5555f1d209479b0f0f7a2499b6057a5886fddbb00e2006"
+    },
+    {
+      "path": "mods/patcher.bun.json",
+      "slug": "patcher",
+      "filename": "patcher-26.12.1.jar",
+      "chosen": "github",
+      "fetch": "url",
+      "providers": {
+        "github": {
+          "filename": "patcher-26.12.1.jar",
+          "hashes": {
+            "sha1": "69d4b7b776b70155be4bf49c874aa194dc39f050",
+            "sha512": "388676cbd78a17f0613f26e5a0bba8153cb14b7fdbfec1c8c05b29f389d2eb055999ded0650d674a7a50bf7d111dd4cf929bbf8466a4c3a8f393bdcb18d422ce"
+          },
+          "project_id": "Nostalgica-Reverie/Content-Monorepo",
+          "size": "197872",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.1-patcher/patcher-26.12.1.jar",
+          "version_id": "v26.12.1-patcher"
+        }
+      },
+      "sidecar_sha512": "24399e3a1de9e73e291e43d57f30f2f6467c7d48c665a5748ca42326de7701f0859f2f19afaa5ff84046755359f3b447f3656574afebe4b8ebede587816e7f6b"
     },
     {
       "path": "mods/picture-mode.bun.json",
@@ -10057,5 +10059,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "6ca429775250dcaa905e8db508aaad0ea8ae78b34137def8a507e134a94789315b54266827b5d0da1eaebc785e2178b24fbf7a3130a681aa45a7a313a91fb161"
+  "self_sha512": "feb02c3bf982744b12701c5439f848711ef6038b82374496d3c69444b72483ef38f952a9424528968ad071f800477a02cb66fe2a938087fc303d058a11ce05d2"
 }
