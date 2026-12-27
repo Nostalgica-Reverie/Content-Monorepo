@@ -137,8 +137,8 @@
     },
     {
       "file": "modlist.md",
-      "sha512": "03f230c65ef0ce632ff41bbc56c47bceac796e91b4dbbf9ba2e07fb0975d52d195c847e8fb586cf72f494a4a7482520a3eba718d5028744c6633cea4a00af473",
-      "size": "1651"
+      "sha512": "f65d890e3d95ceb59615c2e897e49ab4d49b1c6e2bb3f0876dae197f105432d3d68db7ecb1ec4a5e75fbe21c3c00540c51bfb747941ca0541a73b724f85147f4",
+      "size": "1849"
     },
     {
       "file": "sync.json",
@@ -280,12 +280,12 @@
             "sha512": "752fd237e0d098af4570005506b47408c65d48e84cfff19ce42399921ba55cf78995434d370d34f779468e0aea69a54ff8c37a01efeb990b42a169a5906ad7f0"
           },
           "project_id": "qtPMklut",
-          "size": "3230614",
+          "size": "3230615",
           "url": "https://cdn.modrinth.com/data/qtPMklut/versions/hRFbS8u8/c2me-fabric-opts-accel-opencl-mc26.1.2-0.4.0-alpha.0.75.jar",
           "version_id": "hRFbS8u8"
         }
       },
-      "sidecar_sha512": "a8af2e9763cad34facf95a1e19fab82578ec312d794ac64bd2dd5ebefba023970d5b102b62c4f8b76f03a56ec510e3edf51f60dd3672733bee11c0c5dcc921b8"
+      "sidecar_sha512": "5742610eb0db6b9f674e5f08b4e233881ba8b9ca26ef4834e0f4f2c24dba4c84e007f17e77db84b033fc279241924895c040620a89e569b0666aee90fa1a300b"
     },
     {
       "path": "mods/cloth-config.bun.json",
@@ -322,9 +322,6 @@
       "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
       "chosen": "modrinth",
       "fetch": "url",
-      "dependencies": [
-        "mods/modmenu.bun.json"
-      ],
       "providers": {
         "curseforge": {
           "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
@@ -348,7 +345,7 @@
           "version_id": "okecULrz"
         }
       },
-      "sidecar_sha512": "102ff446a494f81ebe4963fc88f36b77cf661c4ab80bdf2cd6fb860f8581c59390d8b7c227ba4a3dd6d26ccef4ed8d8ba0c3bf1d5fb98d33a5b0de449dcadf75"
+      "sidecar_sha512": "41493ad8be1812e31cf9cfc110daf6f7032f0b8b2c82927fc23676b0cbbf32f5b5f802b2a9d5bf9a8265325dfa472277b9055b96616941b12849a12bd71e5a06"
     },
     {
       "path": "mods/cull-fewer-leaves.bun.json",
@@ -429,6 +426,14 @@
         "mods/fabric-api.bun.json"
       ],
       "providers": {
+        "curseforge": {
+          "filename": "entityculling-fabric-1.12.2-mc26.1.jar",
+          "hashes": {
+            "sha1": "62ac7ed3bbc0b920428bcfc18d1962836b84c391"
+          },
+          "project_id": "448233",
+          "version_id": "8287120"
+        },
         "modrinth": {
           "filename": "entityculling-fabric-1.12.2-mc26.1.jar",
           "hashes": {
@@ -441,7 +446,7 @@
           "version_id": "uX7jTLfw"
         }
       },
-      "sidecar_sha512": "97faf34640af57f9135f4cdb591360780b10dae39e830457d5ad8f49b5ce05f7c120b6d271d73db6a225e0222cff21ad8ef53e3f9ffb1e816679253354a36fb1"
+      "sidecar_sha512": "d1f5ca8608711d4507a130b40f36c28c32d0959d32d5b22c9a1899cf188b3cf1c672df1cdfea7dd167f07a9df76cc102213e7474675c01299e2ca20c4a394c48"
     },
     {
       "path": "mods/fabric-api.bun.json",
@@ -1120,5 +1125,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "4bf5aee7dfb04f12578e1945e0118f2f143181bcbb5ef9c8b885d1176f89c4787cd8d50487fe8a476b3771b1e8a4e20814f17317cef7ce8a9de883fd044ca13f"
+  "self_sha512": "92f8a52edbd14533518d05bafac0a44e3b4dbf582e5d0b874700b9a84fac7b1922fbeece1810df813275a87f320e01fa100d2c254d0d0312d7daf3564e12f9dc"
 }

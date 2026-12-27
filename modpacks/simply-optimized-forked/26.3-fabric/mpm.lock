@@ -132,8 +132,8 @@
     },
     {
       "file": "modlist.md",
-      "sha512": "6fcea6f8e4e61f7d633a4b43f932a582947428683707152962695a158d58ca6677dc0302f69bcabe037f6cd765e54ecb56fc8bdaf2af10819bd88726a8ae28e4",
-      "size": "1694"
+      "sha512": "95b0e05b2a586b4ffb5f70a2eb2d63af4f6ae174d72ed82a4fe956edee5367779b0ea5e4af86f262f179633cc00cd966f6e4441d0a0f3983c61b8102b26cc5ff",
+      "size": "1823"
     },
     {
       "file": "sync.json",
@@ -289,9 +289,6 @@
       "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
       "chosen": "modrinth",
       "fetch": "url",
-      "dependencies": [
-        "mods/modmenu.bun.json"
-      ],
       "providers": {
         "curseforge": {
           "filename": "ConfigManager-fabric-26.3-1.1.4.jar",
@@ -315,7 +312,7 @@
           "version_id": "okecULrz"
         }
       },
-      "sidecar_sha512": "102ff446a494f81ebe4963fc88f36b77cf661c4ab80bdf2cd6fb860f8581c59390d8b7c227ba4a3dd6d26ccef4ed8d8ba0c3bf1d5fb98d33a5b0de449dcadf75"
+      "sidecar_sha512": "41493ad8be1812e31cf9cfc110daf6f7032f0b8b2c82927fc23676b0cbbf32f5b5f802b2a9d5bf9a8265325dfa472277b9055b96616941b12849a12bd71e5a06"
     },
     {
       "path": "mods/cull-fewer-leaves.bun.json",
@@ -392,12 +389,24 @@
       "path": "mods/entityculling.bun.json",
       "slug": "entityculling",
       "filename": "entityculling-fabric-1.12.2-mc26.3.jar",
-      "chosen": "modrinth",
-      "fetch": "url",
+      "chosen": "curseforge",
+      "fetch": "provider_api",
       "dependencies": [
         "mods/fabric-api.bun.json"
       ],
       "providers": {
+        "curseforge": {
+          "filename": "entityculling-fabric-1.12.2-mc26.3.jar",
+          "hashes": {
+            "md5": "9c531d2f03ddd2abda70eee57a1b29a0",
+            "murmur2": "2071203375",
+            "sha1": "56c3a85e1e665526861a701e6fcd0d65e922dd11",
+            "sha512": "501bd756285ebbd887a63d57c4680da5d7b21877b07928ed6cbd33c354ecb7a288f1d62d60d83e6b7ffb22406ee3b1b53ec874a05f0daba790392fbf0a5c7d0c"
+          },
+          "project_id": "448233",
+          "size": "1522839",
+          "version_id": "9752309"
+        },
         "modrinth": {
           "filename": "entityculling-fabric-1.12.2-mc26.3.jar",
           "hashes": {
@@ -410,7 +419,7 @@
           "version_id": "42iHT1ru"
         }
       },
-      "sidecar_sha512": "c4efe3a3a05a8484e0a53be1db467db644203746c97d91a24a7c874a4f127836a111d411de96bf6fe9d0568a9a913e2416cc19491986b893d63a0253622a5e2c"
+      "sidecar_sha512": "27ede57d667d242ca7f2b42817867ac44b9353de6226f03ad0133d7b122cd9dd82d6040dc3184734318e69aef854c23781cec0ba9b8e545d54b70d917a342ff6"
     },
     {
       "path": "mods/fabric-api.bun.json",
@@ -918,6 +927,14 @@
       "chosen": "modrinth",
       "fetch": "url",
       "providers": {
+        "curseforge": {
+          "filename": "servercore-fabric-1.5.21+26.3.jar",
+          "hashes": {
+            "sha1": "43eda9e44e32e0e736ada0ff125f83cb87cbd59a"
+          },
+          "project_id": "550579",
+          "version_id": "8312204"
+        },
         "modrinth": {
           "filename": "servercore-fabric-1.5.21+26.3.jar",
           "hashes": {
@@ -930,7 +947,7 @@
           "version_id": "YNdFPSov"
         }
       },
-      "sidecar_sha512": "0f93de0d26d80260893a920f36ccdabe863e0359ccb3abcebfae649eea4b187c61c2ddd7897d682a4838cb7661f6b8461c76ae3e1f32d08610e2f76cc2c95f0f"
+      "sidecar_sha512": "d362612461c4b617f436abb7053bce5440f01f99b4dd3e7cea03f6b4045ae9a3f0bac3f91431c870abc25b66d225b55f4c8a97267992e2a11f2dc1268acf0764"
     },
     {
       "path": "mods/sodium.bun.json",
@@ -1123,5 +1140,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "e5ca47beb213260c9ffe5da2efa31993786b043507317a2db568add8219866e24ce91ff673cc8ac4dc645a45c9b32c247f008a5c42b28e8b4df51073f96f4005"
+  "self_sha512": "39423f46387a738e78a9255c3d0f07c049883d67dc56ddd586f56045faa624a3e1861fd53acb5d9d6c896d67a26bde78643de9918761f09e585bcb2a9de8bb50"
 }

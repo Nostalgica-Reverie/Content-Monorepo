@@ -17,8 +17,8 @@
     },
     {
       "file": "config/crash_assistant/modlist.json",
-      "sha512": "dd8cfe16a4a44a3a294e62366580a8a3469a1cc5f5fcaca689c99e6726bfb18418bdb49781e798b4467d60ad55106bd6a91b807baa1f0098f171a97cd59c842c",
-      "size": "3226"
+      "sha512": "554f9249f9405d349e83a7d0843494ccb78d2cbdc022c5c83ff669ecd1cdc53257d09d5d5ad2a2e4c1869869a41c1c07ae8e3ebd30d757415b7b9ac51f284aa6",
+      "size": "4765"
     },
     {
       "file": "config/crash_assistant/scripts/log_analysis/example.jexl",
@@ -52,8 +52,8 @@
     },
     {
       "file": "modlist.md",
-      "sha512": "5bc4d87d43d2301eb2bc6e36e315e46615de37a45e83fe5e675a98693fa5f01a3b5eb50b00368a8d6f1ceea0d9ed1ac6006843b60687831f68184320f2746d80",
-      "size": "597"
+      "sha512": "8ed18afc6c2ef718b7100a60a637f2727738d45c8c5107d61a95a09342a9f70894e64bfce966e84058b56dace2cdd272361173a7c7281394678a9af885297ef8",
+      "size": "1319"
     }
   ],
   "pack_format": "pwf:41",
@@ -231,23 +231,23 @@
     {
       "path": "mods/fabric-language-kotlin.bun.json",
       "slug": "fabric-language-kotlin",
-      "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+      "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
       "chosen": "modrinth",
       "fetch": "url",
       "providers": {
         "modrinth": {
-          "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+          "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
           "hashes": {
-            "sha1": "f1d4ab6ecd54d9782521333a87eb50724ecb03e0",
-            "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d"
+            "sha1": "0f6486d270a42d8004139b593fee2367756a3b2b",
+            "sha512": "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7"
           },
           "project_id": "Ha28R6CL",
-          "size": "8142878",
-          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
-          "version_id": "SKW1BTL3"
+          "size": "8344584",
+          "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+          "version_id": "5gm6MHc3"
         }
       },
-      "sidecar_sha512": "ca4984deb3e3ca030907ef39a9f8a89996c972dd6b82871eec2ec0be205e7ad20082bb6840e42fa1250e7957af7d6ea306d0b1eeb4faf9b2dd3791646cfa62c7"
+      "sidecar_sha512": "3f99cda17d4c824b7ed24c8bc66724efc3c117866c8fe79dab28eadc602f36c24d9a242ec267bf22f845873a819ab6d5a8423e23941a2ae282aa6f9b3745c331"
     },
     {
       "path": "mods/fastquit.bun.json",
@@ -555,5 +555,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "ab15a5b075aeec6fd74f5544eab10ce239a3dae49e44d17fa5be800afac03e0d56ccee11d8ca9d748c349c62d9115cefd7e2a72c3ff0722344bfae7d8a43d2ac"
+  "self_sha512": "be5ce49abdd00b74809474dee2a4b76671d33543c08bf9d665985495c3fd2b4c8e8120522fe3e786ebc1f95a2e5d120196f6f8255b967ae63641803c6e44b4de"
 }

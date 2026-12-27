@@ -6,9 +6,14 @@
   "mc_version": "1.12.2",
   "overlays": [
     {
+      "file": "config/pulsar.cfg",
+      "sha512": "c9b1ddc668cc1cdc8fa6a99f2f30c3463e1b57d1c0e24e7774607f09b946deff55d31b7f8e14b47b4f671d61da27b25323a7aa577841182a8a032903c5c88138",
+      "size": "143"
+    },
+    {
       "file": "modlist.md",
-      "sha512": "cd00d8bec11abfe44692bf5a333e8ef7b7029a63e4b0e8d87141c83252b9ae8b9da366ba03ab386134b4e2ae9f66d74057056ade6d067c0a81045c1b411a4bcb",
-      "size": "622"
+      "sha512": "6a33284726d821a9d42a0a4d3a404dee610958ba95b3bbac21e597ad4198baeeb99eddb6939b41c3560953b91b296b1bbd3632fa275ab8f910302657e5584a8c",
+      "size": "848"
     }
   ],
   "pack_format": "pwf:41",
@@ -75,7 +80,7 @@
     {
       "path": "mods/celeritas.bun.json",
       "slug": "celeritas",
-      "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+      "filename": "celeritas-forge-mc12.2-2.6.0-dev.3+reverie.2.jar",
       "chosen": "github",
       "fetch": "url",
       "dependencies": [
@@ -83,18 +88,18 @@
       ],
       "providers": {
         "github": {
-          "filename": "celeritas-forge-mc12.2-2.5.0-dev.jar",
+          "filename": "celeritas-forge-mc12.2-2.6.0-dev.3+reverie.2.jar",
           "hashes": {
-            "sha1": "64db9bd4688c16248e3e66a4c9953172140fa466",
-            "sha512": "d1c3a633fd91149b16e6620eba770289af62dae3e2da5b4c5289bcbfc534b1e84417c295dee263c0cd4a4dbf209d8d13a6023d27949c3165a4babced12f32c10"
+            "sha1": "3ce05c169bf4ebc0d6bcc4898a230deed2f1b0e5",
+            "sha512": "4076a20f8550dc4583c9f6bc170a81b17d1609f46458587ebc6cf38e9f0bb957e3512605d610b969a423273a6ace9ba817e2e26d3a28a02d556573816995bb97"
           },
-          "project_id": "omo50/celeritas-evergreen",
-          "size": "1801343",
-          "url": "https://github.com/omo50/celeritas-evergreen/releases/download/2.5.0-dev/celeritas-forge-mc12.2-2.5.0-dev.jar",
-          "version_id": "2.5.0-dev"
+          "project_id": "Nostalgica-Reverie/Content-Monorepo",
+          "size": "2002061",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v2.6.0-dev-celeritas/celeritas-forge-mc12.2-2.6.0-dev.3%2Breverie.2.jar",
+          "version_id": "v2.6.0-dev-celeritas"
         }
       },
-      "sidecar_sha512": "c52057726b7eb571aca069df9880cbe0576f1c9808dc21ee14c9633cb5925b4a7f92b4dfbe2ac1ecd30fff1d25b63ab02e07b7db2820b40461d05b69548c354e"
+      "sidecar_sha512": "555a99eaf534ac56dd27081bdd7a19218160949aa6023b056d4f2fd2e85976896f2325afc6af60e7af737ce245199d406573bf4f31c19a12673fb036e1806676"
     },
     {
       "path": "mods/entityculling.bun.json",
@@ -203,23 +208,23 @@
     {
       "path": "mods/mixinbooter.bun.json",
       "slug": "mixinbooter",
-      "filename": "!mixinbooter-12.5.jar",
+      "filename": "!mixinbooter-12.6.jar",
       "chosen": "modrinth",
       "fetch": "url",
       "providers": {
         "modrinth": {
-          "filename": "!mixinbooter-12.5.jar",
+          "filename": "!mixinbooter-12.6.jar",
           "hashes": {
-            "sha1": "cc3fd29d5592f13dc762f8c9364a676f421e6046",
-            "sha512": "0f94c6f3b35cd8f4a8bea02ba7682be42b8cd5007b43ced1048c9fc738bc9519bc7ea6b30cdc700530c431f709c541f8fb7bf9ce631535485dd12ba7e1a72792"
+            "sha1": "8cf84bcb0ad97038632af3e14fbd9d14f510eb05",
+            "sha512": "ce7682dabc431e1460e6b0354d7f3a7308b05eb85e6ca55fccb53d206e162a36b06a6782c96ae3fa858cba80c6f6a24ce94b1a9aab2b25f9710efde25acd6fb1"
           },
           "project_id": "G1ckZuWK",
-          "size": "2581401",
-          "url": "https://cdn.modrinth.com/data/G1ckZuWK/versions/IKuCQwrm/%21mixinbooter-12.5.jar",
-          "version_id": "IKuCQwrm"
+          "size": "2581531",
+          "url": "https://cdn.modrinth.com/data/G1ckZuWK/versions/aIxrrQ3f/%21mixinbooter-12.6.jar",
+          "version_id": "aIxrrQ3f"
         }
       },
-      "sidecar_sha512": "2416ed1b006131a17d036b903e08e001c5be705fac58d482966e5d134c2fe6f42747c75b80dc644b89b6bedae8f522d4b8b58711507fb8b0271f5f9277bebba8"
+      "sidecar_sha512": "3a6e7416fadae2e7649d711a727448a5f2bd6494035c5edf30611322e61a58319cc490a4566e1272b302ebdab1930a429edbbf30ed109aebbbe93f4bdb413ac5"
     },
     {
       "path": "mods/mixinbootstrap.bun.json",
@@ -241,6 +246,30 @@
         }
       },
       "sidecar_sha512": "59b835433d21735e29407fbfffeed8f67444bee1e42b28c894e0ba62e4dd5d9ba00e2b4aeeaf935d8bd8df603ef478a1a75d6218115e98476ff71fc57d4cf044"
+    },
+    {
+      "path": "mods/pulsar-lighting-engine.bun.json",
+      "slug": "pulsar-lighting-engine",
+      "filename": "pulsar-0.8.4.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ],
+      "providers": {
+        "modrinth": {
+          "filename": "pulsar-0.8.4.jar",
+          "hashes": {
+            "sha1": "997b703c29d64c02ad42f45e203a99b708abc25c",
+            "sha512": "db095d21f9a8f07f4f8ea152e772e2d2df2148346ee945cda846a895211981182785747483a81c99d894207faac20b5d7e3cebab3080022ef4298cfdc8ff1e5c"
+          },
+          "project_id": "gs7RbryI",
+          "size": "949608",
+          "url": "https://cdn.modrinth.com/data/gs7RbryI/versions/NKH2hnjm/pulsar-0.8.4.jar",
+          "version_id": "NKH2hnjm"
+        }
+      },
+      "sidecar_sha512": "d89e31ba8a16213e3d7092fc26ac3532a3dfc9a00fc16ddc19e336f1ebe04b748b8af821b349b449c32561df06a215275e799a72903330d46f958adb1ae89c25"
     },
     {
       "path": "mods/renderlib.bun.json",
@@ -289,5 +318,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "22b8db5e009e0867d230192cd9d9865a19d50876fc4cc430bb0f89568e61bc7fd78958ec4415145ac36a9724ad70d5f14255b4598e85db3f23c856bde789cf1e"
+  "self_sha512": "fc732b6c39e0202c281db103e00f6622029fbb37607181a984f3170f1ad9480cc1d888df078b14602bf5ff7d88b10a76a2e24d9eeadc7b84a15e341a4cb21769"
 }

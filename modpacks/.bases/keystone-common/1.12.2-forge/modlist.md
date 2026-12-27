@@ -2,20 +2,23 @@
 
 ## Client Mods
 
-- [Crash Assistant](https://modrinth.com/mod/ix1qq8Ux)
-- [CrashPatch](https://modrinth.com/mod/nZ3E8WQz)
+- [Async Logger](https://modrinth.com/mod/zvNzKfGF)
+- [Celeritas](https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/tag/v2.6.0-dev-celeritas)
 - [Entity Culling](https://modrinth.com/mod/NNAgCjsB)
+- [FPS Reducer](https://modrinth.com/mod/iZ10HXDj)
+- [Gnetum](https://modrinth.com/mod/7MoE34WK)
 - [Idle Tweaks](https://modrinth.com/mod/Vnjlu1sC)
-- [beddium](https://modrinth.com/mod/kPtHpb7z)
+- [RenderLib](https://modrinth.com/mod/U0xnRzCg)
 
 ## Shared Mods
 
-- [FoamFix](https://modrinth.com/mod/jupr7Bf5)
-- [UniMixins](https://modrinth.com/mod/ghjoiQAl)
+- [MixinBooter](https://modrinth.com/mod/G1ckZuWK)
+- [MixinBootstrap](https://modrinth.com/mod/6a16628x)
+- [Pulsar Lighting Engine](https://modrinth.com/mod/gs7RbryI)
 - [VintageFix](https://modrinth.com/mod/e6vNsbAm)
-- [lwjgl3ify](https://modrinth.com/mod/eC4lt4Oy)
 
 ## Server Mods
 
 - [AI Improvements](https://modrinth.com/mod/DSVgwcji)
 - [Born in a Barn](https://modrinth.com/mod/WfPGKC8F)
+- [Let Me Despawn](https://modrinth.com/mod/vE2FN5qn)
