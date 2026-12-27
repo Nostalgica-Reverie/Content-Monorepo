@@ -1,0 +1,177 @@
+package net.nostalgica.benchmark;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.world.GameType;
+import net.minecraft.world.WorldSettings;
+import net.minecraft.world.WorldType;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+
+@Mod(modid = "benchmark", name = "Benchmark", clientSideOnly = true, acceptedMinecraftVersions = "[1.12.2]")
+public final class Benchmark {
+    private static final int SHORT = 25;
+    private static final int LONG = 60;
+    private static final int WORLD_TICK_LIMIT = 1000;
+    private static final int WORLD_JOINS = 4;
+    private static final long FLIGHT_SEED = 1234;
+
+    private final Minecraft mc = Minecraft.getMinecraft();
+    private final Deque<Runnable> steps = new ArrayDeque<>();
+    private int wait = LONG;
+    private int worldTicks;
+
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        String kind = System.getProperty("benchmark");
+        if (kind == null) return;
+        steps.add(() -> {
+            mc.gameSettings.pauseOnLostFocus = false;
+            mc.displayGuiScreen(new GuiMainMenu());
+        });
+        if (kind.equals("fly")) {
+            planFlight();
+        } else if (kind.equals("items")) {
+            planItems();
+        } else if (kind.equals("models")) {
+            planModels();
+        } else if (kind.equals("hud")) {
+            planHud();
+        } else {
+            planPatches();
+        }
+        steps.add(() -> {
+            log("finished");
+            mc.shutdown();
+        });
+        MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    private void planFlight() {
+        Flight flight = new Flight();
+        startWorld(new WorldSettings(FLIGHT_SEED, GameType.CREATIVE, true, false, WorldType.DEFAULT));
+        steps.add(flight::start);
+        steps.add(() -> waitForFlight(flight));
+        steps.add(this::leaveWorld);
+    }
+
+    private void waitForFlight(Flight flight) {
+        if (flight.isFlying()) {
+            steps.addFirst(() -> waitForFlight(flight));
+        }
+    }
+
+    private void planItems() {
+        ItemScene scene = new ItemScene();
+        startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
+        steps.add(() -> {
+            scene.place();
+            wait = LONG;
+        });
+        steps.add(() -> {
+            scene.start();
+            wait = ItemScene.TICKS;
+        });
+        steps.add(scene::finish);
+        steps.add(scene::capture);
+        steps.add(this::leaveWorld);
+    }
+
+    private void planModels() {
+        ModelScene scene = new ModelScene();
+        startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
+        steps.add(() -> {
+            scene.place();
+            wait = LONG;
+        });
+        steps.add(() -> {
+            scene.start();
+            wait = ModelScene.TICKS;
+        });
+        steps.add(scene::finish);
+        steps.add(scene::pose);
+        steps.add(scene::capture);
+        steps.add(this::leaveWorld);
+    }
+
+    private void planHud() {
+        startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
+        steps.add(() -> new HudBenchmarks(mc).run());
+        steps.add(this::leaveWorld);
+    }
+
+    private void planPatches() {
+        for (int join = 1; join <= WORLD_JOINS; join++) {
+            startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
+            if (join == WORLD_JOINS) {
+                steps.add(() -> new EntityBenchmarks(mc).run());
+                steps.add(() -> mc.displayGuiScreen(new TextBenchmarks()));
+                steps.add(() -> mc.displayGuiScreen(null));
+                steps.add(() -> {
+                    try {
+                        mc.getIntegratedServer().addScheduledTask(() -> new BlockTickBenchmarks(mc.getIntegratedServer().getWorld(0)).run()).get();
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                });
+            }
+            steps.add(this::leaveWorld);
+        }
+    }
+
+    @SubscribeEvent
+    public void tick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || wait-- > 0 || steps.isEmpty()) return;
+        wait = SHORT;
+        try {
+            steps.remove().run();
+        } catch (Throwable t) {
+            log("FAILED " + t);
+            t.printStackTrace();
+            mc.shutdown();
+        }
+    }
+
+    private void startWorld(WorldSettings settings) {
+        steps.add(() -> {
+            worldTicks = 0;
+            Collectors before = new Collectors();
+            long start = System.nanoTime();
+            mc.launchIntegratedServer("benchmark-" + System.currentTimeMillis(), "benchmark", settings);
+            log("world start " + (System.nanoTime() - start) / 1_000_000 + "ms, " + before.since());
+        });
+        steps.add(this::waitForWorld);
+    }
+
+    private void waitForWorld() {
+        if (mc.player != null && mc.world != null) {
+            wait = LONG;
+        } else if ((worldTicks += SHORT) < WORLD_TICK_LIMIT) {
+            steps.addFirst(this::waitForWorld);
+        } else {
+            throw new IllegalStateException("world did not load");
+        }
+    }
+
+    private void leaveWorld() {
+        Collectors before = new Collectors();
+        long start = System.nanoTime();
+        mc.world.sendQuittingDisconnectingPacket();
+        mc.loadWorld(null);
+        mc.displayGuiScreen(new GuiMainMenu());
+        log("world leave " + (System.nanoTime() - start) / 1_000_000 + "ms, " + before.since());
+    }
+
+    static void check(boolean condition, String message) {
+        if (!condition) throw new IllegalStateException(message);
+    }
+
+    static void log(String message) {
+        System.out.println("BENCHMARK " + message);
+    }
+}

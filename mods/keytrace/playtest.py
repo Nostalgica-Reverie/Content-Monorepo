@@ -72,7 +72,7 @@ def main():
         subprocess.run([
             "timeout", str(TIME_LIMIT_SECONDS),
             "gamescope", "--backend", "headless", "-W", "1280", "-H", "720", "-w", "1280", "-h", "720", "--",
-            java, "-Xmx3g", f"-Dkeytrace.playtest={tag}", f"-Djava.library.path={natives}",
+            java, "-Xmx3g", f"-Dkeytrace.playtest={tag}", *sys.argv[3:], f"-Djava.library.path={natives}",
             "-cp", ":".join(map(str, collect(natives))), "net.minecraft.launchwrapper.Launch",
             "--username", "Tester", "--version", "1.12.2", "--gameDir", ".", "--assetsDir", str(assets),
             "--assetIndex", "1.12", "--uuid", "0" * 31 + "1", "--accessToken", "0", "--userProperties", "{}",
@@ -80,8 +80,8 @@ def main():
             "--tweakClass", "net.minecraftforge.fml.common.launcher.FMLTweaker",
         ], cwd=game, env=env, stdout=out, stderr=subprocess.STDOUT)
     for line in log.read_text(errors="replace").splitlines():
-        if "PLAYTEST " in line:
-            print(line[line.index("PLAYTEST "):])
+        if result := re.search("(PLAYTEST|BENCHMARK) .*", line):
+            print(result[0])
         elif "Crash report saved" in line or line.startswith("Caused by"):
             print(line)
 

@@ -1,0 +1,5 @@
+# Benchmark
+
+```sh
+./gradlew assemble
+```

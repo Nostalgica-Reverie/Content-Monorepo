@@ -1,0 +1,66 @@
+package org.taumc.celeritas.impl.render.model;
+
+import net.minecraft.client.model.ModelBox;
+import net.minecraft.client.model.PositionTextureVertex;
+import net.minecraft.client.model.TexturedQuad;
+import net.minecraft.client.renderer.BufferBuilder;
+import net.minecraft.util.math.Vec3d;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
+import org.taumc.celeritas.mixin.features.render.model.ModelBoxAccessor;
+import org.taumc.celeritas.mixin.features.render.model.TexturedQuadAccessor;
+
+import java.lang.reflect.Method;
+
+public final class ModelQuads {
+    private static final Logger LOGGER = LogManager.getLogger("Celeritas");
+    private static final boolean ENABLED = isVanilla(ModelBox.class) && isVanilla(TexturedQuad.class);
+
+    private ModelQuads() {
+    }
+
+    public static boolean canJoin(ModelBox box) {
+        if (!ENABLED || box.getClass() != ModelBox.class) {
+            return false;
+        }
+        for (TexturedQuad quad : ((ModelBoxAccessor) box).celeritas$getQuadList()) {
+            if (quad.getClass() != TexturedQuad.class) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void write(ModelBox box, BufferBuilder buffer, float scale) {
+        for (TexturedQuad quad : ((ModelBoxAccessor) box).celeritas$getQuadList()) {
+            PositionTextureVertex[] vertices = quad.vertexPositions;
+            Vec3d toFirst = vertices[1].vector3D.subtractReverse(vertices[0].vector3D);
+            Vec3d toThird = vertices[1].vector3D.subtractReverse(vertices[2].vector3D);
+            Vec3d normal = toThird.crossProduct(toFirst).normalize();
+            float sign = ((TexturedQuadAccessor) quad).celeritas$isNormalInverted() ? -1.0F : 1.0F;
+            float normalX = sign * (float) normal.x;
+            float normalY = sign * (float) normal.y;
+            float normalZ = sign * (float) normal.z;
+            for (int i = 0; i < 4; i++) {
+                PositionTextureVertex vertex = vertices[i];
+                buffer.pos(vertex.vector3D.x * (double) scale, vertex.vector3D.y * (double) scale, vertex.vector3D.z * (double) scale)
+                        .tex(vertex.texturePositionX, vertex.texturePositionY)
+                        .normal(normalX, normalY, normalZ)
+                        .endVertex();
+            }
+        }
+    }
+
+    /** Joined quads skip these classes' own drawing code, so a mod that changes it has to be left alone. */
+    private static boolean isVanilla(Class<?> type) {
+        for (Method method : type.getDeclaredMethods()) {
+            MixinMerged merged = method.getAnnotation(MixinMerged.class);
+            if (merged != null && !merged.mixin().startsWith("org.taumc.celeritas.")) {
+                LOGGER.info("Drawing model quads separately, because {} changes {}", merged.mixin(), type.getName());
+                return false;
+            }
+        }
+        return true;
+    }
+}
