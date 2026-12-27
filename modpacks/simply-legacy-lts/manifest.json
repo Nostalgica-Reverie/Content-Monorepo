@@ -1,0 +1,51 @@
+{
+  "pack_format": "pwf:41",
+  "id": "simply-legacy-lts",
+  "name": "Simply Legacy LTS",
+  "type": "modpack",
+  "version": "27.01.0-lts-1.21.11",
+  "release_type": "release",
+  "authors": [
+    "Cjnator38"
+  ],
+  "providers": {
+    "modrinth": "simply-legacy"
+  },
+  "role": "none",
+  "variants": [
+    {
+      "mc_version": "1.21.11",
+      "loader": {
+        "name": "fabric",
+        "version": "0.20.1"
+      },
+      "version": "27.01.0",
+      "acceptable_game_versions": [
+        "1.21.11"
+      ],
+      "options": {
+        "datapack-folder": "./resources/datapack/required/"
+      }
+    }
+  ],
+  "pack": {
+    "targets": {
+      "client": {
+        "enabled": true
+      },
+      "server": {
+        "enabled": true
+      }
+    },
+    "changelog": {
+      "enabled": true,
+      "source": "file"
+    }
+  },
+  "automation": {
+    "server_promo": false
+  },
+  "deploy": {
+    "targets": {}
+  }
+}

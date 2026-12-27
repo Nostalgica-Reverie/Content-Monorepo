@@ -1,0 +1,26 @@
+{
+  "name": "Celeritas",
+  "filename": "celeritas-forge-mc12.2-2.6.0-dev.3+reverie.2.jar",
+  "side": "client",
+  "pin": true,
+  "download": {
+    "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v2.6.0-dev-celeritas/celeritas-forge-mc12.2-2.6.0-dev.3%2Breverie.2.jar",
+    "hash-format": "sha512",
+    "hash": "4076a20f8550dc4583c9f6bc170a81b17d1609f46458587ebc6cf38e9f0bb957e3512605d610b969a423273a6ace9ba817e2e26d3a28a02d556573816995bb97",
+    "extra-hashes": {
+      "sha1": "3ce05c169bf4ebc0d6bcc4898a230deed2f1b0e5"
+    },
+    "size": 2002061
+  },
+  "update": {
+    "github": {
+      "slug": "Nostalgica-Reverie/Content-Monorepo",
+      "tag": "v2.6.0-dev-celeritas",
+      "branch": "",
+      "regex": "^celeritas-forge-mc12\\.2-[0-9.]+(-dev\\.[0-9]+)?(\\+reverie\\.[0-9]+)?\\.jar$"
+    }
+  },
+  "dependencies": [
+    "mods/mixinbooter.bun.json"
+  ]
+}

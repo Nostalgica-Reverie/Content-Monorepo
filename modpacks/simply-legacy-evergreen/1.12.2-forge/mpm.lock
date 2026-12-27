@@ -1,0 +1,365 @@
+{
+  "loader": {
+    "name": "forge",
+    "version": "14.23.5.2864"
+  },
+  "mc_version": "1.12.2",
+  "overlays": [
+    {
+      "file": "config/pulsar.cfg",
+      "sha512": "c9b1ddc668cc1cdc8fa6a99f2f30c3463e1b57d1c0e24e7774607f09b946deff55d31b7f8e14b47b4f671d61da27b25323a7aa577841182a8a032903c5c88138",
+      "size": "143"
+    },
+    {
+      "file": "modlist.md",
+      "sha512": "63bc574ed170d3dc431a642c90d50774657b63400b505781f4e3a8a9f47b5d3f49404e7d25e94e860b83ef9233d62c75cd90686d6356c61efb3ea59a27a23c87",
+      "size": "1009"
+    }
+  ],
+  "pack_format": "pwf:41",
+  "packages": [
+    {
+      "path": "mods/ai-improvements.bun.json",
+      "slug": "ai-improvements",
+      "filename": "AIImprovements-1.12-0.0.1b3.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "AIImprovements-1.12-0.0.1b3.jar",
+          "hashes": {
+            "sha512": "90e12cb0d98cc1003cfee3bc9e97adc27292d9c42ac5447237588bd3705f03a599b55ef060e32e119a9d00eb57fb52426f6e72ec60611de9b2ed7e40b74f1809"
+          },
+          "project_id": "DSVgwcji",
+          "url": "https://cdn.modrinth.com/data/DSVgwcji/versions/kOyZhvg3/AIImprovements-1.12-0.0.1b3.jar",
+          "version_id": "kOyZhvg3"
+        }
+      },
+      "sidecar_sha512": "a241528d1c7d48cfd4ed0d2102a431e1fc67e38cb80c83851030dc1bf6f82aa11bec7d4e1f8fc87902e4dbfc7fbc4c10ccc3936d255223ed9c87fbb49fc1c243"
+    },
+    {
+      "path": "mods/borderless-mining.bun.json",
+      "slug": "borderless-mining",
+      "filename": "FullscreenWindowed-1.12-1.6.0-1.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "FullscreenWindowed-1.12-1.6.0-1.jar",
+          "hashes": {
+            "sha1": "7c528e8846de3985ec1f32583e8fe2467c8fced5",
+            "sha512": "f450d40fd59ab1033d92a658433f4b14d7e6da500d82012e9eb2db69880225876b8e08505b9e4b10278c770d93d7f2ce0fa31ea6bf652bfc5891e7b195d54228"
+          },
+          "project_id": "kYq5qkSL",
+          "size": "18825",
+          "url": "https://cdn.modrinth.com/data/kYq5qkSL/versions/0.0.0-1.6.0%2B1.12/FullscreenWindowed-1.12-1.6.0-1.jar",
+          "version_id": "EMFjX5cf"
+        }
+      },
+      "sidecar_sha512": "d8b764603fbe73ccfe2f135b46c6e23076fc9498dc923572c3d571955cc96a74730a9128f474d94485f4063aaf9c70d04d04c9788343ca29f3b00247e4d99c76"
+    },
+    {
+      "path": "mods/born-in-a-barn.bun.json",
+      "slug": "born-in-a-barn",
+      "filename": "Born In A Barn 1.8-1.12-1.2.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "Born In A Barn 1.8-1.12-1.2.jar",
+          "hashes": {
+            "sha512": "aaadf3b97ceb905ed21fd495d5176cab38795f73f137b5b00e8d5b42edaf20d247c8d20fa0a0136031e173d4f67f285477a5cfda025d4d8f847530359ed2d682"
+          },
+          "project_id": "WfPGKC8F",
+          "url": "https://cdn.modrinth.com/data/WfPGKC8F/versions/40q9Yeit/Born%20In%20A%20Barn%201.8-1.12-1.2.jar",
+          "version_id": "40q9Yeit"
+        }
+      },
+      "sidecar_sha512": "e09a934e6a32d196b9c3b891e26132d9d0ed6ec779220edfe92e86652fd4da0eeb22854c0c84f7548aa134dfa369f82ca6117b914c3dfedf58fc7dd2a1713bc9"
+    },
+    {
+      "path": "mods/carbon-config.bun.json",
+      "slug": "carbon-config",
+      "filename": "CarbonConfig-1.12.2-2.0.3.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "CarbonConfig-1.12.2-2.0.3.jar",
+          "hashes": {
+            "sha1": "d8642c7e1341e80e17c5d3d7402095fdab5f2b89",
+            "sha512": "a1f31c4ce9a58e3b4c6e2beaac6ce71cc58f59594698ec5aac21f97ddf641ca0deed9531fba23c8a995640309c2d5f1e459c84335a083334addbe4a2ffe1341d"
+          },
+          "project_id": "1jDdpgcc",
+          "size": "1377762",
+          "url": "https://cdn.modrinth.com/data/1jDdpgcc/versions/eOt6wKvw/CarbonConfig-1.12.2-2.0.3.jar",
+          "version_id": "eOt6wKvw"
+        }
+      },
+      "sidecar_sha512": "1e1a396cf228a61349a50592003b7482ea3264b9b7ee26e9f32acdefd1c94e623af6f292b933d65f5b998bc4f1dacdf81f77498b1eaebd9ce19c35b9e9401877"
+    },
+    {
+      "path": "mods/celeritas.bun.json",
+      "slug": "celeritas",
+      "filename": "celeritas-forge-mc12.2-2.6.0-dev.3+reverie.2.jar",
+      "chosen": "github",
+      "fetch": "url",
+      "pinned": true,
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ],
+      "providers": {
+        "github": {
+          "filename": "celeritas-forge-mc12.2-2.6.0-dev.3+reverie.2.jar",
+          "hashes": {
+            "sha1": "3ce05c169bf4ebc0d6bcc4898a230deed2f1b0e5",
+            "sha512": "4076a20f8550dc4583c9f6bc170a81b17d1609f46458587ebc6cf38e9f0bb957e3512605d610b969a423273a6ace9ba817e2e26d3a28a02d556573816995bb97"
+          },
+          "project_id": "Nostalgica-Reverie/Content-Monorepo",
+          "size": "2002061",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v2.6.0-dev-celeritas/celeritas-forge-mc12.2-2.6.0-dev.3%2Breverie.2.jar",
+          "version_id": "v2.6.0-dev-celeritas"
+        }
+      },
+      "sidecar_sha512": "cf4b402b038ce45e936663f26b7e16238a7564c6c49bf39a15c76e77f4e84ea626cf7f8ffe1985e18b0b493719d73766141fbb95ca738b24ee4099a07156c521"
+    },
+    {
+      "path": "mods/entityculling.bun.json",
+      "slug": "entityculling",
+      "filename": "entityculling-1.12.2-1.6.3.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "entityculling-1.12.2-1.6.3.jar",
+          "hashes": {
+            "sha512": "97c4def2a2979a0ba61c0fb016762756cf8361cdff651558dbb91cbe3d8627c388436d31ec2b93ff62df99a7ff589033184db4e6f298f4b8fdd4acf4c83ba202"
+          },
+          "project_id": "NNAgCjsB",
+          "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/knltv3Vh/entityculling-1.12.2-1.6.3.jar",
+          "version_id": "knltv3Vh"
+        }
+      },
+      "sidecar_sha512": "614460bd3204dafc13922b1923817d8c05b28a253f372a9ade6b32c7bc12adca2d075d2beeb20251f69a056aa9205b38223f2121be8e0b6f5c5a1f9751161b1c"
+    },
+    {
+      "path": "mods/essential.bun.json",
+      "slug": "essential",
+      "filename": "Essential_1-5-3_forge_1-12-2.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "Essential_1-5-3_forge_1-12-2.jar",
+          "hashes": {
+            "sha1": "3885ccda931dd9c2b08f8248a2bb50f85dc24bc2",
+            "sha512": "defc31e61c3c438529779659385e24b4a077016f4b7b391d1a7acb54cdb37d180c8139b7259f16ae57e8081b3a3d52a1b858311a0a748950297723614033112a"
+          },
+          "project_id": "k2ZPuTBm",
+          "size": "57111897",
+          "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/sOPKT6dV/Essential_1-5-3_forge_1-12-2.jar",
+          "version_id": "sOPKT6dV"
+        }
+      },
+      "sidecar_sha512": "0875d1cb29e87e41c217365bb79235c52682f09b2c3fc2c728b60f70c868b620929d6346c7fa22e461f76a2e53e2a734921f181fcb36f1d4f5c25e9a2d9d633e"
+    },
+    {
+      "path": "mods/fps-reducer.bun.json",
+      "slug": "fps-reducer",
+      "filename": "FpsReducer-mc1.12.2-1.20.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "FpsReducer-mc1.12.2-1.20.jar",
+          "hashes": {
+            "sha1": "50c323de01f2235d351bf5417da6d4ef494b12e6",
+            "sha512": "b279b1b82495fddff4438515fc1ea71ffa3218761c3495e4d7dbe9af1f4d0dd443d7d55374914799279c34c7a7e42bc80acea2845dc496bdc6e4bae4baaeb174"
+          },
+          "project_id": "iZ10HXDj",
+          "size": "79700",
+          "url": "https://cdn.modrinth.com/data/iZ10HXDj/versions/UX5XQGgU/FpsReducer-mc1.12.2-1.20.jar",
+          "version_id": "UX5XQGgU"
+        }
+      },
+      "sidecar_sha512": "e2b2964c753b2819f51cc127782d58f724f7a00acc73a556690660b65db1d1c0bd92e14664e83c3e6501c3f7e2e4a638a073e21ae3615fbc2f609509aad0466b"
+    },
+    {
+      "path": "mods/legacy4j.bun.json",
+      "slug": "legacy4j",
+      "filename": "Legacy4J-0.1.0+mc1.12.2-srg.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ],
+      "providers": {
+        "modrinth": {
+          "filename": "Legacy4J-0.1.0+mc1.12.2-srg.jar",
+          "hashes": {
+            "sha1": "65b9956bc97d5dc899317acc0656c553b17e0bf4",
+            "sha512": "1d7d35469231fcf03633b97ea3eaf138ead2d584d0a72dc6fa81d93f721494aa07e5f93ab4d32fe73d4e19651aedfa99b94942b52850a6e78536f14b2fbdc198"
+          },
+          "project_id": "gHvKJofA",
+          "size": "8106981",
+          "url": "https://cdn.modrinth.com/data/gHvKJofA/versions/sZ2BVvNI/Legacy4J-0.1.0%2Bmc1.12.2-srg.jar",
+          "version_id": "sZ2BVvNI"
+        }
+      },
+      "sidecar_sha512": "861a7eba18b8e64433d3039d5c839f48f7577ac71e478cb34049767e9f3152812f930d433bb1b3456e26b691f6002bdc72a17187a516d59cf7b0bfaeafe68a47"
+    },
+    {
+      "path": "mods/lmd.bun.json",
+      "slug": "lmd",
+      "filename": "letmedespawn-1.12.2-forge-1.0.2.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "letmedespawn-1.12.2-forge-1.0.2.jar",
+          "hashes": {
+            "sha1": "89cd0cecbf15bccb5e0d7091b92c71e619f3dd21",
+            "sha512": "bb83e0d5290f3ab60be220ec332a055650371fced3a8a2c88bd3cd2b9c85e35bab775318bf327f6d7d8028181e24a254bac7fbdc28a057d7ee67b1c9ebe7853f"
+          },
+          "project_id": "vE2FN5qn",
+          "size": "10482",
+          "url": "https://cdn.modrinth.com/data/vE2FN5qn/versions/aPFboA2d/letmedespawn-1.12.2-forge-1.0.2.jar",
+          "version_id": "aPFboA2d"
+        }
+      },
+      "sidecar_sha512": "393aa027c8c4b6824ee0310399b8d779cc1b7c5e797c9ca396e77f41513da287912d336412f04632b494f85c9fd4bfcc4a48a6a444a5aa221c25e8979fe5786b"
+    },
+    {
+      "path": "mods/mixinbooter.bun.json",
+      "slug": "mixinbooter",
+      "filename": "!mixinbooter-12.0.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "pinned": true,
+      "providers": {
+        "modrinth": {
+          "filename": "!mixinbooter-12.0.jar",
+          "hashes": {
+            "sha1": "05a673e2e3588848f9b947da568c9f890bc443ce",
+            "sha512": "89407e06ac2f5314adb09926950920e2fea69fb64145c3af71b6fe2e63eae6d57cb9633b8ac36d29b763fd6603065a9bfbb1d0cfce04fc31799258f7a24232ea"
+          },
+          "project_id": "G1ckZuWK",
+          "size": "2504445",
+          "url": "https://cdn.modrinth.com/data/G1ckZuWK/versions/fnOYL1bW/%21mixinbooter-12.0.jar",
+          "version_id": "fnOYL1bW"
+        }
+      },
+      "sidecar_sha512": "de641d7622008d2c3283a80226b6861bc67d3f73935f8636200b8d06410dd38fbf8e6fe8c3d3e24f913871d7690c548d91cb347a35b6f7071d209fd92fa26294"
+    },
+    {
+      "path": "mods/mixinbootstrap.bun.json",
+      "slug": "mixinbootstrap",
+      "filename": "_MixinBootstrap-1.1.0.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "_MixinBootstrap-1.1.0.jar",
+          "hashes": {
+            "sha1": "f9173708d3d2850ab8df778b9594b81cb94b1df8",
+            "sha512": "973aeff50dd8e1976895d36917e3f06334dc70800dfbd12639e522fb2b71e130db3865fd67d494e2d13e2ca67efe76ecfc3ee60d138e880dc884ac9f82c35eb8"
+          },
+          "project_id": "6a16628x",
+          "size": "1119478",
+          "url": "https://cdn.modrinth.com/data/6a16628x/versions/hOGSWOX8/_MixinBootstrap-1.1.0.jar",
+          "version_id": "hOGSWOX8"
+        }
+      },
+      "sidecar_sha512": "59b835433d21735e29407fbfffeed8f67444bee1e42b28c894e0ba62e4dd5d9ba00e2b4aeeaf935d8bd8df603ef478a1a75d6218115e98476ff71fc57d4cf044"
+    },
+    {
+      "path": "mods/patcher.bun.json",
+      "slug": "patcher",
+      "filename": "patcher-26.12.2.jar",
+      "chosen": "github",
+      "fetch": "url",
+      "providers": {
+        "github": {
+          "filename": "patcher-26.12.2.jar",
+          "hashes": {
+            "sha1": "f6285ca3d2f25842222d4d52564e5ec1d2e34180",
+            "sha512": "e414fe8df0bc47c5eca51744a5b5d3f8efb8c2672ca6c53de0669d46cc64f90921476326f208c73d20a816ea2426ecc916b52a7d4d0cf6b86aece817b5ab7912"
+          },
+          "project_id": "Nostalgica-Reverie/Content-Monorepo",
+          "size": "198300",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.2-patcher/patcher-26.12.2.jar",
+          "version_id": "v26.12.2-patcher"
+        }
+      },
+      "sidecar_sha512": "5b79ec65ccaa6870705da25af02787924398959e1677733861750f8965bb6e5ed5ade54d786944f624233be6c25d275b8645961e71c328f1bf171025033fb861"
+    },
+    {
+      "path": "mods/pulsar-lighting-engine.bun.json",
+      "slug": "pulsar-lighting-engine",
+      "filename": "pulsar-0.8.4.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "dependencies": [
+        "mods/mixinbooter.bun.json"
+      ],
+      "providers": {
+        "modrinth": {
+          "filename": "pulsar-0.8.4.jar",
+          "hashes": {
+            "sha1": "997b703c29d64c02ad42f45e203a99b708abc25c",
+            "sha512": "db095d21f9a8f07f4f8ea152e772e2d2df2148346ee945cda846a895211981182785747483a81c99d894207faac20b5d7e3cebab3080022ef4298cfdc8ff1e5c"
+          },
+          "project_id": "gs7RbryI",
+          "size": "949608",
+          "url": "https://cdn.modrinth.com/data/gs7RbryI/versions/NKH2hnjm/pulsar-0.8.4.jar",
+          "version_id": "NKH2hnjm"
+        }
+      },
+      "sidecar_sha512": "d89e31ba8a16213e3d7092fc26ac3532a3dfc9a00fc16ddc19e336f1ebe04b748b8af821b349b449c32561df06a215275e799a72903330d46f958adb1ae89c25"
+    },
+    {
+      "path": "mods/salutation.bun.json",
+      "slug": "salutation",
+      "filename": "Salutation-1.12.2-1.0.2.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "Salutation-1.12.2-1.0.2.jar",
+          "hashes": {
+            "sha1": "cf438d4f906db66479b33c07c151aa6f07d9407b",
+            "sha512": "d37371bab28882cbb53c5609f4e6ebfbc17a31bc374385d87f5037579c17f19332fdd1eb39030e15e5ffa2a5ee41b9a11d1cde173d628af015d7fa6338a6d05c"
+          },
+          "project_id": "Ww1EzsG7",
+          "size": "53729",
+          "url": "https://cdn.modrinth.com/data/Ww1EzsG7/versions/DcqqiV5h/Salutation-1.12.2-1.0.2.jar",
+          "version_id": "DcqqiV5h"
+        }
+      },
+      "sidecar_sha512": "0bb6472f50b26a4cf32456e1536b3fd04b00da155ebbcae218f70ac3e8460cee0ba0b00b3827627b4d4da7e7f6e336d16939f031145db4d99c025105f98a5fff"
+    },
+    {
+      "path": "mods/vintagefix.bun.json",
+      "slug": "vintagefix",
+      "filename": "vintagefix-0.7.2.jar",
+      "chosen": "modrinth",
+      "fetch": "url",
+      "providers": {
+        "modrinth": {
+          "filename": "vintagefix-0.7.2.jar",
+          "hashes": {
+            "sha1": "16cab7d8e035a69733fe6c620bdd228cfe570fae",
+            "sha512": "2e9e4734e38169c5f2ae815be47d4de5710c019ec70923b2c8f3fcaf7f55672630e4895391fac05c29313b2b592749dfd4b9dee35f353e8e9030ea869a42aac9"
+          },
+          "project_id": "e6vNsbAm",
+          "size": "1045123",
+          "url": "https://cdn.modrinth.com/data/e6vNsbAm/versions/CutuuVKA/vintagefix-0.7.2.jar",
+          "version_id": "CutuuVKA"
+        }
+      },
+      "sidecar_sha512": "cab265fa089013922e2610ec3285bf1f47c3b41c15504bef505b3ee2c1fa7a460d5b492be0a76bd8ac869e3bdc7b968b71ba02450358e94c55a3ef42ea99f1bd"
+    }
+  ],
+  "version": 5,
+  "self_sha512": "70070f7c6d14135f85874503438acdbfd03aaad637ccc8cffdab407d8e30631ac308d8fa9f13c4f377c38d4fe7896822b5625b95309b2e7dbd6fb4451c075723"
+}
