@@ -3,14 +3,10 @@
   "minVersion": "0.8",
   "package": "net.nostalgica.patcher.mixin",
   "plugin": "net.nostalgica.patcher.PatcherMixinPlugin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "RecipeMapMixin"
-  ],
+  "compatibilityLevel": "JAVA_${mixin_java}",
   "client": [
     "AbstractChangeSkinScreenMixin",
     "ChangeSkinPackListMixin",
-    "GuiGraphicsExtractorMixin",
     "MinecraftMixin",
     "OneConfigPauseMenuButtonMixin",
     "PublishScreenMixin",

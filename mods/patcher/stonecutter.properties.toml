@@ -1,0 +1,33 @@
+mod.version = "26.12.1"
+
+deps.fabric_loader = "0.19.5"
+loomx.loom_version = "1.19.7"
+
+["1.20.1"]
+java = "17"
+deps.legacy4j = "maven.modrinth:legacy4j:dcopTcsl"
+deps.legacy4j_min = "1.9-pre-4"
+deps.factory_api = "maven.modrinth:factory-api:reTxWo6c"
+
+["1.21.1"]
+java = "21"
+deps.legacy4j = "maven.modrinth:legacy4j:Yu56PJid"
+deps.legacy4j_min = "1.9-pre-4"
+deps.factory_api = "maven.modrinth:factory-api:xzTMasRE"
+
+["1.21.11"]
+java = "21"
+deps.legacy4j = "maven.modrinth:legacy4j:uxxxDGVG"
+deps.legacy4j_min = "1.9.1"
+deps.factory_api = "maven.modrinth:factory-api:DzDNKcAm"
+
+["26.1.2"]
+java = "25"
+deps.legacy4j = "maven.modrinth:legacy4j:KVjeJj3s"
+deps.legacy4j_min = "1.9.1"
+deps.factory_api = "maven.modrinth:factory-api:JFmQIKph"
+
+["26.3"]
+java = "25"
+deps.legacy4j = "omo50:l4jnext3:26.3-1.9.1.0:Legacy4J-26.3-1.9.1-fabric"
+deps.legacy4j_min = "1.9.1"

@@ -1,10 +1,15 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.15-SNAPSHOT"
-    kotlin("jvm") version "2.3.0"
+    id("dev.kikugie.loom-back-compat")
+    kotlin("jvm")
 }
 
-version = "26.12"
+version = "${sc.properties["mod.version"]}+${sc.current.version}"
 group = "net.nostalgica"
+base.archivesName = "patcher"
+
+val javaVersion = sc.properties["java"]
 
 repositories {
     mavenCentral()
@@ -12,23 +17,45 @@ repositories {
         forRepository { maven("https://api.modrinth.com/maven") }
         filter { includeGroup("maven.modrinth") }
     }
+    exclusiveContent {
+        forRepository {
+            ivy("https://github.com") {
+                patternLayout { artifact("[organisation]/[module]/releases/download/[revision]/[classifier].[ext]") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup("omo50") }
+    }
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:26.1.2")
-    implementation("net.fabricmc:fabric-loader:0.19.5")
+    minecraft("com.mojang:minecraft:${sc.current.version}")
+    loomx.applyMojangMappings()
+    modImplementation("net.fabricmc:fabric-loader:${sc.properties["deps.fabric_loader"]}")
 
-    // Versions pinned by the Re-Console pack (Modrinth version ids).
-    compileOnly("maven.modrinth:legacy4j:KVjeJj3s")
-    compileOnly("maven.modrinth:factory-api:JFmQIKph")
+    modCompileOnly(sc.properties["deps.legacy4j"])
+    sc.properties.getOrNull("deps.factory_api")?.let { modCompileOnly(it) }
 
-    // The Kotlin runtime is provided at run time by Fabric Language Kotlin.
     compileOnly(kotlin("stdlib"))
 }
 
-kotlin { jvmToolchain(25) }
+kotlin {
+    jvmToolchain(25)
+    compilerOptions {
+        jvmTarget = JvmTarget.fromTarget(javaVersion)
+        freeCompilerArgs.add("-Xjdk-release=$javaVersion")
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach { options.release = javaVersion.toInt() }
 
 tasks.processResources {
-    inputs.property("version", project.version)
-    filesMatching("fabric.mod.json") { expand("version" to project.version) }
+    val properties = mapOf(
+        "version" to project.version.toString(),
+        "minecraft" to sc.current.version,
+        "legacy4j" to sc.properties["deps.legacy4j_min"],
+        "mixin_java" to minOf(javaVersion.toInt(), 21).toString(),
+    )
+    inputs.properties(properties)
+    filesMatching(listOf("fabric.mod.json", "patcher.mixins.json")) { expand(properties) }
 }

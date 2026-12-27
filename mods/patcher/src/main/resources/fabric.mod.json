@@ -10,9 +10,9 @@
   "mixins": ["patcher.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.0",
-    "minecraft": "26.1.2",
+    "minecraft": "${minecraft}",
     "fabric-language-kotlin": "*",
-    "legacy": ">=1.9.1"
+    "legacy": ">=${legacy4j}"
   },
   "suggests": { "essential": "*" }
 }

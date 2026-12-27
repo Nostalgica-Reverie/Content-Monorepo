@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "patcher-bundle",
+  "version": "${version}",
+  "name": "Patcher (all versions)",
+  "description": "Holds one Patcher build per supported Minecraft version.",
+  "authors": ["omo50"],
+  "icon": "icon.png",
+  "environment": "client",
+  "depends": {
+    "minecraft": ${minecraft},
+    "fabric-language-kotlin": "*",
+    "legacy": "*",
+    "patcher": "*"
+  },
+  "jars": ${jars},
+  "custom": { "modmenu": { "badges": ["library"] } }
+}

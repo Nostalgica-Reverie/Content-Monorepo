@@ -1,9 +1,14 @@
 package net.nostalgica.patcher;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import net.fabricmc.loader.api.FabricLoader;
+//? if >=26.3 {
+/*import net.fabricmc.loader.api.Version;
+import net.fabricmc.loader.api.VersionParsingException;
+*///?}
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -37,8 +42,36 @@ public final class PatcherMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public List<String> getMixins() {
-        return null;
+        List<String> mixins = new ArrayList<>();
+        //? if >=1.21.2 {
+        mixins.addAll(List.of("GuiEntityRenderStateMixin", "RecipeMapMixin"));
+        //?} else
+        //mixins.addAll(List.of("EntityRenderDispatcherAccessor", "EntityRendererMixin", "RecipeManagerMixin"));
+        //? if <26.1 {
+        /*if (!FabricLoader.getInstance().isModLoaded("world-host")) {
+            mixins.addAll(List.of("PlayGameScreenMixin", "WorldHostFriendsScreenMixin"));
+        }
+        *///?}
+        //? if >=26.3 {
+        /*if (hasSodiumCameraOffset()) {
+            mixins.add("ShaderManagerMixin");
+        }
+        *///?}
+        return mixins;
     }
+
+    //? if >=26.3 {
+    /*private static boolean hasSodiumCameraOffset() {
+        try {
+            Version firstWithOffset = Version.parse("0.9.3-beta.2");
+            return FabricLoader.getInstance().getModContainer("sodium")
+                .filter(sodium -> sodium.getMetadata().getVersion().compareTo(firstWithOffset) >= 0)
+                .isPresent();
+        } catch (VersionParsingException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+    *///?}
 
     @Override
     public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {

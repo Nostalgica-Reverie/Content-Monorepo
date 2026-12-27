@@ -1,3 +1,4 @@
+//? if >=1.21.2 {
 /*
  * Copyright (c) 2021 Brennan Ward. MIT License: see META-INF/licenses/FastSuite-LICENSE.txt.
  */
@@ -22,11 +23,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Serves crafting and furnace lookups from an index built on first use; a reload makes a new RecipeMap. */
 @Mixin(RecipeMap.class)
 abstract class RecipeMapMixin {
     @Unique
-    private final Map<RecipeType<?>, CachedRecipeList<?, ?>> patcher$indexes = new HashMap<>();
+    private final Map<RecipeType<?>, CachedRecipeList<?>> patcher$indexes = new HashMap<>();
 
     @Shadow
     public abstract <I extends RecipeInput, T extends Recipe<I>> Collection<RecipeHolder<T>> byType(RecipeType<T> type);
@@ -34,15 +34,16 @@ abstract class RecipeMapMixin {
     @Inject(method = "getRecipesFor", at = @At("HEAD"), cancellable = true)
     private <I extends RecipeInput, T extends Recipe<I>> void patcher$indexedLookup(RecipeType<T> type, I input, Level level, CallbackInfoReturnable<Stream<RecipeHolder<T>>> cir) {
         if (!input.isEmpty() && CachedRecipeList.INDEXED_TYPES.contains(type)) {
-            cir.setReturnValue(this.patcher$index(type).getRecipesFor(input, level));
+            cir.setReturnValue(this.patcher$index(type).candidates(input).filter(holder -> holder.value().matches(input, level)));
         }
     }
 
     @Unique
     @SuppressWarnings("unchecked")
-    private <I extends RecipeInput, T extends Recipe<I>> CachedRecipeList<I, T> patcher$index(RecipeType<T> type) {
+    private <I extends RecipeInput, T extends Recipe<I>> CachedRecipeList<RecipeHolder<T>> patcher$index(RecipeType<T> type) {
         synchronized (this.patcher$indexes) {
-            return (CachedRecipeList<I, T>) this.patcher$indexes.computeIfAbsent(type, t -> new CachedRecipeList<>(type, this.byType(type)));
+            return (CachedRecipeList<RecipeHolder<T>>) this.patcher$indexes.computeIfAbsent(type, t -> new CachedRecipeList<>(type, this.byType(type), RecipeHolder::value));
         }
     }
 }
+//?}
