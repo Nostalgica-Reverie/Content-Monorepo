@@ -2,11 +2,16 @@ config_version = 4
 enable_system_global_packs = false
 log_pack_ids = false
 
+# Folders load in whatever order the disk gives, so these are named: the last resource pack wins
 [resourcepacks]
-	required = ["global_packs/required_resources/"]
+	required = [
+		"global_packs/required_resources/Rekindled Legacy Assets",
+		"global_packs/required_resources/TU5 Assets",
+		"global_packs/required_resources/"
+	]
 	enable_builtin = []
 
-# Folders load in whatever order the disk gives, so these are named: the first one wins
+# Data packs go the other way round: the first one wins
 [datapacks]
 	required = [
 		"global_packs/required_data/TU5 Datapack",

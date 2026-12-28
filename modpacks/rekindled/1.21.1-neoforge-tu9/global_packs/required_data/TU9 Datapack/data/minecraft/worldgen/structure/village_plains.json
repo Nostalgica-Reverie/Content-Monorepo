@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#minecraft:has_structure/village_plains",
+  "start_pool": "minecraft:village/plains/spawn_offset",
+  "size": 4,
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE",
+  "start_height": {
+    "absolute": 0
+  },
+  "terrain_adaptation": "none",
+  "use_expansion_hack": false,
+  "spawn_overrides": {},
+  "step": "lakes"
+}

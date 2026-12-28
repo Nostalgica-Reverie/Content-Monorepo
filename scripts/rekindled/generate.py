@@ -38,6 +38,7 @@ ERA=['worldgen/world_preset/','dimension/','dimension_type/','configured_carver/
 h=H+'tu3-mr/'+DP+'Rekindled Legacy Datapack/'
 tree(h+'data',C+'data',lambda r:any(e in 'data/'+r for e in ERA) or r.endswith('normal.json') and 'world_preset' in r)
 cp(h+'pack.png',C+'pack.png'); m=rd(h+'pack.mcmeta'); m['pack']={"pack_format":48,"description":"What every Rekindled Legacy title update shares"}; wr(C+'pack.mcmeta',m)
+for x in 'wooden_door wooden_fence pink_dye_from_red_white_dye light_blue_dye light_gray_dye magenta_dye'.split(): os.unlink(C+f'data/minecraft/recipe/{x}.json') # second copies of a listed recipe
 for f in glob.glob(C+'data/minecraft/recipe/*.json'):
     r=rd(f)
     if isinstance(r.get('result'),str): r['result']={"id":r['result']}; wr(f,r); print('fixed result',os.path.basename(f))
@@ -86,6 +87,7 @@ base_l=sources.unpack('legacy4j','assets/legacy/')+'assets/legacy/'
 
 UI=CORE+RP+'Rekindled Legacy Assets/assets/legacy/ui_definitions/'
 d_=rd(UI+'legacy_crafting_screen.json'); d_['elements']['inventoryOffset'].update(type='put_vec3',value=[-42.5,0.0,0.0]); wr(UI+'legacy_crafting_screen.json',d_)
+os.unlink(UI+'how_to_play_screen.json') # makes the page list zero pixels wide
 wr(UI+'inventory_screen.json',{"targetType":"class","targetUI":"net.minecraft.client.gui.screens.inventory.InventoryScreen","elements":{"offhand":{"type":"put_legacy_slot","range":"[45,45]","isVisible":False}}})
 wr(CORE+RP+'Rekindled Legacy Assets/assets/legacy/store_categories.json',[x for x in rd(base_l+'store_categories.json') if x['id']=='skinpacks'])
 
@@ -280,7 +282,7 @@ def enchanting(A): # no lapis: the item sits alone under the book, and rows show
             "elements":{"item":slot(0,x=x,y=y,width=size,height=size),"lapis":slot(1,isVisible=False)}})
     for n in(1,2,3):
         for x in('','_disabled'): png(A+f'assets/minecraft/textures/gui/sprites/container/enchanting_table/level_{n}{x}.png',16,16)
-    d=json.loads(zipfile.ZipFile(glob.glob('modpacks/.bases/rekindled-common/1.21.1-neoforge/mods/Legacy4J-1.21.1*.jar')[0]).read('assets/legacy/ui_definitions/how_to_play/enchantment.json'))
+    d=rd(base_l+'ui_definitions/how_to_play/enchantment.json')
     def walk(o):
         if isinstance(o,list): return [walk(x) for x in o]
         if not isinstance(o,dict): return o
@@ -290,6 +292,55 @@ def enchanting(A): # no lapis: the item sits alone under the book, and rows show
             o.pop('lapis_slot')
         return {k:walk(v) for k,v in o.items()}
     wr(A+'assets/legacy/ui_definitions/how_to_play/enchantment.json',walk(d))
+def brewing(A): # no fuel until TU46
+    wr(A+'assets/legacy/ui_definitions/brewing_stand_screen.json',{"targetType":"class","targetUI":"net.minecraft.client.gui.screens.inventory.BrewingStandScreen",
+        "elements":{"fuel":{"type":"put_legacy_slot","range":"[4,4]","isVisible":False}}})
+    png(A+'assets/legacy/textures/gui/sprites/container/brewing_coil_flame.png',34,22)
+    png(A+'assets/minecraft/textures/gui/sprites/container/brewing_stand/fuel_length.png',18,4)
+    d=rd(base_l+'ui_definitions/how_to_play/brewing.json')
+    for e in d['elements']:
+        for k in('blaze_coil','blaze_coil_fuel','blaze_slot'): del e['elements']['brewing_inventory']['elements'][k]
+    wr(A+'assets/legacy/ui_definitions/how_to_play/brewing.json',d)
+
+def old_shapes(A,t): # corners and lock bars never show, even for blocks the world was generated with
+    S=sources.unpack('minecraft','assets/minecraft/blockstates/')+'assets/minecraft/blockstates/'
+    def keep(name,drop,value):
+        v={}
+        for k,m in rd(S+name)['variants'].items():
+            k=dict(x.split('=') for x in k.split(','))
+            if k.pop(drop)==value: v[','.join(f'{a}={b}' for a,b in k.items())]=m
+        wr(A+'assets/minecraft/blockstates/'+name,{'variants':v})
+    keep('repeater.json','locked','false')
+    for x in sorted(allowed(t)):
+        if x.endswith('_stairs'): keep(x+'.json','shape','straight')
+
+PICTURED=dict(emerald='diamond',acacia_stairs='oak_stairs',birch_door='oak_door',dark_oak_door='oak_door',cobblestone_wall='cobblestone',glass_pane='glass',pumpkin_seeds='wheat_seeds',stone_brick_stairs='cobblestone_stairs')
+def tips(t): # the console's own wording; Minecon Paris was in November 2012, between TU5 and TU7
+    out=[]
+    for x in rd(A1+LG+'texts/tips.json')['loadingTips']:
+        text=(x if isinstance(x,str) else x['translationKey']).strip().replace('<console>','Xbox 360'); assert ' ' in text,f'not a sentence: {text}'
+        if 'Paris' in text and t<7: continue
+        out.append(text if isinstance(x,str) else {'tip':text,'time':int(x['screenTime'])})
+    return {'loadingTips':out}
+def help_texts(A): # one Nether block is three Overworld blocks on the console, not eight
+    k='legacy.menu.how_to_play.nether-portal_message'; text=rd(base_l+'lang/en_us.json')[k]; assert text.count('8 ')==2
+    for f in glob.glob(A+LG+'lang/en_*.json'): wr(f,{**rd(f),k:text.replace('8 ','3 ')})
+def help_pictures(A,t): # the sample inventories in How To Play only show what this title update has
+    ok=allowed(t); shared=CORE+RP+'Rekindled Legacy Assets/'; at='assets/legacy/ui_definitions/how_to_play/'
+    tabs=rd(A+LG+'creative_tab_listing.json') if t>=5 else []
+    def swap(o):
+        if isinstance(o,dict): return {k:swap(v) for k,v in o.items()}
+        if isinstance(o,list): return [swap(x) for x in o]
+        return PICTURED[o] if isinstance(o,str) and o in PICTURED and o not in ok else o
+    for s in rd(A+LG+'how_to_play_sections.json'):
+        name=sh(s['ui_definition']).split('/')[-1]+'.json'
+        old=rd(next(x for x in(A+at+name,shared+at+name,base_l+'ui_definitions/how_to_play/'+name) if os.path.exists(x))); new=swap(old)
+        if name=='creative.json':
+            for e in new['elements']:
+                e=e['elements']; e['creative_menu']['fakeContainer']=[sh(x) for x in tabs[0]['listing'] if isinstance(x,str)][:50]
+                if not any(sh(x['id'])=='brewing' for x in tabs):
+                    icons=e['tab_icons']['elements']; icons['misc']['x']=icons.pop('brewing')['x']; e['low_tabs']['amount']-=1
+        if new!=old: wr(A+at+name,new)
 
 for t in TUS:
     B=TU(t); D=B+DP+f'TU{t} Datapack/data/'; os.makedirs(B,exist_ok=True)
@@ -362,11 +413,16 @@ for t in TUS:
 enable_system_global_packs = false
 log_pack_ids = false
 
+# Folders load in whatever order the disk gives, so these are named: the last resource pack wins
 [resourcepacks]
-	required = ["global_packs/required_resources/"]
+	required = [
+		"global_packs/required_resources/Rekindled Legacy Assets",
+		"global_packs/required_resources/TU{t} Assets",
+		"global_packs/required_resources/"
+	]
 	enable_builtin = []
 
-# Folders load in whatever order the disk gives, so these are named: the first one wins
+# Data packs go the other way round: the first one wins
 [datapacks]
 	required = [
 		{gp}TU{t} Datapack",
@@ -378,15 +434,18 @@ log_pack_ids = false
 	optional = ["global_packs/optional_data/"]
 	enable_builtin = []
 ''')
-    wr(B+'config/reliable_remover/title_update.json',{"action":"remove","mod":["minecraft"],"not":{"items":sorted('minecraft:'+x for x in {*allowed(t),'air','filled_map'})}})
+    wr(B+'config/reliable_remover/title_update.json',{"action":"remove","mod":["minecraft"],"not":{"items":sorted('minecraft:'+x for x in {*allowed(t),'air','filled_map','white_banner'})}})
     wr(B+'config/modpack_defaults/config/l4jaddons-client.json',{"achievementToast":"xbox_360","controllerKeyboard":"xbox_360","controllerDiagram":"xbox_360","legacyUiProfile":f"tu{t}","legacyControls":True,"oldGlassRendering":True,"twoDHeads":True,"tu1Sky":t==1,"legacyPotionCreativeStorage":t>=7})
     wr(B+'config/modpack_defaults/config/l4jaddons-common.json',{"lavaSpawnProtection":t>=2,"oakBoat":True,"starterMapOpen":True})
     if t<7: cp(I+'textures/moon.png',A+'assets/minecraft/textures/environment/moon_phases.png')
     if t>=9: wr(A+'assets/minecraft/sounds.json',{"music.nether.nether_wastes":{"replace":True,"sounds":[{"name":"music/game/nether/"+x,"stream":True} for x in('concrete_halls','dead_voxel')]},"music.end":{"replace":True,"sounds":[{"name":"music/game/end/the_end","stream":True}]},"music.dragon":{"replace":True,"sounds":[{"name":"music/game/end/the_end","stream":True}]}})
-    cp((A1 if t<5 else H+'tu5-mr/'+RP+'TU3 Assets/')+LG+'texts/tips.json',A+LG+'texts/tips.json')
+    wr(A+LG+'texts/tips.json',tips(t))
     tree(I+f'resources/tu{t}',A)
-    if t>=7: enchanting(A)
+    if t>=7: enchanting(A); brewing(A)
     tree(I+f'mobs/data/tu{t}',D); tree(I+f'items/tu{t}/data',D); tree(I+f'items/tu{t}/assets',A+'assets')
+    help_pictures(A,t); help_texts(A)
+    old_shapes(A,t)
+    if t<5: wr(A+'assets/l4jaddons/lang/en_us.json',{'l4jaddons.move':'Move'})
     for x in(f'tu{t}_sounds',f'tu{t}_sounds_optional'):
         f=I+f'mobs/assets/{x}.json'; o=A+'assets/minecraft/sounds.json'
         if os.path.exists(f): wr(o,{**(rd(o) if os.path.exists(o) else {}),**rd(f)})

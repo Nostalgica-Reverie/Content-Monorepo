@@ -31,25 +31,11 @@ BlockEvents.placed(event => {
   if (id == 'minecraft:dispenser' && (has.get('facing') == 'up' || has.get('facing') == 'down')) {
     fix.facing = event.entity ? String(event.entity.direction.opposite) : 'north'
   }
+  if (id == 'minecraft:oak_fence_gate' && global.TU < 9 && has.get('open') == 'true') fix.open = 'false'
   if (id.endsWith('_button') && has.get('face') != 'wall') return event.cancel()
   if (id == 'minecraft:lever' && has.get('face') == 'ceiling') return event.cancel()
   if (id == 'minecraft:snow' && has.get('layers') != '1') return event.cancel()
   if (id.endsWith('_pressure_plate') && block.down.id == 'minecraft:nether_brick_fence') return event.cancel()
 
   if (Object.keys(fix).length) change(block, fix)
-})
-
-// Water buckets fill the space next to a block, never the block itself
-BlockEvents.rightClicked(event => {
-  if (event.item.id != 'minecraft:water_bucket') return
-  const block = event.block
-  if (block.properties.get('waterlogged') != 'false') return
-  const beside = block.offset(event.facing)
-  const free = beside.blockState.canBeReplaced()
-  event.server.scheduleInTicks(1, () => {
-    let now = block.level.getBlock(block.pos)
-    if (now.properties.get('waterlogged') != 'true') return
-    change(now, { waterlogged: 'false' })
-    if (free) beside.set('minecraft:water')
-  })
 })

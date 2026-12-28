@@ -1,0 +1,45 @@
+{
+  "variants": {
+    "facing=east,half=bottom": {
+      "model": "minecraft:block/stone_brick_stairs"
+    },
+    "facing=east,half=top": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=bottom": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=top": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=south,half=bottom": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=top": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,half=bottom": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=top": {
+      "model": "minecraft:block/stone_brick_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    }
+  }
+}

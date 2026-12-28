@@ -54,6 +54,10 @@ ServerEvents.recipes(event => {
     if (tu >= slab[2]) event.shaped(`${tu < 9 ? 3 : 6}x minecraft:${slab[0]}`, ['###'], { '#': `minecraft:${slab[1]}` }).id(`minecraft:${id}`)
   })
 
+  // Legacy4J's crafting table crashes when no banner recipe exists. Bedrock keeps this one out of reach.
+  event.shaped('minecraft:white_banner', ['###', '###', '###'], { '#': 'minecraft:bedrock' }).id('rekindled:unused_banner')
+  event.remove({ id: 'minecraft:decorated_pot' })
+
   if (tu >= 7) {
     event.shapeless('minecraft:glistering_melon_slice', ['minecraft:melon_slice', 'minecraft:gold_nugget']).id('minecraft:glistering_melon_slice')
     event.shaped('6x minecraft:nether_brick_fence', ['###', '###'], { '#': 'minecraft:nether_bricks' }).id('minecraft:nether_brick_fence')

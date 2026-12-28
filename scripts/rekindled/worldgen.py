@@ -27,6 +27,10 @@ BLOCK = ['moderner_beta:patch_dandelion_2', 'moderner_beta:patch_dandelion_3', '
 DROP = {M + x for x in ('flower_default flower_plains flower_swamp forest_flowers patch_berry_common patch_berry_rare patch_grass_badlands '
                         'patch_grass_forest patch_grass_normal patch_grass_plain patch_grass_taiga patch_grass_taiga_2 patch_tall_grass_2 '
                         'brown_mushroom_normal red_mushroom_normal').split()} | set(BLOCK)
+# Lakes left villages alone. Villages are built just before them, so a lake looks for their blocks in the 16x8x16 it would fill.
+VILLAGE_BLOCKS = [M + x for x in 'cobblestone cobblestone_stairs cobblestone_wall oak_planks oak_log oak_stairs oak_fence gravel farmland glass_pane smooth_stone_slab bookshelf'.split()]
+CLEAR_OF_VILLAGES = {"type": M + "block_predicate_filter", "predicate": {"type": M + "not", "predicate": {"type": M + "any_of", "predicates": [
+    {"type": M + "matching_blocks", "offset": [x, y, z], "blocks": "#rekindled:village_blocks"} for y in range(-4, 4) for x in range(0, 16, 3) for z in range(0, 16, 3)]}}}
 LAKES = ['rekindled:lake_water_surface', 'rekindled:lake_water_underground', 'rekindled:lake_lava', 'rekindled:lake_lava_high']
 
 
@@ -56,13 +60,14 @@ def fix(t, read, write, biomes):
         "fluid": {"type": M + "simple_state_provider", "state": {"Name": M + "water", "Properties": {"level": "0"}}},
         "barrier": {"type": M + "simple_state_provider", "state": {"Name": M + "air"}}}})
     over = lambda **k: {"type": M + "surface_relative_threshold_filter", "heightmap": "WORLD_SURFACE_WG", **k}
-    placed('rekindled:lake_water_surface', 'rekindled:lake_water', rarity(4), *LAKE_SPREAD, height(uniform(0, 127)), over(min_inclusive=0), SURFACE, ONTO_GROUND, BIOME)
+    dry = [CLEAR_OF_VILLAGES] if t >= 5 else []
+    placed('rekindled:lake_water_surface', 'rekindled:lake_water', rarity(4), *LAKE_SPREAD, height(uniform(0, 127)), over(min_inclusive=0), SURFACE, ONTO_GROUND, BIOME, *dry)
     placed('rekindled:lake_water_underground', 'rekindled:lake_water', rarity(4), *LAKE_SPREAD, height(uniform(0, 127)), over(max_inclusive=-1), TO_FLOOR, BIOME)
     # rand(rand(120) + 8), cut at 64: above that only one in ten was kept
     low = [{"data": uniform(0, min(n, 64) - 1), "weight": round(1000 * min(n, 64) / n)} for n in range(12, 128, 8)]
     share = sum(min(n, 64) / n for n in range(8, 128)) / 120
     placed('rekindled:lake_lava', M + 'lake_lava', rarity(round(8 / share)), *LAKE_SPREAD, height({"type": M + "weighted_list", "distribution": low}), TO_FLOOR, BIOME)
-    placed('rekindled:lake_lava_high', M + 'lake_lava', rarity(round(80 / (1 - share))), *LAKE_SPREAD, SURFACE, ONTO_GROUND, BIOME)
+    placed('rekindled:lake_lava_high', M + 'lake_lava', rarity(round(80 / (1 - share))), *LAKE_SPREAD, SURFACE, ONTO_GROUND, BIOME, *dry)
 
     placed('rekindled:patch_grass_2', 'moderner_beta:patch_grass', count(2), SPREAD, SURFACE, BIOME)
     placed(M + 'patch_cactus_desert', M + 'patch_cactus', count(10), SPREAD, height(uniform(0, 127)), BIOME)
@@ -95,6 +100,12 @@ def fix(t, read, write, biomes):
 
     # Village roads lie on the ground under water; the plank bridges came in 1.10
     if t >= 5:
+        write('rekindled/tags/block/village_blocks.json', {"values": VILLAGE_BLOCKS})
+        # Classic Villages' own settings, apart from the step
+        write('minecraft/worldgen/structure/village_plains.json', {
+            "type": M + "jigsaw", "biomes": "#minecraft:has_structure/village_plains", "start_pool": M + "village/plains/spawn_offset", "size": 4,
+            "max_distance_from_center": 80, "project_start_to_heightmap": "WORLD_SURFACE", "start_height": {"absolute": 0},
+            "terrain_adaptation": "none", "use_expansion_hack": False, "spawn_overrides": {}, "step": "lakes"})
         write('minecraft/worldgen/processor_list/village_plains_streets.json', {"processors": [
             {"processor_type": M + "gravity", "heightmap": "OCEAN_FLOOR_WG", "offset": -1},
             {"processor_type": M + "block_ignore", "blocks": [{"Name": M + "barrier"}]}]})
