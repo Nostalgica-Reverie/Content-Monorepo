@@ -50,7 +50,7 @@ wr(C+'data/minecraft/tags/worldgen/biome/allows_surface_slime_spawns.json',{"rep
 d=rd(C+'data/minecraft/dimension_type/overworld.json'); d['monster_spawn_block_light_limit']=15; d['height']=d['logical_height']=256; wr(C+'data/minecraft/dimension_type/overworld.json',d)
 for x in 'overworld large_biomes amplified'.split(): f=C+f'data/minecraft/worldgen/noise_settings/{x}.json'; d=rd(f); d['noise']['height']=256; wr(f,d)
 d=rd(V+'worldgen/structure_set/strongholds.json'); d['placement'].update(count=1,distance=4,spread=1); wr(C+'data/minecraft/worldgen/structure_set/strongholds.json',d)
-wr(C+'data/minecraft/worldgen/structure_set/nether_complexes.json',{"placement":{"type":"minecraft:concentric_rings","count":1,"distance":1,"preferred_biomes":"#minecraft:has_structure/nether_fortress","salt":0,"spread":1},"structures":[{"structure":"minecraft:fortress","weight":1}]})
+wr(C+'data/minecraft/worldgen/structure_set/nether_complexes.json',{"placement":{"type":"minecraft:concentric_rings","count":1,"distance":1,"preferred_biomes":[],"salt":0,"spread":1},"structures":[{"structure":"minecraft:fortress","weight":1}]})
 wr(C+'data/minecraft/worldgen/structure_set/villages.json',{"placement":{"type":"minecraft:random_spread","salt":10387312,"separation":6,"spacing":13},"structures":[{"structure":"minecraft:village_plains","weight":1}]})
 wr(C+'data/minecraft/tags/enchantment/in_enchanting_table.json',{"replace":True,"values":['minecraft:'+e for e in 'protection fire_protection feather_falling blast_protection projectile_protection respiration aqua_affinity sharpness smite bane_of_arthropods knockback fire_aspect looting efficiency silk_touch unbreaking fortune power punch flame infinity'.split()]})
 # villages: Classic Villages brings the buildings from before 1.14; no zombie villages, wheat only, nobody but villagers
@@ -406,8 +406,10 @@ for t in TUS:
     if t>=5: lv['pools'].append({"rolls":1,"conditions":[{"condition":"minecraft:survives_explosion"},{"condition":"minecraft:random_chance","chance":0.005}],"entries":[{"type":"minecraft:item","name":"minecraft:apple"}]})
     wr(D+'minecraft/loot_table/blocks/oak_leaves.json',lv)
     if t>=7: wr(D+'minecraft/tags/item/chicken_food.json',tag(['minecraft:wheat_seeds','minecraft:melon_seeds','minecraft:pumpkin_seeds','minecraft:nether_wart']))
-    if t>=8:
-        bl=rd(V+'loot_table/entities/blaze.json'); bl['pools'].append({"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:glowstone_dust","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}}]}]}); wr(D+'minecraft/loot_table/entities/blaze.json',bl)
+    if t>=7: # Legacy Nether adds the glowstone dust, which came in TU8
+        bl=rd(V+'loot_table/entities/blaze.json')
+        if t>=8: bl['pools'].append({"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:glowstone_dust","functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}}]}]})
+        wr(D+'minecraft/loot_table/entities/blaze.json',bl)
     if t>=5:
         wr(D+'minecraft/loot_table/chests/village_blacksmith.json',{"type":"minecraft:chest"} if t<9 else loot(t,'stronghold_corridor'))
     A=B+RP+f'TU{t} Assets/'; mm=copy.deepcopy(m); mm['pack']['description']=f'What only TU{t} looks like'; wr(A+'pack.mcmeta',mm)
