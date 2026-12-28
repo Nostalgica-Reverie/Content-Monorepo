@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_hoe"
+    },
+    "title": "Time to Farm!",
+    "description": "Make a hoe.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:wooden_hoe",
+              "minecraft:stone_hoe",
+              "minecraft:iron_hoe",
+              "minecraft:golden_hoe",
+              "minecraft:diamond_hoe"
+            ]
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "gamemode": [
+                  "survival",
+                  "adventure"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "nbt": "{Tags:[\"rekindled.creative\"]}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "minecraft:minecraft/benchmarking"
+}

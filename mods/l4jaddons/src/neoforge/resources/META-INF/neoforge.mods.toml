@@ -1,0 +1,40 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "l4jaddons"
+version = "${version}"
+displayName = "L4J Addons"
+authors = "creepereater201, Jabe125"
+logoFile = "assets/l4jaddons/icon.png"
+description = "An addon mod for Legacy4J that focuses on out of scope features, like console styled keyboards, achievements and removed/changed features from throughout the history legacy console edition."
+
+[[mixins]]
+config = "l4jaddons.mixins.json"
+
+[[mixins]]
+config = "l4jaddons.client.mixins.json"
+
+[[mixins]]
+config = "l4jaddons.neoforge.mixins.json"
+
+[[mixins]]
+config = "l4jaddons.neoforge.client.mixins.json"
+
+[[dependencies.l4jaddons]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft}]"
+
+[[dependencies.l4jaddons]]
+modId = "legacy"
+type = "required"
+versionRange = "[${legacy4j},)"
+ordering = "AFTER"
+
+[[dependencies.l4jaddons]]
+modId = "factory_api"
+type = "required"
+versionRange = "[${factory_api},)"
+ordering = "AFTER"

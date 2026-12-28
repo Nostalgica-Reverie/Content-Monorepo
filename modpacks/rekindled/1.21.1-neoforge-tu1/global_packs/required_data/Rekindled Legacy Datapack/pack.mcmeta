@@ -1,0 +1,38 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "What every Rekindled Legacy title update shares"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "minecraft",
+        "path": "advancement/adventure/*"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/end/*"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/husbandry/*"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/nether/*"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/story/*"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/minecraft/.*"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "dimension/the_nether.json"
+      }
+    ]
+  }
+}

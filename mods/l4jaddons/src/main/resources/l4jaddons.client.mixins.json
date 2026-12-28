@@ -1,0 +1,53 @@
+{
+  "required": true,
+  "package": "creepereater.l4jaddons.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixinextras": {
+    "minVersion": "0.5.4"
+  },
+  "client": [
+    "legacycontrols.ControllerManagerMixin",
+    "legacycontrols.HelpAndOptionsScreenMixin",
+    "oakboat.BoatCrashMixin",
+    "oakboat.BoatParticlesMixin",
+    "oakboat.ItemInHandRendererMixin",
+    "oldglassrendering.HalfTransparentBlockMixin",
+    "keyboard.AbstractSignEditScreenAccessor",
+    "keyboard.KeyboardScreenAccessor",
+    "keyboard.MinecraftMixin",
+    "addonoptions.OptionsScreenAdvancedAccessMixin",
+    "addonoptions.OptionsScreenMixin",
+    "addonoptions.OptionsPresetMixin",
+    "addonoptions.OptionsScreenSectionMixin",
+    "addonoptions.ScreenCloseMixin",
+    "twodheads.FileToIdConverterMixin",
+    "keyboard.TextFieldHelperAccessor",
+    "legacypotions.CreativeModeScreenMixin",
+    "legacypotions.LegacyRenderUtilMixin",
+    "rekindledmenus.CreateWorldScreenMixin",
+    "rekindledmenus.LoadSaveScreenMixin",
+    "rekindledmenus.PanelBackgroundScreenAccessor",
+    "tu1sky.AtmosphericFogEnvironmentMixin",
+    "tu1sky.CloudRendererMixin",
+    "tu1sky.EnvironmentAttributeProbeMixin",
+    "tu1sky.FogRendererMixin",
+    "tu1sky.LegacyCloudAtmosphereMixin",
+    "tu1sky.LevelRendererMixin",
+    "tu1sky.SkyRendererMixin",
+    "ps3trophy.AdvancementToastMixin",
+    "ps3trophy.ToastInstanceMixin",
+    "vitascale.FactoryEventAccessor",
+    "vitascale.GameRendererMixin",
+    "vitascale.GuiRendererMixin",
+    "vitascale.MinecraftMixin",
+    "vitascale.OptionsMixin",
+    "vitascale.ScreenshotMixin",
+    "vitascale.WindowMixin",
+    "vitascale.WindowRenderStateMixin",
+    "xboxachievement.AdvancementToastMixin",
+    "xboxachievement.ToastInstanceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

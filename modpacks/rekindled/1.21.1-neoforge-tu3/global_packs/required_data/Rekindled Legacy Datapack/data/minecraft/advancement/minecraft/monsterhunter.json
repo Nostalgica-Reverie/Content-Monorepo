@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": "Monster Hunter",
+    "description": "Attack and destroy a monster.",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": [
+                "minecraft:zombie",
+                "minecraft:skeleton",
+                "minecraft:spider",
+                "minecraft:creeper",
+                "minecraft:slime",
+                "minecraft:ghast",
+                "minecraft:zombified_piglin",
+                "minecraft:cave_spider",
+                "minecraft:silverfish",
+                "minecraft:enderman",
+                "minecraft:blaze",
+                "minecraft:magma_cube",
+                "minecraft:ender_dragon",
+                "minecraft:giant"
+              ]
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "gamemode": [
+                  "survival",
+                  "adventure"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "nbt": "{Tags:[\"rekindled.creative\"]}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "minecraft:minecraft/timetostrike"
+}

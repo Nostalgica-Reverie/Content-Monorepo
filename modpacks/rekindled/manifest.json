@@ -3,7 +3,7 @@
   "id": "rekindled",
   "name": "Rekindled Legacy",
   "type": "modpack",
-  "version": "26.05",
+  "version": "27.01.0",
   "release_type": "release",
   "authors": [
     "omo50",
@@ -21,50 +21,78 @@
       "pack": "rekindled-common",
       "mappings": [
         {
-          "source": "26.1.2-fabric",
-          "target": "26.1.2-neoforge"
+          "source": "1.21.1-neoforge",
+          "target": "1.21.1-neoforge-tu1"
         },
         {
-          "source": "26.1.2-fabric",
-          "target": "1.21.1-neoforge"
+          "source": "1.21.1-neoforge",
+          "target": "1.21.1-neoforge-tu3"
         },
         {
-          "source": "26.1.2-fabric",
-          "target": "26.1.2-fabric"
+          "source": "1.21.1-neoforge",
+          "target": "1.21.1-neoforge-tu5"
+        },
+        {
+          "source": "1.21.1-neoforge",
+          "target": "1.21.1-neoforge-tu7"
+        },
+        {
+          "source": "1.21.1-neoforge",
+          "target": "1.21.1-neoforge-tu9"
         }
       ]
     }
   },
   "variants": [
     {
-      "mc_version": "26.1.2",
+      "mc_version": "1.21.1",
       "loader": {
         "name": "neoforge",
-        "version": "26.1.2.87"
+        "version": "21.1.268"
       },
+      "tail": "tu1",
       "name": "TU1",
-      "version": "26.07"
+      "version": "27.01.0-TU1"
     },
     {
       "mc_version": "1.21.1",
       "loader": {
         "name": "neoforge",
-        "version": "21.1.234"
+        "version": "21.1.268"
       },
+      "tail": "tu3",
       "name": "TU3",
-      "version": "25.0.3-TU3",
-      "options": {
-        "acceptable-game-versions": []
-      }
+      "version": "27.01.0-TU3"
     },
     {
-      "mc_version": "26.1.2",
+      "mc_version": "1.21.1",
       "loader": {
-        "name": "fabric",
-        "version": "0.19.3"
+        "name": "neoforge",
+        "version": "21.1.268"
       },
+      "tail": "tu5",
       "name": "TU5",
-      "version": "26.06.0"
+      "version": "27.01.0-TU5"
+    },
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "neoforge",
+        "version": "21.1.268"
+      },
+      "tail": "tu7",
+      "name": "TU7",
+      "version": "27.01.0-TU7"
+    },
+    {
+      "mc_version": "1.21.1",
+      "loader": {
+        "name": "neoforge",
+        "version": "21.1.268"
+      },
+      "tail": "tu9",
+      "name": "TU9",
+      "version": "27.01.0-TU9"
     }
   ],
   "pack": {

@@ -1,0 +1,19 @@
+#Only damage tools by 1 durability instead of 2 when attacking. Apply the same logic to swords when harvesting blocks.
+#Default Value: true
+#Requires Restart: Game
+no_item_durability_penalty = false
+#Overrides for setting and balancing attack damage values of items.
+#Takes precedence over any changes made by "legacy_attack_damage" option, but requires it to be enabled.
+#As with all items, this value is added ON TOP of the default attack strength of the player (which is 1.0 by default).
+#Format for every entry is "<namespace>:<path>,<amount>". Tags are supported, must be in the format of "#<namespace>:<path>". Namespace may be omitted to use "minecraft" by default. May use asterisk as wildcard parameter via pattern matching, e.g. "minecraft:*_shulker_box" to match all shulker boxes no matter of color.
+#Default Value: []
+#Requires Restart: Game
+attack_damage_overrides = ["minecraft:wooden_sword,2", "minecraft:stone_sword,3", "minecraft:iron_sword,4", "minecraft:diamond_sword,5", "minecraft:golden_sword,2", "minecraft:wooden_axe,5", "minecraft:stone_axe,7", "minecraft:iron_axe,7", "minecraft:diamond_axe,7", "minecraft:golden_axe,5", "minecraft:wooden_pickaxe,0", "minecraft:stone_pickaxe,1", "minecraft:iron_pickaxe,2", "minecraft:diamond_pickaxe,3", "minecraft:golden_pickaxe,0", "minecraft:wooden_shovel,0.5", "minecraft:stone_shovel,1.5", "minecraft:iron_shovel,2.5", "minecraft:diamond_shovel,3.5", "minecraft:golden_shovel,0.5", "minecraft:wooden_hoe,0", "minecraft:stone_hoe,0", "minecraft:iron_hoe,0", "minecraft:diamond_hoe,0", "minecraft:golden_hoe,0"]
+#Boost sharpness enchantment to 1.25 damage points per level instead of just 0.5.
+#Default Value: false
+#Requires Restart: Game
+boost_sharpness = true
+#Revert weapon and tool attack damage to legacy values.
+#Default Value: true
+#Requires Restart: Game
+legacy_attack_damage_values = true

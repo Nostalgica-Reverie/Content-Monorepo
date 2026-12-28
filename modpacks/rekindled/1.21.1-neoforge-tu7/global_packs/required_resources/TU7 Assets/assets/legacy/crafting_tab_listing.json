@@ -1,0 +1,560 @@
+[
+  {
+    "name": {
+      "translate": "legacy.container.tab.structures"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/structures_small",
+        "default": "legacy:icon/structures"
+      }
+    },
+    "id": "structures",
+    "listing": [
+      {
+        "recipes": [
+          "oak_planks"
+        ],
+        "group": "planks"
+      },
+      {
+        "recipes": [
+          "stick",
+          "ladder"
+        ],
+        "group": "stick"
+      },
+      {
+        "recipes": [
+          "stone_bricks"
+        ],
+        "group": "compact_stone"
+      },
+      {
+        "recipes": [
+          "sandstone",
+          "snow_block",
+          "clay",
+          "bricks"
+        ],
+        "group": "compact"
+      },
+      {
+        "recipes": [
+          "crafting_table",
+          "furnace",
+          "enchanting_table",
+          "brewing_stand"
+        ],
+        "group": "utility"
+      },
+      {
+        "recipes": [
+          "chest"
+        ],
+        "group": "chest"
+      },
+      {
+        "recipes": [
+          "red_bed"
+        ],
+        "group": "bed"
+      },
+      {
+        "recipes": [
+          "oak_fence",
+          "nether_brick_fence",
+          "iron_bars"
+        ],
+        "group": "barrier"
+      },
+      {
+        "recipes": [
+          "oak_fence_gate"
+        ],
+        "group": "gate"
+      },
+      {
+        "recipes": [
+          "oak_door",
+          "iron_door",
+          "oak_trapdoor"
+        ],
+        "group": "door"
+      },
+      {
+        "recipes": [
+          "oak_stairs",
+          "cobblestone_stairs",
+          "brick_stairs",
+          "stone_brick_stairs",
+          "nether_brick_stairs"
+        ],
+        "group": "stairs"
+      },
+      {
+        "recipes": [
+          "cobblestone_slab",
+          "brick_slab",
+          "stone_slab",
+          "stone_brick_slab",
+          "sandstone_slab",
+          "oak_slab"
+        ],
+        "group": "slab"
+      }
+    ]
+  },
+  {
+    "name": {
+      "translate": "legacy.container.tab.tools"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/tools_small",
+        "default": "legacy:icon/tools"
+      }
+    },
+    "id": "tools",
+    "listing": [
+      {
+        "recipes": [
+          "wooden_pickaxe",
+          "stone_pickaxe",
+          "iron_pickaxe",
+          "diamond_pickaxe",
+          "golden_pickaxe"
+        ],
+        "group": "pickaxe"
+      },
+      {
+        "recipes": [
+          "wooden_shovel",
+          "stone_shovel",
+          "iron_shovel",
+          "diamond_shovel",
+          "golden_shovel"
+        ],
+        "group": "shovel"
+      },
+      {
+        "recipes": [
+          "wooden_axe",
+          "stone_axe",
+          "iron_axe",
+          "diamond_axe",
+          "golden_axe"
+        ],
+        "group": "axe"
+      },
+      {
+        "recipes": [
+          "wooden_hoe",
+          "stone_hoe",
+          "iron_hoe",
+          "diamond_hoe",
+          "golden_hoe"
+        ],
+        "group": "hoe"
+      },
+      {
+        "recipes": [
+          "shears",
+          "tnt",
+          "flint_and_steel"
+        ],
+        "group": "misc"
+      },
+      {
+        "recipes": [
+          "fishing_rod"
+        ],
+        "group": "rod"
+      },
+      {
+        "recipes": [
+          "bow",
+          "arrow"
+        ],
+        "group": "archery"
+      },
+      {
+        "recipes": [
+          "wooden_sword",
+          "stone_sword",
+          "iron_sword",
+          "diamond_sword",
+          "golden_sword"
+        ],
+        "group": "sword"
+      },
+      {
+        "recipes": [
+          "bucket",
+          "bowl",
+          "glass_bottle",
+          "cauldron"
+        ],
+        "group": "container"
+      },
+      {
+        "recipes": [
+          "torch",
+          "glowstone",
+          "jack_o_lantern"
+        ],
+        "group": "lighting"
+      },
+      {
+        "recipes": [
+          "clock",
+          "ender_eye",
+          "compass",
+          "map"
+        ],
+        "group": "location"
+      }
+    ]
+  },
+  {
+    "name": {
+      "translate": "legacy.container.tab.food"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/food_small",
+        "default": "legacy:icon/food"
+      }
+    },
+    "id": "food",
+    "listing": [
+      {
+        "recipes": [
+          "golden_apple",
+          "glistering_melon_slice"
+        ],
+        "group": "golden"
+      },
+      {
+        "recipes": [
+          "mushroom_stew"
+        ],
+        "group": "stew"
+      },
+      {
+        "recipes": [
+          "cookie"
+        ]
+      },
+      {
+        "recipes": [
+          "melon"
+        ]
+      },
+      {
+        "recipes": [
+          "melon_seeds",
+          "pumpkin_seeds"
+        ],
+        "group": "seeds"
+      },
+      {
+        "recipes": [
+          "fermented_spider_eye"
+        ]
+      },
+      {
+        "recipes": [
+          "blaze_powder"
+        ]
+      },
+      {
+        "recipes": [
+          "magma_cream"
+        ]
+      },
+      {
+        "recipes": [
+          "cake"
+        ]
+      },
+      {
+        "recipes": [
+          "sugar_from_sugar_cane"
+        ],
+        "group": "sugar"
+      },
+      {
+        "recipes": [
+          "bread"
+        ]
+      }
+    ]
+  },
+  {
+    "name": {
+      "translate": "legacy.container.tab.armour"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/armour_small",
+        "default": "legacy:icon/armour"
+      }
+    },
+    "id": "armour",
+    "listing": [
+      {
+        "recipes": [
+          "leather_helmet",
+          "iron_helmet",
+          "diamond_helmet",
+          "golden_helmet"
+        ],
+        "group": "helmet"
+      },
+      {
+        "recipes": [
+          "leather_chestplate",
+          "iron_chestplate",
+          "diamond_chestplate",
+          "golden_chestplate"
+        ],
+        "group": "chestplate"
+      },
+      {
+        "recipes": [
+          "leather_leggings",
+          "iron_leggings",
+          "diamond_leggings",
+          "golden_leggings"
+        ],
+        "group": "leggings"
+      },
+      {
+        "recipes": [
+          "leather_boots",
+          "iron_boots",
+          "diamond_boots",
+          "golden_boots"
+        ],
+        "group": "boots"
+      }
+    ]
+  },
+  {
+    "name": {
+      "translate": "legacy.container.tab.mechanisms"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/mechanisms_small",
+        "default": "legacy:icon/mechanisms"
+      }
+    },
+    "id": "mechanisms",
+    "listing": [
+      {
+        "recipes": [
+          "note_block"
+        ],
+        "group": "activatable"
+      },
+      {
+        "recipes": [
+          "lever"
+        ],
+        "group": "emitter"
+      },
+      {
+        "recipes": [
+          "redstone_torch"
+        ]
+      },
+      {
+        "recipes": [
+          "repeater"
+        ],
+        "group": "utility"
+      },
+      {
+        "recipes": [
+          "dispenser"
+        ],
+        "group": "item_transport"
+      },
+      {
+        "recipes": [
+          "stone_button"
+        ],
+        "group": "button"
+      },
+      {
+        "recipes": [
+          "oak_pressure_plate",
+          "stone_pressure_plate"
+        ],
+        "group": "pressure_plate"
+      },
+      {
+        "recipes": [
+          "piston",
+          "sticky_piston"
+        ],
+        "group": "piston"
+      }
+    ]
+  },
+  {
+    "name": {
+      "translate": "legacy.container.tab.transport"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/transport_small",
+        "default": "legacy:icon/transport"
+      }
+    },
+    "id": "transport",
+    "listing": [
+      {
+        "recipes": [
+          "rail",
+          "powered_rail",
+          "detector_rail"
+        ],
+        "group": "rail"
+      },
+      {
+        "recipes": [
+          "minecart"
+        ]
+      },
+      {
+        "recipes": [
+          "chest_minecart"
+        ]
+      },
+      {
+        "recipes": [
+          "furnace_minecart"
+        ]
+      },
+      {
+        "recipes": [
+          "oak_boat"
+        ],
+        "group": "boat"
+      }
+    ]
+  },
+  {
+    "name": {
+      "translate": "legacy.container.tab.decoration"
+    },
+    "icon": {
+      "type": "sizeable",
+      "value": {
+        "sd": "legacy:icon/decoration_small",
+        "default": "legacy:icon/decoration"
+      }
+    },
+    "id": "decoration",
+    "listing": [
+      {
+        "recipes": [
+          "glass_pane"
+        ],
+        "group": "glass"
+      },
+      {
+        "recipes": [
+          "gold_block",
+          "iron_block",
+          "diamond_block",
+          "lapis_block"
+        ],
+        "group": "compact"
+      },
+      {
+        "recipes": [
+          "dye_orange_wool",
+          "dye_magenta_wool",
+          "dye_light_blue_wool",
+          "dye_yellow_wool",
+          "dye_lime_wool",
+          "dye_pink_wool",
+          "dye_gray_wool",
+          "dye_light_gray_wool",
+          "dye_cyan_wool",
+          "dye_purple_wool",
+          "dye_blue_wool",
+          "dye_brown_wool",
+          "dye_green_wool",
+          "dye_red_wool",
+          "dye_black_wool",
+          "dye_white_wool",
+          "white_wool_from_string"
+        ],
+        "group": "wool"
+      },
+      {
+        "recipes": [
+          "yellow_dye_from_dandelion",
+          "red_dye_from_poppy",
+          "pink_dye",
+          "orange_dye_from_red_yellow",
+          "lime_dye",
+          "gray_dye",
+          "light_gray_dye_from_gray_white_dye",
+          "light_gray_dye_from_black_white_dye",
+          "light_blue_dye_from_blue_white_dye",
+          "cyan_dye",
+          "purple_dye",
+          "magenta_dye_from_purple_and_pink",
+          "magenta_dye_from_blue_red_pink",
+          "magenta_dye_from_blue_red_white_dye"
+        ],
+        "group": "dye"
+      },
+      {
+        "recipes": [
+          "jukebox"
+        ],
+        "group": "misc"
+      },
+      {
+        "recipes": [
+          "painting",
+          "oak_sign"
+        ],
+        "group": "utility"
+      },
+      {
+        "recipes": [
+          "paper",
+          "book",
+          "bookshelf"
+        ],
+        "group": "library"
+      },
+      {
+        "recipes": [
+          "gold_ingot_from_gold_block",
+          "iron_ingot_from_iron_block",
+          "diamond",
+          "lapis_lazuli",
+          "bone_meal",
+          "gold_ingot_from_nuggets",
+          "gold_nugget"
+        ],
+        "group": "unboxing"
+      }
+    ]
+  }
+]

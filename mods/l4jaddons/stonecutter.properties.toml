@@ -1,0 +1,16 @@
+mod.version = "1.0.0"
+
+["26.1.2-fabric"]
+java = "25"
+deps.fabric_loader = "0.19.2"
+deps.fabric_api = "0.147.0+26.1.2"
+deps.legacy4j = "1.9-pre-2"
+deps.factory_api = "2.2.8"
+
+["1.21.1-neoforge"]
+java = "21"
+deps.neoforge = "21.1.268"
+deps.legacy4j = "maven.modrinth:legacy4j:3Lmjs9he"
+deps.legacy4j_min = "1.9-pre-4"
+deps.factory_api = "maven.modrinth:factory-api:Shu42hae"
+deps.factory_api_min = "2.2.9"

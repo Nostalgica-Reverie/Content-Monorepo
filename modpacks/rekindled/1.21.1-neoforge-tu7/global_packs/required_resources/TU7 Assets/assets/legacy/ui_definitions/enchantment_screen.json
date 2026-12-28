@@ -1,0 +1,20 @@
+{
+  "targetType": "class",
+  "targetUI": "net.minecraft.client.gui.screens.inventory.EnchantmentScreen",
+  "applyCondition": "${uiMode.hd}||${uiMode.fhd}",
+  "elements": {
+    "item": {
+      "type": "put_legacy_slot",
+      "range": "[0,0]",
+      "x": 34,
+      "y": 66,
+      "width": 21,
+      "height": 21
+    },
+    "lapis": {
+      "type": "put_legacy_slot",
+      "range": "[1,1]",
+      "isVisible": false
+    }
+  }
+}

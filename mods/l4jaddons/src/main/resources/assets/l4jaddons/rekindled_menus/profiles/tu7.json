@@ -1,0 +1,573 @@
+{
+  "settingsTitle": "Settings",
+  "layout": {
+    "basePanelHeight": 150,
+    "panelWidth": 187,
+    "panelHeight": 156,
+    "panelYOffset": 20,
+    "padding": 7,
+    "spacing": 5,
+    "smallRow": 12,
+    "row": 22
+  },
+  "helpTopics": [
+    {
+      "title": "Basics",
+      "path": "basics"
+    },
+    {
+      "title": "HUD",
+      "path": "hud"
+    },
+    {
+      "title": "Inventory",
+      "path": "inventory"
+    },
+    {
+      "title": "Chests",
+      "path": "chest"
+    },
+    {
+      "title": "Crafting",
+      "path": "crafting"
+    },
+    {
+      "title": "Furnace",
+      "path": "furnace"
+    },
+    {
+      "title": "Dispenser",
+      "path": "dispenser"
+    },
+    {
+      "title": "Nether Portal",
+      "path": "nether-portal"
+    }
+  ],
+  "helpAndOptionsEntries": [
+    {
+      "title": "Change Skin",
+      "action": "change_skin"
+    },
+    {
+      "title": "How To Play",
+      "action": "how_to_play"
+    },
+    {
+      "title": "Controls",
+      "action": "controls"
+    },
+    {
+      "title": "Settings",
+      "action": "settings"
+    },
+    {
+      "title": "Credits",
+      "action": "credits"
+    },
+    {
+      "title": "Reinstall Content",
+      "action": "reinstall_content"
+    }
+  ],
+  "settingsMenu": {
+    "title": "Settings",
+    "layout": {
+      "basePanelHeight": 150,
+      "panelWidth": 166,
+      "panelHeight": 131,
+      "panelYOffset": 0,
+      "padding": 7,
+      "spacing": 5,
+      "smallRow": 12,
+      "row": 22
+    },
+    "widgets": [
+      {
+        "id": "options",
+        "type": "button",
+        "x": 7,
+        "y": 5,
+        "width": 152,
+        "height": 20,
+        "action": "settings_options"
+      },
+      {
+        "id": "audio",
+        "type": "button",
+        "x": 7,
+        "y": 30,
+        "width": 152,
+        "height": 20,
+        "action": "settings_audio"
+      },
+      {
+        "id": "control",
+        "type": "button",
+        "x": 7,
+        "y": 55,
+        "width": 152,
+        "height": 20,
+        "action": "settings_control"
+      },
+      {
+        "id": "graphics",
+        "type": "button",
+        "x": 7,
+        "y": 80,
+        "width": 152,
+        "height": 20,
+        "action": "settings_graphics"
+      },
+      {
+        "id": "reset",
+        "type": "button",
+        "x": 7,
+        "y": 105,
+        "width": 152,
+        "height": 20,
+        "action": "reset_defaults"
+      }
+    ]
+  },
+  "settingsScreens": {
+    "settings_options": {
+      "title": "Options",
+      "layout": {
+        "basePanelHeight": 150,
+        "panelWidth": 192,
+        "panelHeight": 148,
+        "panelYOffset": -8,
+        "padding": 7,
+        "spacing": 5,
+        "smallRow": 12,
+        "row": 22
+      },
+      "widgets": [
+        {
+          "id": "split_screen",
+          "type": "tick_box",
+          "x": 8,
+          "y": 8,
+          "width": 200,
+          "height": 12,
+          "action": "split_screen_disabled"
+        },
+        {
+          "id": "bob_view",
+          "type": "tick_box",
+          "x": 8,
+          "y": 23,
+          "width": 200,
+          "height": 12,
+          "action": "bob_view"
+        },
+        {
+          "id": "in_game_gamertags",
+          "type": "tick_box",
+          "x": 8,
+          "y": 38,
+          "width": 200,
+          "height": 12,
+          "action": "in_game_gamertags"
+        },
+        {
+          "id": "splitscreen_gamertags",
+          "type": "tick_box",
+          "x": 8,
+          "y": 53,
+          "width": 200,
+          "height": 12,
+          "action": "splitscreen_gamertags"
+        },
+        {
+          "id": "hints",
+          "type": "tick_box",
+          "x": 8,
+          "y": 68,
+          "width": 200,
+          "height": 12,
+          "action": "hints"
+        },
+        {
+          "id": "tooltips",
+          "type": "tick_box",
+          "x": 8,
+          "y": 83,
+          "width": 200,
+          "height": 12,
+          "action": "tooltips"
+        },
+        {
+          "id": "autosave_interval",
+          "type": "option",
+          "x": 8,
+          "y": 101,
+          "width": 176,
+          "height": 16,
+          "action": "autosave_interval"
+        },
+        {
+          "id": "difficulty",
+          "type": "option",
+          "x": 8,
+          "y": 123,
+          "width": 176,
+          "height": 16,
+          "action": "difficulty"
+        }
+      ]
+    },
+    "settings_audio": {
+      "title": "Audio",
+      "layout": {
+        "basePanelHeight": 150,
+        "panelWidth": 166,
+        "panelHeight": 50,
+        "panelYOffset": -64,
+        "padding": 7,
+        "spacing": 5,
+        "smallRow": 12,
+        "row": 22
+      },
+      "widgets": [
+        {
+          "id": "music",
+          "type": "option",
+          "x": 7,
+          "y": 7,
+          "width": 152,
+          "height": 16,
+          "action": "sound_music"
+        },
+        {
+          "id": "sound",
+          "type": "option",
+          "x": 7,
+          "y": 27,
+          "width": 152,
+          "height": 16,
+          "action": "sound_master"
+        }
+      ]
+    },
+    "settings_control": {
+      "title": "Control",
+      "layout": {
+        "basePanelHeight": 150,
+        "panelWidth": 166,
+        "panelHeight": 50,
+        "panelYOffset": -64,
+        "padding": 7,
+        "spacing": 5,
+        "smallRow": 12,
+        "row": 22
+      },
+      "widgets": [
+        {
+          "id": "game_sensitivity",
+          "type": "option",
+          "x": 7,
+          "y": 7,
+          "width": 152,
+          "height": 16,
+          "action": "game_sensitivity"
+        },
+        {
+          "id": "interface_sensitivity",
+          "type": "option",
+          "x": 7,
+          "y": 27,
+          "width": 152,
+          "height": 16,
+          "action": "interface_sensitivity"
+        }
+      ]
+    },
+    "settings_graphics": {
+      "title": "Graphics",
+      "layout": {
+        "basePanelHeight": 150,
+        "panelWidth": 166,
+        "panelHeight": 145,
+        "panelYOffset": 30,
+        "padding": 7,
+        "spacing": 5,
+        "smallRow": 12,
+        "row": 22
+      },
+      "widgets": [
+        {
+          "id": "render_clouds",
+          "type": "tick_box",
+          "x": 8,
+          "y": 8,
+          "width": 177,
+          "height": 12,
+          "action": "render_clouds"
+        },
+        {
+          "id": "bedrock_fog",
+          "type": "tick_box",
+          "x": 8,
+          "y": 26,
+          "width": 177,
+          "height": 12,
+          "action": "bedrock_fog"
+        },
+        {
+          "id": "display_hud",
+          "type": "tick_box",
+          "x": 8,
+          "y": 44,
+          "width": 177,
+          "height": 12,
+          "action": "display_hud"
+        },
+        {
+          "id": "display_hand",
+          "type": "tick_box",
+          "x": 8,
+          "y": 62,
+          "width": 177,
+          "height": 12,
+          "action": "display_hand"
+        },
+        {
+          "id": "custom_skin_animation",
+          "type": "tick_box",
+          "x": 8,
+          "y": 80,
+          "width": 177,
+          "height": 12,
+          "action": "custom_skin_animation"
+        },
+        {
+          "id": "gamma",
+          "type": "option",
+          "x": 7,
+          "y": 97,
+          "width": 152,
+          "height": 16,
+          "action": "legacy_gamma"
+        },
+        {
+          "id": "interface_opacity",
+          "type": "option",
+          "x": 7,
+          "y": 118,
+          "width": 152,
+          "height": 16,
+          "action": "interface_opacity"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "layout": {
+      "basePanelHeight": 150,
+      "panelWidth": 214,
+      "panelHeight": 193,
+      "panelYOffset": 18,
+      "padding": 7,
+      "spacing": 5,
+      "smallRow": 12,
+      "row": 22
+    },
+    "widgets": [
+      {
+        "id": "split_screen",
+        "type": "tick_box",
+        "x": 7,
+        "y": 7,
+        "width": 200,
+        "height": 12,
+        "action": "split_screen_disabled"
+      },
+      {
+        "id": "bob_view",
+        "type": "tick_box",
+        "x": 7,
+        "y": 28,
+        "width": 200,
+        "height": 12,
+        "action": "bob_view"
+      },
+      {
+        "id": "in_game_gamertags",
+        "type": "tick_box",
+        "x": 7,
+        "y": 49,
+        "width": 200,
+        "height": 12,
+        "action": "in_game_gamertags"
+      },
+      {
+        "id": "splitscreen_gamertags",
+        "type": "tick_box",
+        "x": 7,
+        "y": 70,
+        "width": 200,
+        "height": 12,
+        "action": "splitscreen_gamertags"
+      },
+      {
+        "id": "hints",
+        "type": "tick_box",
+        "x": 7,
+        "y": 91,
+        "width": 200,
+        "height": 12,
+        "action": "hints"
+      },
+      {
+        "id": "tooltips",
+        "type": "tick_box",
+        "x": 7,
+        "y": 112,
+        "width": 200,
+        "height": 12,
+        "action": "tooltips"
+      },
+      {
+        "id": "autosave_interval",
+        "type": "option",
+        "x": 7,
+        "y": 133,
+        "width": 200,
+        "height": 22,
+        "action": "autosave_interval"
+      },
+      {
+        "id": "difficulty",
+        "type": "option",
+        "x": 7,
+        "y": 164,
+        "width": 200,
+        "height": 22,
+        "action": "difficulty"
+      }
+    ]
+  },
+  "createWorld": {
+    "title": "Create New World",
+    "layout": {
+      "basePanelHeight": 150,
+      "panelWidth": 243,
+      "panelHeight": 246,
+      "panelYOffset": 47,
+      "padding": 7,
+      "spacing": 5,
+      "smallRow": 12,
+      "row": 22
+    },
+    "widgets": [
+      {
+        "id": "online",
+        "type": "tick_box",
+        "x": 12,
+        "y": 10,
+        "width": 219,
+        "height": 12,
+        "action": "online_game"
+      },
+      {
+        "id": "invite",
+        "type": "tick_box",
+        "x": 12,
+        "y": 28,
+        "width": 219,
+        "height": 12,
+        "action": "invite_only"
+      },
+      {
+        "id": "friends",
+        "type": "tick_box",
+        "x": 12,
+        "y": 47,
+        "width": 219,
+        "height": 12,
+        "action": "friends_of_friends_checked"
+      },
+      {
+        "id": "name_label",
+        "type": "label",
+        "x": 12,
+        "y": 61,
+        "width": 219,
+        "height": 10
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "x": 12,
+        "y": 76,
+        "width": 219,
+        "height": 18,
+        "action": "world_name"
+      },
+      {
+        "id": "seed_label",
+        "type": "label",
+        "x": 12,
+        "y": 101,
+        "width": 219,
+        "height": 10
+      },
+      {
+        "id": "seed",
+        "type": "text",
+        "x": 12,
+        "y": 111,
+        "width": 219,
+        "height": 18,
+        "action": "seed"
+      },
+      {
+        "id": "seed_hint",
+        "type": "label",
+        "x": 12,
+        "y": 134,
+        "width": 219,
+        "height": 10
+      },
+      {
+        "id": "game_mode",
+        "type": "option",
+        "x": 12,
+        "y": 147,
+        "width": 219,
+        "height": 20,
+        "action": "game_mode"
+      },
+      {
+        "id": "difficulty",
+        "type": "option",
+        "x": 12,
+        "y": 172,
+        "width": 219,
+        "height": 16,
+        "action": "difficulty"
+      },
+      {
+        "id": "more_options",
+        "type": "button",
+        "x": 12,
+        "y": 193,
+        "width": 219,
+        "height": 20,
+        "action": "more_options"
+      },
+      {
+        "id": "create",
+        "type": "button",
+        "x": 12,
+        "y": 218,
+        "width": 219,
+        "height": 20,
+        "action": "create_world"
+      }
+    ]
+  }
+}

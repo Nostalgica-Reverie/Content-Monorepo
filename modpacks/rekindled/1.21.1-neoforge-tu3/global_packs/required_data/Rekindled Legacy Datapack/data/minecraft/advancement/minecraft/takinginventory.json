@@ -1,0 +1,16 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": "Taking Inventory",
+    "description": "Open your inventory.",
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/dirt.png"
+  },
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

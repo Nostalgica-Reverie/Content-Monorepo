@@ -1,0 +1,19 @@
+config_version = 4
+enable_system_global_packs = false
+log_pack_ids = false
+
+[resourcepacks]
+	required = ["global_packs/required_resources/"]
+	enable_builtin = []
+
+# Folders load in whatever order the disk gives, so these are named: the first one wins
+[datapacks]
+	required = [
+		"global_packs/required_data/TU3 Datapack",
+		"global_packs/required_data/Rekindled Legacy Datapack",
+		"global_packs/required_data/",
+		"datapacks/",
+		"resourcepacks/"
+	]
+	optional = ["global_packs/optional_data/"]
+	enable_builtin = []

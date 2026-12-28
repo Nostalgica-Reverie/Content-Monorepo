@@ -1,0 +1,35 @@
+{
+  "entity.enderman.ambient": {
+    "replace": true,
+    "sounds": [
+      "mob/endermen/idle1",
+      "mob/endermen/idle2",
+      "mob/endermen/idle3",
+      "mob/endermen/idle4",
+      "mob/endermen/idle5"
+    ]
+  },
+  "entity.enderman.hurt": {
+    "replace": true,
+    "sounds": [
+      "mob/endermen/hit1",
+      "mob/endermen/hit2",
+      "mob/endermen/hit3",
+      "mob/endermen/hit4"
+    ]
+  },
+  "entity.enderman.death": {
+    "replace": true,
+    "sounds": [
+      "mob/endermen/death"
+    ]
+  },
+  "entity.ender_dragon.hurt": {
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  }
+}

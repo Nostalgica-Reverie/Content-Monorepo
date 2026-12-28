@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_21",
+  "package": "creepereater.l4jaddons.client.mixin.neoforge",
+  "client": [
+    "ClientLevelMixin",
+    "DimensionSpecialEffectsMixin",
+    "FogRendererMixin",
+    "LevelRendererMixin",
+    "RenderableVListAccessor",
+    "ToastInstanceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
