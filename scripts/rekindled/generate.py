@@ -2,7 +2,7 @@
 import zipfile
 import math
 import json,os,shutil,glob,copy,sys
-import sources
+import sources,textures
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; os.chdir(HERE+'../..'); R=os.getcwd()+'/modpacks/'; I=HERE+'input/'
 H=I+'old/'; V=sources.unpack('minecraft','data/minecraft/')+'data/minecraft/'; MB=sources.unpack('moderner-beta','data/moderner_beta/','resourcepacks/reduced_height/')
 CORE=R+'.bases/rekindled-common/1.21.1-neoforge/'; TU=lambda n:f'{R}rekindled/1.21.1-neoforge-tu{n}/'
@@ -73,7 +73,7 @@ tree(I+'datapack',C)
 
 # ---- core assets: what TU1 and later share; each TU keeps the rest
 T1ONLY=['block/bricks.png','block/cobblestone.png','block/dispenser_front_old.png','block/dispenser_front.png','block/dispenser_front_vertical.png','block/mossy_cobblestone.png','item/cooked_porkchop.png','item/cooked_salmon.png','item/porkchop.png']
-own=lambda r:'/tip_overrides/' in r or any(r.endswith('textures/'+t) for t in T1ONLY) or r.endswith(('creative_tab_listing.json','crafting_tab_listing.json','panorama_day.png','panorama_night.png','packopt.json','texts/tips.json','create_world_screen.json'))
+own=lambda r:'/tip_overrides/' in r or any(r.endswith('textures/'+t) for t in (*T1ONLY,*textures.NAMES)) or r.endswith(('creative_tab_listing.json','crafting_tab_listing.json','panorama_day.png','panorama_night.png','packopt.json','texts/tips.json','create_world_screen.json','world_templates.json','tutorial.mcsave'))
 tree(A1,CORE+RP+'Rekindled Legacy Assets',own)
 m={'pack':{'pack_format':34,'description':'What every Rekindled Legacy title update looks like'}}; wr(CORE+RP+'Rekindled Legacy Assets/pack.mcmeta',m)
 AS=CORE+RP+'Rekindled Legacy Assets/assets/minecraft/'
@@ -81,7 +81,11 @@ import struct,zlib # a clear border texture: the edge can be felt, not seen
 _c=lambda k,b_: struct.pack('>I',len(b_))+k+b_+struct.pack('>I',zlib.crc32(k+b_))
 os.makedirs(AS+'textures/misc',exist_ok=True); open(AS+'textures/misc/forcefield.png','wb').write(b'\x89PNG\r\n\x1a\n'+_c(b'IHDR',struct.pack('>IIBBBBB',16,16,8,6,0,0,0))+_c(b'IDAT',zlib.compress((b'\0'+b'\0'*64)*16))+_c(b'IEND',b''))
 for x in('sounds.json',): t_=open(AS+x).read().replace('"replace": "true"','"replace": true').replace('"stream": "true"','"stream": true'); open(AS+x,'w').write(t_)
-wr(AS+'sounds.json',{**rd(AS+'sounds.json'),**rd(I+'mobs/assets/core_sounds.json')})
+SOUNDS={**rd(AS+'sounds.json'),**rd(I+'mobs/assets/core_sounds.json')}
+SONGS='minecraft clark sweden subwoofer_lullaby living_mice haggstrom danny key oxygene dry_hands wet_hands mice_on_venus'.split()
+SOUNDS['music.game']={"replace":True,"sounds":[{"name":"music/game/"+x,"stream":True} for x in SONGS]}
+for x in('music.under_water','music.nether.nether_wastes'): SOUNDS[x]={"replace":True,"sounds":[{"name":"music.game","type":"event"}]}
+wr(AS+'sounds.json',SOUNDS)
 for x in 'diamond bed intothenether leaderofthepack moartools'.split(): os.unlink(AS+f'models/item/{x}.json')
 base_l=sources.unpack('legacy4j','assets/legacy/')+'assets/legacy/'
 
@@ -91,7 +95,6 @@ os.unlink(UI+'how_to_play_screen.json') # makes the page list zero pixels wide
 wr(UI+'inventory_screen.json',{"targetType":"class","targetUI":"net.minecraft.client.gui.screens.inventory.InventoryScreen","elements":{"offhand":{"type":"put_legacy_slot","range":"[45,45]","isVisible":False}}})
 wr(CORE+RP+'Rekindled Legacy Assets/assets/legacy/store_categories.json',[x for x in rd(base_l+'store_categories.json') if x['id']=='skinpacks'])
 
-for x in('block/gravel','item/cocoa_beans'): os.unlink(CORE+RP+f'Rekindled Legacy Assets/assets/minecraft/textures/{x}.png')
 # ---- the console's first 20 achievements (all it had until TU24)
 def got(*i): return {'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':i[0] if len(i)==1 else ['minecraft:'+x for x in i]}]}}
 kinds=lambda t,m='wooden stone iron golden diamond':[f'{x}_{t}' for x in m.split()]
@@ -250,7 +253,8 @@ def tweaks(t):
     e['windowTitleText']=f'Rekindled Legacy TU{t}'; e['hideHungerBar']=t<5; e['hideExperienceBar']=t<7; e['renderVoidFog']=t==5
     if t>=5:
         s['oldHurt']=False; e['oldCloudHeight']=128
-    if t>=9: s['replaceNetherBiomeMusic']=False
+    # its swapped songs are hidden from Legacy4J, which then can't fade them out; sounds.json picks the songs instead
+    s['musicForMenu']=s['musicForCreative']='MODERN'; s['replaceOverworldBiomeMusic']=s['replaceNetherBiomeMusic']=s['replaceGameplayMusic']=False
     if t>=5:
         for k in 'disableSprint disableHunger instantEat oldFoodStacking preventHungerEffect instantBow disableAnimalPanic disableCriticalHit oldZombiePigmenDrops oldSkeletonDrops oldChickenDrops oldZombieDrops oldCowDrops oldNightmares'.split(): g[k]=False
         for k in('customFoodHealth','customFoodStacking'): g[k]['disabled']=True
@@ -322,6 +326,19 @@ def tips(t): # the console's own wording; Minecon Paris was in November 2012, be
         if 'Paris' in text and t<7: continue
         out.append(text if isinstance(x,str) else {'tip':text,'time':int(x['screenTime'])})
     return {'loadingTips':out}
+def tutorial(A,t): # the disc hunt came with TU5
+    os.makedirs(A+LG+'tutorial',exist_ok=True)
+    with zipfile.ZipFile(sources.tutorial(t)) as old, zipfile.ZipFile(A+LG+'tutorial/tutorial.mcsave','w') as new:
+        for x in old.infolist():
+            if x.is_dir() or x.filename.endswith('.DS_Store') or t<5 and x.filename=='datapacks/discs.zip': continue
+            new.writestr(zipfile.ZipInfo(x.filename,(2013,1,1,0,0,0)),old.read(x))
+    cp(I+'tutorial_license.txt',A+LG+'tutorial/license.txt')
+    wr(A+LG+'world_templates.json',[{"buttonMessage":{"translate":"legacy.menu.play_tutorial"},"icon":"legacy:creation_list/tutorial","templateLocation":"legacy:tutorial/tutorial.mcsave","folderName":"Tutorial","directJoin":True}])
+def villagers(A): # Java 1.0's farmer; today's outfits are layers on top of it, left blank
+    E=A+'assets/minecraft/textures/entity/villager/'; blank=b'\x89PNG\r\n\x1a\n'+_c(b'IHDR',struct.pack('>IIBBBBB',64,64,8,6,0,0,0))+_c(b'IDAT',zlib.compress((b'\0'+b'\0'*256)*64))+_c(b'IEND',b'')
+    layers=[f'type/{x}' for x in 'desert jungle plains savanna snow swamp taiga'.split()]
+    for x,b in {'villager':sources.old_file('1.0','mob/villager/farmer.png'),**{x:blank for x in layers}}.items():
+        os.makedirs(os.path.dirname(E+x),exist_ok=True); open(f'{E}{x}.png','wb').write(b)
 def help_texts(A): # one Nether block is three Overworld blocks on the console, not eight
     k='legacy.menu.how_to_play.nether-portal_message'; text=rd(base_l+'lang/en_us.json')[k]; assert text.count('8 ')==2
     for f in glob.glob(A+LG+'lang/en_*.json'): wr(f,{**rd(f),k:text.replace('8 ','3 ')})
@@ -402,10 +419,11 @@ for t in TUS:
         for tab in l: tab['listing']=[i for i in tab['listing'] if not isinstance(i,str) or sh(i) in ok]
         wr(A+LG+'creative_tab_listing.json',[x for x in l if x['listing']])
     else: wr(A+LG+'crafting_tab_listing.json',crafting(t)); wr(A+LG+'creative_tab_listing.json',creative(t))
-    pan=A1 if t<5 else I+'old/TU5 Assets/'
+    pan=A1 if t<5 else I+'old/TU5 Assets/' if t<7 else I+'resources/tu7/'
     for x in('panorama_day','panorama_night'): cp(pan+LG+f'textures/gui/title/{x}.png',A+LG+f'textures/gui/title/{x}.png')
-    for k_,x in(('block','gravel'),('item','cocoa_beans')): cp(I+(f'textures/tu9-{x}.png' if t>=9 else f'textures/tu1-{x.split("_")[0]}.png'),A+f'assets/minecraft/textures/{k_}/{x}.png')
+    for x,b in textures.era(t): os.makedirs(os.path.dirname(A+'assets/minecraft/textures/'+x),exist_ok=True); open(A+'assets/minecraft/textures/'+x,'wb').write(b)
     co=rd(I+'client_options.json'); co['mapsWithCoords']=t>=2; co['autoSaveCountdown']=t>=5; co['animatedCharacter']=t>=5; co['searchCreativeTab']=False
+    co['lastLoadedVersion']=rd(CORE+'mods/legacy4j.bun.json')['filename'].removeprefix('Legacy4J-1.21.1-').removesuffix('-neoforge.jar') # or Play Game opens on patch notes
     wr(B+'config/modpack_defaults/config/legacy/client_options.json',co)
     if t<8: wr(A+'assets/legacy/lang/en_us.json',{"legacy.menu.store":"Download Content"})
     gp='"global_packs/required_data/'
@@ -445,11 +463,15 @@ log_pack_ids = false
     tree(I+f'mobs/data/tu{t}',D); tree(I+f'items/tu{t}/data',D); tree(I+f'items/tu{t}/assets',A+'assets')
     help_pictures(A,t); help_texts(A)
     old_shapes(A,t)
+    tutorial(A,t)
+    if t>=7: villagers(A)
     if t<5: wr(A+'assets/l4jaddons/lang/en_us.json',{'l4jaddons.move':'Move'})
     for x in(f'tu{t}_sounds',f'tu{t}_sounds_optional'):
         f=I+f'mobs/assets/{x}.json'; o=A+'assets/minecraft/sounds.json'
         if os.path.exists(f): wr(o,{**(rd(o) if os.path.exists(o) else {}),**rd(f)})
     names=rd(I+'mobs/assets/tu9_lang_en_us.json') if t>=9 else {}
+    if t<7: names.update({'item.minecraft.wheat_seeds':'Seeds','block.minecraft.fern':'Tall Grass'})
+    if t<5: names['block.minecraft.grass_block']='Grass'
     for f in glob.glob(A+'assets/minecraft/lang/en_*.json'): x={**rd(f),**names}; x['block.minecraft.petrified_oak_slab']='Wooden Slab'; wr(f,x)
     for x in('server','common','client'): cp(I+f'goldenagecombat/tu{t}/goldenagecombat-{x}.toml',B+f'config/modpack_defaults/config/goldenagecombat-{x}.toml')
     wr(B+'config/modpack_defaults/config/nostalgic_tweaks/nostalgic_tweaks.json',tweaks(t))

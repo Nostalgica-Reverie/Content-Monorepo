@@ -760,15 +760,7 @@
     "replace": true,
     "sounds": [
       {
-        "name": "music/game/calm1",
-        "stream": true
-      },
-      {
         "name": "music/game/minecraft",
-        "stream": true
-      },
-      {
-        "name": "music/game/calm2",
         "stream": true
       },
       {
@@ -776,15 +768,7 @@
         "stream": true
       },
       {
-        "name": "music/game/calm3",
-        "stream": true
-      },
-      {
         "name": "music/game/sweden",
-        "stream": true
-      },
-      {
-        "name": "music/game/hal1",
         "stream": true
       },
       {
@@ -792,15 +776,7 @@
         "stream": true
       },
       {
-        "name": "music/game/hal2",
-        "stream": true
-      },
-      {
         "name": "music/game/living_mice",
-        "stream": true
-      },
-      {
-        "name": "music/game/hal3",
         "stream": true
       },
       {
@@ -808,15 +784,7 @@
         "stream": true
       },
       {
-        "name": "music/game/hal4",
-        "stream": true
-      },
-      {
         "name": "music/game/danny",
-        "stream": true
-      },
-      {
-        "name": "music/game/nuance1",
         "stream": true
       },
       {
@@ -824,15 +792,7 @@
         "stream": true
       },
       {
-        "name": "music/game/nuance2",
-        "stream": true
-      },
-      {
         "name": "music/game/oxygene",
-        "stream": true
-      },
-      {
-        "name": "music/game/piano1",
         "stream": true
       },
       {
@@ -840,15 +800,7 @@
         "stream": true
       },
       {
-        "name": "music/game/piano2",
-        "stream": true
-      },
-      {
         "name": "music/game/wet_hands",
-        "stream": true
-      },
-      {
-        "name": "music/game/piano3",
         "stream": true
       },
       {
@@ -1047,25 +999,11 @@
     ]
   },
   "music.under_water": {
+    "replace": true,
     "sounds": [
       {
         "name": "music.game",
         "type": "event"
-      },
-      {
-        "name": "music/game/water/axolotl",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "music/game/water/dragon_fish",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "music/game/water/shuniji",
-        "stream": true,
-        "volume": 0.4
       }
     ]
   },
@@ -1076,6 +1014,15 @@
       "mob/skeleton/hurt2",
       "mob/skeleton/hurt3",
       "mob/skeleton/hurt4"
+    ]
+  },
+  "music.nether.nether_wastes": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music.game",
+        "type": "event"
+      }
     ]
   }
 }

@@ -6,6 +6,14 @@ CACHE = HERE + '.cache/'
 CORE = HERE + '../../modpacks/.bases/rekindled-common/1.21.1-neoforge/'
 MINECRAFT = '1.21.1'
 VERSIONS = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
+TUTORIALS = 'https://github.com/Nostalgica-Reverie/tutorial-addon-worlds/raw/903c3e673b02d75b8c60ecb5cb9527e15beee9ac'
+TUTORIAL_HASHES = {
+    1: '251a1bfd39e6129d4e8a79feb220d67fc95186104858be960a9d54e0b109153a',
+    3: '448427ae5ffa92bbbe3ce63ad78e7ffe087e9535e8a973299f02911937b5b8bc',
+    5: '2baa119ae7dbf04bbab6130da1647f6993836e99a21d44c799def2548952c80f',
+    7: '1fd3caa77a4809cb334ff25315ce1e84777a4de173ee62d19748ca798a417be5',
+    9: 'ed5f5e92aab38148270b2eb7d8b40cb90edf2adec9763abb4f84e68bcc4231c0',
+}
 
 
 def get(url):
@@ -23,13 +31,23 @@ def download(url, path, algorithm, expected):
     return path
 
 
-def minecraft():
-    path = f'{CACHE}minecraft-{MINECRAFT}.jar'
+def minecraft(release=MINECRAFT):
+    path = f'{CACHE}minecraft-{release}.jar'
     if os.path.exists(path):
         return path
-    version = next(v for v in json.loads(get(VERSIONS))['versions'] if v['id'] == MINECRAFT)
+    version = next(v for v in json.loads(get(VERSIONS))['versions'] if v['id'] == release)
     client = json.loads(get(version['url']))['downloads']['client']
     return download(client['url'], path, 'sha1', client['sha1'])
+
+
+def old_file(release, name):
+    with zipfile.ZipFile(minecraft(release)) as z:
+        return z.read(name)
+
+
+def tutorial(update):
+    name = f'tutorial{update}.zip'
+    return download(f'{TUTORIALS}/{name}', CACHE + name, 'sha256', TUTORIAL_HASHES[update])
 
 
 def mod(name):

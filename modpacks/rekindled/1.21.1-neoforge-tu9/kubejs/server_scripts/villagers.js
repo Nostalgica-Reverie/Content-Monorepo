@@ -14,7 +14,7 @@ ItemEvents.entityInteracted(event => {
 EntityEvents.spawned('minecraft:villager', event => {
   const villager = event.entity
   // Loading data rebuilds the brain, so this comes first
-  villager.mergeNbt({ VillagerData: { profession: 'minecraft:farmer', type: 'minecraft:plains', level: 2 } })
+  villager.mergeNbt({ VillagerData: { profession: 'minecraft:none', type: 'minecraft:plains', level: 1 } })
   villager.brain.removeAllBehaviors()
   villager.setCanPickUpLoot(false)
   villager.navigation.setCanOpenDoors(false)

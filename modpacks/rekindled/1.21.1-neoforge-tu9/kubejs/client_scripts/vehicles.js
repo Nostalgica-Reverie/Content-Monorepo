@@ -1,5 +1,5 @@
 // L4JAddons draws and steers the old boat; these are the rules it leaves out
-const LILY_PAD_SPEED = 0.2
+const CRASH_SPEED = global.TU < 7 ? 0.15 : 0.2
 const SPEED_GAIN = 0.06
 const RIDE_REACH = 4
 
@@ -10,8 +10,8 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.MovementInputUpdateEve
   global.useOldPose(player)
 })
 
-// Lily pads broke boats until TU14. Land didn't until TU12, but L4JAddons breaks a boat that
-// hits anything faster than 0.06, so the boat is halted one tick before it touches.
+// Boats broke on anything they hit at speed, lily pads included until TU14, as in Java Beta 1.8 and 1.0.
+// L4JAddons already breaks them above 0.06, so a slow boat is halted one tick before it touches.
 ClientEvents.tick(event => {
   const player = event.player
   const boat = player && player.vehicle
@@ -22,12 +22,9 @@ ClientEvents.tick(event => {
   const reach = speed + SPEED_GAIN
   const box = boat.boundingBox
   const ahead = box.expandTowards(-Math.sin(yaw) * reach, 0, Math.cos(yaw) * reach)
-
-  if (speed > LILY_PAD_SPEED && boat.level.getBlockStates(ahead).anyMatch(state => state.block == Blocks.LILY_PAD)) {
-    return player.sendData('rekindled_boat_crash', {})
-  }
   const drift = box.expandTowards(motion.x(), 0, motion.z())
   if (boat.level.noBlockCollision(boat, ahead) && boat.level.noBlockCollision(boat, drift)) return
+  if (speed > CRASH_SPEED) return player.sendData('rekindled_boat_crash', {})
   boat.setDeltaMovement(motion.multiply(0, 1, 0))
 })
 
