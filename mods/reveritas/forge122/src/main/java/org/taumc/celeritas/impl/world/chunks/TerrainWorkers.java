@@ -31,6 +31,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 
 /** Shapes the terrain of chunks that players will need soon. Everything but the shaping happens on the server thread. */
 public final class TerrainWorkers {
@@ -54,20 +55,25 @@ public final class TerrainWorkers {
 
     public static TerrainWorkers create(World world, ChunkGeneratorOverworld generator, boolean structures, String options) {
         if (!ENABLED || !isVanilla(world, generator)) return null;
-        TerrainWorkers workers = new TerrainWorkers();
-        for (int i = 0; i < THREADS; i++) {
-            TerrainSource copy = (TerrainSource) new ChunkGeneratorOverworld(world, world.getSeed(), structures, options);
+        return create(world, () -> {
+            OverworldSource copy = (OverworldSource) new ChunkGeneratorOverworld(world, world.getSeed(), structures, options);
             copy.celeritas$useBiomes(new BiomeProvider(world.getWorldInfo()));
-            workers.copies.add(copy);
-        }
-        LOGGER.info("Shaping terrain on {} threads", THREADS);
+            return copy;
+        });
+    }
+
+    public static TerrainWorkers create(World world, Supplier<TerrainSource> copy) {
+        if (!ENABLED) return null;
+        TerrainWorkers workers = new TerrainWorkers();
+        for (int i = 0; i < THREADS; i++) workers.copies.add(copy.get());
+        LOGGER.info("Shaping the terrain of dimension {} on {} threads", world.provider.getDimension(), THREADS);
         return workers;
     }
 
     private static boolean isVanilla(World world, ChunkGeneratorOverworld generator) {
         WorldType type = world.getWorldInfo().getTerrainType();
         return generator.getClass() == ChunkGeneratorOverworld.class
-            && ((TerrainSource) generator).celeritas$isVanilla()
+            && ((OverworldSource) generator).celeritas$isVanilla()
             && world.provider.getClass() == WorldProviderSurface.class
             && world.getBiomeProvider().getClass() == BiomeProvider.class
             && (type == WorldType.DEFAULT || type == WorldType.LARGE_BIOMES || type == WorldType.AMPLIFIED || type == WorldType.CUSTOMIZED)
@@ -75,7 +81,7 @@ public final class TerrainWorkers {
             && !hasListeners(MinecraftForge.TERRAIN_GEN_BUS, new WorldTypeEvent.InitBiomeGens(type, 0, new GenLayer[0]));
     }
 
-    private static boolean hasListeners(EventBus bus, Event event) {
+    public static boolean hasListeners(EventBus bus, Event event) {
         int id = ReflectionHelper.<Integer, EventBus>getPrivateValue(EventBus.class, bus, "busID");
         return event.getListenerList().getListeners(id).length > 0;
     }

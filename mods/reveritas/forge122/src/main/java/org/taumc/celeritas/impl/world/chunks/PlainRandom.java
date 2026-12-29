@@ -25,6 +25,16 @@ public final class PlainRandom extends Random {
         hasGaussian = false;
     }
 
+    /** Lets another generator continue with the same numbers. */
+    public long state() {
+        return state;
+    }
+
+    public void continueFrom(long state) {
+        this.state = state;
+        hasGaussian = false;
+    }
+
     @Override
     protected int next(int bits) {
         state = state * MULTIPLIER + 0xBL & MASK;

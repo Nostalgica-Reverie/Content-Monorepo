@@ -34,13 +34,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.taumc.celeritas.impl.world.chunks.BiomeUser;
 import org.taumc.celeritas.impl.world.chunks.SectionFiller;
 import org.taumc.celeritas.impl.world.chunks.Terrain;
-import org.taumc.celeritas.impl.world.chunks.TerrainSource;
+import org.taumc.celeritas.impl.world.chunks.OverworldSource;
 import org.taumc.celeritas.impl.world.chunks.TerrainWorkers;
 
 import java.util.Random;
 
 @Mixin(ChunkGeneratorOverworld.class)
-public abstract class ChunkGeneratorOverworldMixin implements TerrainSource {
+public abstract class ChunkGeneratorOverworldMixin implements OverworldSource {
     @Shadow
     @Final
     private Random rand;
