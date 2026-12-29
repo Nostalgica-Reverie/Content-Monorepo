@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/cfpIbREF/ConfigManager-fabric-1.20.1-1.20.4-1.1.1.jar",
     "hash-format": "sha512",
-    "hash": "0c56327762a7bc89321718ca474d734ec4fce0f872352972a26e36f21903f3c93cd2d35d69afb20b3803cdc3c1be79a5a3bd8f712d487cbafc9b8c4def4c3672"
+    "hash": "0c56327762a7bc89321718ca474d734ec4fce0f872352972a26e36f21903f3c93cd2d35d69afb20b3803cdc3c1be79a5a3bd8f712d487cbafc9b8c4def4c3672",
+    "extra-hashes": {
+      "sha1": "1e9a7217b2beb2828a2e076b71f0ed319f61831f"
+    },
+    "size": 87734
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "1e9a7217b2beb2828a2e076b71f0ed319f61831f",
+      "extra-hashes": {
+        "md5": "ada6886eac69adef177c96087b5468fd",
+        "murmur2": "3376829522"
+      },
+      "size": 87734,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/cfpIbREF/ConfigManager-fabric-1.20.1-1.20.4-1.1.1.jar",
       "hash-format": "sha512",
-      "hash": "0c56327762a7bc89321718ca474d734ec4fce0f872352972a26e36f21903f3c93cd2d35d69afb20b3803cdc3c1be79a5a3bd8f712d487cbafc9b8c4def4c3672"
+      "hash": "0c56327762a7bc89321718ca474d734ec4fce0f872352972a26e36f21903f3c93cd2d35d69afb20b3803cdc3c1be79a5a3bd8f712d487cbafc9b8c4def4c3672",
+      "extra-hashes": {
+        "sha1": "1e9a7217b2beb2828a2e076b71f0ed319f61831f"
+      },
+      "size": 87734
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1340480,
+      "file-id": 7494525
+    },
     "modrinth": {
       "mod-id": "jlNms3Jp",
       "version": "cfpIbREF"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

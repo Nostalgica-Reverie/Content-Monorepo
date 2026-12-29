@@ -12,6 +12,16 @@
     "size": 90265
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "16f8df9ba086586a1e6ec11398bf8403e5262bbf",
+      "extra-hashes": {
+        "md5": "d8b8686c760c031e1fbb70621fa1368e",
+        "murmur2": "2703768502"
+      },
+      "size": 90265,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/ETlrkaYF/versions/Vli11gry/cwb-5.0.1%2B1.20.0.fabric.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 975120,
+      "file-id": 10403601
+    },
     "modrinth": {
       "mod-id": "ETlrkaYF",
       "version": "Vli11gry"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

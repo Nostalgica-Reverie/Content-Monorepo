@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/l54rfVmm/versions/n9mqtmwM/legacy-nether-extended-2.0.1.jar",
     "hash-format": "sha512",
-    "hash": "86ed948040a145379377d665730b9a9c7abce2a5c28823bdfba335161b3375251dfb81b4049878b048ec65951f70e36d47e92288bde29286a1d1b60dc6c17506"
+    "hash": "86ed948040a145379377d665730b9a9c7abce2a5c28823bdfba335161b3375251dfb81b4049878b048ec65951f70e36d47e92288bde29286a1d1b60dc6c17506",
+    "extra-hashes": {
+      "sha1": "cde47a92dbd8f9422f19814ba0ca5768f87009c5"
+    },
+    "size": 538662
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "cde47a92dbd8f9422f19814ba0ca5768f87009c5",
+      "extra-hashes": {
+        "md5": "9c053eae0885356f975d778c04a5407d",
+        "murmur2": "2395712850"
+      },
+      "size": 538662,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/l54rfVmm/versions/n9mqtmwM/legacy-nether-extended-2.0.1.jar",
       "hash-format": "sha512",
-      "hash": "86ed948040a145379377d665730b9a9c7abce2a5c28823bdfba335161b3375251dfb81b4049878b048ec65951f70e36d47e92288bde29286a1d1b60dc6c17506"
+      "hash": "86ed948040a145379377d665730b9a9c7abce2a5c28823bdfba335161b3375251dfb81b4049878b048ec65951f70e36d47e92288bde29286a1d1b60dc6c17506",
+      "extra-hashes": {
+        "sha1": "cde47a92dbd8f9422f19814ba0ca5768f87009c5"
+      },
+      "size": 538662
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1420786,
+      "file-id": 7420306
+    },
     "modrinth": {
       "mod-id": "l54rfVmm",
       "version": "n9mqtmwM"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

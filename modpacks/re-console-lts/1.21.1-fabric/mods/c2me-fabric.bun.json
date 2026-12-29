@@ -12,6 +12,16 @@
     "size": 3810456
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "7ce266eb1d7ff617751ed1f0ebb203662ed641b3",
+      "extra-hashes": {
+        "md5": "d2a9e9d53617e503994fbf08515e673f",
+        "murmur2": "4137789407"
+      },
+      "size": 3810456,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/KxcgERSN/c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 533097,
+      "file-id": 9130620
+    },
     "modrinth": {
       "mod-id": "VSNURh3q",
       "version": "KxcgERSN"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

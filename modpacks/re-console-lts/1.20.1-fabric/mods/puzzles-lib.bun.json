@@ -12,6 +12,16 @@
     "size": 1084883
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "0a256fa6230f6cc22b7291e6b224769628095f5f",
+      "extra-hashes": {
+        "md5": "4d96cb067a41f1e18ca23d9f312f6e1c",
+        "murmur2": "3663572375"
+      },
+      "size": 1084883,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/QSW0oJPl/PuzzlesLib-v8.1.36-1.20.1-Fabric.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 495476,
+      "file-id": 9130248
+    },
     "modrinth": {
       "mod-id": "QAGBst4M",
       "version": "QSW0oJPl"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

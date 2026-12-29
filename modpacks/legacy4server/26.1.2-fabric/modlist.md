@@ -6,7 +6,6 @@
 
 ## Shared Mods
 
-- [C2ME OpenCL Acceleration Module](https://modrinth.com/mod/qtPMklut)
 - [Concurrent Chunk Management Engine (Fabric)](https://modrinth.com/mod/VSNURh3q)
 - [Customizable Player Models](https://modrinth.com/mod/h1E7sQNL)
 - [Fabric API](https://modrinth.com/mod/P7dR8mSH)
@@ -29,6 +28,7 @@
 - [ServerCore](https://modrinth.com/mod/4WWQxlQP)
 - [TT20 (TPS Fixer)](https://modrinth.com/mod/YS3ZignI)
 - [Very Many Players (Fabric)](https://modrinth.com/mod/wnEe9KBa)
+- [ZConfig](https://modrinth.com/mod/4qmvXRB9)
 
 ## Server Mods
 

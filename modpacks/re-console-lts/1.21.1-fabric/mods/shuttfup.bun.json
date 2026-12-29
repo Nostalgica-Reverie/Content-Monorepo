@@ -1,23 +1,46 @@
 {
-  "name": "Stfu",
+  "name": "Shuttfup",
   "filename": "Stfu-2.9.1-1.21.1.jar",
-  "side": "client",
+  "side": "both",
   "download": {
     "url": "https://cdn.modrinth.com/data/Rg9WdvvR/versions/TaHYHWoM/Stfu-2.9.1-1.21.1.jar",
     "hash-format": "sha512",
-    "hash": "3785859f43c42ac50e433afa4be673fd7be54c4f7c4086aa1bf797677d4d99f2e5e0bb0b1cd3f56c9ea4a03f841b0f6011cf6f536c549aad09093dd533616141"
+    "hash": "3785859f43c42ac50e433afa4be673fd7be54c4f7c4086aa1bf797677d4d99f2e5e0bb0b1cd3f56c9ea4a03f841b0f6011cf6f536c549aad09093dd533616141",
+    "extra-hashes": {
+      "sha1": "a6489ad62ca9e1a40705cbd668b5496802feeaf9"
+    },
+    "size": 101791
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "a6489ad62ca9e1a40705cbd668b5496802feeaf9",
+      "extra-hashes": {
+        "md5": "cd15cc84dd4a98c865775b99418aa95f",
+        "murmur2": "53167602"
+      },
+      "size": 101791,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/Rg9WdvvR/versions/TaHYHWoM/Stfu-2.9.1-1.21.1.jar",
       "hash-format": "sha512",
-      "hash": "3785859f43c42ac50e433afa4be673fd7be54c4f7c4086aa1bf797677d4d99f2e5e0bb0b1cd3f56c9ea4a03f841b0f6011cf6f536c549aad09093dd533616141"
+      "hash": "3785859f43c42ac50e433afa4be673fd7be54c4f7c4086aa1bf797677d4d99f2e5e0bb0b1cd3f56c9ea4a03f841b0f6011cf6f536c549aad09093dd533616141",
+      "extra-hashes": {
+        "sha1": "a6489ad62ca9e1a40705cbd668b5496802feeaf9"
+      },
+      "size": 101791
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1111802,
+      "file-id": 8079281
+    },
     "modrinth": {
       "mod-id": "Rg9WdvvR",
       "version": "TaHYHWoM"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

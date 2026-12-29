@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/1IjD5062/versions/qGTDcjHM/continuity-3.0.0%2B1.20.1.jar",
     "hash-format": "sha512",
-    "hash": "7205cae3c534fd5d5328a9659146911381c06e54da995aabd11745ad72def5bd5120b7cb792fab2e8dcaa4670c23bdba21079b8f6da94152cfc6ea4b415edcbf"
+    "hash": "7205cae3c534fd5d5328a9659146911381c06e54da995aabd11745ad72def5bd5120b7cb792fab2e8dcaa4670c23bdba21079b8f6da94152cfc6ea4b415edcbf",
+    "extra-hashes": {
+      "sha1": "b9b3908c93efed3da5ad7caaf733b9d5b678c85f"
+    },
+    "size": 1016063
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "b9b3908c93efed3da5ad7caaf733b9d5b678c85f",
+      "extra-hashes": {
+        "md5": "d180631d4db7588393f1d0c280593bc3",
+        "murmur2": "4211891507"
+      },
+      "size": 1016063,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/1IjD5062/versions/qGTDcjHM/continuity-3.0.0%2B1.20.1.jar",
       "hash-format": "sha512",
-      "hash": "7205cae3c534fd5d5328a9659146911381c06e54da995aabd11745ad72def5bd5120b7cb792fab2e8dcaa4670c23bdba21079b8f6da94152cfc6ea4b415edcbf"
+      "hash": "7205cae3c534fd5d5328a9659146911381c06e54da995aabd11745ad72def5bd5120b7cb792fab2e8dcaa4670c23bdba21079b8f6da94152cfc6ea4b415edcbf",
+      "extra-hashes": {
+        "sha1": "b9b3908c93efed3da5ad7caaf733b9d5b678c85f"
+      },
+      "size": 1016063
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 531351,
+      "file-id": 5962874
+    },
     "modrinth": {
       "mod-id": "1IjD5062",
       "version": "qGTDcjHM"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

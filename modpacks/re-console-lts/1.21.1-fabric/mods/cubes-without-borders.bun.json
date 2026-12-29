@@ -12,6 +12,16 @@
     "size": 88303
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "aa0551672571249ffbba012bca89e440c6beb6d9",
+      "extra-hashes": {
+        "md5": "b081c661a50bee92368e07d9319389a6",
+        "murmur2": "3953600670"
+      },
+      "size": 88303,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/ETlrkaYF/versions/eZk0ksnn/cwb-5.0.1%2B1.21.0.fabric.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 975120,
+      "file-id": 10403620
+    },
     "modrinth": {
       "mod-id": "ETlrkaYF",
       "version": "eZk0ksnn"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

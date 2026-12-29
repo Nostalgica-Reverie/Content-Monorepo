@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/o3cDn8Vp/yet_another_config_lib_v3-3.8.2%2B1.21.1-fabric.jar",
     "hash-format": "sha512",
-    "hash": "353169f85fa63e73ce9bdd0d4ddce54e3cbc4d71153a93c982f74c68fd93325986663f94fc2f2b10f4427e8b15a0485c608c5587b3840d933204b50ea4cb6d4c"
+    "hash": "353169f85fa63e73ce9bdd0d4ddce54e3cbc4d71153a93c982f74c68fd93325986663f94fc2f2b10f4427e8b15a0485c608c5587b3840d933204b50ea4cb6d4c",
+    "extra-hashes": {
+      "sha1": "e075503382f70715ab9fc6f66d603397a86eb3e0"
+    },
+    "size": 1131265
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "e075503382f70715ab9fc6f66d603397a86eb3e0",
+      "extra-hashes": {
+        "md5": "aadf11f5a793296be7c195e1ca388492",
+        "murmur2": "694201957"
+      },
+      "size": 1131265,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/o3cDn8Vp/yet_another_config_lib_v3-3.8.2%2B1.21.1-fabric.jar",
       "hash-format": "sha512",
-      "hash": "353169f85fa63e73ce9bdd0d4ddce54e3cbc4d71153a93c982f74c68fd93325986663f94fc2f2b10f4427e8b15a0485c608c5587b3840d933204b50ea4cb6d4c"
+      "hash": "353169f85fa63e73ce9bdd0d4ddce54e3cbc4d71153a93c982f74c68fd93325986663f94fc2f2b10f4427e8b15a0485c608c5587b3840d933204b50ea4cb6d4c",
+      "extra-hashes": {
+        "sha1": "e075503382f70715ab9fc6f66d603397a86eb3e0"
+      },
+      "size": 1131265
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 667299,
+      "file-id": 7437855
+    },
     "modrinth": {
       "mod-id": "1eAoo2KR",
       "version": "o3cDn8Vp"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

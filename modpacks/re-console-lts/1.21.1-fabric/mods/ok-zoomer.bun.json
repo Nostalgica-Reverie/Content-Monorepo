@@ -12,6 +12,16 @@
     "size": 216228
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "827847a8be9c23a885193150dd9e968d1bae1eaa",
+      "extra-hashes": {
+        "md5": "5ee908a6e4579105c3f33f4e3a3ed119",
+        "murmur2": "463068564"
+      },
+      "size": 216228,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/aXf2OSFU/versions/33xvCX0Q/ok_zoomer-fabric-10.0.0-beta.15.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 354047,
+      "file-id": 10342719
+    },
     "modrinth": {
       "mod-id": "aXf2OSFU",
       "version": "33xvCX0Q"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

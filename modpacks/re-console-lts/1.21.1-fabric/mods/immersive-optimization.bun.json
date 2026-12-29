@@ -1,7 +1,7 @@
 {
   "name": "Immersive Optimization",
   "filename": "immersive_optimization-fabric-1.21.1-0.3.1.jar",
-  "side": "server",
+  "side": "both",
   "download": {
     "url": "https://cdn.modrinth.com/data/vNZgQmjg/versions/t17mf7ER/immersive_optimization-fabric-1.21.1-0.3.1.jar",
     "hash-format": "sha512",
@@ -12,6 +12,16 @@
     "size": 57378
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "f877fc99f77789db49f6923463818430db209f37",
+      "extra-hashes": {
+        "md5": "7d7a5a9f18cc1f2a8e35e3945a789c94",
+        "murmur2": "2928249477"
+      },
+      "size": 57378,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/vNZgQmjg/versions/t17mf7ER/immersive_optimization-fabric-1.21.1-0.3.1.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1163206,
+      "file-id": 10588200
+    },
     "modrinth": {
       "mod-id": "vNZgQmjg",
       "version": "t17mf7ER"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

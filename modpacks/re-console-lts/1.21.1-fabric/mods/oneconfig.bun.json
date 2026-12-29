@@ -1,0 +1,36 @@
+{
+  "name": "OneConfig",
+  "filename": "OneConfig-1.21.1-fabric-1.13.0.jar",
+  "side": "client",
+  "download": {
+    "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/jbFaazLN/OneConfig-1.21.1-fabric-1.13.0.jar",
+    "hash-format": "sha512",
+    "hash": "ceec3b1b58d4c575ffe5b649fe522eae1710dca69b68aa50d6c774bae0490e060b98f2d4e167853f3c93c84dbec0837dfab29c6145aca0190579414c8b61e195",
+    "extra-hashes": {
+      "sha1": "6171ae48f0e8b48ddc3ed4ddf5da39aab327579e"
+    },
+    "size": 15069259
+  },
+  "downloads": {
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/jbFaazLN/OneConfig-1.21.1-fabric-1.13.0.jar",
+      "hash-format": "sha512",
+      "hash": "ceec3b1b58d4c575ffe5b649fe522eae1710dca69b68aa50d6c774bae0490e060b98f2d4e167853f3c93c84dbec0837dfab29c6145aca0190579414c8b61e195",
+      "extra-hashes": {
+        "sha1": "6171ae48f0e8b48ddc3ed4ddf5da39aab327579e"
+      },
+      "size": 15069259
+    }
+  },
+  "update": {
+    "modrinth": {
+      "mod-id": "AibBIVmj",
+      "version": "jbFaazLN"
+    }
+  },
+  "dependencies": [
+    "mods/fabric-api.bun.json",
+    "mods/fabric-language-kotlin.bun.json",
+    "mods/polycompose.bun.json"
+  ]
+}

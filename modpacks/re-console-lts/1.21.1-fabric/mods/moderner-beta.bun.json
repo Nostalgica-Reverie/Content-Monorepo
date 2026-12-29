@@ -12,6 +12,16 @@
     "size": 2480055
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "577119648d11ef680f55460b9540f2781ce0cbbe",
+      "extra-hashes": {
+        "md5": "2843280da78ebc66fd32f5e21f3ff283",
+        "murmur2": "603250887"
+      },
+      "size": 2480055,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/xkrdwmh2/versions/Us3qRPhu/moderner-beta-fabric-5.0.0-alpha.4%2B1.21.1.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1461746,
+      "file-id": 8890071
+    },
     "modrinth": {
       "mod-id": "xkrdwmh2",
       "version": "Us3qRPhu"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

@@ -1,23 +1,46 @@
 {
-  "name": "Stfu",
+  "name": "Shuttfup",
   "filename": "Stfu-2.9.1-1.20.1.jar",
-  "side": "client",
+  "side": "both",
   "download": {
     "url": "https://cdn.modrinth.com/data/Rg9WdvvR/versions/SwCZ4NKD/Stfu-2.9.1-1.20.1.jar",
     "hash-format": "sha512",
-    "hash": "d3b3298e1405973abbabfab9d2f43ff6c05af6d1520c0bdab466f99fe75c99633843a129f8b37c22e0d6e7902c3e1fc67e5ac12139772eacdf8459252d3a010d"
+    "hash": "d3b3298e1405973abbabfab9d2f43ff6c05af6d1520c0bdab466f99fe75c99633843a129f8b37c22e0d6e7902c3e1fc67e5ac12139772eacdf8459252d3a010d",
+    "extra-hashes": {
+      "sha1": "50194d0654a376ee30e7fead87026f676c3095ad"
+    },
+    "size": 101818
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "50194d0654a376ee30e7fead87026f676c3095ad",
+      "extra-hashes": {
+        "md5": "bab8e98e64b4304987a3072c94b2d02f",
+        "murmur2": "1495087966"
+      },
+      "size": 101818,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/Rg9WdvvR/versions/SwCZ4NKD/Stfu-2.9.1-1.20.1.jar",
       "hash-format": "sha512",
-      "hash": "d3b3298e1405973abbabfab9d2f43ff6c05af6d1520c0bdab466f99fe75c99633843a129f8b37c22e0d6e7902c3e1fc67e5ac12139772eacdf8459252d3a010d"
+      "hash": "d3b3298e1405973abbabfab9d2f43ff6c05af6d1520c0bdab466f99fe75c99633843a129f8b37c22e0d6e7902c3e1fc67e5ac12139772eacdf8459252d3a010d",
+      "extra-hashes": {
+        "sha1": "50194d0654a376ee30e7fead87026f676c3095ad"
+      },
+      "size": 101818
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1111802,
+      "file-id": 8079280
+    },
     "modrinth": {
       "mod-id": "Rg9WdvvR",
       "version": "SwCZ4NKD"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

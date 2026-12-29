@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/2Uev7LdA/versions/WdPLwaZg/lambdabettergrass-2.0.4%2B1.21.1.jar",
     "hash-format": "sha512",
-    "hash": "f4c001f463a9a04bc2b197638f53628c446c9f7061d7b23b2dd11931dc32b0368bdf1ab9263c5f24fbd03cf50f74614b3901cd45202162073c26cf2d000498d3"
+    "hash": "f4c001f463a9a04bc2b197638f53628c446c9f7061d7b23b2dd11931dc32b0368bdf1ab9263c5f24fbd03cf50f74614b3901cd45202162073c26cf2d000498d3",
+    "extra-hashes": {
+      "sha1": "5079377a1d281146da8b4c6403f24b7048485617"
+    },
+    "size": 1612947
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "5079377a1d281146da8b4c6403f24b7048485617",
+      "extra-hashes": {
+        "md5": "3b79c2b723fd36da1622ff1ca9e9464b",
+        "murmur2": "3959728870"
+      },
+      "size": 1612947,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/2Uev7LdA/versions/WdPLwaZg/lambdabettergrass-2.0.4%2B1.21.1.jar",
       "hash-format": "sha512",
-      "hash": "f4c001f463a9a04bc2b197638f53628c446c9f7061d7b23b2dd11931dc32b0368bdf1ab9263c5f24fbd03cf50f74614b3901cd45202162073c26cf2d000498d3"
+      "hash": "f4c001f463a9a04bc2b197638f53628c446c9f7061d7b23b2dd11931dc32b0368bdf1ab9263c5f24fbd03cf50f74614b3901cd45202162073c26cf2d000498d3",
+      "extra-hashes": {
+        "sha1": "5079377a1d281146da8b4c6403f24b7048485617"
+      },
+      "size": 1612947
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 400322,
+      "file-id": 7042260
+    },
     "modrinth": {
       "mod-id": "2Uev7LdA",
       "version": "WdPLwaZg"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

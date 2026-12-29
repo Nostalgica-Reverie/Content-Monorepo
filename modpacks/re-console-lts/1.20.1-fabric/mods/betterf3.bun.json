@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/8shC1gFX/versions/7WkFnw9F/BetterF3-7.0.2-Fabric-1.20.1.jar",
     "hash-format": "sha512",
-    "hash": "1b1f5bae45050bf01a23c57cfe94b7f42c6e0e9d669150effc04d3d09fd43c2dbea6c634117309ab1ee11253fcdb3c6061a9034e963b7f08476a76f1e98c3b8a"
+    "hash": "1b1f5bae45050bf01a23c57cfe94b7f42c6e0e9d669150effc04d3d09fd43c2dbea6c634117309ab1ee11253fcdb3c6061a9034e963b7f08476a76f1e98c3b8a",
+    "extra-hashes": {
+      "sha1": "ed0383ed8c68e1d1cbfc61267afee028d8a4d7fe"
+    },
+    "size": 1782676
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "ed0383ed8c68e1d1cbfc61267afee028d8a4d7fe",
+      "extra-hashes": {
+        "md5": "acda45b22c255f78f3242056b1221c8e",
+        "murmur2": "833131114"
+      },
+      "size": 1782676,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/8shC1gFX/versions/7WkFnw9F/BetterF3-7.0.2-Fabric-1.20.1.jar",
       "hash-format": "sha512",
-      "hash": "1b1f5bae45050bf01a23c57cfe94b7f42c6e0e9d669150effc04d3d09fd43c2dbea6c634117309ab1ee11253fcdb3c6061a9034e963b7f08476a76f1e98c3b8a"
+      "hash": "1b1f5bae45050bf01a23c57cfe94b7f42c6e0e9d669150effc04d3d09fd43c2dbea6c634117309ab1ee11253fcdb3c6061a9034e963b7f08476a76f1e98c3b8a",
+      "extra-hashes": {
+        "sha1": "ed0383ed8c68e1d1cbfc61267afee028d8a4d7fe"
+      },
+      "size": 1782676
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 401648,
+      "file-id": 4863625
+    },
     "modrinth": {
       "mod-id": "8shC1gFX",
       "version": "7WkFnw9F"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

@@ -12,6 +12,16 @@
     "size": 2387721
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "5e96a2f5b0a26417c7f10f5bdbeaa62ec4ec4cd9",
+      "extra-hashes": {
+        "md5": "91e320fdecd41ade301320888e540ace",
+        "murmur2": "1811227406"
+      },
+      "size": 2387721,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/zFccjYag/fzzy_config-0.7.7%2B1.21.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1005914,
+      "file-id": 8883577
+    },
     "modrinth": {
       "mod-id": "hYykXjDp",
       "version": "zFccjYag"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

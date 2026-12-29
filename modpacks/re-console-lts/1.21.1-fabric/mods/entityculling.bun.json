@@ -1,5 +1,5 @@
 {
-  "name": "EntityCulling",
+  "name": "Entity Culling",
   "filename": "entityculling-fabric-1.12.3-mc1.21.1.jar",
   "side": "client",
   "download": {
@@ -12,6 +12,16 @@
     "size": 1536680
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "f4e1efe2c9423c83b9caa61b19f82634a8d18528",
+      "extra-hashes": {
+        "md5": "4e3c20995231312071624a569630ecbc",
+        "murmur2": "3745070377"
+      },
+      "size": 1536680,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/THpz6wLh/entityculling-fabric-1.12.3-mc1.21.1.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 448233,
+      "file-id": 10144398
+    },
     "modrinth": {
       "mod-id": "NNAgCjsB",
       "version": "THpz6wLh"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

@@ -76,6 +76,7 @@
 - [YetAnotherConfigLib](https://modrinth.com/mod/1eAoo2KR)
 - [e4mc](https://modrinth.com/mod/qANg5Jrr)
 - [quick pack](https://modrinth.com/mod/pSISfJ4O)
+- [ZConfig](https://modrinth.com/mod/4qmvXRB9)
 
 ## Server Mods
 

@@ -12,6 +12,16 @@
     "size": 762868
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "276fa6b99dee79dcfb4f7ca11f5e56eca59e4f55",
+      "extra-hashes": {
+        "md5": "ee4696b195bf7197210ab47493d62a68",
+        "murmur2": "2003901892"
+      },
+      "size": 762868,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/qlDkBPij/versions/Ef8WzNeL/jasione-1.1.0%2B1.20.1-fabric.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1595495,
+      "file-id": 10352747
+    },
     "modrinth": {
       "mod-id": "qlDkBPij",
       "version": "Ef8WzNeL"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

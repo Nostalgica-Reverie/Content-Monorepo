@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/LhK0LkWd/versions/GBBwWl2l/ProPlacer-v8.0.3-1.20.1-Fabric.jar",
     "hash-format": "sha512",
-    "hash": "bce9a754aaac3a197ba317245ca1deb460c5033f4aeabe34e53480d2dccbb8ca60d4271d48de9f851cc0e5bad1a00ce2b2961267cbb585c2c918da1ac4993ec8"
+    "hash": "bce9a754aaac3a197ba317245ca1deb460c5033f4aeabe34e53480d2dccbb8ca60d4271d48de9f851cc0e5bad1a00ce2b2961267cbb585c2c918da1ac4993ec8",
+    "extra-hashes": {
+      "sha1": "b02abe0341d6f700f682eeea943f877009dd197b"
+    },
+    "size": 55475
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "b02abe0341d6f700f682eeea943f877009dd197b",
+      "extra-hashes": {
+        "md5": "b44e0ee7a4c4918e050938681ca0a174",
+        "murmur2": "2024087715"
+      },
+      "size": 55475,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/LhK0LkWd/versions/GBBwWl2l/ProPlacer-v8.0.3-1.20.1-Fabric.jar",
       "hash-format": "sha512",
-      "hash": "bce9a754aaac3a197ba317245ca1deb460c5033f4aeabe34e53480d2dccbb8ca60d4271d48de9f851cc0e5bad1a00ce2b2961267cbb585c2c918da1ac4993ec8"
+      "hash": "bce9a754aaac3a197ba317245ca1deb460c5033f4aeabe34e53480d2dccbb8ca60d4271d48de9f851cc0e5bad1a00ce2b2961267cbb585c2c918da1ac4993ec8",
+      "extra-hashes": {
+        "sha1": "b02abe0341d6f700f682eeea943f877009dd197b"
+      },
+      "size": 55475
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 368320,
+      "file-id": 6903600
+    },
     "modrinth": {
       "mod-id": "LhK0LkWd",
       "version": "GBBwWl2l"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

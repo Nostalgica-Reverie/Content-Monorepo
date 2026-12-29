@@ -1,31 +1,46 @@
 {
   "name": "Chat Heads",
-  "filename": "chat_heads-0.15.7-fabric-1.21.jar",
+  "filename": "chat_heads-0.15.9-fabric-1.21.jar",
   "side": "client",
   "download": {
-    "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/5t3tM2L3/chat_heads-0.15.7-fabric-1.21.jar",
+    "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/efOFlch5/chat_heads-0.15.9-fabric-1.21.jar",
     "hash-format": "sha512",
-    "hash": "2d34ad4031fcf9f8cef8e88d3a69ed2c2d8e0ad32c5571f551e82f045a17c20ed896771c9cd731c8183a4a9134141172a4db733684adfb35e789237d30fec0a9",
+    "hash": "be0bd895527f0c8469a5d4437fb45e8c67bf42a41a03def3af6a66d5693a1dedf4e51c1e72f6c6f0812bff7a1b4ebeb25230021cc4a174aa3f56780a01399a2e",
     "extra-hashes": {
-      "sha1": "5f37d428e0cc5ff08ed73a21ee11af0dde4105c2"
+      "sha1": "e69497770e95c540e6856c2f4eaa6437d9738f54"
     },
-    "size": 86944
+    "size": 86984
   },
   "downloads": {
-    "modrinth": {
-      "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/5t3tM2L3/chat_heads-0.15.7-fabric-1.21.jar",
-      "hash-format": "sha512",
-      "hash": "2d34ad4031fcf9f8cef8e88d3a69ed2c2d8e0ad32c5571f551e82f045a17c20ed896771c9cd731c8183a4a9134141172a4db733684adfb35e789237d30fec0a9",
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "e69497770e95c540e6856c2f4eaa6437d9738f54",
       "extra-hashes": {
-        "sha1": "5f37d428e0cc5ff08ed73a21ee11af0dde4105c2"
+        "md5": "cd98d676092e48c5dc1b35d3d6f165cb",
+        "murmur2": "2414254951"
       },
-      "size": 86944
+      "size": 86984,
+      "mode": "metadata:curseforge"
+    },
+    "modrinth": {
+      "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/efOFlch5/chat_heads-0.15.9-fabric-1.21.jar",
+      "hash-format": "sha512",
+      "hash": "be0bd895527f0c8469a5d4437fb45e8c67bf42a41a03def3af6a66d5693a1dedf4e51c1e72f6c6f0812bff7a1b4ebeb25230021cc4a174aa3f56780a01399a2e",
+      "extra-hashes": {
+        "sha1": "e69497770e95c540e6856c2f4eaa6437d9738f54"
+      },
+      "size": 86984
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 407206,
+      "file-id": 10650828
+    },
     "modrinth": {
       "mod-id": "Wb5oqrBJ",
-      "version": "5t3tM2L3"
+      "version": "efOFlch5"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

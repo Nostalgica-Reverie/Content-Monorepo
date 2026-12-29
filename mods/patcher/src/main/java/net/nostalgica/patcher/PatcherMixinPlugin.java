@@ -47,6 +47,8 @@ public final class PatcherMixinPlugin implements IMixinConfigPlugin {
         mixins.addAll(List.of("GuiEntityRenderStateMixin", "RecipeMapMixin"));
         //?} else
         //mixins.addAll(List.of("EntityRenderDispatcherAccessor", "EntityRendererMixin", "RecipeManagerMixin"));
+        //? if >=1.21 && <1.21.2
+        //mixins.add("TrueTypeGlyphProviderMixin");
         //? if <26.1 {
         /*if (!FabricLoader.getInstance().isModLoaded("world-host")) {
             mixins.addAll(List.of("PlayGameScreenMixin", "WorldHostFriendsScreenMixin"));

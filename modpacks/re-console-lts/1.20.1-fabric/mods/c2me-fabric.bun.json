@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/fyt7FtgA/c2me-fabric-mc1.20.1-0.2.0%2Balpha.11.18.jar",
     "hash-format": "sha512",
-    "hash": "5068a570cde47f105ec17bde14d0004c5f5d3f73b89d8e23a8ac5955a35f4a0dc59ff1d9e0626bfb29e04a7329dc0e9e089f41d637aff6843a6cd43d0573ece9"
+    "hash": "5068a570cde47f105ec17bde14d0004c5f5d3f73b89d8e23a8ac5955a35f4a0dc59ff1d9e0626bfb29e04a7329dc0e9e089f41d637aff6843a6cd43d0573ece9",
+    "extra-hashes": {
+      "sha1": "ffeeafb265d7f0914e9b96ab70a1181d3642773a"
+    },
+    "size": 1426510
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "ffeeafb265d7f0914e9b96ab70a1181d3642773a",
+      "extra-hashes": {
+        "md5": "0661828bcdf630d15d537783861d0074",
+        "murmur2": "2237204863"
+      },
+      "size": 1426510,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/fyt7FtgA/c2me-fabric-mc1.20.1-0.2.0%2Balpha.11.18.jar",
       "hash-format": "sha512",
-      "hash": "5068a570cde47f105ec17bde14d0004c5f5d3f73b89d8e23a8ac5955a35f4a0dc59ff1d9e0626bfb29e04a7329dc0e9e089f41d637aff6843a6cd43d0573ece9"
+      "hash": "5068a570cde47f105ec17bde14d0004c5f5d3f73b89d8e23a8ac5955a35f4a0dc59ff1d9e0626bfb29e04a7329dc0e9e089f41d637aff6843a6cd43d0573ece9",
+      "extra-hashes": {
+        "sha1": "ffeeafb265d7f0914e9b96ab70a1181d3642773a"
+      },
+      "size": 1426510
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 533097,
+      "file-id": 8126936
+    },
     "modrinth": {
       "mod-id": "VSNURh3q",
       "version": "fyt7FtgA"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

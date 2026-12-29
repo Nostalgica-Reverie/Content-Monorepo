@@ -12,6 +12,16 @@
     "size": 1507756
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "fc946af8992dbf77a1de98b2e9fbdb72071b495c",
+      "extra-hashes": {
+        "md5": "c63a0ef8ab42e00fe57c593a1ba42b36",
+        "murmur2": "3032082341"
+      },
+      "size": 1507756,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/IV6k1yRp/puzzleslib-v21.1.66-mc1.21.1%2Bfabric.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 495476,
+      "file-id": 9331323
+    },
     "modrinth": {
       "mod-id": "QAGBst4M",
       "version": "IV6k1yRp"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

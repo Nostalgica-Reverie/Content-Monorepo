@@ -5,19 +5,42 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
     "hash-format": "sha512",
-    "hash": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf"
+    "hash": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
+    "extra-hashes": {
+      "sha1": "a8a6a34fcda177da2828cedef44e0e538cf78aad"
+    },
+    "size": 123450
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "a8a6a34fcda177da2828cedef44e0e538cf78aad",
+      "extra-hashes": {
+        "md5": "b8513c8c3eef01ea1117ed8d8cba060d",
+        "murmur2": "1285178334"
+      },
+      "size": 123450,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
       "hash-format": "sha512",
-      "hash": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf"
+      "hash": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
+      "extra-hashes": {
+        "sha1": "a8a6a34fcda177da2828cedef44e0e538cf78aad"
+      },
+      "size": 123450
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 459857,
+      "file-id": 7524152
+    },
     "modrinth": {
       "mod-id": "uXXizFIs",
       "version": "sOzRw3CG"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

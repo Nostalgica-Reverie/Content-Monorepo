@@ -1,7 +1,7 @@
 {
   "name": "Customizable Player Models",
   "filename": "CustomPlayerModels-Fabric-1.21-0.6.28a.jar",
-  "side": "client",
+  "side": "both",
   "download": {
     "url": "https://cdn.modrinth.com/data/h1E7sQNL/versions/GYTnib08/CustomPlayerModels-Fabric-1.21-0.6.28a.jar",
     "hash-format": "sha512",
@@ -12,6 +12,16 @@
     "size": 2854040
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "49274dbed1d172524697ca920d57b944011aa669",
+      "extra-hashes": {
+        "md5": "fd0bb450f0226f12c0b3d9ba2bc90870",
+        "murmur2": "3566423672"
+      },
+      "size": 2854040,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/h1E7sQNL/versions/GYTnib08/CustomPlayerModels-Fabric-1.21-0.6.28a.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 440597,
+      "file-id": 10222157
+    },
     "modrinth": {
       "mod-id": "h1E7sQNL",
       "version": "GYTnib08"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

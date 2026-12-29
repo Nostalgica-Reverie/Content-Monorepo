@@ -5,19 +5,45 @@
   "download": {
     "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
     "hash-format": "sha512",
-    "hash": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52"
+    "hash": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52",
+    "extra-hashes": {
+      "sha1": "6776c0340845887477bfa463acc736ce7fcb6de5"
+    },
+    "size": 2791343
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "6776c0340845887477bfa463acc736ce7fcb6de5",
+      "extra-hashes": {
+        "md5": "4399f0c3edfe2af7f61db3725fe5c751",
+        "murmur2": "3869595877"
+      },
+      "size": 2791343,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
       "hash-format": "sha512",
-      "hash": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52"
+      "hash": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52",
+      "extra-hashes": {
+        "sha1": "6776c0340845887477bfa463acc736ce7fcb6de5"
+      },
+      "size": 2791343
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 455508,
+      "file-id": 8242801
+    },
     "modrinth": {
       "mod-id": "YL57xq9U",
       "version": "bAo1Qhte"
     }
-  }
+  },
+  "chosen": "modrinth",
+  "dependencies": [
+    "mods/sodium.bun.json"
+  ]
 }

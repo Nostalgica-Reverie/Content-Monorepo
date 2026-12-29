@@ -12,6 +12,16 @@
     "size": 975846
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "2321d890a25b5985eba576d7cd8fe9a9c136e33d",
+      "extra-hashes": {
+        "md5": "52ed39a3015ef3e6b02915d87a8aabae",
+        "murmur2": "541471270"
+      },
+      "size": 975846,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/6lgOkclV/modmenu-11.0.5.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 308702,
+      "file-id": 8966434
+    },
     "modrinth": {
       "mod-id": "mOgUt4GM",
       "version": "6lgOkclV"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

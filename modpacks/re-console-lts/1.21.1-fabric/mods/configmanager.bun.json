@@ -12,6 +12,16 @@
     "size": 89536
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "4bdde9c7e4efa7790a3936e7414ef2bdee03763f",
+      "extra-hashes": {
+        "md5": "e9d95b2932d2e90c71c09750d9fa6df7",
+        "murmur2": "3170972903"
+      },
+      "size": 89536,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/VsQ95AAo/ConfigManager-fabric-1.21.x-1.1.5.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 1340480,
+      "file-id": 9762104
+    },
     "modrinth": {
       "mod-id": "jlNms3Jp",
       "version": "VsQ95AAo"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

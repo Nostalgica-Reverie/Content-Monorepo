@@ -12,6 +12,16 @@
     "size": 2137259
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "075a98bb7ad393f2965f10a129302074e1d61074",
+      "extra-hashes": {
+        "md5": "3ec40966ad484e0861bd3ed95f0c1546",
+        "murmur2": "598715289"
+      },
+      "size": 2137259,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/yrEIcolH/fabric-api-0.92.13%2B1.20.1.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 306612,
+      "file-id": 10034199
+    },
     "modrinth": {
       "mod-id": "P7dR8mSH",
       "version": "yrEIcolH"
     }
-  }
+  },
+  "chosen": "modrinth"
 }

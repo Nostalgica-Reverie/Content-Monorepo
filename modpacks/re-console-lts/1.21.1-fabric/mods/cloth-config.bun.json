@@ -12,6 +12,16 @@
     "size": 1157952
   },
   "downloads": {
+    "curseforge": {
+      "hash-format": "sha1",
+      "hash": "7953cdac56f2849b7232c68e8bebb9168c8e312f",
+      "extra-hashes": {
+        "md5": "7bb19cc7ddd9fdcf1f5399fcda199b5f",
+        "murmur2": "580503486"
+      },
+      "size": 1157952,
+      "mode": "metadata:curseforge"
+    },
     "modrinth": {
       "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/cJ3qekXn/cloth-config-15.0.166-fabric.jar",
       "hash-format": "sha512",
@@ -23,9 +33,14 @@
     }
   },
   "update": {
+    "curseforge": {
+      "project-id": 348521,
+      "file-id": 10271206
+    },
     "modrinth": {
       "mod-id": "9s6osm5g",
       "version": "cJ3qekXn"
     }
-  }
+  },
+  "chosen": "modrinth"
 }
