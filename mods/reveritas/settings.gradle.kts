@@ -46,3 +46,4 @@ rootProject.name = "reveritas"
 
 includeBuild("plugins/celeritas-mdg-plugin")
 include("common", "forge122", "vulkan")
+project(":vulkan").projectDir = file("subsystems/vulkan")

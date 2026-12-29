@@ -52,9 +52,8 @@ public class CeleritasLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoa
     public List<String> getMixinConfigs() {
         List<String> configs = new ArrayList<>();
         configs.add("mixins.celeritas.json");
-        for (String optional : new String[] {"mixins.celeritas-tweaks.json", "mixins.reveritas-subsystems.json"}) {
-            if (CeleritasLoadingPlugin.class.getClassLoader().getResource(optional) != null) configs.add(optional);
-        }
+        String subsystems = "mixins.reveritas-subsystems.json";
+        if (CeleritasLoadingPlugin.class.getClassLoader().getResource(subsystems) != null) configs.add(subsystems);
         return configs;
     }
 }

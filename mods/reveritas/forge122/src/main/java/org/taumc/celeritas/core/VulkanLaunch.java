@@ -102,14 +102,14 @@ public final class VulkanLaunch {
     }
 
     private static Path files() {
-        return game.resolve(".celeritas-vulkan");
+        return game.resolve(".reveritas-vulkan");
     }
 
     private static boolean tryStart() {
         Path marker = files().resolve("starting");
         try {
             Properties properties = read();
-            boolean wanted = Boolean.parseBoolean(System.getProperty("celeritas.vulkan", properties.getProperty("vulkan")));
+            boolean wanted = Boolean.parseBoolean(System.getProperty("reveritas.vulkan", properties.getProperty("vulkan")));
             if (!wanted) return false;
             if (Files.exists(marker)) {
                 Files.delete(marker);
@@ -153,11 +153,11 @@ public final class VulkanLaunch {
         if (!(loader instanceof URLClassLoader)) throw new IllegalStateException("Unknown class loader " + loader);
         Files.createDirectories(files);
         System.setProperty("org.lwjgl.system.SharedLibraryExtractPath", files.resolve("natives").toString());
-        System.setProperty("celeritas.vulkan.cache", files.resolve("shaders").toString());
+        System.setProperty("reveritas.vulkan.cache", files.resolve("shaders").toString());
         Method add = URLClassLoader.class.getDeclaredMethod("addURL", URL.class);
         add.setAccessible(true);
         for (String jar : JARS) add.invoke(loader, unpack(files, jar).toUri().toURL());
-        return Class.forName("net.nostalgica.celeritas.vulkan.VulkanInstaller", true, loader);
+        return Class.forName("net.nostalgica.reveritas.vulkan.VulkanInstaller", true, loader);
     }
 
     private static Path unpack(Path files, String name) throws IOException {
@@ -170,7 +170,7 @@ public final class VulkanLaunch {
     }
 
     private static Path settings() {
-        return game.resolve("config").resolve("celeritas-vulkan.properties");
+        return game.resolve("config").resolve("reveritas-vulkan.properties");
     }
 
     private static Properties read() throws IOException {

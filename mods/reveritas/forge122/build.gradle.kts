@@ -158,16 +158,10 @@ tasks.named<JavaCompile>("compileJava") {
     }
 }
 
-// Under another licence than Celeritas, so these are in the vulkan and subsystems folders. See their READMEs.
-val tweaks = sourceSets.create("tweaks") {
-    java.setSrcDirs(listOf("../vulkan/src/tweaks/java"))
-    resources.setSrcDirs(listOf("../vulkan/src/tweaks/resources"))
-    compileClasspath += sourceSets.main.get().compileClasspath.filter { !it.name.startsWith("jabel") }
-}
-
+// Under another licence than the rest, see subsystems/README.md.
 val subsystems = sourceSets.create("subsystems") {
-    java.setSrcDirs(listOf("../subsystems/src/main/java"))
-    resources.setSrcDirs(listOf("../subsystems/src/main/resources"))
+    java.setSrcDirs(listOf("../subsystems/opengl/src/main/java", "../subsystems/tweaks/src/main/java"))
+    resources.setSrcDirs(listOf("../subsystems/resources"))
     compileClasspath += sourceSets.main.get().compileClasspath.filter { !it.name.startsWith("jabel") } + sourceSets.main.get().output
 }
 
@@ -192,7 +186,6 @@ tasks.named<JSTTransformerTask>("applyJST") {
 }
 
 tasks.named<Jar>("jar") {
-    from(tweaks.output)
     from(subsystems.output)
     manifest {
         attributes["FMLAT"] = "celeritas_at.cfg"
@@ -211,10 +204,6 @@ tasks.register("packageJar", Copy::class) {
 tasks.processResources.configure {
     inputs.property("version", version)
     from(vulkanRenderer) { into("vulkan") }
-    from("../vulkan/LICENSE.md") {
-        into("licenses")
-        rename { "vulkan.md" }
-    }
     from("../subsystems/LICENSE.md") {
         into("licenses")
         rename { "subsystems.md" }

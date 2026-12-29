@@ -1,0 +1,112 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
+plugins {
+    id 'java-library'
+    id 'com.gradleup.shadow'
+    id 'xyz.wagyourtail.jvmdowngrader' version '2.0.1'
+}
+
+version = rootProject.version
+
+def lwjglVersion = "3.4.3"
+def lwjgl2Version = "2.9.4-nightly-20150209"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = "https://libraries.minecraft.net" } }
+        filter { includeGroup("org.lwjgl.lwjgl") }
+    }
+}
+
+configurations {
+    lwjgl {
+        canBeConsumed = false
+    }
+    bundled {
+        canBeConsumed = true
+        canBeResolved = false
+    }
+}
+
+sourceSets {
+    // LWJGL 2 and the constants of LWJGL 3 share class names, so the window code compiles on its own.
+    lwjgl2 {
+        compileClasspath += main.output
+    }
+}
+
+dependencies {
+    ["lwjgl", "lwjgl-vulkan", "lwjgl-vma", "lwjgl-shaderc"].each { module ->
+        api "org.lwjgl:$module:$lwjglVersion"
+        lwjgl2CompileOnly "org.lwjgl:$module:$lwjglVersion"
+        lwjgl "org.lwjgl:$module:$lwjglVersion"
+        if (module != "lwjgl-vulkan") {
+            ["natives-linux", "natives-windows"].each { lwjgl "org.lwjgl:$module:$lwjglVersion:$it" }
+        }
+    }
+    compileOnly "org.lwjgl:lwjgl-opengl:$lwjglVersion"
+    compileOnly "org.jspecify:jspecify:1.0.0"
+    compileOnly "org.ow2.asm:asm:9.6"
+    implementation "org.apache.logging.log4j:log4j-api:2.8.1"
+    lwjgl2CompileOnly "org.lwjgl.lwjgl:lwjgl:$lwjgl2Version"
+    lwjgl2CompileOnly "org.apache.logging.log4j:log4j-api:2.8.1"
+
+    testImplementation "org.joml:joml:1.10.8"
+    testCompileOnly "org.lwjgl:lwjgl-opengl:$lwjglVersion"
+    testRuntimeOnly "org.ow2.asm:asm:9.6"
+    ["lwjgl", "lwjgl-vma", "lwjgl-shaderc"].each { testRuntimeOnly "org.lwjgl:$it:$lwjglVersion:natives-linux" }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+
+jar {
+    from(sourceSets.lwjgl2.output)
+    from("../LICENSE.md")
+}
+
+downgradeJar {
+    inputFile = tasks.named("jar").flatMap { it.archiveFile }
+    classpath = files(sourceSets.main.compileClasspath, sourceSets.lwjgl2.compileClasspath)
+}
+
+shadeDowngradedApi {
+    shadePath = "net/nostalgica/reveritas/vulkan/java/"
+}
+
+// LWJGL 2 seals the package these are in, and two of them exist in both versions.
+def separate = { ShadowJar task ->
+    ["BufferUtils", "CLongBuffer", "PointerBuffer", "Version"].each { task.relocate("org.lwjgl.$it", "org.lwjgl.three.$it") }
+}
+
+def rendererJar = tasks.register("rendererJar", ShadowJar) {
+    archiveFileName = "renderer.jar"
+    configurations = []
+    from(zipTree(tasks.named("shadeDowngradedApi").flatMap { it.archiveFile }))
+    separate(it)
+}
+
+def lwjglJar = tasks.register("lwjglJar", ShadowJar) {
+    archiveFileName = "lwjgl3.jar"
+    configurations = [project.configurations.lwjgl]
+    exclude("META-INF/versions/**", "module-info.class")
+    separate(it)
+}
+
+tasks.register("vulkanTest", JavaExec) {
+    group = "verification"
+    description = "Draws with the renderer on this machine's Vulkan driver and checks the pixels."
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "net.nostalgica.reveritas.vulkan.test.FixedMain"
+    args("draw")
+    systemProperty("reveritas.vulkan.cache", layout.buildDirectory.dir("shader-cache").get().asFile.path)
+}
+
+artifacts {
+    bundled(rendererJar)
+    bundled(lwjglJar)
+}
