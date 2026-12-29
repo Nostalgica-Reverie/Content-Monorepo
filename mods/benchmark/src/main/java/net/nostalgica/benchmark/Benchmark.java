@@ -58,6 +58,11 @@ public final class Benchmark {
             planViews();
         } else if (kind.equals("forest")) {
             planForest();
+        } else if (kind.equals("memory")) {
+            startWorld(new WorldSettings(FLIGHT_SEED, GameType.CREATIVE, true, false, WorldType.DEFAULT));
+            steps.add(() -> wait = 200);
+            steps.add(MemoryUse::report);
+            steps.add(this::leaveWorld);
         } else if (kind.equals("light")) {
             planLight();
         } else {
