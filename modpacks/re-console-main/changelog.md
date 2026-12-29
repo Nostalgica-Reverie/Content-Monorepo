@@ -1,6 +1,2 @@
-# Re-Console Main 26.12.1
-First work at integrating the Essential Mod's menu's into Re-Console
-
-Introduces a ``Social``, ``Essential Store`` and an ``Invite Friends`` button to some UI"s
-
-More work in the future to come ^^
+# Re-Console Main 27.01.0
+First major release of Re-Console LTS for 2027! This update is apart of Drop Day Jan '27.

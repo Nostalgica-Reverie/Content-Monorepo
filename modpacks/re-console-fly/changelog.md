@@ -1,2 +1,1 @@
-# Re-Console Fly 26.11.1
-Hotfix temporarily disabling the Essential menu while we work on integration
+# Re-Console Fly 27.01.0

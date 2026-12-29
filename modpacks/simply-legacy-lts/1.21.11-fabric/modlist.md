@@ -19,7 +19,7 @@
 - [Mod Menu](https://modrinth.com/mod/mOgUt4GM)
 - [More Culling](https://modrinth.com/mod/51shyZVL)
 - [Particle Core](https://modrinth.com/mod/RSeLon5O)
-- [Patcher](https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/tag/v26.12.2-patcher)
+- [Patcher](https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/tag/v26.12.3-patcher)
 - [ServerCore](https://modrinth.com/mod/4WWQxlQP)
 - [Sodium](https://modrinth.com/mod/AANobbMI)
 - [Sodium Shadowy Path Blocks](https://modrinth.com/mod/EIa1eiMm)

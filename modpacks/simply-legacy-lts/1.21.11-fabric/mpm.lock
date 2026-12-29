@@ -1082,7 +1082,7 @@
     },
     {
       "file": "modlist.md",
-      "sha512": "62c7b9e13bfac73c977116b4a25fccac879337e2db929293243affbd319766cd89d8a6ab7c6932f7c15290235dc6a83bbc40efc4e6d705050a6c88671f14b7f5",
+      "sha512": "c52b05b97aa750dd220dab8c9d3f475d2ec923ca2d7b5a4d5c14769d3e2cef3fdad591e8b6835382b70c1c6e2e310335613f90e250236d7af460991eba519f7e",
       "size": "3056"
     },
     {
@@ -4579,23 +4579,23 @@
     {
       "path": "mods/patcher.bun.json",
       "slug": "patcher",
-      "filename": "patcher-26.12.2.jar",
+      "filename": "patcher-26.12.3.jar",
       "chosen": "github",
       "fetch": "url",
       "providers": {
         "github": {
-          "filename": "patcher-26.12.2.jar",
+          "filename": "patcher-26.12.3.jar",
           "hashes": {
-            "sha1": "f6285ca3d2f25842222d4d52564e5ec1d2e34180",
-            "sha512": "e414fe8df0bc47c5eca51744a5b5d3f8efb8c2672ca6c53de0669d46cc64f90921476326f208c73d20a816ea2426ecc916b52a7d4d0cf6b86aece817b5ab7912"
+            "sha1": "3c1f3be4bc1407ddc39a28cd32fea28bb09d40f2",
+            "sha512": "1c305198dc603267ddc591d177f0a3d95496743d61f0df5e377670454a360b92aa8a030d7409227b43c624cb5a7395fcd542c25472be800ecbbf596f61428f00"
           },
           "project_id": "Nostalgica-Reverie/Content-Monorepo",
-          "size": "198300",
-          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.2-patcher/patcher-26.12.2.jar",
-          "version_id": "v26.12.2-patcher"
+          "size": "199153",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.3-patcher/patcher-26.12.3.jar",
+          "version_id": "v26.12.3-patcher"
         }
       },
-      "sidecar_sha512": "5b79ec65ccaa6870705da25af02787924398959e1677733861750f8965bb6e5ed5ade54d786944f624233be6c25d275b8645961e71c328f1bf171025033fb861"
+      "sidecar_sha512": "1aa6dadb1ecb094da8170d8ce9773ca3fc795e35bf19d9dc743a04fb374f6221f83f7bb6f1dfb9cd25aeac3aea66c49163a95200f2d87e541ccb900c2ed77789"
     },
     {
       "path": "mods/placeholder-api.bun.json",
@@ -5678,5 +5678,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "44c5099c28612c52448427445d47110e30199c70c9be237b47ae4e38863db2331c7fd391ebb2cd180224915d3532e8c85e8dc68d07b16d57e55acc775cc33e88"
+  "self_sha512": "8092ed4800d6b1e7c002c3ce6b45160e8d8af1687b76ab2b49b92b9d0434377eefbb3e7dea56dae9a2c8af88967992dfcfc51ab5ab75b8c1b32dc95865a5fc3e"
 }

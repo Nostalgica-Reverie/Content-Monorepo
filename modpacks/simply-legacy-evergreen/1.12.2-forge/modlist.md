@@ -7,7 +7,7 @@
 - [Entity Culling](https://modrinth.com/mod/NNAgCjsB)
 - [Essential Mod](https://modrinth.com/mod/k2ZPuTBm)
 - [FPS Reducer](https://modrinth.com/mod/iZ10HXDj)
-- [Patcher](https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/tag/v26.12.2-patcher)
+- [Patcher](https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/tag/v26.12.3-patcher)
 
 ## Shared Mods
 

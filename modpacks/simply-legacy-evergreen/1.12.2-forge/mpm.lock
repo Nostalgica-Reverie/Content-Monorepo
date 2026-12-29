@@ -12,7 +12,7 @@
     },
     {
       "file": "modlist.md",
-      "sha512": "63bc574ed170d3dc431a642c90d50774657b63400b505781f4e3a8a9f47b5d3f49404e7d25e94e860b83ef9233d62c75cd90686d6356c61efb3ea59a27a23c87",
+      "sha512": "81b552320def8f2e7d51a07b22b62bb447c771c563910b77dbafb056a6df68ced54c20e314649d97a62a2c480d1885c41c3ea5107a20b25c9c45f57e6b4bebf5",
       "size": "1009"
     }
   ],
@@ -275,23 +275,23 @@
     {
       "path": "mods/patcher.bun.json",
       "slug": "patcher",
-      "filename": "patcher-26.12.2.jar",
+      "filename": "patcher-26.12.3.jar",
       "chosen": "github",
       "fetch": "url",
       "providers": {
         "github": {
-          "filename": "patcher-26.12.2.jar",
+          "filename": "patcher-26.12.3.jar",
           "hashes": {
-            "sha1": "f6285ca3d2f25842222d4d52564e5ec1d2e34180",
-            "sha512": "e414fe8df0bc47c5eca51744a5b5d3f8efb8c2672ca6c53de0669d46cc64f90921476326f208c73d20a816ea2426ecc916b52a7d4d0cf6b86aece817b5ab7912"
+            "sha1": "3c1f3be4bc1407ddc39a28cd32fea28bb09d40f2",
+            "sha512": "1c305198dc603267ddc591d177f0a3d95496743d61f0df5e377670454a360b92aa8a030d7409227b43c624cb5a7395fcd542c25472be800ecbbf596f61428f00"
           },
           "project_id": "Nostalgica-Reverie/Content-Monorepo",
-          "size": "198300",
-          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.2-patcher/patcher-26.12.2.jar",
-          "version_id": "v26.12.2-patcher"
+          "size": "199153",
+          "url": "https://github.com/Nostalgica-Reverie/Content-Monorepo/releases/download/v26.12.3-patcher/patcher-26.12.3.jar",
+          "version_id": "v26.12.3-patcher"
         }
       },
-      "sidecar_sha512": "5b79ec65ccaa6870705da25af02787924398959e1677733861750f8965bb6e5ed5ade54d786944f624233be6c25d275b8645961e71c328f1bf171025033fb861"
+      "sidecar_sha512": "1aa6dadb1ecb094da8170d8ce9773ca3fc795e35bf19d9dc743a04fb374f6221f83f7bb6f1dfb9cd25aeac3aea66c49163a95200f2d87e541ccb900c2ed77789"
     },
     {
       "path": "mods/pulsar-lighting-engine.bun.json",
@@ -361,5 +361,5 @@
     }
   ],
   "version": 5,
-  "self_sha512": "70070f7c6d14135f85874503438acdbfd03aaad637ccc8cffdab407d8e30631ac308d8fa9f13c4f377c38d4fe7896822b5625b95309b2e7dbd6fb4451c075723"
+  "self_sha512": "7fb427b0b4ad4ea5680f99adcd895d2f9d9d287cd2fcaa82d99c53fa5774c04f14310e25a7cd75aec1809003cf49b134463a5a9e6300e4336ac87ea5b5963ca9"
 }
