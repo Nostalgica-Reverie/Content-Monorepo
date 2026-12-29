@@ -1,0 +1,30 @@
+[
+  {
+    "modid": "reveritas",
+    "name": "Reveritas",
+    "description": "1.12.2 specific fork of Celeritas for Re-Console Evergeen, Simply Legacy Evergreen and Simply Optimized Forked",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Reverie Projects", "embeddedt"],
+    "credits": "Celeritas by embeddedt, the Sodium project, Sarcio by rdh, Sodium Leaf Culling by ol1v3",
+    "logoFile": "icon.png",
+    "screenshots": [],
+    "dependencies": []
+  },
+  {
+    "modid": "celeritas",
+    "name": "Celeritas (Reveritas)",
+    "description": "Lets mods that look for Celeritas find Reveritas",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "url": "",
+    "updateUrl": "",
+    "parent": "reveritas",
+    "authorList": ["embeddedt"],
+    "logoFile": "icon.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
