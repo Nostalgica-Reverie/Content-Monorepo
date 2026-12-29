@@ -1,5 +1,7 @@
 package org.embeddedt.embeddium.impl.render.chunk.multidraw;
 
+import static org.taumc.celeritas.lwjgl.LWJGLServiceProvider.LWJGL;
+
 import org.embeddedt.embeddium.impl.gl.device.*;
 import org.embeddedt.embeddium.impl.gl.tessellation.GlTessellation;
 import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
@@ -31,8 +33,10 @@ public final class BatchAssembler {
         // waiting on the driver thread, whereas an indirect draw is one small fixed-size command. While that wait
         // doesn't technically burn CPU cycles, it prevents the game from making progress on other client-side tasks,
         // so it's more efficient to use indirect draws and eat the small GPU-side cost they have.
+        // LWJGL 2 has no direct multidraw at all, so there an indirect draw also replaces one call per section.
+        boolean slowDirect = !LWJGL.hasNativeMultiDraw() && !Boolean.getBoolean("celeritas.directDraws");
         this.prefersIndirect = device.getDeviceFunctions().multiDrawIndirectFunctions().isSupported()
-                && device.getDriverInfo().isMesa() && device.getDriverInfo().getVendor().equals("AMD");
+                && (slowDirect || device.getDriverInfo().isMesa() && device.getDriverInfo().getVendor().equals("AMD"));
     }
 
     private MultiDrawBatch createBatch(int capacity) {

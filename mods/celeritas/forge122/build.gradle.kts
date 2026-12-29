@@ -82,6 +82,10 @@ val forgePatchDeps = configurations.create("forgePatchDeps") {
     isCanBeConsumed = false
 }
 
+val vulkanRenderer = configurations.create("vulkanRenderer") {
+    isCanBeConsumed = false
+}
+
 configurations {
     named("shadow") {
         attributes {
@@ -134,6 +138,7 @@ dependencies {
     shadow(project(":common", configuration = "downgraded")) {
         isTransitive = false
     }
+    vulkanRenderer(project(":vulkan", configuration = "bundled"))
     "shadow"("org.joml:joml:1.10.5")
     implementation("org.joml:joml:1.10.5")
     implementation("zone.rong:mixinbooter:10.5")
@@ -151,6 +156,13 @@ tasks.named<JavaCompile>("compileJava") {
     javaCompiler = javaToolchains.compilerFor {
         languageVersion = JavaLanguageVersion.of(21)
     }
+}
+
+// Under another licence than Celeritas, so it is in the vulkan folder. See vulkan/README.md.
+val tweaks = sourceSets.create("tweaks") {
+    java.setSrcDirs(listOf("../vulkan/src/tweaks/java"))
+    resources.setSrcDirs(listOf("../vulkan/src/tweaks/resources"))
+    compileClasspath += sourceSets.main.get().compileClasspath.filter { !it.name.startsWith("jabel") }
 }
 
 tasks.named("reobfJar").configure {
@@ -174,6 +186,7 @@ tasks.named<JSTTransformerTask>("applyJST") {
 }
 
 tasks.named<Jar>("jar") {
+    from(tweaks.output)
     manifest {
         attributes["FMLAT"] = "celeritas_at.cfg"
         attributes["FMLCorePlugin"] = "org.taumc.celeritas.core.CeleritasLoadingPlugin"
@@ -190,6 +203,7 @@ tasks.register("packageJar", Copy::class) {
 
 tasks.processResources.configure {
     inputs.property("version", version)
+    from(vulkanRenderer) { into("vulkan") }
 
     filesMatching("mcmod.info") {
         expand(mapOf("version" to inputs.properties["version"]))

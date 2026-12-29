@@ -13,6 +13,7 @@ import org.embeddedt.embeddium.impl.gui.framework.TextComponent;
 import org.embeddedt.embeddium.impl.gui.options.CommonOptionPages;
 import org.lwjgl.opengl.Display;
 import org.taumc.celeritas.CeleritasVintage;
+import org.taumc.celeritas.api.options.OptionIdentifier;
 import org.taumc.celeritas.api.options.structure.OptionFlag;
 import org.taumc.celeritas.api.options.structure.OptionGroup;
 import org.taumc.celeritas.api.options.structure.OptionImpact;
@@ -20,6 +21,7 @@ import org.taumc.celeritas.api.options.structure.OptionImpl;
 import org.taumc.celeritas.api.options.structure.OptionPage;
 import org.taumc.celeritas.api.options.structure.OptionStorage;
 import org.taumc.celeritas.api.options.structure.StandardOptions;
+import org.taumc.celeritas.core.VulkanLaunch;
 import org.taumc.celeritas.impl.compat.modernui.MuiGuiScaleHook;
 
 import java.util.ArrayList;
@@ -125,6 +127,20 @@ public class SodiumGameOptionPages {
                                 TextComponent.translatable("options.attack.crosshair"),
                                 TextComponent.translatable("options.attack.hotbar") }))
                         .setBinding((opts, value) -> opts.attackIndicator = value, (opts) -> opts.attackIndicator)
+                        .build())
+                .build());
+
+        boolean vulkan = VulkanLaunch.isSupported();
+        groups.add(OptionGroup.createBuilder()
+                .setId(OptionIdentifier.create(CeleritasVintage.MODID, "renderer"))
+                .add(OptionImpl.createBuilder(boolean.class, new VulkanOptionStorage())
+                        .setId(OptionIdentifier.create(CeleritasVintage.MODID, "vulkan", boolean.class))
+                        .setName(TextComponent.translatable("celeritas.options.vulkan.name"))
+                        .setTooltip(TextComponent.translatable(vulkan ? "celeritas.options.vulkan.tooltip" : "celeritas.options.vulkan.unsupported"))
+                        .setControl(TickBoxControl::new)
+                        .setBinding((storage, value) -> storage.wanted = value, storage -> storage.wanted)
+                        .setEnabled(vulkan)
+                        .setFlags(OptionFlag.REQUIRES_GAME_RESTART)
                         .build())
                 .build());
 

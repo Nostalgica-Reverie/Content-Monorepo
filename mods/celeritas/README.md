@@ -20,6 +20,10 @@ Celeritas .jar file from any 3rd party source, we cannot provide any support for
 risk. As of writing, the only official distribution of Celeritas available is the original source code
 at https://git.taumc.org/embeddedt/celeritas, 
 
+## Vulkan
+
+This copy can draw the game through Vulkan. It is experimental
+
 ## Project layout
 
 Celeritas uses the [Stonecutter](https://codeberg.org/stonecutter/stonecutter) toolchain to reduce the effort required

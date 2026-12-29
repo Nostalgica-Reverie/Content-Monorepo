@@ -4,7 +4,8 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import org.jetbrains.annotations.Nullable;
 import zone.rong.mixinbooter.IEarlyMixinLoader;
 
-import java.util.Collections;
+import java.io.File;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -13,7 +14,7 @@ import java.util.Map;
 public class CeleritasLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader {
     @Override
     public @Nullable String[] getASMTransformerClass() {
-        return new String[0];
+        return new String[] { SplashTransformer.class.getName() };
     }
 
     @Override
@@ -28,7 +29,7 @@ public class CeleritasLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoa
 
     @Override
     public void injectData(Map<String, Object> map) {
-
+        VulkanLaunch.start((File) map.get("mcLocation"));
     }
 
     @Override
@@ -38,6 +39,6 @@ public class CeleritasLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoa
 
     @Override
     public List<String> getMixinConfigs() {
-        return Collections.singletonList("mixins.celeritas.json");
+        return Arrays.asList("mixins.celeritas.json", "mixins.celeritas-tweaks.json");
     }
 }

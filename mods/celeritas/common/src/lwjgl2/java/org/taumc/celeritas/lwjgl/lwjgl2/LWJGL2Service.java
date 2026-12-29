@@ -3,6 +3,7 @@ package org.taumc.celeritas.lwjgl.lwjgl2;
 import org.lwjgl.BufferUtils;
 import org.taumc.celeritas.lwjgl.DebugMessageHandler;
 import org.taumc.celeritas.lwjgl.LWJGLService;
+import org.taumc.celeritas.lwjgl.NativeMultiDraw;
 import org.taumc.celeritas.lwjgl.lwjgl2.memory.MemoryStack;
 import org.taumc.celeritas.lwjgl.lwjgl2.memory.MemoryUtilities;
 import org.taumc.celeritas.lwjgl.lwjgl2.memory.Pointer;
@@ -580,7 +581,16 @@ public record LWJGL2Service(
     }
 
     @Override
+    public boolean hasNativeMultiDraw() {
+        return NativeMultiDraw.isAvailable();
+    }
+
+    @Override
     public void glMultiDrawElementsBaseVertex(int mode, long pCount, int type, long pIndices, int drawcount, long pBaseVertex) {
+        if (NativeMultiDraw.isAvailable()) {
+            NativeMultiDraw.draw(mode, pCount, type, pIndices, drawcount, pBaseVertex);
+            return;
+        }
         // Must emulate using a loop on LWJGL2. Sad! But there is no better way until we start writing our own
         // native code, because LWJGL2 doesn't allow us to call arbitrary functions by name like LWJGL3 does.
         for (int i = 0; i < drawcount; i++) {

@@ -36,12 +36,26 @@ public final class Benchmark {
         });
         if (kind.equals("fly")) {
             planFlight();
+        } else if (kind.equals("suite")) {
+            planFlight();
+            planModels();
+            planServer();
+        } else if (kind.equals("chunks")) {
+            planChunks();
+        } else if (kind.equals("print")) {
+            startWorld(new WorldSettings(FLIGHT_SEED, GameType.CREATIVE, true, false, WorldType.DEFAULT));
+            steps.add(WorldPrint::run);
+            steps.add(this::leaveWorld);
         } else if (kind.equals("items")) {
             planItems();
         } else if (kind.equals("models")) {
             planModels();
+        } else if (kind.equals("server")) {
+            planServer();
         } else if (kind.equals("hud")) {
             planHud();
+        } else if (kind.equals("views")) {
+            planViews();
         } else if (kind.equals("light")) {
             planLight();
         } else {
@@ -66,6 +80,36 @@ public final class Benchmark {
         if (flight.isFlying()) {
             steps.addFirst(() -> waitForFlight(flight));
         }
+    }
+
+    private void planChunks() {
+        startWorld(new WorldSettings(FLIGHT_SEED, GameType.CREATIVE, true, false, WorldType.DEFAULT));
+        steps.add(() -> {
+            ChunkTrips trips = new ChunkTrips();
+            trips.start();
+            steps.addFirst(() -> waitForTrips(trips));
+        });
+        steps.add(this::leaveWorld);
+    }
+
+    private void waitForTrips(ChunkTrips trips) {
+        if (!trips.isDone()) {
+            steps.addFirst(() -> waitForTrips(trips));
+        }
+    }
+
+    private void planViews() {
+        Views views = new Views();
+        startWorld(new WorldSettings(FLIGHT_SEED, GameType.CREATIVE, true, false, WorldType.DEFAULT).enableCommands());
+        steps.add(() -> showView(views));
+        steps.add(this::leaveWorld);
+    }
+
+    private void showView(Views views) {
+        if (!views.hasNext()) return;
+        steps.addFirst(() -> showView(views));
+        steps.addFirst(views::capture);
+        wait = views.open();
     }
 
     private void planItems() {
@@ -99,6 +143,24 @@ public final class Benchmark {
         steps.add(scene::pose);
         steps.add(scene::capture);
         steps.add(this::leaveWorld);
+    }
+
+    private void planServer() {
+        ServerScene scene = new ServerScene();
+        startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
+        steps.add(() -> {
+            scene.place();
+            wait = LONG;
+        });
+        steps.add(scene::start);
+        steps.add(() -> tickServer(scene));
+        steps.add(scene::finish);
+        steps.add(this::leaveWorld);
+    }
+
+    private void tickServer(ServerScene scene) {
+        wait = 0;
+        if (scene.tick()) steps.addFirst(() -> tickServer(scene));
     }
 
     private void planHud() {

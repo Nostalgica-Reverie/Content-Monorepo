@@ -45,4 +45,4 @@ plugins {
 rootProject.name = "celeritas"
 
 includeBuild("plugins/celeritas-mdg-plugin")
-include("common", "forge122")
+include("common", "forge122", "vulkan")

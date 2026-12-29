@@ -98,6 +98,11 @@ public interface LWJGLService {
     void glDrawArrays(int mode, int first, int count);
     void glDrawElementsBaseVertex(int mode, int count, int type, long indices, int basevertex);
     void glMultiDrawElementsBaseVertex(int mode, long pCount, int type, long pIndices, int drawcount, long pBaseVertex);
+    /** Whether {@link #glMultiDrawElementsBaseVertex} is one call to the driver, instead of a loop over single draws. */
+    default boolean hasNativeMultiDraw() {
+        return true;
+    }
+
     void glMultiDrawElementsIndirect(int mode, int type, long indirect, int drawcount, int stride);
 
     // ===================== SYNC OPERATIONS =====================

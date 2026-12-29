@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.taumc.celeritas.CeleritasVintage;
+import org.taumc.celeritas.core.VulkanLaunch;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
@@ -22,5 +23,15 @@ public class MinecraftMixin {
     @Inject(method = "runTick", at = @At("RETURN"))
     private void postRender(CallbackInfo ci) {
         celeritas$renderAheadManager.endFrame();
+    }
+
+    @Inject(method = "runGameLoop", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;updateDisplay()V"))
+    private void beforeDisplay(CallbackInfo ci) {
+        VulkanLaunch.anotherFrameFollows(true);
+    }
+
+    @Inject(method = "runGameLoop", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;updateDisplay()V", shift = At.Shift.AFTER))
+    private void afterDisplay(CallbackInfo ci) {
+        VulkanLaunch.anotherFrameFollows(false);
     }
 }
