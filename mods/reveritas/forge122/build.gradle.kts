@@ -160,7 +160,7 @@ tasks.named<JavaCompile>("compileJava") {
 
 // Under another licence than the rest, see subsystems/README.md.
 val subsystems = sourceSets.create("subsystems") {
-    java.setSrcDirs(listOf("../subsystems/opengl/src/main/java", "../subsystems/tweaks/src/main/java"))
+    java.setSrcDirs(listOf("../subsystems/opengl/src/main/java", "../subsystems/tweaks/src/main/java", "../subsystems/csce/src/main/java"))
     resources.setSrcDirs(listOf("../subsystems/resources"))
     compileClasspath += sourceSets.main.get().compileClasspath.filter { !it.name.startsWith("jabel") } + sourceSets.main.get().output
 }
