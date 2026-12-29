@@ -1,2 +1,2 @@
 # Reveritas Vulkan
-ported vulkan renderer from polydium legacy. experimental use w caution
+Based on [Polydium Legacy](https://github.com/Polyfrost/Polydium-Legacy) under the [PolyForm Shield License 1.0.0](LICENSE.md).

@@ -1,4 +1,4 @@
-package org.taumc.celeritas.impl.render.model;
+package net.nostalgica.reveritas.model;
 
 import static org.taumc.celeritas.lwjgl.LWJGLServiceProvider.LWJGL;
 
@@ -6,6 +6,9 @@ import java.nio.ByteBuffer;
 import java.util.List;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.renderer.BufferBuilder;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.nostalgica.reveritas.state.StateMemoryInstaller;
 import org.apache.logging.log4j.LogManager;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -18,9 +21,10 @@ import org.lwjgl.opengl.GLContext;
 import org.lwjgl.opengl.GLSync;
 import org.lwjgl.opengl.StateMemory;
 import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.taumc.celeritas.core.StateMemoryInstaller;
+import org.taumc.celeritas.impl.render.model.ModelQuads;
 
 public final class ModelBatch {
+    private static final String MIXIN = "net.nostalgica.reveritas.mixin.ModelRendererMixin";
     private static final int FLOATS = 8;
     private static final int STRIDE = FLOATS * 4;
     private static final int SECTIONS = 4;
@@ -87,14 +91,14 @@ public final class ModelBatch {
     }
 
     private static boolean isKnown() {
-        return EssentialParts.isKnown() ? ModelQuads.isVanilla(ModelRenderer.class, EssentialParts.MIXIN) : ModelQuads.isVanilla(ModelRenderer.class);
+        return EssentialParts.isKnown() ? ModelQuads.isVanilla(ModelRenderer.class, MIXIN, EssentialParts.MIXIN) : ModelQuads.isVanilla(ModelRenderer.class, MIXIN);
     }
 
     private static int count(ModelRenderer part, float scale, int depth) {
         if (part.getClass() != ModelRenderer.class || depth == DEPTH) return -1;
         if (part.isHidden || !part.showModel) return 0;
         if (EssentialParts.isBent(part)) return -1;
-        float[] mesh = ((JoinedPart) part).celeritas$getMesh(scale);
+        float[] mesh = ((JoinedPart) part).reveritas$getMesh(scale);
         if (mesh == null) return -1;
         int count = mesh.length / FLOATS;
         List<ModelRenderer> children = part.childModels;
@@ -146,7 +150,7 @@ public final class ModelBatch {
         if (part.rotateAngleZ != 0) turn(m, 0, 3, part.rotateAngleZ);
         if (part.rotateAngleY != 0) turn(m, 6, 0, part.rotateAngleY);
         if (part.rotateAngleX != 0) turn(m, 3, 6, part.rotateAngleX);
-        put(m, ((JoinedPart) part).celeritas$getMesh(scale));
+        put(m, ((JoinedPart) part).reveritas$getMesh(scale));
         List<ModelRenderer> children = part.childModels;
         if (children == null) return;
         for (int i = 0; i < children.size(); i++) {
@@ -208,6 +212,21 @@ public final class ModelBatch {
         for (ModelBox box : boxes) {
             if (!ModelQuads.canJoin(box)) return null;
         }
-        return ModelQuads.mesh(boxes, scale);
+        return build(boxes, scale);
+    }
+
+    private static float[] build(List<ModelBox> boxes, float scale) {
+        BufferBuilder buffer = new BufferBuilder(0x1000);
+        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.OLDMODEL_POSITION_TEX_NORMAL);
+        for (ModelBox box : boxes) ModelQuads.write(box, buffer, scale);
+        buffer.finishDrawing();
+        ByteBuffer bytes = buffer.getByteBuffer();
+        int stride = buffer.getVertexFormat().getSize();
+        float[] mesh = new float[buffer.getVertexCount() * 8];
+        for (int vertex = 0; vertex < buffer.getVertexCount(); vertex++) {
+            for (int i = 0; i < 5; i++) mesh[vertex * 8 + i] = bytes.getFloat(vertex * stride + i * 4);
+            for (int i = 0; i < 3; i++) mesh[vertex * 8 + 5 + i] = bytes.get(vertex * stride + 20 + i) / 127.0F;
+        }
+        return mesh;
     }
 }

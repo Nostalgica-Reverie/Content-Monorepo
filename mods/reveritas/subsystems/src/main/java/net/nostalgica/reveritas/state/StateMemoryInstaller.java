@@ -1,4 +1,4 @@
-package org.taumc.celeritas.core;
+package net.nostalgica.reveritas.state;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -65,7 +65,7 @@ public final class StateMemoryInstaller {
     private StateMemoryInstaller() {
     }
 
-    static void install() {
+    public static void install() {
         if (Boolean.getBoolean("celeritas.askDriver")) return;
         try {
             ClassLoader loader = Class.forName("org.lwjgl.LWJGLUtil", false, StateMemoryInstaller.class.getClassLoader()).getClassLoader();

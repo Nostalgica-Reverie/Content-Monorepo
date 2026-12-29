@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.nostalgica.reveritas.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "MinecraftMixin",
+    "ModelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

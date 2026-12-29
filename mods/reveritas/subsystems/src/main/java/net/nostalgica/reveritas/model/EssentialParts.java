@@ -1,4 +1,4 @@
-package org.taumc.celeritas.impl.render.model;
+package net.nostalgica.reveritas.model;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;

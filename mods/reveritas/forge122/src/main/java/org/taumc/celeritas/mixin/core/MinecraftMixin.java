@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.taumc.celeritas.CeleritasVintage;
-import org.taumc.celeritas.core.StateMemoryInstaller;
 import org.taumc.celeritas.core.VulkanLaunch;
 
 @Mixin(Minecraft.class)
@@ -18,11 +17,6 @@ public class MinecraftMixin {
 
     @Unique
     private final RenderAheadManager celeritas$renderAheadManager = new RenderAheadManager();
-
-    @Inject(method = "init", at = @At("RETURN"))
-    private void rememberState(CallbackInfo ci) {
-        StateMemoryInstaller.start();
-    }
 
     @Inject(method = "checkGLError", at = @At("HEAD"), cancellable = true)
     private void skipErrorCheck(String message, CallbackInfo ci) {

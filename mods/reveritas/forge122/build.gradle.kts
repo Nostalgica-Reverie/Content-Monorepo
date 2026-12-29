@@ -158,11 +158,17 @@ tasks.named<JavaCompile>("compileJava") {
     }
 }
 
-// Under another licence than Celeritas, so it is in the vulkan folder. See vulkan/README.md.
+// Under another licence than Celeritas, so these are in the vulkan and subsystems folders. See their READMEs.
 val tweaks = sourceSets.create("tweaks") {
     java.setSrcDirs(listOf("../vulkan/src/tweaks/java"))
     resources.setSrcDirs(listOf("../vulkan/src/tweaks/resources"))
     compileClasspath += sourceSets.main.get().compileClasspath.filter { !it.name.startsWith("jabel") }
+}
+
+val subsystems = sourceSets.create("subsystems") {
+    java.setSrcDirs(listOf("../subsystems/src/main/java"))
+    resources.setSrcDirs(listOf("../subsystems/src/main/resources"))
+    compileClasspath += sourceSets.main.get().compileClasspath.filter { !it.name.startsWith("jabel") } + sourceSets.main.get().output
 }
 
 tasks.named("reobfJar").configure {
@@ -187,6 +193,7 @@ tasks.named<JSTTransformerTask>("applyJST") {
 
 tasks.named<Jar>("jar") {
     from(tweaks.output)
+    from(subsystems.output)
     manifest {
         attributes["FMLAT"] = "celeritas_at.cfg"
         attributes["FMLCorePlugin"] = "org.taumc.celeritas.core.CeleritasLoadingPlugin"
@@ -204,6 +211,14 @@ tasks.register("packageJar", Copy::class) {
 tasks.processResources.configure {
     inputs.property("version", version)
     from(vulkanRenderer) { into("vulkan") }
+    from("../vulkan/LICENSE.md") {
+        into("licenses")
+        rename { "vulkan.md" }
+    }
+    from("../subsystems/LICENSE.md") {
+        into("licenses")
+        rename { "subsystems.md" }
+    }
 
     filesMatching("mcmod.info") {
         expand(mapOf("version" to inputs.properties["version"]))
