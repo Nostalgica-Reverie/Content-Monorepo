@@ -12,7 +12,6 @@ import org.lwjgl.system.MemoryStack;
 import net.nostalgica.reveritas.vulkan.gl.GlBuffers;
 import net.nostalgica.reveritas.vulkan.gl.GlPrograms;
 
-/** The LWJGL 2 natives whose arguments or results differ from the C functions. */
 public final class LwjglTwo {
     private LwjglTwo() {
     }
@@ -40,7 +39,6 @@ public final class LwjglTwo {
         }
     }
 
-    /** LWJGL 2 passes several sources as one block of text. */
     public static void nglShaderSource3(int shader, int count, long strings, long lengths) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             PointerBuffer starts = stack.mallocPointer(count);

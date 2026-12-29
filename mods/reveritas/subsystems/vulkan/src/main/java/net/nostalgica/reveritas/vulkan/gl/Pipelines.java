@@ -44,11 +44,9 @@ import org.lwjgl.vulkan.VkVertexInputBindingDescription;
 import org.lwjgl.vulkan.VkVertexInputBindingDivisorDescriptionEXT;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Vertex layouts and the pipeline cache. */
 final class Pipelines {
     static final int POINTS = 0, LINES = 1, TRIANGLES = 2;
 
-    /** Vertex layouts: ints are bindingCount, (stride, divisor) per binding, then (binding << 16 | offset, format) per location. */
     private static final ArrayList<int[]> LAYOUTS = new ArrayList<>();
     private static final HashMap<LayoutKey, Integer> LAYOUT_IDS = new HashMap<>();
 
@@ -67,7 +65,6 @@ final class Pipelines {
             VK12.VK_DYNAMIC_STATE_DEPTH_BIAS, VK12.VK_DYNAMIC_STATE_BLEND_CONSTANTS,
             VK12.VK_DYNAMIC_STATE_STENCIL_COMPARE_MASK, VK12.VK_DYNAMIC_STATE_STENCIL_WRITE_MASK, VK12.VK_DYNAMIC_STATE_STENCIL_REFERENCE,
     };
-    /** What {@link #packRaster} covers when it cannot be dynamic. */
     private static final int[] DYNAMIC_RASTER = {
             EXTExtendedDynamicState.VK_DYNAMIC_STATE_CULL_MODE_EXT, EXTExtendedDynamicState.VK_DYNAMIC_STATE_FRONT_FACE_EXT,
             EXTExtendedDynamicState.VK_DYNAMIC_STATE_PRIMITIVE_TOPOLOGY_EXT, EXTExtendedDynamicState.VK_DYNAMIC_STATE_DEPTH_TEST_ENABLE_EXT,
@@ -75,7 +72,6 @@ final class Pipelines {
             EXTExtendedDynamicState.VK_DYNAMIC_STATE_STENCIL_TEST_ENABLE_EXT, EXTExtendedDynamicState.VK_DYNAMIC_STATE_STENCIL_OP_EXT,
     };
 
-    /** First free bit of {@link #packState}. */
     private static final int RASTER_SHIFT = 49;
     private static long[] rasters = new long[64];
     private static int rasterCount;
@@ -106,10 +102,6 @@ final class Pipelines {
         return id;
     }
 
-    /**
-     * Pipeline handle. {@code state} is the packed blend state of {@link #packState}; program ids, layouts and
-     * attachment formats are small interned numbers, so the whole key fits two longs.
-     */
     static long get(GlProgram program, int layout, int formats, int topology, long state) {
         long a = (long) program.id << 32 | (long) layout << 12 | (long) formats << 2 | topology;
         int mask = values.length - 1;
@@ -153,7 +145,6 @@ final class Pipelines {
         values[slot] = value;
     }
 
-    /** Packs everything a pipeline bakes from GlState. */
     static long packState(int topology) {
         long state = topology == POINTS && GlState.program != null ? (long) Math.clamp(Math.round(GlState.pointSize), 1, 255) << 41 : 0;
         state |= GlState.colorMask | (long) (GlState.alphaTest ? GlState.alphaFunc & 7 : 7) << 4;
@@ -169,15 +160,10 @@ final class Pipelines {
         return state;
     }
 
-    /** Whether this device can have such a {@link #packState} result. */
     static boolean supported(long state) {
         return ((state >> 7 & 3) == 0 || Vk.fillModeNonSolid) && ((state >> 9 & 1) == 0 || Vk.logicOp);
     }
 
-    /**
-     * Packs the state that drivers without extended dynamic state bake as well. The result needs {@link #intern} to fit
-     * into the key.
-     */
     static long packRaster(int topology, int cull, int front, boolean depthTest, boolean stencilTest) {
         long state = topology | (long) cull << 3 | (long) front << 5;
         if (depthTest) state |= 1L << 6 | (GlState.depthMask ? 1L << 7 : 0) | (long) (GlState.depthFunc & 7) << 8;
@@ -193,8 +179,6 @@ final class Pipelines {
         return GlDraw.stencilOp(fail) | GlDraw.stencilOp(pass) << 3 | GlDraw.stencilOp(depthFail) << 6 | (func & 7) << 9;
     }
 
-    /** Bits to add to the packed blend state for a {@link #packRaster} result. */
-    // shortcut: linear search, enough for the few dozen combinations a game uses, hash them if a mod makes thousands
     static long intern(long raster) {
         int id = 0;
         while (id < rasterCount && rasters[id] != raster) id++;
@@ -241,7 +225,6 @@ final class Pipelines {
         };
     }
 
-    /** Any thread may call this once the cache is open. {@code baked} is a {@link #packRaster} result. */
     static long create(GlProgram program, int[] layout, int formatId, GlFramebuffers.Formats attachments, int topology, long state, long baked) {
         openCache();
         try (MemoryStack stack = MemoryStack.stackPush()) {
@@ -339,7 +322,6 @@ final class Pipelines {
         }
         try (MemoryStack stack = MemoryStack.stackPush()) {
             LongBuffer out = stack.mallocLong(1);
-            // The driver checks the header itself and ignores data of another device or driver version.
             Vk.check(VK12.vkCreatePipelineCache(Vk.device, VkPipelineCacheCreateInfo.calloc(stack).sType$Default().pInitialData(data), null, out), "create the pipeline cache");
             cache = out.get(0);
         } finally {
@@ -347,7 +329,6 @@ final class Pipelines {
         }
     }
 
-    /** Writes the driver's cache so the next start does not compile the same pipelines again. */
     static void saveCache() {
         Path file = cacheFile();
         if (cache == 0 || file == null) return;
@@ -412,7 +393,6 @@ final class Pipelines {
         return FORMAT_SUPPORT[format] == 1;
     }
 
-    /** VkFormat for a vertex attribute, or 0 when the hardware cannot fetch it and the data has to be converted. */
     static int attributeFormat(int size, int type, boolean normalized, int shaderType) {
         if (size == GL12C.GL_BGRA) return VK12.VK_FORMAT_B8G8R8A8_UNORM;
         boolean integer = shaderType != 0;

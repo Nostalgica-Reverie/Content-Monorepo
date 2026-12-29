@@ -7,7 +7,6 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Mixins are named after what they belong to. {@code -Dreveritas.subsystems.scoreboard=false} turns one off, {@code -Dreveritas.subsystems=false} all of them. */
 public final class SubsystemsPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {

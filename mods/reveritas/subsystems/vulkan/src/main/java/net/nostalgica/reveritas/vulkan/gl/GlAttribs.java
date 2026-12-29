@@ -13,11 +13,9 @@ import org.lwjgl.opengl.GL20C;
 import org.lwjgl.opengl.GL30C;
 import org.lwjgl.opengl.GL32C;
 
-/** glPushAttrib and glPushClientAttrib with their pops. Restoring goes through the setters, which skip equal values. */
 public final class GlAttribs {
     static final int DEPTH = 16;
 
-    /** Enables and the groups that hold them besides GL_ENABLE_BIT. Texture units are saved apart. */
     private static final int[] CAPS = {
             GL11C.GL_BLEND, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_ALPHA_TEST, GL11.GL_COLOR_BUFFER_BIT, GL11C.GL_COLOR_LOGIC_OP, GL11.GL_COLOR_BUFFER_BIT,
             GL11.GL_INDEX_LOGIC_OP, GL11.GL_COLOR_BUFFER_BIT, GL11C.GL_DITHER, GL11.GL_COLOR_BUFFER_BIT, GL30C.GL_FRAMEBUFFER_SRGB, GL11.GL_COLOR_BUFFER_BIT,
@@ -88,11 +86,9 @@ public final class GlAttribs {
     private static final class Entry {
         private int mask;
         private long enables;
-        // Values of the saved groups in the order save() writes and restore() reads them.
         private final int[] ints = new int[128];
         private final float[] floats = new float[64];
         private int at, floatAt;
-        // Draw and read buffers belong to these, so they are only restored while the same ones are bound.
         private GlFramebuffer drawFramebuffer, readFramebuffer;
 
         private final float[] texCoord = new float[GlState.texCoord.length], generic = new float[GlState.genericAttribs.length];
@@ -348,7 +344,6 @@ public final class GlAttribs {
                 GlFixed.glLightModeli(GL12.GL_LIGHT_MODEL_COLOR_CONTROL, b() ? GL12.GL_SEPARATE_SPECULAR_COLOR : GL12.GL_SINGLE_COLOR);
                 GlFixed.glColorMaterial(i(), i());
                 GlFixed.glShadeModel(b() ? GL11.GL_FLAT : GL11.GL_SMOOTH);
-                // After everything that lets the current color write into the material.
                 GlAttribs.restore(material, GlState.material, Dirty.FIXED | Dirty.PROGRAM);
             }
             if (has(GL11.GL_FOG_BIT)) {
@@ -427,7 +422,6 @@ public final class GlAttribs {
             for (int i = 0; i < textures.length; i++) {
                 GlTexture texture = textures[i];
                 if (texture != null) {
-                    // Deleted since the push.
                     if (texture.name != 0 && GlTextures.get(texture.name) != texture) texture = null;
                     else restoreParameters(parameters[i], texture);
                     textures[i] = null;

@@ -18,18 +18,15 @@ import net.nostalgica.reveritas.vulkan.gl.PipelineWarmup;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Creates the Vulkan objects of a {@link GlProgram}. */
 public final class ProgramBuilder {
     private ProgramBuilder() {
     }
 
-    /** Checks a single stage without creating anything. */
     public static void check(GlslShader shader) throws GlslException {
         if (!shader.defines("main")) return;
         try {
             Spirv.check(GlslTranslator.standalone(shader), shader.stage);
         } catch (GlslException e) {
-            // The body may be in another shader object of the same stage.
             if (!e.getMessage().contains("No function definition")) throw e;
         }
     }
@@ -59,6 +56,7 @@ public final class ProgramBuilder {
         program.usesFixed = shaders.usesFixed;
         program.usesMatrices = shaders.usesMatrices;
         program.usesMatrixSlots = shaders.usesMatrixSlots;
+        program.usesPoses = shaders.usesPoses;
         program.uniformsSize = shaders.uniformsSize;
         if (program.uniformsSize > 0) program.uniforms = MemoryUtil.nmemCallocChecked(1, program.uniformsSize);
         program.bindingCount = GlProgram.BINDING_RESOURCES + program.samplerCount + program.texelBufferCount + program.uniformBlockCount + program.storageBlockCount;
@@ -78,10 +76,9 @@ public final class ProgramBuilder {
         }
     }
 
-    /** VkDescriptorType of a binding, or -1 when the program does not use it. */
     private static int descriptorType(GlProgram program, int binding) {
         if (binding == GlProgram.BINDING_FIXED) return program.usesFixed ? VK12.VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER : -1;
-        if (binding == GlProgram.BINDING_UNIFORMS) return program.uniformsSize > 0 ? VK12.VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER : -1;
+        if (binding == GlProgram.BINDING_UNIFORMS) return program.uniformsSize > 0 || program.usesPoses ? VK12.VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER : -1;
         if (binding == GlProgram.BINDING_MATRICES) return program.usesMatrices ? VK12.VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER : -1;
         int index = binding - GlProgram.BINDING_RESOURCES;
         if (index < program.samplerCount) return VK12.VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
@@ -120,7 +117,6 @@ public final class ProgramBuilder {
         }
     }
 
-    /** Frees everything once the submission being recorded has finished. */
     public static void destroy(GlProgram program) {
         program.linked = false;
         Frames.defer(() -> PipelineWarmup.afterQueued(() -> free(program)));

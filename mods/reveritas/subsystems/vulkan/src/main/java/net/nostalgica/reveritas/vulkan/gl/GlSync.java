@@ -6,12 +6,10 @@ import org.lwjgl.opengl.GL11C;
 import org.lwjgl.opengl.GL32C;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 
-/** Fences, flushes and debug entry points. A fence handle holds the serial of the submission it was created in, below a counter. */
 public final class GlSync {
     private GlSync() {
     }
 
-    /** Commands go out at the end of the frame; submitting earlier would only split the render pass. */
     public static void glFlush() {
     }
 
@@ -75,7 +73,6 @@ public final class GlSync {
         if (length != 0) memPutInt(length, 1);
     }
 
-    /** Coherence between passes is handled by the pass barriers. */
     public static void glMemoryBarrier(int barriers) {
     }
 

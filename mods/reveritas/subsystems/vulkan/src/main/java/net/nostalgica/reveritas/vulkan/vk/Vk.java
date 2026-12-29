@@ -55,16 +55,12 @@ import net.nostalgica.reveritas.vulkan.gl.GlPrograms;
 import net.nostalgica.reveritas.vulkan.gl.PipelineWarmup;
 import net.nostalgica.reveritas.vulkan.gl.RenderPasses;
 
-/** Instance, device and capabilities. Everything is set once by {@link #init}. */
 public final class Vk {
-    /** Set before {@link #init} by whoever owns the window. */
     public static WindowSurface windowSurface;
     public static final Logger LOGGER = LogManager.getLogger("Reveritas Vulkan");
     public static final boolean VALIDATION = Boolean.getBoolean("reveritas.vulkan.validation");
-    /** Leaves out every extension that has a fallback, to test the fallbacks on hardware that would not need them. */
     private static final boolean LEGACY = Boolean.getBoolean("reveritas.vulkan.legacyRenderPasses");
 
-    /** Where caches that survive a restart go, or null to keep none. */
     public static Path cacheDirectory;
 
     public static VkInstance instance;
@@ -79,14 +75,12 @@ public final class Vk {
     public static int vendorId;
     public static boolean moltenVk, integrated, unifiedMemory;
     public static boolean dynamicRendering, extendedDynamicState;
-    public static boolean pushDescriptors, wideLines, logicOp, fillModeNonSolid, multiDraw, indirectDraws;
+    public static boolean pushDescriptors, wideLines, logicOp, fillModeNonSolid, multiDraw, indirectDraws, indirectInstances;
     public static boolean geometryShader, clipDistance, indexUint8, triangleFans, occlusionQueryPrecise, independentBlend, instanceDivisor;
     public static float maxLineWidth, maxPointSize, timestampPeriod, maxAnisotropy;
     public static int minUniformAlignment, minTexelAlignment, minStorageAlignment, maxTextureSize, maxColorAttachments, maxVertexAttributes;
-    /** Validation errors reported so far; the harness fails when this is not 0. */
     public static int validationErrors;
 
-    /** Whether {@link #probe} found a discrete GPU that can run the renderer. */
     public static boolean discreteGpu;
 
     private static long messenger;
@@ -95,14 +89,11 @@ public final class Vk {
     private Vk() {
     }
 
-    /** Creates instance and device. With {@code window == 0} the device is headless. Throws when Vulkan cannot be used. */
     public static void init(long window) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             createInstance(stack, window);
             if (window != 0) {
-                LongBuffer handle = stack.mallocLong(1);
-                windowSurface.create(instance, handle);
-                surface = handle.get(0);
+                createSurface(stack);
             }
             pickDevice(stack);
             createDevice(stack);
@@ -113,6 +104,28 @@ public final class Vk {
         LOGGER.info("Vulkan on {} using {}, {} and {}", deviceName, dynamicRendering ? "dynamic rendering" : "render passes",
                 pushDescriptors ? "push descriptors" : "descriptor sets", VulkanSync.sync2 ? "synchronization2" : "legacy barriers");
         PipelineWarmup.start();
+    }
+
+    private static void createSurface(MemoryStack stack) {
+        LongBuffer handle = stack.mallocLong(1);
+        windowSurface.create(instance, handle);
+        surface = handle.get(0);
+    }
+
+    public static void releaseWindow() {
+        if (surface == 0) return;
+        Swapchain.releaseWindow();
+        KHRSurface.vkDestroySurfaceKHR(instance, surface, null);
+        surface = 0;
+    }
+
+    public static void attachWindow() {
+        try (MemoryStack stack = MemoryStack.stackPush()) {
+            createSurface(stack);
+            IntBuffer supported = stack.ints(0);
+            check(KHRSurface.vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice, queueFamily, surface, supported), "check the new window");
+            if (supported.get(0) == 0) throw new IllegalStateException("The graphics card can't show frames in the new window");
+        }
     }
 
     private static void createInstance(MemoryStack stack, long window) {
@@ -173,7 +186,6 @@ public final class Vk {
         }
     }
 
-    /** Takes the first device that can run the renderer, or the first discrete one. */
     private static void pickDevice(MemoryStack stack) {
         IntBuffer count = stack.mallocInt(1);
         check(VK12.vkEnumeratePhysicalDevices(instance, count, null), "list devices");
@@ -202,7 +214,6 @@ public final class Vk {
         queueFamily = graphicsFamily(stack, physicalDevice);
     }
 
-    /** Everything the renderer cannot work without that this device lacks. */
     private static List<String> missing(VkPhysicalDevice candidate, VkPhysicalDeviceProperties properties) {
         List<String> missing = new ArrayList<>();
         try (MemoryStack stack = MemoryStack.stackPush()) {
@@ -211,7 +222,6 @@ public final class Vk {
                 VkPhysicalDeviceVulkan11Features features11 = VkPhysicalDeviceVulkan11Features.calloc(stack).sType$Default();
                 VkPhysicalDeviceVulkan12Features features12 = VkPhysicalDeviceVulkan12Features.calloc(stack).sType$Default();
                 VK12.vkGetPhysicalDeviceFeatures2(candidate, VkPhysicalDeviceFeatures2.calloc(stack).sType$Default().pNext(features11).pNext(features12));
-                // gl_InstanceID leaves out the base instance, which shaders only learn through this.
                 if (!features11.shaderDrawParameters()) missing.add("shaderDrawParameters");
                 if (!features12.timelineSemaphore()) missing.add("timelineSemaphore");
                 if (!features12.hostQueryReset()) missing.add("hostQueryReset");
@@ -279,7 +289,6 @@ public final class Vk {
         maxColorAttachments = Math.min(8, limits.maxColorAttachments());
         maxVertexAttributes = limits.maxVertexInputAttributes();
 
-        // Query and enable use one chain: unsupported bits come back as 0 and unwanted ones are cleared.
         VkPhysicalDeviceVulkan11Features features11 = VkPhysicalDeviceVulkan11Features.calloc(stack).sType$Default();
         VkPhysicalDeviceVulkan12Features features12 = VkPhysicalDeviceVulkan12Features.calloc(stack).sType$Default();
         VkPhysicalDeviceDynamicRenderingFeaturesKHR rendering = VkPhysicalDeviceDynamicRenderingFeaturesKHR.calloc(stack).sType$Default();
@@ -339,8 +348,8 @@ public final class Vk {
         maxAnisotropy = core.samplerAnisotropy() ? limits.maxSamplerAnisotropy() : 1f;
         fillModeNonSolid = core.fillModeNonSolid();
         multiDraw = multi.multiDraw();
-        // Slow on Intel, and MoltenVK issues them one by one anyway.
         indirectDraws = core.multiDrawIndirect() && vendorId != 0x8086 && !moltenVk;
+        indirectInstances = indirectDraws && core.drawIndirectFirstInstance();
         geometryShader = core.geometryShader();
         clipDistance = core.shaderClipDistance();
         occlusionQueryPrecise = core.occlusionQueryPrecise();
@@ -348,7 +357,6 @@ public final class Vk {
         instanceDivisor = divisor.vertexAttributeInstanceRateDivisor();
         indexUint8 = uint8.indexTypeUint8();
         triangleFans = !moltenVk || portability.triangleFans();
-        // GL mods do not rely on robust access and it costs bounds checks on every fetch.
         core.robustBufferAccess(false);
         core.sparseBinding(false);
         features12.bufferDeviceAddressCaptureReplay(false).bufferDeviceAddressMultiDevice(false);
@@ -418,7 +426,6 @@ public final class Vk {
         surface = messenger = 0;
     }
 
-    /** Throws with the VkResult name when {@code result} is an error. */
     public static void check(int result, String action) {
         if (result < 0) throw new IllegalStateException("Vulkan could not " + action + ": " + resultName(result));
     }
@@ -448,7 +455,6 @@ public final class Vk {
         return out;
     }
 
-    /** Why no device here can run the renderer, or null when one can. */
     public static String probe() {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             createInstance(stack, 0);

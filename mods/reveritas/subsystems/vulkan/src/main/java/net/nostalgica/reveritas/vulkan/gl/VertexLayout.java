@@ -27,14 +27,11 @@ import org.lwjgl.util.vma.VmaVirtualBlockCreateInfo;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Interned interleaved vertex layout for immediate mode and display lists, with the pages that hold list vertices. */
 final class VertexLayout {
     private static final long MIN_PAGE = 256L << 10, MAX_PAGE = 4L << 20;
     private static final ArrayList<VertexLayout> ALL = new ArrayList<>();
-    /** glVertex3f and nothing else. */
     static final VertexLayout POSITION = floats(new int[Attr.COUNT], Attr.VERTEX, 3);
 
-    /** Per source, 0 = absent: size, type << 3, normalized << 20, integer << 21. */
     final int[] formats;
     final int[] offsets = new int[Attr.COUNT];
     final int enabled;
@@ -45,11 +42,9 @@ final class VertexLayout {
     private long clientAddress;
     private final ArrayList<Page> pages = new ArrayList<>();
 
-    /** Vertices of one layout start at multiples of its stride, so lists in a page differ only in the first vertex. */
     record Page(VertexLayout layout, GlBuffer buffer, GlVertexArray array, long block) {
     }
 
-    /** A recorded draw. */
     static final class Draw implements Runnable {
         final Page page;
         final long allocation;
@@ -67,7 +62,7 @@ final class VertexLayout {
 
         @Override
         public void run() {
-            GlDraw.arrays(array, mode, first, count, 1, 0);
+            GlDraw.stored(array, mode, first, count);
         }
 
         void free() {
@@ -109,7 +104,6 @@ final class VertexLayout {
         return of(formats);
     }
 
-    /** This layout with {@code size} floats for {@code source}. */
     VertexLayout with(int source, int size) {
         int slot = source * 5 + size;
         VertexLayout next = wider[slot];
@@ -149,7 +143,6 @@ final class VertexLayout {
         return array;
     }
 
-    /** Vertex array for client memory at {@code address}. */
     GlVertexArray client(long address) {
         if (clientArray == null || clientAddress != address) {
             clientArray = array(null, address);
@@ -158,7 +151,6 @@ final class VertexLayout {
         return clientArray;
     }
 
-    /** Layout for a copy of the enabled arrays: the same types, except where the GPU could not fetch them. */
     static VertexLayout copyOf(GlVertexArray vertices) {
         int[] formats = new int[Attr.COUNT];
         for (int left = vertices.enabled; left != 0; left &= left - 1) {
@@ -166,7 +158,6 @@ final class VertexLayout {
             int type = vertices.type[source];
             int size = vertices.size[source] == GL12C.GL_BGRA ? 4 : vertices.size[source];
             boolean normalized = vertices.normalized[source], integer = vertices.integer[source];
-            // Three small components are rarely fetchable, four always are.
             boolean small = type != GL11C.GL_FLOAT && type != GL11C.GL_INT && type != GL11C.GL_UNSIGNED_INT && type != GL11C.GL_DOUBLE;
             if (size == 3 && small) size = 4;
             boolean fetchable = Pipelines.attributeFormat(size, type, normalized, !integer ? 0 : type == GL11C.GL_BYTE || type == GL11C.GL_SHORT || type == GL11C.GL_INT ? 1 : 2) != 0;
@@ -175,13 +166,11 @@ final class VertexLayout {
         return of(formats);
     }
 
-    /** Address of element 0 of an array on the CPU. */
     static long data(GlVertexArray vertices, int source) {
         GlBuffer buffer = vertices.buffer[source];
         return buffer == null ? vertices.pointer[source] : GlBuffers.readable(buffer) + vertices.pointer[source];
     }
 
-    /** Copies vertices into this layout. With {@code indexType} 0 they are consecutive, else looked up in {@code indices}. */
     void copy(GlVertexArray vertices, int first, int count, int indexType, long indices, long target) {
         for (int left = enabled; left != 0; left &= left - 1) {
             int source = Integer.numberOfTrailingZeros(left);
@@ -211,7 +200,6 @@ final class VertexLayout {
         }
     }
 
-    /** BGRA bytes to RGBA, or three small components to four. */
     private static void widen(long from, int size, int type, boolean normalized, long to) {
         if (size == GL12C.GL_BGRA) {
             memPutByte(to, memGetByte(from + 2));
@@ -238,7 +226,6 @@ final class VertexLayout {
         };
     }
 
-    /** Component {@code c} of an array element as GL converts it to float. */
     static float component(long element, int size, int type, boolean normalized, int c) {
         if (size == GL12C.GL_BGRA) return GlCurrent.unorm8(memGetByte(element + (c == 3 ? 3 : 2 - c)));
         if (c >= size) return c == 3 ? 1f : 0f;
@@ -257,7 +244,6 @@ final class VertexLayout {
         };
     }
 
-    /** Copies {@code count} vertices at {@code data} into a page. */
     Draw store(int mode, int count, long data) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             PointerBuffer allocation = stack.mallocPointer(1);
@@ -284,7 +270,6 @@ final class VertexLayout {
     private static void write(GlBuffer page, long offset, long size, long data) {
         GlBuffer bound = GlState.copyWriteBuffer;
         long lastUsed = page.lastUsed;
-        // Ranges are only reused once the GPU is done with them, so draws from other parts of the page do not matter.
         page.lastUsed = 0;
         GlState.copyWriteBuffer = page;
         GlBuffers.nglBufferSubData(GL31C.GL_COPY_WRITE_BUFFER, offset, size, data);

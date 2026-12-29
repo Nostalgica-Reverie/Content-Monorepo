@@ -13,7 +13,6 @@ import java.util.Set;
 import net.nostalgica.reveritas.vulkan.gl.Attr;
 import net.nostalgica.reveritas.vulkan.gl.GlProgram;
 
-/** Turns the GLSL stages of a GL program (any version, compatibility profile included) into Vulkan GLSL 450. */
 public final class GlslTranslator {
     static final String PUSH_CONSTANTS = """
             layout(push_constant) uniform cv_Push { mat4 cv_Mvp; vec4 cv_Color; vec3 cv_Normal; float cv_AlphaRef; vec4 cv_TexCoord0_; vec4 cv_TexCoord1_; };
@@ -36,9 +35,7 @@ public final class GlslTranslator {
     static final String DEPTH_FIX = "gl_Position.z = (gl_Position.z + gl_Position.w) * 0.5;\n";
 
     private static final Map<String, String> TEXTURE_FUNCTIONS = new HashMap<>();
-    /** Built-in names with a direct replacement; the text may be an expression. */
     private static final Map<String, String> NAMES = new HashMap<>();
-    /** Built-in arrays that become helper functions: {@code name[i]} turns into {@code helper(i)}. */
     private static final Map<String, String> INDEXED = new HashMap<>();
     private static final Map<String, String> HELPERS = new LinkedHashMap<>();
     private static final Map<String, Integer> BUILTIN_VARYINGS = Map.of("cv_FrontColor", 4, "cv_FrontSecondaryColor", 4, "cv_FogFragCoord", 1);
@@ -162,7 +159,6 @@ public final class GlslTranslator {
         double[] initial;
         int unit;
         final GlslShader.Uniform[] declared = new GlslShader.Uniform[3];
-        /** Offset for data, first sampler or texel buffer number otherwise. */
         int index;
 
         UniformEntry(GlslType type) {
@@ -170,13 +166,11 @@ public final class GlslTranslator {
         }
     }
 
-    /** One stage while it is being printed. */
     private final class Stage {
         final GlslShader shader;
         final int slot;
         final Set<String> helpers = new LinkedHashSet<>();
         final Set<String> builtins = new HashSet<>();
-        /** Fixed-function attributes in use, by {@link Attr} source. */
         final Map<Integer, String> attributes = new LinkedHashMap<>();
         final IdentityHashMap<GlslType.Struct, String> structNames = new IdentityHashMap<>();
         final StringBuilder declarations = new StringBuilder();
@@ -193,7 +187,6 @@ public final class GlslTranslator {
             }
         }
 
-        // shortcut: MoltenVK rejects uniform arrays of structs whose last member is an array or a mat2, pad the block copy of the struct when a mod needs one
         void printStruct(GlslType.Struct struct, String name) {
             structNames.put(struct, name);
             StringBuilder out = new StringBuilder("struct ").append(name).append(" {\n");
@@ -201,7 +194,6 @@ public final class GlslTranslator {
             declarations.append(out).append("};\n");
         }
 
-        /** Declares structs of another stage under names that cannot clash. */
         String type(GlslType type) {
             if (type.struct() == null) return type.emitName();
             if (!structNames.containsKey(type.struct())) {
@@ -299,10 +291,6 @@ public final class GlslTranslator {
             return uniform != null && uniform.type().name().contains("2DRect");
         }
 
-        /**
-         * {@code texture(maps[i], uv)} with a variable index becomes a chain of conditionals, because every sampler has a
-         * binding of its own.
-         */
         private List<Token> samplerArrayCall(List<Token> in, int at, String function) throws GlslException {
             GlslShader.Uniform uniform = at + 3 < in.size() ? shader.uniforms.get(in.get(at + 2).text()) : null;
             if (uniform == null || uniform.type().sampler() == null || !uniform.type().array() || !in.get(at + 3).is("[")) return null;
@@ -341,7 +329,6 @@ public final class GlslTranslator {
             return attributes.computeIfAbsent(source, key -> "cv_attribute" + key);
         }
 
-        /** Rewrites the built-in at {@code i} and returns the index of the last token consumed. */
         private int builtin(List<Token> in, int i, boolean index, List<Token> out) throws GlslException {
             Token token = in.get(i);
             String name = token.text();
@@ -437,7 +424,6 @@ public final class GlslTranslator {
         this.outputIndices = outputIndices;
     }
 
-    /** Checks one stage on its own, for glCompileShader: other stages are replaced by nothing. */
     public static String standalone(GlslShader shader) throws GlslException {
         GlslTranslator translator = new GlslTranslator(Map.of(), Map.of(), Map.of());
         translator.link(shader.stage == GlslShader.VERTEX ? shader : null, shader.stage == GlslShader.GEOMETRY ? shader : null,
@@ -449,10 +435,6 @@ public final class GlslTranslator {
         };
     }
 
-    /**
-     * Links the given shaders (several per stage are allowed). A missing vertex or fragment stage is replaced by the
-     * fixed-function equivalent, as in compatibility GL.
-     */
     public static LinkedShaders link(List<GlslShader> shaders, Map<String, Integer> attributeBindings, Map<String, Integer> outputBindings,
             Map<String, Integer> outputIndices) throws GlslException {
         GlslShader[] stages = new GlslShader[3];
@@ -564,7 +546,6 @@ public final class GlslTranslator {
         return location;
     }
 
-    /** Adds the active uniforms of a variable: one per basic member, arrays of basic types as one entry. */
     private int leaves(String name, GlslType type, int offset, BitSet locations, int explicit, int block) throws GlslException {
         if (type.struct() != null || type.dimensions().length > 1) {
             int next = explicit;
@@ -632,7 +613,6 @@ public final class GlslTranslator {
                         for (GlslShader.BlockField field : block.fields()) {
                             if (field.type().struct() == null && field.type().basic() == null) throw new GlslException("ERROR: block member '" + field.name() + "' has the unsupported type " + field.type().name() + "\n");
                             size = GlslType.align(size, field.type().alignment());
-                            // GL reports members of blocks with an instance name as Block.member.
                             if (!storage) leaves(block.instance() == null ? field.name() : block.name() + "." + field.name(), field.type(), size, null, -1, index);
                             size += field.type().size();
                         }
@@ -662,14 +642,12 @@ public final class GlslTranslator {
         for (Map.Entry<Integer, String> attribute : stage.attributes.entrySet()) {
             int source = attribute.getKey();
             String type = source == Attr.NORMAL || source == Attr.SECONDARY_COLOR ? "vec3" : source == Attr.FOG_COORD ? "float" : "vec4";
-            // gl_SecondaryColor is a vec4 in GLSL but its array has three components.
             stage.declarations.append("layout(location = ").append(next++).append(") in ").append(source == Attr.SECONDARY_COLOR ? "vec4" : type).append(' ').append(attribute.getValue()).append(";\n");
             result.attributeSources.add(source);
             result.attributeTypes.add(0);
         }
         List<GlslShader.Variable> pending = new ArrayList<>();
         BitSet used = new BitSet();
-        // Generic attribute 0 is the vertex position in compatibility GL.
         if (stage.attributes.containsKey(Attr.VERTEX)) used.set(0);
         Map<GlslShader.Variable, Integer> located = new LinkedHashMap<>();
         for (GlslShader.Variable input : stage.shader.inputs.values()) {
@@ -699,7 +677,6 @@ public final class GlslTranslator {
         }
     }
 
-    /** Pairs the outputs of {@code producer} with the inputs of {@code consumer} by name. */
     private void varyings(Stage producer, Stage consumer, boolean standalone) throws GlslException {
         int location = 0;
         boolean arrays = consumer != null && consumer.shader.stage == GlslShader.GEOMETRY;
@@ -766,7 +743,6 @@ public final class GlslTranslator {
         }
         for (GlslShader.Block block : producer.shader.blocks) {
             if (!block.storage().equals("out") || matched.contains("block " + block.name())) continue;
-            // Nobody reads it: it still needs a valid interface, after all the used locations.
             print(producer, block, location, "");
             for (GlslShader.BlockField field : block.fields()) location += field.type().locations();
         }
@@ -778,7 +754,6 @@ public final class GlslTranslator {
         return size == null ? null : size == 4 ? "vec4" : "float";
     }
 
-    /** An input may use fewer vector components than the output provides. */
     private static boolean compatible(GlslType output, GlslType input) {
         if (output.sameAs(input)) return true;
         GlslType.Basic a = output.basic(), b = input.basic();
@@ -844,7 +819,6 @@ public final class GlslTranslator {
 
     private String finishFragment(Stage stage) throws GlslException {
         String alpha = null;
-        // shortcut: gl_FragColor reaches draw buffer 0 only, broadcast it when a mod draws to several attachments with it.
         if (stage.fragmentColor) {
             stage.declarations.append("layout(location = 0) out vec4 cv_FragColor;\n");
             alpha = "cv_FragColor.a";

@@ -20,7 +20,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.taumc.celeritas.lwjgl.NativeMultiDraw;
 
-/** Starts the Vulkan renderer when the player asked for it and this computer can run it. Without it nothing here touches the game. */
 public final class VulkanLaunch {
     private static final Logger LOGGER = LogManager.getLogger("Reveritas Vulkan");
     private static final String[] JARS = {"lwjgl3.jar", "renderer.jar"};
@@ -28,14 +27,11 @@ public final class VulkanLaunch {
     private static Path game = Paths.get(".");
     private static boolean active;
     private static Class<?> renderer;
-    private static MethodHandle anotherFrameFollows;
-    /** Why this computer can't use Vulkan, empty when it can, or null while nobody asked. */
     private static String problem;
 
     private VulkanLaunch() {
     }
 
-    /** Whether the game draws with Vulkan right now. */
     public static boolean isActive() {
         return active;
     }
@@ -45,28 +41,19 @@ public final class VulkanLaunch {
         active = tryStart();
     }
 
-    /** Call with true right before a frame of the game loop is shown, and with false after. */
-    public static void anotherFrameFollows(boolean follows) {
-        if (anotherFrameFollows == null) return;
-        try {
-            anotherFrameFollows.invokeExact(follows);
-        } catch (Throwable e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    /** Lets the chunk renderer use what the Vulkan renderer has and LWJGL 2 doesn't. */
     public static void connect() {
         if (!active) return;
+        NativeMultiDraw.provide(find("multiDraw", MethodType.methodType(void.class, int.class, long.class, int.class, long.class, int.class, long.class)));
+    }
+
+    public static MethodHandle find(String name, MethodType type) {
         try {
-            NativeMultiDraw.provide(MethodHandles.publicLookup().findStatic(renderer, "multiDraw",
-                MethodType.methodType(void.class, int.class, long.class, int.class, long.class, int.class, long.class)));
+            return MethodHandles.publicLookup().findStatic(renderer, name, type);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
     }
 
-    /** Whether the next start uses Vulkan. */
     public static boolean isWanted() {
         try {
             return Boolean.parseBoolean(read().getProperty("vulkan"));
@@ -86,7 +73,6 @@ public final class VulkanLaunch {
         }
     }
 
-    /** Checks the graphics card, which takes a moment the first time. */
     public static boolean isSupported() {
         if (active) return true;
         if (problem == null) {
@@ -125,7 +111,6 @@ public final class VulkanLaunch {
             }
             Files.createFile(marker);
             call("start", files());
-            anotherFrameFollows = MethodHandles.publicLookup().findStatic(renderer, "anotherFrameFollows", MethodType.methodType(void.class, boolean.class));
             LOGGER.info("The game uses Vulkan, prepared in {} ms", (System.nanoTime() - begin) / 1_000_000);
             return true;
         } catch (IOException | ReflectiveOperationException | RuntimeException | LinkageError e) {

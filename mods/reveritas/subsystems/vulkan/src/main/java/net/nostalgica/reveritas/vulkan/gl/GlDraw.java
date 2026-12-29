@@ -12,6 +12,7 @@ import static org.lwjgl.system.MemoryUtil.memPutFloat;
 import static org.lwjgl.system.MemoryUtil.memPutInt;
 import static org.lwjgl.system.MemoryUtil.memPutLong;
 import static org.lwjgl.system.MemoryUtil.memPutShort;
+import static org.lwjgl.system.MemoryUtil.nmemAllocChecked;
 import static org.lwjgl.system.MemoryUtil.nmemCalloc;
 
 import java.util.Arrays;
@@ -36,7 +37,6 @@ import net.nostalgica.reveritas.vulkan.vk.Memory;
 import net.nostalgica.reveritas.vulkan.vk.Ring;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Draw calls. Every way of drawing ends in {@link #arrays} or {@link #elements}. */
 public final class GlDraw {
     private static final int MAX_GROUPS = 32;
     private static final int DESCRIPTOR = 24;
@@ -48,19 +48,15 @@ public final class GlDraw {
     private static final long PUSHED = nmemCalloc(MAX_DESCRIPTORS, DESCRIPTOR);
     private static final long BIND_BUFFERS = nmemCalloc(MAX_GROUPS, 8);
     private static final long BIND_OFFSETS = nmemCalloc(MAX_GROUPS, 8);
-    /** Smallest maxMultiDrawCount that Vulkan allows. */
     private static final int MAX_MULTI = 1024;
-    /** Every device with multi draw indirect takes this many draws in one call. */
     private static final int MAX_INDIRECT = 65535;
     private static final long MULTI = nmemCalloc(MAX_MULTI, VkMultiDrawIndexedInfoEXT.SIZEOF);
     private static final VkViewport.Buffer VIEWPORT = VkViewport.calloc(1);
     private static final VkRect2D.Buffer SCISSOR = VkRect2D.calloc(1);
 
-    // What the command buffer currently has bound.
     private static VkCommandBuffer recorded;
     private static long boundPipeline;
     private static int boundTopology;
-    /** Whether the bound pipeline is out of date, for drivers where only {@link #topology} can choose it. */
     private static boolean pipelineStale;
     private static long boundIndexBuffer, boundIndexOffset;
     private static int boundIndexType;
@@ -70,33 +66,30 @@ public final class GlDraw {
     private static int cullMode, frontFace, depthBits, stencilBits;
     private static float biasUnits, biasFactor, lineWidth;
 
-    // Result of the last prepare, valid while no dirty bit says otherwise.
     private static GlProgram program;
     private static GlVertexArray vertexArray;
     private static int arrayMask, layoutVersion, variant;
     private static int layoutId, topologyClass;
     private static boolean perDrawVertices;
-    /** Added to the first vertex or base vertex of the draw. */
     private static int vertexOffset;
     private static float fixedPointSize, fixedLineWidth;
 
     private static long matrixBuffer, matrixOffset;
     private static boolean matricesValid;
-    /** Matrices for {@link GlProgram#usesMatrixSlots}, filled one after the other. A draw selects its set with the first instance. */
     private static long slotsAddress, slotsBuffer, slotsOffset;
     private static int slot;
     private static boolean slotValid;
-    /** Whether the MVP in the push constants is current. */
+    private static long posesAddress, posesBuffer, posesOffset;
+    private static int nextPose, neededPoses;
+    private static boolean poses, storedPoses;
     private static boolean mvpPushed;
     private static boolean instanced;
 
-    // Vertex layout scratch.
     private static final GlBuffer[] groupBuffer = new GlBuffer[MAX_GROUPS];
     private static final long[] groupBase = new long[MAX_GROUPS];
     private static final int[] groupStride = new int[MAX_GROUPS];
     private static final int[] groupDivisor = new int[MAX_GROUPS];
     private static final int[] groupSpan = new int[MAX_GROUPS];
-    /** Ring range for groups whose data was written by us instead of coming from the application. */
     private static final long[] groupVk = new long[MAX_GROUPS];
     private static final int[] locationGroup = new int[MAX_GROUPS];
     private static final long[] locationPointer = new long[MAX_GROUPS];
@@ -106,18 +99,19 @@ public final class GlDraw {
     private static int lastLayoutLength;
     private static int groupCount;
 
-    /**
-     * A glBegin draw that waits for more vertices, because the game draws text one letter at a time. Everything it needs is recorded
-     * already, so it only has to be written before the next command, whatever happens to the GL state until then.
-     */
     private static VertexLayout heldLayout;
+    private static boolean heldLetters;
     private static int heldMode, heldCount, heldStart, heldInstance;
     private static long heldEnd, heldPosition;
-    /** Ring position after the vertices of the last prepare. */
+    private static int storedCount;
+    private static GlVertexArray storedArray;
+    private static boolean storedFlat;
+    private static long storedTarget, storedBuffer, storedOffset;
+    private static final int MIN_INDIRECT = 4;
+    private static final long STORED = nmemCalloc(Matrices.SLOTS, VkDrawIndexedIndirectCommand.SIZEOF);
     private static long verticesPosition;
 
-    // Shared index buffers for quads, strips and fans.
-    private static final int SMALL_VERTICES = 65536;
+    static final int SMALL_VERTICES = 65536;
     private static long quadIndices, stripIndices, fanIndices;
     private static long bigQuadIndices, bigQuadAllocation;
     private static int bigQuadVertices;
@@ -131,8 +125,87 @@ public final class GlDraw {
         PipelineWarmup.stop();
     }
 
-    /** Draws tightly packed client vertices from glBegin, together with the ones before if only the vertices differ. */
+    static final VertexLayout LETTER = VertexLayout.POSITION.with(Attr.TEXCOORD0, 2);
+    static final VertexLayout LETTERS = LETTER.with(Attr.COLOR, 4);
+    private static final int LETTERS_COLOR = LETTERS.offsets[Attr.COLOR], LETTERS_COORDINATES = LETTERS.offsets[Attr.TEXCOORD0];
+    private static final int MAX_LETTERS = 16;
+    private static final long LETTER_VERTICES = nmemAllocChecked(MAX_LETTERS * 4L * LETTERS.stride);
+    private static boolean letters;
+    private static GlTexture lettersTexture;
+
+    private static int corner(int mode, int vertex) {
+        return mode != GL11.GL_QUADS ? vertex : (GlState.flatShade ? 0x2310 : 0x1203) >> vertex * 4 & 3;
+    }
+
+    private static boolean letters(VertexLayout layout, int mode, int count, long data) {
+        if (layout != LETTER || (count & 3) != 0 || count > MAX_LETTERS * 4 || mode != GL11.GL_QUADS && (mode != GL11C.GL_TRIANGLE_STRIP || count != 4)) return false;
+        if (GlState.program != null || GlState.lighting || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
+        int coordinates = LETTER.offsets[Attr.TEXCOORD0];
+        for (int i = 0; i < count; i++) {
+            long from = data + (long) (i & -4 | corner(mode, i & 3)) * LETTER.stride, to = LETTER_VERTICES + (long) i * LETTERS.stride;
+            memPutFloat(to, memGetFloat(from));
+            memPutFloat(to + 4, memGetFloat(from + 4));
+            memPutFloat(to + 8, memGetFloat(from + 8));
+            memPutFloat(to + LETTERS_COORDINATES, memGetFloat(from + coordinates));
+            memPutFloat(to + LETTERS_COORDINATES + 4, memGetFloat(from + coordinates + 4));
+            putVec4(to + LETTERS_COLOR, GlState.colorR, GlState.colorG, GlState.colorB, GlState.colorA);
+        }
+        lettersTexture = GlState.textures[GlState.T_2D];
+        letters = true;
+        immediate(LETTERS, GL11C.GL_TRIANGLE_STRIP, count, LETTER_VERTICES);
+        letters = false;
+        return true;
+    }
+
+    static boolean line(long data, int count) {
+        if (count * 4 > SMALL_VERTICES || GlState.program != null || GlState.lighting || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
+        lettersTexture = GlState.textures[GlState.T_2D];
+        letters = true;
+        immediate(LETTERS, GL11C.GL_TRIANGLE_STRIP, count * 4, data);
+        letters = false;
+        return true;
+    }
+
+    private static boolean boxes(GlVertexArray vertices, int mode, int first, int count) {
+        if (mode != GL11.GL_QUADS || count < 4 || count > MAX_LETTERS * 4 || (count & 3) != 0) return false;
+        if (GlState.program != null || GlState.lighting || GlState.textureEnabled[0] != 0 || GlState.texGenEnabled[0] != 0) return false;
+        if (lettersTexture == null || lettersTexture != GlState.textures[GlState.T_2D] || GlState.texEnv[0][0] != GL11.GL_MODULATE) return false;
+        int enabled = vertices.enabled & ~(1 << Attr.TEXCOORD0);
+        boolean colors = enabled == (1 << Attr.VERTEX | 1 << Attr.COLOR);
+        if (!colors && enabled != 1 << Attr.VERTEX || !FixedFunction.isIdentity(Matrices.texture[0])) return false;
+        if (vertices.buffer[Attr.VERTEX] != null || vertices.type[Attr.VERTEX] != GL11C.GL_FLOAT || vertices.size[Attr.VERTEX] != 3 || vertices.divisor[Attr.VERTEX] != 0) return false;
+        if (colors && (vertices.buffer[Attr.COLOR] != null || vertices.type[Attr.COLOR] != GL11C.GL_UNSIGNED_BYTE || vertices.size[Attr.COLOR] != 4
+                || !vertices.normalized[Attr.COLOR] || vertices.divisor[Attr.COLOR] != 0)) return false;
+        int stride = vertices.stride[Attr.VERTEX], colorStride = vertices.stride[Attr.COLOR];
+        long positions = vertices.pointer[Attr.VERTEX] + (long) first * stride, color = vertices.pointer[Attr.COLOR] + (long) first * colorStride;
+        for (int i = 0; colors && i < count; i++) {
+            if (memGetInt(color + (long) i * colorStride) != memGetInt(color + (long) (i & -4) * colorStride)) return false;
+        }
+        for (int i = 0; i < count; i++) {
+            long from = positions + (long) (i & -4 | corner(mode, i & 3)) * stride, to = LETTER_VERTICES + (long) i * LETTERS.stride;
+            memPutFloat(to, memGetFloat(from));
+            memPutFloat(to + 4, memGetFloat(from + 4));
+            memPutFloat(to + 8, memGetFloat(from + 8));
+            memPutFloat(to + LETTERS_COORDINATES, FixedFunction.UNTEXTURED);
+            memPutFloat(to + LETTERS_COORDINATES + 4, FixedFunction.UNTEXTURED);
+            if (colors) {
+                long at = color + (long) i * colorStride;
+                putVec4(to + LETTERS_COLOR, GlCurrent.unorm8(memGetByte(at)), GlCurrent.unorm8(memGetByte(at + 1)), GlCurrent.unorm8(memGetByte(at + 2)), GlCurrent.unorm8(memGetByte(at + 3)));
+            } else {
+                putVec4(to + LETTERS_COLOR, GlState.colorR, GlState.colorG, GlState.colorB, GlState.colorA);
+            }
+        }
+        GlState.textureEnabled[0] = 1 << GlState.T_2D;
+        letters = true;
+        immediate(LETTERS, GL11C.GL_TRIANGLE_STRIP, count, LETTER_VERTICES);
+        letters = false;
+        GlState.textureEnabled[0] = 0;
+        GlState.dirty |= Dirty.SWITCHES;
+        return true;
+    }
+
     static void immediate(VertexLayout layout, int mode, int count, long data) {
+        if (!letters && letters(layout, mode, count, data)) return;
         long bytes = (long) count * layout.stride;
         if (joinsHeld(layout, mode, count)) {
             long target = Ring.extend(boundBuffers[0], heldEnd, bytes);
@@ -145,8 +218,8 @@ public final class GlDraw {
             }
         }
         GlVertexArray vertices = layout.client(data);
-        boolean joinable = mode == GL11.GL_QUADS && count <= SMALL_VERTICES || mode == GL11C.GL_TRIANGLE_STRIP && count == 4;
-        if (!joinable || GlState.program != null || isFlat(layout)) {
+        boolean joinable = mode == GL11.GL_QUADS && count <= SMALL_VERTICES || mode == GL11C.GL_TRIANGLE_STRIP && (letters || count == 4);
+        if (!joinable || GlState.program != null || !letters && isFlat(layout)) {
             arrays(vertices, mode, 0, count, 1, 0);
             return;
         }
@@ -156,51 +229,158 @@ public final class GlDraw {
         if (mode == GL11.GL_QUADS) bindQuadIndices(count);
         else bindIndices(stripIndices(), 0, VK12.VK_INDEX_TYPE_UINT16);
         heldLayout = layout;
+        heldLetters = letters;
         heldMode = mode;
         heldCount = count;
         heldStart = vertexOffset;
         heldInstance = firstInstance(0);
         heldEnd = boundOffsets[0] + (long) vertexOffset * layout.stride + bytes;
         heldPosition = Ring.position();
-        // Only one tight copy of all attributes with nothing behind it can grow.
         if (groupCount != 1 || groupSpan[0] != layout.stride || verticesPosition != heldPosition) flushHeld();
     }
 
-    /** Whether flat shading can be seen. The game leaves it on for the interface, where all vertices have the same color anyway. */
     private static boolean isFlat(VertexLayout layout) {
         return GlState.flatShade && (GlState.lighting || (layout.enabled >> Attr.COLOR & 1) != 0);
     }
 
-    // command buffers are compared by identity
     @SuppressWarnings("ReferenceEquality")
     private static boolean joinsHeld(VertexLayout layout, int mode, int count) {
-        if (heldCount == 0 || layout != heldLayout || mode != heldMode || mode == GL11C.GL_TRIANGLE_STRIP && count != 4 || heldCount + count > SMALL_VERTICES) return false;
-        int dirty = GlState.dirty;
+        if (heldCount == 0 || layout != heldLayout || letters != heldLetters || mode != heldMode || mode == GL11C.GL_TRIANGLE_STRIP && !letters && count != 4 || heldCount + count > SMALL_VERTICES) return false;
+        int dirty = GlState.dirty & ~(letters ? Dirty.SWITCHES | Dirty.VERTEX : 0);
         if ((dirty & ~(Dirty.CONSTANTS | Dirty.FIXED)) != 0 || (dirty & Dirty.FIXED) != 0 && program.usesFixed) return false;
-        if (Frames.cmd != recorded || heldPosition != Ring.position() || isFlat(layout) || !Passes.current()) return false;
-        return (dirty & Dirty.CONSTANTS) == 0 || pushedConstantsMatch(layout);
+        if (Frames.cmd != recorded || heldPosition != Ring.position() || !letters && isFlat(layout) || !Passes.current()) return false;
+        return (dirty & Dirty.CONSTANTS) == 0 || pushedConstantsMatch(layout.enabled);
     }
 
-    /** glTexCoord marks the constants as changed, but a draw with its own texture coordinates never reads that one. */
-    private static boolean pushedConstantsMatch(VertexLayout layout) {
+    private static boolean pushedConstantsMatch(int enabled) {
         long color = PUSH + PushConstants.COLOR, normal = PUSH + PushConstants.NORMAL;
-        if (memGetFloat(color) != GlState.colorR || memGetFloat(color + 4) != GlState.colorG || memGetFloat(color + 8) != GlState.colorB || memGetFloat(color + 12) != GlState.colorA) return false;
+        if ((enabled >> Attr.COLOR & 1) == 0 && (memGetFloat(color) != GlState.colorR || memGetFloat(color + 4) != GlState.colorG || memGetFloat(color + 8) != GlState.colorB || memGetFloat(color + 12) != GlState.colorA)) return false;
         if (memGetFloat(normal) != GlState.normalX || memGetFloat(normal + 4) != GlState.normalY || memGetFloat(normal + 8) != GlState.normalZ || memGetFloat(normal + 12) != GlState.alphaRef) return false;
         for (int i = 0; i < 8; i++) {
-            if ((layout.enabled >> Attr.TEXCOORD0 + i / 4 & 1) == 0 && memGetFloat(PUSH + PushConstants.TEXCOORD0 + i * 4L) != GlState.texCoord[i]) return false;
+            if ((enabled >> Attr.TEXCOORD0 + i / 4 & 1) == 0 && memGetFloat(PUSH + PushConstants.TEXCOORD0 + i * 4L) != GlState.texCoord[i]) return false;
         }
         return true;
     }
 
-    /** Records the draw that waits. Has to run before anything else is recorded. */
+    static void stored(GlVertexArray vertices, int mode, int first, int count) {
+        if (mode != GL11.GL_QUADS || count > SMALL_VERTICES || GlState.program != null) {
+            arrays(vertices, mode, first, count, 1, 0);
+            return;
+        }
+        if (count < 4) return;
+        if (joinsStored(vertices)) {
+            if ((GlState.dirty & Dirty.MATRIX) != 0) {
+                matricesValid = slotValid = mvpPushed = false;
+                slot();
+                GlState.dirty &= ~Dirty.MATRIX;
+            }
+            store(first, count, firstInstance(0));
+            return;
+        }
+        instanced = false;
+        if (!prepare(vertices, Pipelines.TRIANGLES, first, count, false)) return;
+        topology(VK12.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
+        bindQuadIndices(count);
+        storedArray = vertices;
+        storedFlat = GlState.flatShade;
+        storedPoses = false;
+        store(first, count, firstInstance(0));
+        if (perDrawVertices || !program.usesMatrixSlots) flushHeld();
+    }
+
+    static void posed(VertexLayout.Draw[] draws, long parts, int count) {
+        poses = true;
+        neededPoses = count;
+        long written = 0;
+        int first = 0;
+        for (int i = 0; i < count; i++) {
+            VertexLayout.Draw draw = draws[i];
+            if (draw == null) continue;
+            if (joinsStored(draw.array)) {
+                if ((GlState.dirty & Dirty.MATRIX) != 0) {
+                    matricesValid = slotValid = mvpPushed = false;
+                    slot();
+                    GlState.dirty &= ~Dirty.MATRIX;
+                }
+            } else {
+                instanced = false;
+                if (nextPose + neededPoses > ModelParts.POSES) GlState.dirty |= Dirty.DESCRIPTORS;
+                if (!prepare(draw.array, Pipelines.TRIANGLES, draw.first, draw.count, false)) break;
+                topology(VK12.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
+                bindQuadIndices(draw.count);
+                storedArray = draw.array;
+                storedFlat = GlState.flatShade;
+                storedPoses = true;
+            }
+            if (posesAddress != written) {
+                written = posesAddress;
+                first = nextPose;
+                nextPose += count;
+                neededPoses = 0;
+                ModelParts.putPoses(parts, count, written, first, slot);
+            }
+            store(draw.first, draw.count, first + i);
+            if (perDrawVertices) flushHeld();
+        }
+        poses = false;
+    }
+
+    private static boolean poseRoom() {
+        if (posesAddress != 0 && nextPose + neededPoses <= ModelParts.POSES) return false;
+        posesAddress = Ring.alloc((long) ModelParts.POSES * ModelParts.POSE_SIZE, Vk.minUniformAlignment);
+        posesBuffer = Ring.buffer;
+        posesOffset = Ring.offset;
+        nextPose = 0;
+        return true;
+    }
+
+    private static void store(int first, int count, int instance) {
+        if (storedCount == MIN_INDIRECT - 1 && Vk.indirectInstances) {
+            storedTarget = Ring.alloc((long) Matrices.SLOTS * VkDrawIndexedIndirectCommand.SIZEOF, 4);
+            storedBuffer = Ring.buffer;
+            storedOffset = Ring.offset;
+        }
+        long at = STORED + (long) storedCount++ * VkDrawIndexedIndirectCommand.SIZEOF;
+        memPutInt(at, count / 4 * 6);
+        memPutInt(at + 4, 1);
+        memPutInt(at + 8, 0);
+        memPutInt(at + 12, first + vertexOffset);
+        memPutInt(at + 16, instance);
+    }
+
+    @SuppressWarnings("ReferenceEquality")
+    private static boolean joinsStored(GlVertexArray vertices) {
+        if (storedCount == 0 || storedCount == Matrices.SLOTS || vertices != storedArray || GlState.flatShade != storedFlat || poses != storedPoses) return false;
+        if (poses && nextPose + neededPoses > ModelParts.POSES) return false;
+        int dirty = GlState.dirty;
+        if ((dirty & ~(Dirty.MATRIX | Dirty.CONSTANTS | Dirty.FIXED)) != 0 || (dirty & Dirty.FIXED) != 0 && program.usesFixed) return false;
+        if ((dirty & Dirty.MATRIX) != 0 && slot + 1 == Matrices.SLOTS) return false;
+        if (Frames.cmd != recorded || !Passes.current()) return false;
+        return (dirty & Dirty.CONSTANTS) == 0 || pushedConstantsMatch(vertices.enabled);
+    }
+
+    private static void flushStored() {
+        int count = storedCount;
+        storedCount = 0;
+        if (count >= MIN_INDIRECT && Vk.indirectInstances) {
+            memCopy(STORED, storedTarget, (long) count * VkDrawIndexedIndirectCommand.SIZEOF);
+            VK12.vkCmdDrawIndexedIndirect(recorded, storedBuffer, storedOffset, count, VkDrawIndexedIndirectCommand.SIZEOF);
+            return;
+        }
+        for (int i = 0; i < count; i++) {
+            long at = STORED + (long) i * VkDrawIndexedIndirectCommand.SIZEOF;
+            VK12.vkCmdDrawIndexed(recorded, memGetInt(at), 1, 0, memGetInt(at + 12), memGetInt(at + 16));
+        }
+    }
+
     static void flushHeld() {
+        if (storedCount != 0) flushStored();
         int count = heldCount;
         if (count == 0) return;
         heldCount = 0;
         VK12.vkCmdDrawIndexed(recorded, count / 4 * 6, 1, 0, heldStart, heldInstance);
     }
 
-    /** Draws with the current state and the given vertex array. Handles all GL primitive modes including quads. */
     public static void arrays(GlVertexArray vertices, int mode, int first, int count, int instances, int baseInstance) {
         if (count <= 0 || instances <= 0) return;
         if (wideLines(mode)) {
@@ -255,7 +435,6 @@ public final class GlDraw {
         }
     }
 
-    /** {@code indices} is an offset into the element buffer, or a client address when there is none. */
     public static void elements(GlVertexArray vertices, int mode, int count, int type, long indices, int instances, int baseVertex, int baseInstance) {
         if (count <= 0 || instances <= 0) return;
         GlBuffer buffer = vertices.elementBuffer;
@@ -280,7 +459,6 @@ public final class GlDraw {
             first = min + baseVertex;
             vertexCount = max - min + 1;
         }
-        // Reading an index buffer may wait and submit, so it has to come before the state is bound.
         long source = rewrite ? buffer == null ? indices : GlBuffers.readable(buffer) + indices : 0;
         instanced = instanced(vertices, instances, baseInstance);
         if (!prepare(vertices, topologyClass(mode), first, vertexCount, true)) return;
@@ -305,7 +483,6 @@ public final class GlDraw {
         VK12.vkCmdDrawIndexed(Frames.cmd, count, instances, firstIndex, baseVertex + vertexOffset, baseInstance);
     }
 
-    /** Draws the runs between restart indices one by one, because Metal cannot choose the restart index or turn restarting off. */
     private static void restarting(GlVertexArray vertices, int mode, int count, int type, long indices, int instances, int baseVertex, int baseInstance) {
         boolean custom = GlFixed.primitiveRestart, fixed = GlFixed.primitiveRestartFixedIndex;
         int size = indexSize(type);
@@ -330,7 +507,6 @@ public final class GlDraw {
         }
     }
 
-    /** Many indexed draws that differ only in range; the terrain path. Pointers are the GL client arrays. */
     private static void multiElements(int mode, long counts, int type, long offsets, int drawCount, long baseVertices) {
         GlVertexArray vertices = GlState.vertexArray;
         GlBuffer buffer = vertices.elementBuffer;
@@ -401,7 +577,6 @@ public final class GlDraw {
         return mode >= GL11C.GL_LINES && mode <= GL11C.GL_LINE_STRIP && GlState.lineWidth > 1f && !Vk.wideLines && GlState.program == null;
     }
 
-    /** One instance per segment; the shader turns it into a quad. */
     private static void wideLineArrays(GlVertexArray vertices, int mode, int first, int count) {
         if (count < 2) return;
         instanced = true;
@@ -411,7 +586,6 @@ public final class GlDraw {
         int segments = mode == GL11C.GL_LINES ? count / 2 : mode == GL11C.GL_LINE_LOOP ? count : count - 1;
         int[] attribs = program.attribs;
         int half = attribs.length / 2;
-        // Tight copy of all attributes, with the first vertex repeated to close loops.
         int stride = 0;
         for (int i = 0; i < half; i++) {
             int source = attribs[i];
@@ -470,14 +644,14 @@ public final class GlDraw {
         return false;
     }
 
-    // command buffers are compared by identity
     @SuppressWarnings("ReferenceEquality")
     private static void variant(GlVertexArray vertices, int topology, boolean wide) {
         flushHeld();
         if (Frames.cmd != recorded || GlState.dirty == Dirty.ALL) reset();
         int mask = vertices.enabled;
-        int wanted = (topology == Pipelines.POINTS ? 1 : wide ? 2 : 0) | (instanced && !wide ? 4 : 0);
+        int wanted = (topology == Pipelines.POINTS ? 1 : wide ? 2 : 0) | (instanced && !wide ? 4 : 0) | (letters ? 8 : 0) | (poses ? 16 : 0);
         int dirty = GlState.dirty;
+        if ((dirty & Dirty.SWITCHES) != 0) dirty = dirty & ~Dirty.SWITCHES | Dirty.PROGRAM | Dirty.DESCRIPTORS;
         if (vertices != vertexArray || vertices.layoutVersion != layoutVersion) {
             vertexArray = vertices;
             layoutVersion = vertices.layoutVersion;
@@ -492,7 +666,6 @@ public final class GlDraw {
             topologyClass = topology;
             dirty |= Dirty.PIPELINE | Dirty.RASTER;
         }
-        // Points of user programs take their size from the pipeline.
         if (topology == Pipelines.POINTS && GlState.program != null) dirty |= Dirty.PIPELINE;
         GlState.dirty = dirty;
     }
@@ -507,7 +680,7 @@ public final class GlDraw {
         cullMode = frontFace = depthBits = stencilBits = -1;
         biasUnits = biasFactor = lineWidth = Float.NaN;
         matricesValid = slotValid = mvpPushed = false;
-        slotsAddress = 0;
+        slotsAddress = posesAddress = 0;
         GlState.dirty = Dirty.ALL;
     }
 
@@ -522,7 +695,6 @@ public final class GlDraw {
         return program.usesMatrixSlots && !instanced ? slot : baseInstance;
     }
 
-    /** Puts the matrices into a slot unless they are in one. Returns whether that is in another uniform buffer binding than before. */
     private static boolean slot() {
         if (slotValid && (!instanced || slot == 0)) return false;
         boolean next = slotsAddress == 0 || instanced || slot + 1 == Matrices.SLOTS;
@@ -540,7 +712,7 @@ public final class GlDraw {
     private static boolean bindProgram() {
         if ((GlState.dirty & Dirty.PROGRAM) != 0) {
             GlProgram next = GlState.program;
-            if (next == null) next = FixedFunction.program(arrayMask, (variant & 2) != 0, (variant & 1) != 0, variant >= 4);
+            if (next == null) next = FixedFunction.program(arrayMask, (variant & 2) != 0, (variant & 1) != 0, (variant & 4) != 0, (variant & 8) != 0, (variant & 16) != 0);
             if (next != program) {
                 program = next;
                 GlState.dirty |= Dirty.PIPELINE | Dirty.VERTEX | Dirty.DESCRIPTORS;
@@ -549,7 +721,6 @@ public final class GlDraw {
         return program != null && program.linked;
     }
 
-    // command buffers are compared by identity
     @SuppressWarnings("ReferenceEquality")
     private static boolean prepare(GlVertexArray vertices, int topology, int first, int count, boolean indexed) {
         variant(vertices, topology, false);
@@ -557,7 +728,6 @@ public final class GlDraw {
         if (perDrawVertices || (GlState.dirty & Dirty.VERTEX) != 0) {
             int groups = vertices(vertices, first, count, indexed);
             if (Frames.cmd != recorded) {
-                // Reading a GPU-written buffer submitted the commands, so nothing is bound any more.
                 reset();
                 bindProgram();
                 groups = vertices(vertices, first, count, indexed);
@@ -569,7 +739,6 @@ public final class GlDraw {
         return true;
     }
 
-    /** Groups the program's inputs into vertex bindings. Returns the number of bindings. */
     private static int vertices(GlVertexArray vertices, int first, int count, boolean indexed) {
         int[] attribs = program.attribs;
         int[] types = program.attribTypes;
@@ -579,7 +748,6 @@ public final class GlDraw {
         boolean client = false;
         for (int i = 0; i < attribs.length; i++) {
             int source = attribs[i];
-            // Generic attribute 0 and the vertex array are one input in compatibility GL, and the generic array wins.
             if (source == 0 || source == Attr.VERTEX) source = (vertices.enabled & 1) != 0 ? 0 : (vertices.enabled >> Attr.VERTEX & 1) != 0 ? Attr.VERTEX : source;
             if ((vertices.enabled >> source & 1) == 0) {
                 if (constants < 0) {
@@ -685,10 +853,6 @@ public final class GlDraw {
         return boundBuffers[0] != 0 && boundStride == groupStride[0];
     }
 
-    /**
-     * Interns the layout in the location scratch. For wide lines, locations from {@code half} on belong to the second
-     * vertex; there {@code locationPointer} holds plain offsets instead of pointers ({@code pointers == 0}).
-     */
     private static void buildLayout(int groups, int locations, int half, long pointers) {
         int[] data = layoutData;
         int at = 0;
@@ -709,7 +873,6 @@ public final class GlDraw {
         GlState.dirty |= Dirty.PIPELINE;
     }
 
-    /** Sends everything that changed. {@code groups} vertex bindings are in the group scratch, 0 = unchanged. */
     private static void finish(int groups) {
         int dirty = GlState.dirty;
         GlProgram program = GlDraw.program;
@@ -721,6 +884,7 @@ public final class GlDraw {
         }
         boolean uniforms = program.uniformsSize > 0 && (program.uniformsVersion != program.uploadedVersion || program.uploadedSerial != Frames.serial);
         boolean matrices = program.usesMatrixSlots ? slot() : program.usesMatrices && !matricesValid;
+        if (program.usesPoses) matrices |= poseRoom();
         if (uniforms || pushedProgram != program || matrices
                 || (dirty & (Dirty.DESCRIPTORS | Dirty.FRAMEBUFFER)) != 0 || program.usesFixed && (dirty & Dirty.FIXED) != 0) {
             descriptors(program, uniforms);
@@ -745,7 +909,6 @@ public final class GlDraw {
         if ((dirty & (Dirty.VIEWPORT | Dirty.SCISSOR | Dirty.FRAMEBUFFER)) != 0) viewport(cmd);
         if ((dirty & (Dirty.RASTER | Dirty.CONSTANTS)) != 0) raster(cmd);
         if ((dirty & Dirty.BLEND_COLOR) != 0) VK12.vkCmdSetBlendConstants(cmd, GlState.blendColor);
-        // The fixed block is written lazily, so its bit stays until a program that reads it is drawn with.
         GlState.dirty = program.usesFixed ? 0 : dirty & Dirty.FIXED;
     }
 
@@ -806,7 +969,6 @@ public final class GlDraw {
         return GlState.frontFace == GL11C.GL_CCW ? VK12.VK_FRONT_FACE_CLOCKWISE : VK12.VK_FRONT_FACE_COUNTER_CLOCKWISE;
     }
 
-    /** A render pass has both planes of a depth stencil image, so a test on one that GL did not attach has to be turned off. */
     private static boolean depthTest() {
         return GlState.depthTest && (Vk.dynamicRendering || GlFramebuffers.formats(GlState.drawFramebuffer.formatId).depth() != 0);
     }
@@ -895,6 +1057,8 @@ public final class GlDraw {
                 program.uploadedSerial = serial;
             }
             putBuffer(GlProgram.BINDING_UNIFORMS, program.uploadedBuffer, program.uploadedOffset, program.uniformsSize);
+        } else if (program.usesPoses) {
+            putBuffer(GlProgram.BINDING_UNIFORMS, posesBuffer, posesOffset, (long) ModelParts.POSES * ModelParts.POSE_SIZE);
         } else {
             putDummy(GlProgram.BINDING_UNIFORMS);
         }
@@ -1031,7 +1195,6 @@ public final class GlDraw {
         return buffer == null ? vertices.pointer[source] : GlBuffers.readable(buffer) + vertices.pointer[source];
     }
 
-    /** Rewrites an array the hardware cannot fetch (doubles, plain integers, odd strides) as vec4 in the ring. */
     private static void convertArray(int group, GlVertexArray vertices, int source, int shaderType, int first, int count, boolean indexed) {
         int stride = vertices.stride[source];
         long from = data(vertices, source);
@@ -1147,7 +1310,6 @@ public final class GlDraw {
         memPutInt(at + 8, c);
     }
 
-    /** Writes 32-bit indices for a mode Vulkan lacks to the ring. Returns their count. */
     private static int rewriteIndices(int mode, int count, long data, int size) {
         switch (mode) {
             case GL11.GL_QUADS -> {
@@ -1227,7 +1389,6 @@ public final class GlDraw {
             bindIndices(quadIndices, flat ? SMALL_VERTICES / 4 * 12L : 0, VK12.VK_INDEX_TYPE_UINT16);
             return;
         }
-        // shortcut: flat colors of a single draw above 65536 vertices come from vertex 0 and 3, add a second buffer if one shows up.
         if (vertices > bigQuadVertices) {
             if (bigQuadIndices != 0) Memory.destroyBuffer(bigQuadIndices, bigQuadAllocation);
             bigQuadVertices = Integer.highestOneBit(vertices - 1) << 1;
@@ -1242,7 +1403,6 @@ public final class GlDraw {
         bindIndices(bigQuadIndices, 0, VK12.VK_INDEX_TYPE_UINT32);
     }
 
-    /** Strips of four vertices, each as the two triangles that the strip has. */
     private static long stripIndices() {
         if (stripIndices == 0) {
             int strips = SMALL_VERTICES / 4;
@@ -1277,7 +1437,7 @@ public final class GlDraw {
 
     public static void glDrawArrays(int mode, int first, int count) {
         if (GlLists.recording && GlLists.recordArrays(GlState.vertexArray, mode, first, count)) return;
-        arrays(GlState.vertexArray, mode, first, count, 1, 0);
+        if (!boxes(GlState.vertexArray, mode, first, count)) arrays(GlState.vertexArray, mode, first, count, 1, 0);
     }
 
     public static void glDrawArraysInstanced(int mode, int first, int count, int instances) {
@@ -1341,7 +1501,6 @@ public final class GlDraw {
         nglMultiDrawElementsIndirect(mode, type, indirect, 1, 0);
     }
 
-    // shortcut: indirect commands are read on the CPU, switch to vkCmdDrawIndexedIndirect if a mod writes them on the GPU
     public static void nglMultiDrawArraysIndirect(int mode, long indirect, int drawCount, int stride) {
         GlBuffer buffer = GlState.drawIndirectBuffer;
         long at = buffer == null ? indirect : GlBuffers.readable(buffer) + indirect;

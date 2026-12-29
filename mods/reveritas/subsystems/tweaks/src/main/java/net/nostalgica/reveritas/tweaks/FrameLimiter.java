@@ -3,7 +3,6 @@ package net.nostalgica.reveritas.tweaks;
 import java.util.concurrent.locks.LockSupport;
 import org.lwjgl.opengl.Display;
 
-/** Waits for the next frame without drifting. Display.sync oversleeps and then waits a full interval again. */
 public final class FrameLimiter {
     private static final long SPIN_NANOS = 500_000L;
     private static long lastFrame = System.nanoTime();
@@ -11,7 +10,6 @@ public final class FrameLimiter {
     private FrameLimiter() {
     }
 
-    /** Returns whether it had to wait. */
     public static boolean limit(int fps) {
         if (fps <= 0) return false;
         long interval = 1_000_000_000L / fps, due = lastFrame + interval, now = System.nanoTime();

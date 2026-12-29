@@ -20,7 +20,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class Particles_Particle {
     @Unique
     private int reveritas$minX, reveritas$minY, reveritas$minZ, reveritas$maxX, reveritas$maxY, reveritas$maxZ;
-    /** Newest block change when the remembered range held only air, or -1. */
     @Unique
     private long reveritas$airSince = -1;
 
@@ -48,7 +47,6 @@ public abstract class Particles_Particle {
         return original.call(world, entity, box);
     }
 
-    /** Mods can still add boxes to an empty place. */
     @Unique
     private static List<AxisAlignedBB> reveritas$modBoxes(World world, AxisAlignedBB box) {
         List<AxisAlignedBB> boxes = new ArrayList<>();

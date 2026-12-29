@@ -36,7 +36,6 @@ import org.lwjgl.opengl.GL43C;
 import org.lwjgl.opengl.NVFogDistance;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** State queries. */
 public final class GlGet {
     public static final String[] EXTENSIONS = {
             "GL_ARB_base_instance", "GL_ARB_buffer_storage", "GL_ARB_compatibility", "GL_ARB_copy_buffer", "GL_ARB_debug_output", "GL_ARB_draw_elements_base_vertex", "GL_ARB_draw_instanced",
@@ -47,7 +46,6 @@ public final class GlGet {
             "GL_EXT_framebuffer_object", "GL_EXT_texture_filter_anisotropic", "GL_KHR_debug", "GL_NV_fog_distance"};
 
     private static final double[] VALUES = new double[16];
-    /** The values are colors or depths, which become integers by stretching -1..1 over the int range. */
     private static boolean stretched;
 
     private static long vendor, renderer, version, shadingLanguage, extensions;
@@ -224,7 +222,6 @@ public final class GlGet {
         return one(texture == null ? 0 : texture.name);
     }
 
-    /** glDrawBuffer value of a fragment output. */
     static int drawBuffer(GlFramebuffer framebuffer, int output) {
         return buffer(framebuffer, output < framebuffer.drawBufferCount ? framebuffer.drawBuffers[output] : -1);
     }
@@ -253,7 +250,6 @@ public final class GlGet {
         });
     }
 
-    /** Puts the value of a state variable into VALUES and returns how many there are, 0 after an error. */
     private static int fetch(int name) {
         stretched = false;
         return switch (name) {
@@ -319,7 +315,6 @@ public final class GlGet {
             case GL11C.GL_LINE_WIDTH -> one(GlState.lineWidth);
             case GL11.GL_LINE_STIPPLE_PATTERN -> one(GlFixed.stipplePattern & 0xFFFF);
             case GL11.GL_LINE_STIPPLE_REPEAT -> one(GlFixed.stippleFactor);
-            // Wide lines are drawn as triangles where the device cannot.
             case GL11C.GL_LINE_WIDTH_RANGE, GL12.GL_ALIASED_LINE_WIDTH_RANGE -> two(1, Math.max(Vk.maxLineWidth, 64));
             case GL11C.GL_LINE_WIDTH_GRANULARITY, GL11C.GL_POINT_SIZE_GRANULARITY -> one(0.125);
             case GL11C.GL_POINT_SIZE -> one(GlState.pointSize);
@@ -624,7 +619,6 @@ public final class GlGet {
         texEnv(target, name, out, true);
     }
 
-    /** Fills VALUES like {@link #fetch(int)}. */
     private static int texGen(int coordinate, int name) {
         int unit = GlState.activeTexture, c = coordinate - GL11.GL_S;
         stretched = false;

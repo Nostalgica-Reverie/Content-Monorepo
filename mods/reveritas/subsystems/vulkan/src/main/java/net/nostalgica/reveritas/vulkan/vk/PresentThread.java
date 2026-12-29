@@ -19,7 +19,6 @@ final class PresentThread {
     private PresentThread() {
     }
 
-    /** Runs {@code frame} here or on the present thread, whichever {@link FramePath} picked, once the previous one is done. */
     static void handOff(Runnable frame) {
         drain();
         VulkanHooks.frameHandedOff();
@@ -38,12 +37,10 @@ final class PresentThread {
         if (workerParked) LockSupport.unpark(thread);
     }
 
-    /** Whether the present thread still has a frame. */
     static boolean busy() {
         return job != null;
     }
 
-    /** Waits until the present thread is done with its frame. Throws when that frame failed or the driver never returns. */
     static void drain() {
         if (job != null) await();
         Throwable thrown = failure;
@@ -82,7 +79,6 @@ final class PresentThread {
         } finally {
             running = false;
             worker = null;
-            // A thread that is stuck in the driver never ends. It does not keep the process alive.
             if (thread != null && !Frames.hung) join(thread);
         }
     }

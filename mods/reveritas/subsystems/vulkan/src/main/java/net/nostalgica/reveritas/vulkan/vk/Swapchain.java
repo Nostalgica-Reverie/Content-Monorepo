@@ -22,37 +22,26 @@ import net.nostalgica.reveritas.vulkan.gl.GlState;
 import net.nostalgica.reveritas.vulkan.gl.GlTexture;
 import net.nostalgica.reveritas.vulkan.gl.Passes;
 
-/** Presents the default framebuffer. */
 public final class Swapchain {
     private static final int ACQUIRE_SEMAPHORES = 4;
     private static final long ACQUIRE_NANOS = 5_000_000_000L;
 
-    /** Set by the window: false selects the lowest-latency mode without a frame cap. */
     public static boolean vsync;
-    /** Set by the window: gets the next image right after a frame instead of before its present commands. */
     public static boolean earlyAcquire = true;
-    /** Set by the window: nothing is presented while it is minimised. */
     public static boolean minimized;
-    /** Set by the main loop: the next frame comes right away, so this one may be left out when presents are slow. */
-    public static boolean anotherFrameFollows;
-    /** Set by the window: of its display in Hz, or 0. */
-    public static int refreshRate;
 
     private static long swapchain;
     private static int format;
     private static int width, height;
     private static boolean createdVsync;
-    /** Whether the present mode does not wait for the display. */
     private static boolean uncapped;
     private static boolean stale = true;
+    private static boolean refused;
     private static long[] images = {};
     private static long[] presentSemaphores = {};
-    /** Each frame in flight can hold one, and an acquire follows the wait that ended the oldest frame. */
     private static final long[] acquireSemaphores = new long[ACQUIRE_SEMAPHORES];
     private static int acquireIndex;
-    /** Image that was acquired for the next frame, or -1. */
     private static int early = -1;
-    /** Image of the frame being submitted. */
     private static int presenting;
 
     private Swapchain() {
@@ -68,7 +57,7 @@ public final class Swapchain {
             return;
         }
         int image = -1;
-        if (visible && !leaveOut()) {
+        if (visible) {
             MacPresenter.hide();
             image = nextImage(source);
         }
@@ -85,21 +74,12 @@ public final class Swapchain {
         Frames.submit(takeSemaphore(), presentSemaphores[image]);
     }
 
-    private static boolean leaveOut() {
-        if (!anotherFrameFollows || !uncapped || swapchain == 0 || createdVsync != vsync) return false;
-        PresentThread.drain();
-        return !stale && !PresentPace.due(System.nanoTime());
-    }
-
-    /** Presents the image of the frame that was just submitted, on the thread that submitted it. */
     static void queuePresent() {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             VkPresentInfoKHR info = VkPresentInfoKHR.calloc(stack).sType$Default().pWaitSemaphores(stack.longs(presentSemaphores[presenting]))
                     .swapchainCount(1).pSwapchains(stack.longs(swapchain)).pImageIndices(stack.ints(presenting));
             VulkanHooks.beforePresent(Vk.queue, info, stack);
-            long start = System.nanoTime();
             int result = KHRSwapchain.vkQueuePresentKHR(Vk.queue, info);
-            PresentPace.presented(start, System.nanoTime(), refreshRate);
             VulkanHooks.afterPresent(Vk.queue, info, result, stack);
             if (result == KHRSwapchain.VK_ERROR_OUT_OF_DATE_KHR || result == KHRSwapchain.VK_SUBOPTIMAL_KHR) stale = true;
             else Vk.check(result, "present");
@@ -117,7 +97,6 @@ public final class Swapchain {
         Frames.submit();
     }
 
-    /** Image to draw the frame into, or -1 when there is none this time. */
     private static int nextImage(GlTexture source) {
         PresentThread.drain();
         if (stale || createdVsync != vsync) create(source);
@@ -131,7 +110,6 @@ public final class Swapchain {
         return image;
     }
 
-    /** Gets the image of the next frame now, unless that frame goes to the present thread. */
     static void acquireEarly() {
         if (!earlyAcquire || early >= 0 || swapchain == 0 || minimized || createdVsync != vsync || !FramePath.nextFrameAcquiresEarly(uncapped)) return;
         PresentThread.drain();
@@ -152,14 +130,12 @@ public final class Swapchain {
         }
     }
 
-    /** The semaphore of the image acquired last. Whoever takes it has to wait on it. */
     private static long takeSemaphore() {
         long semaphore = acquireSemaphores[acquireIndex];
         acquireIndex = (acquireIndex + 1) % ACQUIRE_SEMAPHORES;
         return semaphore;
     }
 
-    /** Drops the early image. Only a wait makes its semaphore usable again. */
     private static void discardEarly() {
         early = -1;
         try (MemoryStack stack = MemoryStack.stackPush()) {
@@ -178,7 +154,6 @@ public final class Swapchain {
         region.srcSubresource().aspectMask(VK12.VK_IMAGE_ASPECT_COLOR_BIT).layerCount(1);
         region.dstSubresource().aspectMask(VK12.VK_IMAGE_ASPECT_COLOR_BIT).layerCount(1);
         int copyWidth = Math.min(width, source.width), copyHeight = Math.min(height, source.height);
-        // GL's first row is the bottom one.
         region.srcOffsets(1).set(copyWidth, copyHeight, 1);
         region.dstOffsets(0).set(0, copyHeight, 0);
         region.dstOffsets(1).set(copyWidth, 0, 1);
@@ -202,12 +177,13 @@ public final class Swapchain {
         release();
         try (MemoryStack stack = MemoryStack.stackPush()) {
             if (acquireSemaphores[0] == 0) for (int i = 0; i < ACQUIRE_SEMAPHORES; i++) acquireSemaphores[i] = semaphore(stack);
-            if (format == 0) format = pickFormat(stack);
             try {
+                if (format == 0) format = pickFormat(stack);
                 configure(stack, source);
+                refused = false;
             } catch (IllegalStateException e) {
-                // A window that changes modes can refuse a swapchain for a moment.
-                Vk.LOGGER.warn("No swapchain for this frame: {}", e.getMessage());
+                if (!refused) Vk.LOGGER.warn("Can't show frames for now: {}", e.getMessage());
+                refused = true;
                 release();
             }
         }
@@ -219,7 +195,6 @@ public final class Swapchain {
         int fixed = capabilities.currentExtent().width();
         width = fixed != -1 ? fixed : Math.clamp(source.width, capabilities.minImageExtent().width(), capabilities.maxImageExtent().width());
         height = fixed != -1 ? capabilities.currentExtent().height() : Math.clamp(source.height, capabilities.minImageExtent().height(), capabilities.maxImageExtent().height());
-        // A minimised window has no size; keep rendering without presenting.
         if (width == 0 || height == 0) return;
         int mode = presentMode(stack);
         uncapped = mode == KHRSurface.VK_PRESENT_MODE_IMMEDIATE_KHR || mode == KHRSurface.VK_PRESENT_MODE_MAILBOX_KHR;
@@ -247,7 +222,6 @@ public final class Swapchain {
         }
         createdVsync = vsync;
         stale = false;
-        PresentPace.reset();
     }
 
     private static long semaphore(MemoryStack stack) {
@@ -284,7 +258,6 @@ public final class Swapchain {
         return best;
     }
 
-    /** The window changed size, so the next present recreates the swapchain. */
     public static void resized() {
         stale = true;
     }
@@ -303,7 +276,13 @@ public final class Swapchain {
         stale = true;
     }
 
-    /** Waits until no other thread uses the queue. */
+    static void releaseWindow() {
+        PresentThread.drain();
+        release();
+        format = 0;
+        stale = true;
+    }
+
     static void drain() {
         PresentThread.drain();
     }

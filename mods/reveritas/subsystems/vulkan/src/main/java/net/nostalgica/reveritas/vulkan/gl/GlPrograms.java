@@ -18,7 +18,6 @@ import net.nostalgica.reveritas.vulkan.shader.LinkedShaders.Uniform;
 import net.nostalgica.reveritas.vulkan.shader.ProgramBuilder;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Shader and program objects and their uniforms. Shaders and programs share one name space, as in GL. */
 public final class GlPrograms {
     private static final int FLOAT = 0, INT = 1, UINT = 2, BOOL = 3;
 
@@ -43,13 +42,10 @@ public final class GlPrograms {
         final Map<String, Integer> locations = new HashMap<>();
         String log = "";
         boolean deleted, validated;
-        /** Null until a link succeeds; a failed relink of a program in use keeps the old executable running in GlState. */
         GlProgram linked;
         LinkedShaders info;
-        /** Per location: std140 offset, or the sampler or texel buffer index; -1 for unused locations. */
         int[] offsets = {};
         Uniform[] uniforms = {};
-        /** Array elements from this location to the end of the array. */
         int[] remaining = {};
         byte[] kinds = {}, rows = {}, columns = {};
 
@@ -60,7 +56,6 @@ public final class GlPrograms {
 
     private static Object[] objects = new Object[64];
     private static int nextName = 1;
-    /** Program object behind GlState.program. */
     private static Program current;
 
     private GlPrograms() {
@@ -102,7 +97,6 @@ public final class GlPrograms {
         if (address != 0) MemoryUtil.memPutInt(address, value);
     }
 
-    /** glGet*Log, glGet*Name and glGetShaderSource all return text the same way. */
     private static void putText(String text, int capacity, long length, long address) {
         byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
         int count = Math.max(0, Math.min(bytes.length, capacity - 1));
@@ -164,7 +158,6 @@ public final class GlPrograms {
         objects[program.name] = null;
     }
 
-    /** Frees every program before the device goes away. Call before Frames.destroy. */
     public static void destroy() {
         glUseProgram(0);
         for (Object object : objects) if (object instanceof Program program) free(program);
@@ -250,7 +243,6 @@ public final class GlPrograms {
             program.log = e.getMessage();
         }
         if (previous != null) {
-            // shortcut: a failed relink of the bound program falls back to fixed function instead of the old executable.
             if (program == current) {
                 GlState.program = program.linked;
                 GlState.dirty |= Dirty.PROGRAM | Dirty.DESCRIPTORS | Dirty.CONSTANTS | Dirty.VERTEX;
@@ -292,7 +284,6 @@ public final class GlPrograms {
         }
     }
 
-    /** Kind, rows and columns of a uniform type. Samplers count as one int. */
     private static int[] shape(int type) {
         return switch (type) {
             case 0x1406 -> new int[]{FLOAT, 1, 1};
@@ -328,7 +319,6 @@ public final class GlPrograms {
         if (previous != null && previous.deleted && previous != program) free(previous);
     }
 
-    /** Name of the program in use, for GL_CURRENT_PROGRAM. */
     public static int currentProgram() {
         return current == null ? 0 : current.name;
     }
@@ -373,7 +363,6 @@ public final class GlPrograms {
             case 0x8B8A -> putInt(out, longestName(info.attributes.stream().map(LinkedShaders.Attribute::name).toList()));
             case 0x8A36 -> putInt(out, info.uniformBlocks.size());
             case 0x8A35 -> putInt(out, longestName(info.uniformBlocks.stream().map(LinkedShaders.Block::name).toList()));
-            // Binary length, retrievable hint, separable, transform feedback varyings, atomic counters.
             case 0x8741, 0x8257, 0x8258, 0x8C83, 0x8C76, 0x92D9 -> putInt(out, 0);
             case 0x8C7F -> putInt(out, 0x8C8C);
             default -> error(GL11C.GL_INVALID_ENUM);
@@ -683,7 +672,6 @@ public final class GlPrograms {
         nglGetAttachedShaders(name, capacity, count, out);
     }
 
-    /** Checks a uniform call and returns the number of elements to write, 0 to ignore the call. */
     private static int elements(Program program, int location, int count, int rows, int columns, int kind) {
         if (location == -1) return 0;
         if (program == null || program.linked == null || location < 0 || location >= program.uniforms.length || program.uniforms[location] == null
@@ -699,7 +687,6 @@ public final class GlPrograms {
         if (program == current) GlState.dirty |= Dirty.CONSTANTS;
     }
 
-    /** Writes one raw component. Returns whether it changed. */
     private static boolean store(long address, int bits) {
         if (MemoryUtil.memGetInt(address) == bits) return false;
         MemoryUtil.memPutInt(address, bits);
@@ -788,7 +775,6 @@ public final class GlPrograms {
         if (change) changed(program);
     }
 
-    /** glGetUniform: {@code wanted} is the kind to convert to, 4 for double. */
     private static void read(int name, int location, long out, int wanted, int capacity) {
         Program program = linkedProgram(name);
         if (program == null) return;
@@ -1071,7 +1057,6 @@ public final class GlPrograms {
         if (program != null) uniform(program, location, (float) x, (float) y, (float) z, (float) w);
     }
 
-    /** Pointer arguments of calls in a display list. Lives as long as the process: lists with uniforms are rare and small. */
     private static long copy(long values, long size) {
         long out = MemoryUtil.nmemAllocChecked(Math.max(size, 1));
         MemoryUtil.memCopy(values, out, size);

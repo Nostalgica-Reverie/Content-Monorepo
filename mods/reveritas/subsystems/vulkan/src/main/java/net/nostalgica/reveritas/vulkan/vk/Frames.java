@@ -23,12 +23,7 @@ import net.nostalgica.reveritas.vulkan.gl.GlQueries;
 import net.nostalgica.reveritas.vulkan.gl.GlState;
 import net.nostalgica.reveritas.vulkan.gl.Passes;
 
-/**
- * Command recording and submission. One submission = the upload buffer followed by the main buffer. Submissions are
- * numbered by {@link #serial}, signalled on one timeline semaphore.
- */
 public final class Frames {
-    /** Set by the window before {@link Vk#init}. */
     public static int inFlight = 2;
     static final long HANG_NANOS = 5_000_000_000L;
 
@@ -39,17 +34,13 @@ public final class Frames {
         VkCommandBuffer present;
         long serial;
         boolean uploads;
-        /** Semaphores around the present commands, 0 without them. */
         long wait, signal;
         final ArrayList<Runnable> deferred = new ArrayList<>();
     }
 
-    /** Serial of the submission being recorded. Starts at 1. */
     public static long serial = 1;
-    /** Main command buffer being recorded; never null after Vk.init. */
     public static VkCommandBuffer cmd;
 
-    /** Set once the GPU stopped answering. Vulkan calls that wait for it without a limit would block forever then. */
     public static boolean hung;
 
     private static final ArrayDeque<Slot> PENDING = new ArrayDeque<>();
@@ -57,7 +48,6 @@ public final class Frames {
     private static final long[] FRAME_SERIALS = new long[4];
     private static int frameIndex;
     private static Slot slot;
-    /** The slot of the frame that {@link PresentThread} has. */
     private static Slot handedOff;
     private static final Runnable SUBMIT_AND_PRESENT = Frames::submitAndPresent;
     private static boolean uploadOpen;
@@ -111,24 +101,20 @@ public final class Frames {
         }
     }
 
-    /** Command buffer that runs before {@link #cmd} in the same submission, for uploads and initial layout transitions. */
     public static VkCommandBuffer uploadCmd() {
         if (!uploadOpen) {
             start(slot.upload);
             uploadOpen = true;
-            // Earlier submissions may still read what gets overwritten here.
             fullBarrier(slot.upload);
         }
         return slot.upload;
     }
 
-    /** Command buffer that runs after {@link #cmd} once the swapchain image is free. Needs {@link #submit(long, long)} next. */
     static VkCommandBuffer presentCmd() {
         start(slot.present);
         return slot.present;
     }
 
-    /** Makes every earlier write visible to every later command. Must be outside a render pass. */
     public static void fullBarrier(VkCommandBuffer buffer) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             VkMemoryBarrier2.Buffer barrier = VkMemoryBarrier2.calloc(1, stack).sType$Default()
@@ -140,15 +126,10 @@ public final class Frames {
         }
     }
 
-    /** Ends the render pass, submits everything recorded so far and starts a new submission. Does not wait. */
     public static void submit() {
         submit(0, 0);
     }
 
-    /**
-     * As {@link #submit()}. With semaphores (0 = none) {@link #presentCmd} goes along, and only that one waits, so the GPU
-     * starts on the frame while the screen still shows the image. The present follows, both maybe on {@link PresentThread}.
-     */
     static void submit(long wait, long signal) {
         Passes.end();
         GlQueries.suspend();
@@ -206,7 +187,6 @@ public final class Frames {
         long done = completed();
         while (!PENDING.isEmpty() && PENDING.peek().serial <= done) {
             Slot finished = PENDING.poll();
-            // Index loop: an action may defer more work, but that lands in the slot being recorded.
             for (int i = 0; i < finished.deferred.size(); i++) finished.deferred.get(i).run();
             finished.deferred.clear();
             Vk.check(VK12.vkResetCommandPool(Vk.device, finished.pool, 0), "reset a command pool");
@@ -215,17 +195,14 @@ public final class Frames {
         BackgroundDestroyer.flush();
     }
 
-    /** Highest serial the GPU has finished. Cheap; caches and polls the timeline semaphore. */
     public static long completed() {
         if (completed < serial - 1) {
             long done = finished();
-            // The GPU can be done before the call that submitted the work returns, which may still use what gets freed next.
             completed = PresentThread.busy() ? Math.min(done, serial - 2) : done;
         }
         return completed;
     }
 
-    /** As {@link #completed()} without the cache, for any thread. */
     static long finished() {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             LongBuffer value = stack.mallocLong(1);
@@ -234,7 +211,6 @@ public final class Frames {
         }
     }
 
-    /** Waits until {@code target} finished, submitting first if it is still being recorded. False on timeout. */
     public static boolean waitFor(long target, long timeoutNanos) {
         if (target >= serial) submit();
         if (completed >= target) return true;
@@ -245,14 +221,12 @@ public final class Frames {
         return true;
     }
 
-    /** Waits until {@code target} finished, submitting first if it is still being recorded. Throws when the GPU hangs. */
     public static void finish(long target) {
         if (waitFor(target, HANG_NANOS)) return;
         hung = true;
         throw new IllegalStateException("The GPU did not finish its work within " + HANG_NANOS / 1_000_000_000 + " seconds");
     }
 
-    /** Waits for a submission from any thread. False on timeout. */
     static boolean await(long target, long timeoutNanos) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             int result = VK12.vkWaitSemaphores(Vk.device, VkSemaphoreWaitInfo.calloc(stack).sType$Default().semaphoreCount(1)
@@ -262,19 +236,16 @@ public final class Frames {
         }
     }
 
-    /** Waits until the queue is empty. Throws when the GPU hangs, as this wait has no limit. */
     static void waitIdle() {
         PresentThread.drain();
         if (hung) throw new IllegalStateException("The GPU stopped answering");
         VK12.vkQueueWaitIdle(Vk.queue);
     }
 
-    /** Runs {@code action} on the render thread once the submission being recorded has finished on the GPU. */
     public static void defer(Runnable action) {
         slot.deferred.add(action);
     }
 
-    /** End of frame: blits the default framebuffer to the swapchain, submits, presents, paces frames in flight. */
     public static void present() {
         if (Vk.surface == 0) submit();
         else Swapchain.present();

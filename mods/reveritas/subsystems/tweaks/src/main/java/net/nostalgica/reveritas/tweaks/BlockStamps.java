@@ -5,7 +5,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-/** Tells whether any block in a few chunks changed since the last look. */
 public final class BlockStamps {
     private static long counter;
 
@@ -16,7 +15,6 @@ public final class BlockStamps {
         return ++counter;
     }
 
-    /** The newest change in the given chunks, or -1 when one of them can't be asked. */
     public static long newest(World world, int minChunkX, int minChunkZ, int maxChunkX, int maxChunkZ) {
         long newest = 0;
         for (int x = minChunkX; x <= maxChunkX; x++) {

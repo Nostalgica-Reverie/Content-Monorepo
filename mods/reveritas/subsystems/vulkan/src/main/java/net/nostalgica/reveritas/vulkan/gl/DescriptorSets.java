@@ -11,7 +11,6 @@ import org.lwjgl.vulkan.VkDescriptorSetAllocateInfo;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Transient descriptor sets for drivers without push descriptors. */
 final class DescriptorSets {
     private static final int SETS = 1024;
     private static final ArrayDeque<Long> FREE = new ArrayDeque<>();

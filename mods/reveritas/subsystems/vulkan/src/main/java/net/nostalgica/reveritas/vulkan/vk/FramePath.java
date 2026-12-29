@@ -1,9 +1,5 @@
 package net.nostalgica.reveritas.vulkan.vk;
 
-/**
- * Chooses between the render thread and the present thread for the submit and present of each frame. It measures windows of
- * frames on both, keeps the faster one and tries the slower one again from time to time.
- */
 final class FramePath {
     private static final int WINDOW_FRAMES = 128;
     private static final int PROBE_WINDOWS = 16;

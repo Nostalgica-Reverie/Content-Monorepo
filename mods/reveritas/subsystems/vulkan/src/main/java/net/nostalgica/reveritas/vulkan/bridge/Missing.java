@@ -4,7 +4,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Target of GL functions without an implementation. */
 public final class Missing {
     public static final Set<String> SEEN = ConcurrentHashMap.newKeySet();
 

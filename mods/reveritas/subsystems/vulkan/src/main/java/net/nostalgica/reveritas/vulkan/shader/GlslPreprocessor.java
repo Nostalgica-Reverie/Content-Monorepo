@@ -9,7 +9,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Runs the GLSL preprocessor, so that later stages see plain tokens without directives, macros or comments. */
 final class GlslPreprocessor {
     private static final String[] EXTENSIONS = {
             "GL_ARB_explicit_attrib_location", "GL_ARB_explicit_uniform_location", "GL_ARB_shader_texture_lod", "GL_ARB_shading_language_420pack",
@@ -48,7 +47,6 @@ final class GlslPreprocessor {
         if (version >= 150) define(core ? "GL_core_profile" : "GL_compatibility_profile", "1");
         run(text);
         for (int i = 0; i + 1 < output.size(); i++) {
-            // The GL_EXT_gpu_shader4 spelling of uint.
             if (!output.get(i).is("unsigned") || !output.get(i + 1).is("int")) continue;
             output.set(i, output.get(i).with("uint"));
             output.remove(i + 1);
@@ -60,7 +58,6 @@ final class GlslPreprocessor {
         macros.put(name, new Macro(null, tokenize(value, 0)));
     }
 
-    /** The version decides the value of __VERSION__, and drivers accept the directive after other lines. */
     private void findVersion(String text) {
         for (String line : text.split("\n")) {
             String trimmed = line.strip();
@@ -74,7 +71,6 @@ final class GlslPreprocessor {
         }
     }
 
-    /** Also joins continued lines; the removed newlines come back after the logical line so numbering stays right. */
     private static String stripComments(String text) {
         StringBuilder out = new StringBuilder(text.length());
         int owed = 0;
@@ -144,7 +140,6 @@ final class GlslPreprocessor {
         return out;
     }
 
-    /** Accepts "1f" and drops the double suffix: Metal has no doubles, they all become floats. */
     private static String number(String text, boolean hex) {
         if (hex) return text;
         String lower = text.toLowerCase(Locale.ROOT);
@@ -293,7 +288,6 @@ final class GlslPreprocessor {
             Set<String> inner = new HashSet<>(hidden);
             inner.add(token.text());
             List<Token> expanded = expand(body, inner);
-            // A macro may expand to the name of a function-like macro whose arguments follow the use.
             if (!expanded.isEmpty() && i + 1 < tokens.size() && tokens.get(i + 1).is("(")) {
                 Token last = expanded.getLast();
                 Macro follow = last.ident() && !inner.contains(last.text()) ? macros.get(last.text()) : null;

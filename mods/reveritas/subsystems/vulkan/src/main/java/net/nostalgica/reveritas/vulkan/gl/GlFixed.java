@@ -21,18 +21,13 @@ import org.lwjgl.opengl.GL32C;
 import org.lwjgl.opengl.GL43C;
 import org.lwjgl.opengl.NVFogDistance;
 
-/** Render state setters: enables, blending, depth, stencil, raster, fog, lighting, texture environment and generation. */
 public final class GlFixed {
-    // State with no slot in GlState.
     public static boolean primitiveRestart, primitiveRestartFixedIndex;
     public static int primitiveRestartIndex;
     public static boolean pointSprite, programPointSize, colorSum;
-    /** GL_FRAGMENT_DEPTH (default) or GL_FOG_COORDINATE. */
     public static int fogCoordSource = GL14.GL_FRAGMENT_DEPTH;
     public static boolean separateSpecular;
-    /** Bit per unit: gl_TexCoord is replaced by the point coordinate. */
     public static int coordReplace;
-    /** Size min, max, fade threshold, distance attenuation a, b, c. */
     public static final float[] pointParameters = {0f, 8192f, 1f, 1f, 0f, 0f};
     public static int pointSpriteOrigin = GL20C.GL_UPPER_LEFT;
     public static int stippleFactor = 1, stipplePattern = 0xFFFF;
@@ -45,7 +40,6 @@ public final class GlFixed {
     static boolean sampleCoverageInvert;
     static final int[] hints = {GL11C.GL_DONT_CARE, GL11C.GL_DONT_CARE, GL11C.GL_DONT_CARE, GL11C.GL_DONT_CARE, GL11C.GL_DONT_CARE, GL11C.GL_DONT_CARE};
 
-    /** Enables that only glIsEnabled and the attribute stack see, bit per {@link #otherBit}. */
     static int others = 1 | 2;
 
     private static final float[] INVERSE = new float[16];
@@ -54,7 +48,6 @@ public final class GlFixed {
     private GlFixed() {
     }
 
-    /** GL keeps the first error until it is read. */
     static void error(int code) {
         if (GlState.error == 0) GlState.error = code;
     }
@@ -264,7 +257,7 @@ public final class GlFixed {
         int mask = with(GlState.textureEnabled[unit], 1 << slot, on);
         if (GlState.textureEnabled[unit] == mask) return;
         GlState.textureEnabled[unit] = mask;
-        GlState.dirty |= Dirty.PROGRAM | Dirty.DESCRIPTORS;
+        GlState.dirty |= unit == 0 && slot == GlState.T_2D ? Dirty.SWITCHES : Dirty.PROGRAM | Dirty.DESCRIPTORS;
     }
 
     private static int otherBit(int cap) {
@@ -394,7 +387,6 @@ public final class GlFixed {
         if (put(GlState.blendColor, 0, r, g, b, a)) GlState.dirty |= Dirty.BLEND_COLOR;
     }
 
-    /** Stores four values, true when any changed. */
     private static boolean put(float[] target, int at, float a, float b, float c, float d) {
         if (target[at] == a && target[at + 1] == b && target[at + 2] == c && target[at + 3] == d) return false;
         target[at] = a;
@@ -484,7 +476,6 @@ public final class GlFixed {
             return;
         }
         if (face != GL11C.GL_FRONT) polygonModeBack = mode;
-        // shortcut: Vulkan has one mode for both faces and the front one wins, upgrade when a mod needs two.
         if (face == GL11C.GL_BACK || GlState.polygonMode == mode) return;
         GlState.polygonMode = mode;
         GlState.dirty |= Dirty.PIPELINE | Dirty.RASTER;
@@ -600,7 +591,6 @@ public final class GlFixed {
         GlState.viewportY = y;
         GlState.viewportWidth = width;
         GlState.viewportHeight = height;
-        // Wide lines and points read the viewport size from the fixed block.
         GlState.dirty |= Dirty.VIEWPORT | Dirty.FIXED;
     }
 
@@ -740,7 +730,6 @@ public final class GlFixed {
         GlState.clearStencil = value;
     }
 
-    /** Integer colors cover the whole int range. */
     private static float normalized(int value) {
         return (float) Math.max(value / 2147483647.0, -1.0);
     }
@@ -829,7 +818,6 @@ public final class GlFixed {
                 if (!put(light, 0, m[0] * a + m[4] * b + m[8] * c + m[12] * d, m[1] * a + m[5] * b + m[9] * c + m[13] * d,
                         m[2] * a + m[6] * b + m[10] * c + m[14] * d, m[3] * a + m[7] * b + m[11] * c + m[15] * d))
                     return;
-                // Directional and positional lights use different shaders.
                 if (w == 0f != (light[3] == 0f)) GlState.dirty |= Dirty.PROGRAM;
             }
             case GL11.GL_AMBIENT -> {
@@ -948,7 +936,6 @@ public final class GlFixed {
         }
     }
 
-    // shortcut: one material for both faces and GL_BACK is ignored, upgrade when a mod uses two-sided materials.
     static void material(int face, int name, float a, float b, float c, float d) {
         if (GlLists.recording && GlLists.add(() -> material(face, name, a, b, c, d))) return;
         if (face == GL11C.GL_BACK) return;
@@ -975,7 +962,6 @@ public final class GlFixed {
             }
         };
         if (!changed) return;
-        // Properties that follow the color cannot be set by hand.
         trackMaterial();
         GlState.dirty |= name == GL11.GL_SPECULAR ? Dirty.FIXED | Dirty.PROGRAM : Dirty.FIXED;
     }
@@ -1009,7 +995,6 @@ public final class GlFixed {
         GlState.dirty |= Dirty.PROGRAM | Dirty.FIXED;
     }
 
-    /** Copies the current color into the material properties that follow it. */
     static void trackMaterial() {
         if (!GlState.colorMaterial || GlState.colorMaterialFace == GL11C.GL_BACK) return;
         float r = GlState.colorR, g = GlState.colorG, b = GlState.colorB, a = GlState.colorA;
@@ -1023,11 +1008,9 @@ public final class GlFixed {
                 put(GlState.material, 4, r, g, b, a);
             }
         }
-        // The fixed-function shader takes these from the vertex color, only gl_FrontMaterial reads the block.
         if (GlState.program != null) GlState.dirty |= Dirty.FIXED;
     }
 
-    /** Index into GlState.texEnv, or -1. */
     static int texEnvIndex(int name) {
         return switch (name) {
             case GL11.GL_TEXTURE_ENV_MODE -> 0;
@@ -1123,7 +1106,6 @@ public final class GlFixed {
         }
     }
 
-    /** Stores plane * inverse(modelview), true when it changed. */
     private static boolean toEyePlane(float[] target, int at, float a, float b, float c, float d) {
         float[] i = INVERSE;
         if (!Matrices.invert(Matrices.modelview, i)) return put(target, at, a, b, c, d);
@@ -1169,7 +1151,6 @@ public final class GlFixed {
         else if (toEyePlane(GlState.clipPlanes[index], 0, a, b, c, d)) GlState.dirty |= Dirty.FIXED;
     }
 
-    // shortcut: stored for glGetPolygonStipple but not drawn, upgrade when a mod uses polygon stipple.
     public static void nglPolygonStipple(long pattern) {
         if (GlState.pixelUnpackBuffer != null) return;
         for (int i = 0; i < 128; i++) polygonStipple[i] = memGetByte(pattern + i);
@@ -1241,7 +1222,6 @@ public final class GlFixed {
     public static void nglFeedbackBuffer(int size, int type, long buffer) {
     }
 
-    /** Only GL_RENDER exists, so there are never hits to report. */
     public static int glRenderMode(int mode) {
         return 0;
     }

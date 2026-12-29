@@ -11,14 +11,11 @@ import org.lwjgl.vulkan.VkBufferCreateInfo;
 import org.lwjgl.vulkan.VkImageCreateInfo;
 import org.lwjgl.vulkan.VkPhysicalDeviceMemoryProperties;
 
-/** VMA allocations. Results are returned through the static fields, which the next call overwrites. */
 public final class Memory {
-    /** Vertex, index, uniform, storage, texel, indirect and both transfer directions. */
     public static final int BUFFER_USAGE = 0x1F7;
 
     public static long handle;
     public static long allocation;
-    /** Host address when the allocation is host visible, else 0. */
     public static long mapped;
 
     private Memory() {
@@ -35,12 +32,10 @@ public final class Memory {
         }
     }
 
-    /** Buffer in device memory, usable for every purpose. Host visible and mapped when {@code hostVisible}. */
     public static void createBuffer(long size, boolean hostVisible, boolean hostCached) {
         createBuffer(size, hostVisible, hostCached, false);
     }
 
-    /** Mapped buffer that shares its memory block with others, for one that is replaced often. */
     static void createStreamBuffer(long size) {
         createBuffer(size, true, false, true);
     }
@@ -86,7 +81,6 @@ public final class Memory {
         }
     }
 
-    /** Destroys once the submission being recorded has finished. */
     public static void destroyBuffer(long buffer, long memory) {
         destroy(() -> Vma.vmaDestroyBuffer(Vk.vma, buffer, memory));
     }
@@ -95,7 +89,6 @@ public final class Memory {
         destroy(() -> Vma.vmaDestroyImage(Vk.vma, image, memory));
     }
 
-    /** Runs {@code action} on the destroyer thread once the submission being recorded has finished. */
     public static void destroy(Runnable action) {
         Frames.defer(() -> BackgroundDestroyer.add(action));
     }

@@ -31,25 +31,19 @@ import org.lwjgl.vulkan.VkMemoryRequirements;
  * GPU has finished it, because a loading screen may be the last frame the render thread draws for seconds.
  */
 public final class MacPresenter {
-    /** One on the display, one the compositor lets go of, one the thread waits for and one to draw into. */
     private static final int SURFACES = 4;
-    /** The display cannot use frames faster than this. */
     private static final long SHOW_INTERVAL = 2_000_000;
     private static final int BGRA = 0x42475241;
 
     private static long send, createSurface, surfaceInUse;
-    /** 0 while the window is not attached. */
     private static long layer;
     private static final long[] surfaces = new long[SURFACES];
     private static final long[] images = new long[SURFACES];
     private static final long[] memory = new long[SURFACES];
-    /** Guards the fields below, up to the size. */
     private static final Object LOCK = new Object();
-    /** Submission that wrote each surface. */
     private static final long[] serials = new long[SURFACES];
     private static long shownSerial;
     private static int shown = -1;
-    /** Surface the thread waits for, and the one it is replacing on screen. */
     private static int awaited = -1, leaving = -1;
     private static boolean showing, idle;
     private static Thread thread;
@@ -58,7 +52,6 @@ public final class MacPresenter {
     private MacPresenter() {
     }
 
-    /** Adds the layer to an NSWindow. Main thread only. */
     public static void attach(long window) {
         if (window == 0 || !Vk.device.getCapabilities().VK_EXT_metal_objects) return;
         SharedLibrary library = Library.loadNative(MacPresenter.class, "net.nostalgica.reveritas.vulkan", "/System/Library/Frameworks/IOSurface.framework/IOSurface");
@@ -84,7 +77,6 @@ public final class MacPresenter {
         thread.start();
     }
 
-    /** Removes the layer. Main thread only, after {@link #release()}. */
     public static void detach() {
         if (layer == 0) return;
         pooled(() -> {
@@ -98,7 +90,6 @@ public final class MacPresenter {
         return layer != 0;
     }
 
-    /** An image to draw the next frame into, or 0 when all of them are busy. */
     static long acquire(int newWidth, int newHeight) {
         if (width != newWidth || height != newHeight) resize(newWidth, newHeight);
         long completed = Frames.completed();
@@ -151,7 +142,6 @@ public final class MacPresenter {
         }
     }
 
-    /** The newest finished frame that was not shown yet, else the first one that will finish, else -1. */
     private static int next() {
         long completed = Frames.finished();
         int best = -1;
@@ -162,7 +152,6 @@ public final class MacPresenter {
         return best;
     }
 
-    /** Drops the frames that were not shown and waits until the thread is done with the surfaces. Needs the lock. */
     private static void forget() {
         Arrays.fill(serials, 0);
         boolean interrupted = false;
@@ -178,7 +167,6 @@ public final class MacPresenter {
         if (interrupted) Thread.currentThread().interrupt();
     }
 
-    /** Lets the swapchain below show through. */
     static void hide() {
         if (width == 0) return;
         release();
@@ -240,7 +228,6 @@ public final class MacPresenter {
             forget();
         }
         Frames.waitIdle();
-        // The layer retains the surface it shows, so the last frame stays up until the next one.
         for (int i = 0; i < SURFACES; i++) {
             if (images[i] != 0) VK12.vkDestroyImage(Vk.device, images[i], null);
             if (memory[i] != 0) VK12.vkFreeMemory(Vk.device, memory[i], null);

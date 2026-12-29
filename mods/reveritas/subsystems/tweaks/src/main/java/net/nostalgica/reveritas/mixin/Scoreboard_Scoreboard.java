@@ -2,6 +2,7 @@ package net.nostalgica.reveritas.mixin;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -45,6 +46,16 @@ public abstract class Scoreboard_Scoreboard {
         }
         scores.sort(Score.SCORE_COMPARATOR);
         cir.setReturnValue(scores);
+    }
+
+    @Inject(method = "removeObjectiveFromEntity", at = @At("HEAD"))
+    private void reveritas$forgetScore(String owner, ScoreObjective objective, CallbackInfo ci) {
+        Map<ScoreObjective, Score> owned = this.entitiesScoreObjectives.get(owner);
+        if (owned == null) return;
+        for (ScoreObjective removed : objective == null ? owned.keySet() : Collections.singleton(objective)) {
+            Map<String, Score> indexed = this.reveritas$byObjective.get(removed);
+            if (indexed != null) indexed.remove(owner);
+        }
     }
 
     @Inject(method = "removeObjective", at = @At("HEAD"))

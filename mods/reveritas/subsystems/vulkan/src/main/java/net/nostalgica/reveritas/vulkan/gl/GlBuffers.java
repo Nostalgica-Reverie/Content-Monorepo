@@ -27,24 +27,20 @@ import net.nostalgica.reveritas.vulkan.vk.Memory;
 import net.nostalgica.reveritas.vulkan.vk.Ring;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Buffer objects. */
 public final class GlBuffers {
     private static final int MIN_CLASS = 8;
     private static final int MAX_CLASS = 24;
-    /** Bytes of idle host-visible storage kept per size class. */
     private static final long KEEP_BYTES = 16L << 20;
 
     private record Storage(long buffer, long allocation, long mapped, long size) {
     }
 
-    // Java can't create arrays of a generic type
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static final ArrayDeque<Storage>[] POOL = new ArrayDeque[MAX_CLASS + 1];
 
     private static GlBuffer[] table = new GlBuffer[256];
     private static final ArrayDeque<Integer> FREE_NAMES = new ArrayDeque<>();
     private static int nextName = 1;
-    /** Bumped by each barrier in the upload command buffer. */
     private static long epoch;
 
     static {
@@ -69,13 +65,11 @@ public final class GlBuffers {
         GlBuffer buffer = table[name];
         if (buffer == null) {
             buffer = table[name] = new GlBuffer(name);
-            // Compat GL lets callers invent names.
             if (name >= nextName) nextName = name + 1;
         }
         return buffer;
     }
 
-    /** Unnamed device buffer filled with a copy of {@code size} bytes at {@code address}, for display lists. */
     public static GlBuffer createStatic(long address, long size) {
         GlBuffer buffer = new GlBuffer(0);
         buffer.usage = GL15C.GL_STATIC_DRAW;
@@ -83,7 +77,6 @@ public final class GlBuffers {
         return buffer;
     }
 
-    /** Frees the storage once the GPU is done with it. */
     public static void destroy(GlBuffer buffer) {
         release(buffer);
         buffer.size = 0;
@@ -142,13 +135,11 @@ public final class GlBuffers {
         else pool.push(storage);
     }
 
-    /** Whether commands that are not known to be finished touch the storage. */
     private static boolean busy(GlBuffer buffer) {
         long last = Math.max(buffer.lastUsed, buffer.uploadSerial);
         return last >= Frames.serial || last > Frames.completed();
     }
 
-    /** Replaces the storage: the GL way to avoid a stall. */
     static void data(GlBuffer buffer, long size, long data, int usage) {
         buffer.usage = usage;
         boolean host = Vk.unifiedMemory || usage != GL15C.GL_STATIC_DRAW || size <= 4096;
@@ -165,7 +156,6 @@ public final class GlBuffers {
         if (data != 0 && size > 0) write(buffer, 0, size, data);
     }
 
-    /** Writes bytes so that recorded commands still see the old ones. */
     private static void write(GlBuffer buffer, long offset, long size, long data) {
         if (buffer.mapped != 0) {
             if (!busy(buffer)) {
@@ -184,7 +174,6 @@ public final class GlBuffers {
         copy(Ring.buffer, Ring.offset, null, buffer, offset, size);
     }
 
-    /** Buffer to buffer copy, placed before the frame's draws when nothing drew from the destination yet. */
     private static void copy(long source, long sourceOffset, GlBuffer sourceObject, GlBuffer target, long offset, long size) {
         boolean early = target.lastUsed < Frames.serial && target.gpuWritten < Frames.serial
                 && (sourceObject == null || sourceObject.gpuWritten < Frames.serial);
@@ -223,7 +212,6 @@ public final class GlBuffers {
         if (!early) Frames.fullBarrier(cmd);
     }
 
-    /** Makes the storage host visible, keeping its contents. */
     private static void makeHostVisible(GlBuffer buffer, boolean cached) {
         if (buffer.mapped != 0) return;
         long source = buffer.vkBuffer;
@@ -539,7 +527,6 @@ public final class GlBuffers {
         memPutAddress(out, address);
     }
 
-    /** Address the CPU can read the current contents from; waits for the GPU only when it wrote them. */
     static long readable(GlBuffer buffer) {
         waitForWrites(buffer);
         makeHostVisible(buffer, true);

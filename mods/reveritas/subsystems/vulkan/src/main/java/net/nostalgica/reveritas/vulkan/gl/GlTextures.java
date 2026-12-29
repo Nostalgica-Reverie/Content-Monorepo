@@ -41,9 +41,7 @@ import net.nostalgica.reveritas.vulkan.vk.Memory;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 import net.nostalgica.reveritas.vulkan.vk.VulkanSync;
 
-/** Texture and sampler objects. */
 public final class GlTextures {
-    /** Sampler for the texture the last {@link #resolve} returned. */
     public static long resolvedSampler;
 
     private static GlTexture[] textures = new GlTexture[1024];
@@ -53,18 +51,13 @@ public final class GlTextures {
     private static final ArrayDeque<Integer> FREE_SAMPLERS = new ArrayDeque<>();
     private static int nextSampler = 1;
 
-    /** Texture 0 of each target slot. */
     private static final GlTexture[] DEFAULTS = new GlTexture[GlState.TARGETS];
-    /** Results of the last glTexImage on a proxy target. */
     private static final GlTexture PROXY = new GlTexture(0);
-    /** Stand-ins for incomplete textures: black at the slot, white at slot + TARGETS. */
     private static final GlTexture[] MISSING = new GlTexture[GlState.TARGETS * 2];
 
-    /** Sampler cache: two key words per entry. */
     private static long[] samplerKeys = new long[64];
     private static long[] samplerHandles = new long[32];
     private static int samplerCount;
-    /** Bits added to a sampler key by the texture it samples. */
     private static final int UNFILTERED = 1, NOT_DEPTH = 2, INTEGER = 4;
 
     private static final boolean LOD_BIAS, SLICE_VIEWS;
@@ -96,7 +89,6 @@ public final class GlTextures {
         if (GlState.error == 0) GlState.error = code;
     }
 
-    /** Index into the per-unit bindings, -1 for enums that are not texture targets. */
     static int slot(int target) {
         return switch (target) {
             case GL11C.GL_TEXTURE_2D, GL32C.GL_TEXTURE_2D_MULTISAMPLE -> GlState.T_2D;
@@ -109,7 +101,6 @@ public final class GlTextures {
         };
     }
 
-    /** Null for unknown names. */
     static GlTexture get(int name) {
         return name > 0 && name < textures.length ? textures[name] : null;
     }
@@ -120,7 +111,6 @@ public final class GlTextures {
         return texture;
     }
 
-    /** Texture that calls with a target work on, null (with an error) for bad targets. */
     private static GlTexture bound(int target) {
         int slot = slot(target);
         if (slot < 0) {
@@ -152,7 +142,6 @@ public final class GlTextures {
         for (int i = 0; i < count; i++) {
             Integer free = FREE_TEXTURES.poll();
             int name = free != null ? free : nextTexture++;
-            // A name may already be in use because GL lets callers bind names they made up.
             while (get(name) != null) name = nextTexture++;
             create(name);
             memPutInt(names + i * 4L, name);
@@ -261,7 +250,6 @@ public final class GlTextures {
         GlState.activeTexture = active;
     }
 
-    // shortcut: image units are ignored, shaders with image load/store do not translate either
     public static void glBindImageTexture(int unit, int texture, int level, boolean layered, int layer, int access, int format) {
     }
 
@@ -290,7 +278,6 @@ public final class GlTextures {
         };
     }
 
-    /** Drops the images and views. Commands already recorded keep them until the GPU is done. */
     static void release(GlTexture texture) {
         if (texture.image == 0) return;
         if (Passes.renders(texture)) Passes.end();
@@ -323,10 +310,6 @@ public final class GlTextures {
         storage(texture, internalFormat, 0, width, height, slices, levels);
     }
 
-    /**
-     * Gives the texture a new image that reads as zero (depth as one). {@code slices} is the depth or the number of layers;
-     * {@code clientFormat} the format of coming uploads.
-     */
     static void storage(GlTexture texture, int internalFormat, int clientFormat, int width, int height, int slices, int levels) {
         release(texture);
         PixelFormats.Format format = PixelFormats.of(internalFormat);
@@ -370,7 +353,6 @@ public final class GlTextures {
             barrier.subresourceRange().set(format.planes(), 0, texture.levels, 0, texture.layers);
             VulkanSync.pipelineBarrier(Frames.uploadCmd(), VkDependencyInfo.calloc(stack).sType$Default().pImageMemoryBarriers(barrier));
         }
-        // Block formats cannot be cleared; their contents stay undefined until uploaded.
         texture.pendingClear = format.block() == 0 ? format.planes() : 0;
         texture.clearLevel = -1;
         Arrays.fill(texture.clearColor, 0);
@@ -378,7 +360,6 @@ public final class GlTextures {
         texture.clearStencil = 0;
     }
 
-    /** Swaps in a fresh image of the same kind because the old one is in use and about to be overwritten completely. */
     static void orphan(GlTexture texture) {
         int width = texture.width, height = texture.height, depth = texture.depth, layers = texture.layers, levels = texture.levels, defined = texture.definedLevels;
         boolean immutable = texture.immutable;
@@ -393,7 +374,6 @@ public final class GlTextures {
         texture.immutable = immutable;
     }
 
-    /** Changes the number of levels and keeps the contents. */
     static void reallocate(GlTexture texture, int levels) {
         Passes.flushClear(texture);
         PixelTransfer.flush(texture);
@@ -427,7 +407,6 @@ public final class GlTextures {
         if (!early) texture.lastUsed = Frames.serial;
     }
 
-    /** View of one level and layer (or 3D slice) for rendering. */
     static long attachmentView(GlTexture texture, int level, int layer) {
         if (level == 0 && layer == 0) {
             if (texture.attachmentView == 0) texture.attachmentView = createAttachmentView(texture, 0, 0);
@@ -439,7 +418,6 @@ public final class GlTextures {
         return view != 0 ? view : (texture.attachmentViews[index] = createAttachmentView(texture, level, layer));
     }
 
-    /** View of the first level and layer for sampling, which takes one aspect. Attachment views of combined formats have both. */
     static long interopView(GlTexture texture) {
         if (texture.format.planes() != (PixelFormats.DEPTH | PixelFormats.STENCIL)) return attachmentView(texture, 0, 0);
         if (texture.viewDirty) updateView(texture);
@@ -465,7 +443,6 @@ public final class GlTextures {
     private static long createView(GlTexture texture, int type, int format, int aspect, int swizzle, int level, int levels, int layer, int layers) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             VkImageViewCreateInfo info = VkImageViewCreateInfo.calloc(stack).sType$Default().image(texture.image).viewType(type).format(format);
-            // Attachments need the literal identity swizzle.
             if (swizzle != PixelFormats.IDENTITY) info.components().set(component(swizzle, 0), component(swizzle, 1), component(swizzle, 2), component(swizzle, 3));
             info.subresourceRange().set(aspect, level, levels, layer, layers);
             LongBuffer out = stack.mallocLong(1);
@@ -474,10 +451,6 @@ public final class GlTextures {
         }
     }
 
-    /**
-     * Texture a shader sees on a unit, with a valid {@link GlTexture#sampleView}. Sets {@link #resolvedSampler}.
-     * Missing levels do not make a texture incomplete, it samples the ones that exist, like drivers do with GL_TEXTURE_MAX_LEVEL.
-     */
     public static GlTexture resolve(int unit, int target) {
         int slot = slot(target);
         GlTexture texture = GlState.textures[unit * GlState.TARGETS + slot];
@@ -527,7 +500,6 @@ public final class GlTextures {
         if (view != 0) Memory.destroy(() -> VK12.vkDestroyImageView(Vk.device, view, null));
     }
 
-    /** Incomplete textures read as opaque black in shaders and switch texturing off in the fixed pipeline, which white does too. */
     private static GlTexture missing(int slot) {
         boolean white = GlState.program == null;
         int index = white ? slot + GlState.TARGETS : slot;
@@ -548,7 +520,6 @@ public final class GlTextures {
     private static int wrap(int mode) {
         return switch (mode) {
             case GL14C.GL_MIRRORED_REPEAT -> VK12.VK_SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT;
-            // shortcut: GL_CLAMP ignores the half border texel of linear filtering, blend with the border in the shader if a mod shows it
             case GL11.GL_CLAMP, GL12C.GL_CLAMP_TO_EDGE, GL44C.GL_MIRROR_CLAMP_TO_EDGE -> VK12.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
             case GL13C.GL_CLAMP_TO_BORDER -> VK12.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER;
             default -> VK12.VK_SAMPLER_ADDRESS_MODE_REPEAT;
@@ -570,12 +541,10 @@ public final class GlTextures {
         boolean linearMag = filtered && p.magFilter == GL11C.GL_LINEAR;
         boolean compare = p.compareMode != 0 && (kind & NOT_DEPTH) == 0;
         int anisotropy = filtered && mipmapped ? (int) Math.clamp(p.anisotropy, 1f, Math.max(1f, Vk.maxAnisotropy)) : 1;
-        // Vulkan has no unmipmapped mode; this range always picks the base level and still tells magnification from minification.
         float minLod = mipmapped ? Math.max(0f, p.minLod) : 0f, maxLod = mipmapped ? Math.max(minLod, p.maxLod) : 0.25f;
         float bias = mipmapped && LOD_BIAS ? Math.clamp(p.lodBias, -15f, 15f) : 0f;
         int s = wrap(p.wrapS), t = wrap(p.wrapT), r = wrap(p.wrapR);
         int edge = VK12.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER, border = 0;
-        // shortcut: only the three colors every Vulkan device has, use VK_EXT_custom_border_color if a mod needs others
         if ((s == edge || t == edge || r == edge) && p.borderColor[3] >= 0.5f) border = p.borderColor[0] + p.borderColor[1] + p.borderColor[2] >= 1.5f ? 2 : 1;
 
         int bits = (linearMin ? 1 : 0) | (linearMip ? 2 : 0) | (linearMag ? 4 : 0) | s << 3 | t << 6 | r << 9 | (compare ? 8 | p.compareFunc & 7 : 0) << 12 | anisotropy << 16
@@ -617,7 +586,6 @@ public final class GlTextures {
         return handle;
     }
 
-    /** View of the buffer behind GL_TEXTURE_BUFFER on a unit. */
     public static long texelView(int unit) {
         GlTexture texture = GlState.textures[unit * GlState.TARGETS + GlState.T_BUFFER];
         GlBuffer buffer = texture == null ? null : texture.texelBuffer;
@@ -672,7 +640,6 @@ public final class GlTextures {
         texelBuffer(named(texture), internalFormat, buffer, offset, size);
     }
 
-    // shortcut: three-component formats read as four components, which only a few GPUs can do otherwise
     private static void texelBuffer(GlTexture texture, int internalFormat, int buffer, long offset, long size) {
         PixelFormats.Format format = PixelFormats.of(internalFormat);
         if (texture == null) return;
@@ -694,16 +661,11 @@ public final class GlTextures {
         return 32 - Integer.numberOfLeadingZeros(Math.max(width, Math.max(height, depth)));
     }
 
-    /**
-     * Makes sure a level exists with the given size. Images get the levels GL_TEXTURE_MAX_LEVEL allows if it was set, else one
-     * level until a second one is defined, so textures without mipmaps stay small. False when the level cannot be part of the texture.
-     */
     private static boolean define(GlTexture texture, int level, int internalFormat, int clientFormat, int width, int height, int slices) {
         boolean volume = texture.target == GL12C.GL_TEXTURE_3D;
         PixelFormats.Format format = PixelFormats.of(internalFormat), current = texture.format;
         boolean fits = texture.image != 0 && current.vk() == format.vk() && current.view() == format.view() && current.base() == format.base() && width == Math.max(1, texture.width >> level) && height == Math.max(1, texture.height >> level)
                 && slices == (volume ? Math.max(1, texture.depth >> level) : texture.target == GL13C.GL_TEXTURE_CUBE_MAP ? 1 : texture.layers);
-        // A level that does not belong to the existing chain would make the texture incomplete; keep the usable part.
         if (!fits && level > 0 && (texture.definedLevels & 1) != 0) return false;
         if (!fits || level >= texture.levels) {
             int baseWidth = fits ? texture.width : width << level, baseHeight = fits ? texture.height : texture.target == GL11C.GL_TEXTURE_1D ? 1 : height << level;
@@ -727,7 +689,6 @@ public final class GlTextures {
                 || target == GL30C.GL_PROXY_TEXTURE_2D_ARRAY || target == GL31C.GL_PROXY_TEXTURE_RECTANGLE;
     }
 
-    /** Shared checks of glTexImage, glCompressedTexImage and glCopyTexImage. False when the call is finished. */
     private static boolean prepare(int target, GlTexture texture, int level, PixelFormats.Format format, int width, int height, int slices) {
         int limit = target == GL12C.GL_TEXTURE_3D || target == GL12C.GL_PROXY_TEXTURE_3D ? Math.min(2048, Vk.maxTextureSize) : Vk.maxTextureSize;
         boolean valid = format != null && level >= 0 && level < 31 && width >= 0 && height >= 0 && slices >= 0 && width <= limit >> level && height <= limit >> level && slices <= 2048;
@@ -758,7 +719,6 @@ public final class GlTextures {
             return;
         }
         PixelFormats.Format wanted = PixelFormats.of(internalFormat);
-        // shortcut: pixels for a block format stay uncompressed, compress them if memory use becomes a problem
         if (wanted != null && wanted.block() != 0) {
             internalFormat = wanted.base() == GL11C.GL_RGB ? GL11C.GL_RGB8 : GL11C.GL_RGBA8;
             wanted = PixelFormats.of(internalFormat);
@@ -796,7 +756,6 @@ public final class GlTextures {
         image(target, named, level, internalFormat, width, height, 1, format, type, pixels);
     }
 
-    // shortcut: multisample textures have one sample, see GlFramebuffers.glRenderbufferStorageMultisample
     public static void glTexImage2DMultisample(int target, int samples, int internalFormat, int width, int height, boolean fixedLocations) {
         image(target, bound(target), 0, internalFormat, width, height, 1, clientFormat(internalFormat), GL11C.GL_UNSIGNED_BYTE, 0);
     }
@@ -906,7 +865,6 @@ public final class GlTextures {
             error(levels < 1 ? GL11C.GL_INVALID_VALUE : GL11C.GL_INVALID_OPERATION);
             return;
         }
-        // BGRA is what 1.8 code uploads nearly always, and storage calls do not say.
         storage(texture, internalFormat, GL12C.GL_BGRA, width, height, slices, levels);
         texture.definedLevels = (1 << levels) - 1;
         texture.immutable = true;
@@ -1078,7 +1036,6 @@ public final class GlTextures {
         glGenerateTextureMipmap(texture);
     }
 
-    // shortcut: clears every level of the texture, which is right for the single-level textures it is used on
     public static void nglClearTexImage(int texture, int level, int format, int type, long data) {
         GlTexture named = named(texture);
         if (named == null || named.image == 0 || named.format.block() != 0) return;
@@ -1115,7 +1072,6 @@ public final class GlTextures {
         return index == 4 ? GL11C.GL_ZERO : index == 5 ? GL11C.GL_ONE : GL11C.GL_RED + index;
     }
 
-    /** One scalar parameter of a texture or sampler object, given both as an int and as a float. */
     private static void parameter(GlTexture p, int name, int i, float f) {
         if (p == null) return;
         switch (name) {
@@ -1189,7 +1145,6 @@ public final class GlTextures {
                 p.generateMipmap = i != 0;
                 return;
             }
-            // Priority, sRGB decode and the depth/stencil read mode change nothing here.
             case GL11.GL_TEXTURE_PRIORITY, 0x8A48, 0x90EA -> {
                 return;
             }
@@ -1423,7 +1378,6 @@ public final class GlTextures {
         };
     }
 
-    /** Sized format to report for the unsized ones. */
     private static int sized(PixelFormats.Format format) {
         return switch (format.internal()) {
             case 4, GL11C.GL_RGBA, GL12C.GL_BGRA, GL13C.GL_COMPRESSED_RGBA -> GL11C.GL_RGBA8;

@@ -8,30 +8,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * One parsed GLSL stage. Interface declarations (uniforms, inputs, outputs, blocks) are pulled out into lists, because
- * their Vulkan form depends on the whole program. Everything else stays as token ranges.
- */
 public final class GlslShader {
     public static final int VERTEX = 0x8B31, FRAGMENT = 0x8B30, GEOMETRY = 0x8DD9;
 
     record Uniform(String name, String emitName, GlslType type, double[] initial, Map<String, Integer> layout) {
     }
 
-    /** {@code interpolation} holds flat, noperspective, centroid and so on, ready to print. */
     record Variable(String name, String emitName, GlslType type, Map<String, Integer> layout, String interpolation) {
     }
 
-    /** {@code storage}: uniform, buffer, in or out. {@code instance} may be null. */
     record Block(String storage, String name, String instance, int[] instanceDimensions, List<BlockField> fields, Map<String, Integer> layout, String qualifiers) {
     }
 
     record BlockField(String name, String emitName, GlslType type, String qualifiers, boolean unsized) {
     }
 
-    /** Words that became keywords or built-in names after the version that shaders may use them in. */
     private static final Map<String, Integer> KEYWORDS = new HashMap<>();
-    /** Function names of GLSL 450 that older shaders use for their own variables or functions. */
     private static final Set<String> FUNCTIONS = Set.of("texture", "textureLod", "textureProj", "textureGrad", "textureSize", "textureOffset",
             "texelFetch", "textureGather", "textureProjLod", "textureProjGrad", "textureLodOffset", "textureQueryLod", "textureQueryLevels", "textureSamples");
     private static final Set<String> QUALIFIERS = Set.of("attribute", "varying", "uniform", "buffer", "in", "out", "inout", "const", "flat", "smooth",
@@ -62,11 +54,8 @@ public final class GlslShader {
     final Map<String, Variable> inputs = new LinkedHashMap<>();
     final Map<String, Variable> outputs = new LinkedHashMap<>();
     final List<Block> blocks = new ArrayList<>();
-    /** Global declarations and functions in source order. */
     final List<List<Token>> body = new ArrayList<>();
-    /** {@code layout(...) in;} style lines. */
     final List<List<Token>> stageLayouts = new ArrayList<>();
-    /** Every identifier the body mentions. */
     final Set<String> referenced = new HashSet<>();
     final Set<String> functions = new HashSet<>();
     private final Map<String, double[]> constants = new HashMap<>();
@@ -90,7 +79,6 @@ public final class GlslShader {
         for (List<Token> part : body) for (Token token : part) if (token.ident()) referenced.add(token.text());
     }
 
-    /** GL links several objects of one stage together; here they become one source. */
     static GlslShader merge(List<GlslShader> parts) throws GlslException {
         GlslShader first = parts.getFirst();
         if (parts.size() == 1) return first;
@@ -122,7 +110,6 @@ public final class GlslShader {
         }
     }
 
-    /** Name to print for a user identifier; {@code call} when a parenthesis follows. */
     String rename(String name, boolean call) {
         if (name.equals("main")) return call ? "cv_main" : "cv_main_";
         if (FUNCTIONS.contains(name)) return call && !functions.contains(name) ? name : "cv_" + name;
@@ -130,7 +117,6 @@ public final class GlslShader {
         if (since == null) return name;
         if (since == 999) return "cv_" + name;
         if (version >= since || since == 130 && modernKeywords) return name;
-        // Newer constructs behind an extension appear as qualifiers, which the declaration parser has already consumed.
         return "cv_" + name;
     }
 
@@ -154,7 +140,6 @@ public final class GlslShader {
         return new GlslException("ERROR: 0:" + token.line() + ": '" + token.text() + "' : syntax error\n");
     }
 
-    /** Index of the bracket that closes the one at {@code open}. */
     static int close(List<Token> tokens, int open) throws GlslException {
         int depth = 0;
         for (int i = open; i < tokens.size(); i++) {
@@ -189,7 +174,6 @@ public final class GlslShader {
     private boolean qualifierAt() {
         Token token = tokens.get(at);
         if (!QUALIFIERS.contains(token.text())) return false;
-        // Old shaders may have a variable or type called "sample" or "buffer"; a qualifier is followed by another word.
         return token.is("layout") ? next(1, "(") : at + 1 < tokens.size() && tokens.get(at + 1).ident();
     }
 
@@ -245,7 +229,6 @@ public final class GlslShader {
             }
             if (!word.ident()) throw unexpected(word);
             if (at > start && (next(1, ";") || next(1, ","))) {
-                // Redeclarations such as "invariant gl_Position;". Positions are always invariant here.
                 while (!peek().is(";")) at++;
                 continue;
             }
@@ -285,7 +268,6 @@ public final class GlslShader {
         return new GlslType(name, new int[0], struct);
     }
 
-    /** Reads members up to and including the closing brace. */
     private List<BlockField> fields() throws GlslException {
         List<BlockField> out = new ArrayList<>();
         while (!peek().is("}")) {
@@ -326,7 +308,6 @@ public final class GlslShader {
         blocks.add(new Block(storage, name, instance, dimensions, fields, qualifiers.layout, qualifiers.interpolation() + qualifiers.memory()));
     }
 
-    /** Array suffix at the cursor. An empty size is 0, or the length of {@code initial} when known. */
     private int[] dimensions(double[] initial) throws GlslException {
         int[] out = {};
         while (at < tokens.size() && tokens.get(at).is("[")) {
@@ -345,7 +326,6 @@ public final class GlslShader {
         return out;
     }
 
-    /** Metal has no doubles; they are stored and computed as floats. */
     static String scalar(String type) {
         return type.equals("double") ? "float" : type.startsWith("dvec") || type.startsWith("dmat") ? type.substring(1) : type;
     }
@@ -389,7 +369,6 @@ public final class GlslShader {
         if (!plain) return;
         List<Token> kept = new ArrayList<>(tokens.subList(start, at));
         if (tokens.get(start).is("struct")) {
-            // The struct itself is printed with the others; only the variables remain.
             int open = 1;
             while (!kept.get(open).is("{")) open++;
             kept.subList(0, close(kept, open) + 1).clear();

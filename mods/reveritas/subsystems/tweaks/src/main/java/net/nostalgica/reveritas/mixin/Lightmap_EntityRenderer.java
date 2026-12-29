@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EntityRenderer.class)
 public abstract class Lightmap_EntityRenderer {
-    /** Uploading a texture resets its filter. */
     @Unique
     private boolean reveritas$uploaded = true;
 

@@ -26,20 +26,14 @@ import net.nostalgica.reveritas.vulkan.shader.FixedFunction;
 import net.nostalgica.reveritas.vulkan.vk.Threads;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/**
- * Compiles the pipelines of earlier sessions and of common game content on a background thread, so the render thread
- * does not have to at the first draw. Everything but the compiling itself happens on the render thread.
- */
 public final class PipelineWarmup {
     /** Change it and record the shipped recipes again when the recipe, Pipelines.packState, Pipelines.packRaster or FixedKey change. */
     private static final int VERSION = 1;
-    /** More than a few shader packs need. The oldest recipes go first. */
     private static final int LIMIT = 2048;
     private static final int SAVE_SECONDS = 30;
     /** As much as a main thread has, because shader compilers of drivers recurse deeply. */
     private static final long STACK_BYTES = 8L << 20;
 
-    /** Null while there is no cache directory. */
     private static ExecutorService worker;
     private static volatile boolean stopping;
     private static final AtomicBoolean SAVING = new AtomicBoolean();
@@ -53,7 +47,6 @@ public final class PipelineWarmup {
     private PipelineWarmup() {
     }
 
-    /** Queues the pipelines of fixed-function shaders. Those of other programs follow when the program is linked. */
     public static void start() {
         if (Vk.cacheDirectory == null) return;
         stopping = false;
@@ -71,7 +64,6 @@ public final class PipelineWarmup {
                 FutureTask<GlProgram> program = FixedFunction.prepare(identity.substring(key + 1));
                 queue(recipe, () -> {
                     program.run();
-                    // The generator can change between versions, and then the recorded vertex layout does not fit.
                     if (!program.get().identity.equals(identity)) throw new IllegalStateException("Outdated pipeline");
                     return program.get();
                 });
@@ -84,7 +76,6 @@ public final class PipelineWarmup {
         worker.execute(() -> Vk.LOGGER.info("Prepared {} pipelines in {} ms", count, (System.nanoTime() - begin) / 1_000_000));
     }
 
-    /** Call after a GL program was linked. */
     static void linked(GlProgram program) {
         if (worker == null) return;
         for (String recipe : BY_PROGRAM.getOrDefault(program.identity, List.of())) {
@@ -117,7 +108,6 @@ public final class PipelineWarmup {
         return Arrays.stream(parts, from, to).mapToInt(Integer::parseInt).toArray();
     }
 
-    /** Text that means the same pipeline in every session. */
     private static String recipe(GlProgram program, int[] layout, GlFramebuffers.Formats formats, int topology, long state, long raster) {
         StringBuilder out = new StringBuilder(program.identity).append(' ').append(topology)
                 .append(' ').append(Long.toHexString(state)).append(' ').append(Long.toHexString(raster))
@@ -127,7 +117,6 @@ public final class PipelineWarmup {
         return out.toString();
     }
 
-    /** The prepared pipeline, or 0 when the caller has to create it. */
     static long take(GlProgram program, int[] layout, GlFramebuffers.Formats formats, int topology, long state, long raster) {
         if (worker == null) return 0;
         String recipe = recipe(program, layout, formats, topology, state, raster);
@@ -139,12 +128,10 @@ public final class PipelineWarmup {
             return pipeline;
         }
         compiled++;
-        // A crash or a killed process never reaches stop().
         if (SAVING.compareAndSet(false, true)) CompletableFuture.delayedExecutor(SAVE_SECONDS, TimeUnit.SECONDS, worker).execute(PipelineWarmup::save);
         return 0;
     }
 
-    /** Result of the task, which runs here when no thread has started it yet. Null when it failed. */
     public static <T> T join(FutureTask<T> task) {
         task.run();
         try {
@@ -157,13 +144,11 @@ public final class PipelineWarmup {
         return null;
     }
 
-    /** Runs the action once no queued pipeline can need the objects it frees. */
     public static void afterQueued(Runnable action) {
         if (worker == null) action.run();
         else worker.execute(action);
     }
 
-    /** Stops compiling and saves. Call before the device or the window goes away. */
     static void stop() {
         if (worker == null) return;
         stopping = true;
@@ -182,7 +167,6 @@ public final class PipelineWarmup {
         return Vk.cacheDirectory.resolve("vulkan-pipelines.txt");
     }
 
-    /** Recipes only fit a device that has the same features. The driver version does not matter. */
     private static String header() {
         return "v" + VERSION + ' ' + Vk.vendorId + ' ' + Vk.deviceName + ' ' + Vk.extendedDynamicState + ' ' + Vk.dynamicRendering + ' ' + Vk.instanceDivisor
                 + ' ' + Vk.fillModeNonSolid + ' ' + Vk.logicOp + ' ' + Vk.geometryShader;
@@ -199,10 +183,6 @@ public final class PipelineWarmup {
         return List.of();
     }
 
-    /**
-     * Recipes of common game content for the first launch, as far as this device can use them. The file is recorded with
-     * reveritas.vulkan.legacyRenderPasses, because only then recipes hold the state that some drivers bake.
-     */
     static List<String> shipped() {
         try (InputStream in = PipelineWarmup.class.getResourceAsStream("/assets/reveritas-vulkan/vulkan-pipelines.txt")) {
             return new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().map(PipelineWarmup::adapt).filter(Objects::nonNull).distinct().toList();
@@ -212,7 +192,6 @@ public final class PipelineWarmup {
         }
     }
 
-    /** The recipe as this device records it, or null when it lacks a feature or format. */
     private static String adapt(String recipe) {
         String[] parts = recipe.split(" ");
         if (!Pipelines.supported(Long.parseUnsignedLong(parts[2], 16))) return null;

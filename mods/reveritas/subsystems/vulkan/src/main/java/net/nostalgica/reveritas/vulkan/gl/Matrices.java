@@ -8,7 +8,6 @@ import java.util.Arrays;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL11C;
 
-/** Matrix stacks, column-major float[16] each. The public arrays are the stack tops and are modified in place. */
 public final class Matrices {
     static final int DEPTH = 32;
     private static final int UNITS = 8;
@@ -26,7 +25,6 @@ public final class Matrices {
     private static final int[] TEXTURE_DEPTH = new int[UNITS];
 
     static int mode = GL11.GL_MODELVIEW;
-    /** Top of the selected stack, or null in GL_TEXTURE mode, where it depends on the active unit. */
     private static float[] current;
     private static int dirtyBits = Dirty.MATRIX;
 
@@ -135,7 +133,6 @@ public final class Matrices {
         changed();
     }
 
-    /** Pushes on the selected stack so far, for GL_*_STACK_DEPTH queries. */
     static int depth(int matrixMode) {
         return switch (matrixMode) {
             case GL11.GL_MODELVIEW -> modelviewDepth;
@@ -213,7 +210,6 @@ public final class Matrices {
         changed();
     }
 
-    /** out = a * b. {@code out} may be {@code a}. */
     static void multiply(float[] a, float[] b, float[] out) {
         for (int row = 0; row < 4; row++) {
             float a0 = a[row], a1 = a[row + 4], a2 = a[row + 8], a3 = a[row + 12];
@@ -327,7 +323,6 @@ public final class Matrices {
 
     static float sin, cos;
 
-    /** Sets {@link #sin} and {@link #cos}. Exact to float precision, and much faster than Java 8, which uses the x87 instructions. */
     static void sinCos(double degrees) {
         if (!(Math.abs(degrees) < 1e9)) {
             sin = (float) Math.sin(Math.toRadians(degrees));
@@ -344,7 +339,6 @@ public final class Matrices {
         cos = (float) ((quarter + 1 & 2) != 0 ? -b : b);
     }
 
-    /** Rotation in the plane of two axes: u' = u c + v s, v' = v c - u s. */
     private static void rotateColumns(float[] m, int u, int v, float c, float s) {
         for (int i = 0; i < 4; i++) {
             float a = m[u + i], b = m[v + i];
@@ -389,7 +383,6 @@ public final class Matrices {
         multiply(o);
     }
 
-    /** General inverse. Returns false and leaves {@code out} alone when {@code m} is singular. */
     static boolean invert(float[] m, float[] out) {
         double a = (double) m[0] * m[5] - (double) m[1] * m[4], b = (double) m[0] * m[6] - (double) m[2] * m[4];
         double c = (double) m[0] * m[7] - (double) m[3] * m[4], d = (double) m[1] * m[6] - (double) m[2] * m[5];
@@ -419,17 +412,14 @@ public final class Matrices {
         return true;
     }
 
-    /** Size of the std140 matrix block: mat4 modelview, mat4 projection, mat3 normal matrix (3 x vec4). */
     public static final int BLOCK_SIZE = 176;
 
     private static void put(long address, float[] m) {
         for (int i = 0; i < 16; i++) memPutFloat(address + i * 4L, m[i]);
     }
 
-    /** Matrices that share one uniform buffer binding. Every device allows bindings of 16 KiB. */
     public static final int SLOTS = 16384 / BLOCK_SIZE;
 
-    /** One set of the fixed-function matrices: mat4 modelview, mat4 projection * modelview, mat3 normal matrix. */
     static void putSlot(long address) {
         putMvp(address + 64);
         putModelview(address);
@@ -461,7 +451,6 @@ public final class Matrices {
         memPutFloat(n + 44, 0f);
     }
 
-    /** projection * modelview as 16 floats at {@code address}. Cached until either changes. */
     public static void putMvp(long address) {
         if (!mvpValid) {
             multiply(projection, modelview, MVP);

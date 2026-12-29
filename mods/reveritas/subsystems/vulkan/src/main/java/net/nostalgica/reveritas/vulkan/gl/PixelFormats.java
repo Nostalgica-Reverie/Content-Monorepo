@@ -24,27 +24,14 @@ import org.lwjgl.vulkan.VK12;
 import org.lwjgl.vulkan.VkFormatProperties;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** GL internal formats and client pixel formats in Vulkan terms. */
 public final class PixelFormats {
-    /** Planes, equal to VkImageAspectFlagBits. */
     static final int COLOR = 1, DEPTH = 2, STENCIL = 4;
 
-    /** Component orders: one octal digit per component, 0..3 = RGBA, 4 = luminance, plus the count from bit 12 on. */
     static final int RGBA = order(0, 1, 2, 3), BGRA = order(2, 1, 0, 3), ABGR = order(3, 2, 1, 0);
     static final int RGB = order(0, 1, 2), BGR = order(2, 1, 0), RG = order(0, 1), RED = order(0);
-    /** Swizzle that changes nothing, see {@link GlTexture#swizzle}. */
     static final int IDENTITY = swizzle(0, 1, 2, 3);
     private static final int ZERO = 4, ONE = 5;
 
-    /**
-     * How a GL internal format is stored and read.
-     *
-     * @param vk     format of the image. sRGB images are UNORM so that rendering, clears and copies stay raw as in GL.
-     * @param view   format of the sampling view
-     * @param base   GL base internal format
-     * @param planes aspect bits
-     * @param block  bytes per 4x4 block for compressed formats, else 0
-     */
     public record Format(int internal, int vk, int view, int base, int planes, boolean integer, int block,
             int red, int green, int blue, int alpha, int depthBits, int stencilBits) {
         int texelBits() {
@@ -72,7 +59,6 @@ public final class PixelFormats {
         return r | g << 3 | b << 6 | a << 9;
     }
 
-    /** Optimal tiling features, 0 when the format cannot be used at all. */
     static int features(int vk) {
         int known = FEATURES[vk];
         if (known == 0) {
@@ -89,7 +75,6 @@ public final class PixelFormats {
         return (features(format.vk) & (VK12.VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT | VK12.VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT)) != 0;
     }
 
-    /** Null for enums that are not internal formats. */
     static Format of(int internal) {
         Format known = CACHE.get(internal);
         if (known == null) {
@@ -117,7 +102,6 @@ public final class PixelFormats {
         return new Format(internal, vk, vk, base, COLOR, false, block, 8, 8, 8, base == GL11C.GL_RGBA ? 8 : 0, 0, 0);
     }
 
-    // shortcut: every depth format is 32-bit float, use D24S8 where it exists if depth bandwidth shows up on desktop GPUs
     private static Format depth(int internal, int bits, boolean stencil) {
         int vk = stencil ? VK12.VK_FORMAT_D32_SFLOAT_S8_UINT : VK12.VK_FORMAT_D32_SFLOAT;
         return new Format(internal, vk, vk, stencil ? GL30C.GL_DEPTH_STENCIL : GL11C.GL_DEPTH_COMPONENT, stencil ? DEPTH | STENCIL : DEPTH, false, 0,
@@ -230,7 +214,6 @@ public final class PixelFormats {
         };
     }
 
-    /** Image format for the data the caller is going to upload: BGRA clients get a BGRA image, so uploads are plain copies. */
     static int preferred(Format format, int clientFormat) {
         if (format.vk == VK12.VK_FORMAT_R8G8B8A8_UNORM && (clientFormat == GL12C.GL_BGRA || clientFormat == GL12C.GL_BGR)) return VK12.VK_FORMAT_B8G8R8A8_UNORM;
         return format.vk;
@@ -242,7 +225,6 @@ public final class PixelFormats {
         return format.view == format.vk ? texture.vkFormat : VK12.VK_FORMAT_B8G8R8A8_SRGB;
     }
 
-    /** What sampling returns in RGBA before the user's swizzle. */
     static int formatSwizzle(GlTexture texture) {
         return switch (texture.format.base) {
             case GL11C.GL_RGB -> swizzle(0, 1, 2, ONE);
@@ -260,7 +242,6 @@ public final class PixelFormats {
         };
     }
 
-    /** Applies {@code outer} to the result of {@code inner}. */
     static int compose(int outer, int inner) {
         int result = 0;
         for (int i = 0; i < 12; i += 3) {
@@ -270,7 +251,6 @@ public final class PixelFormats {
         return result;
     }
 
-    /** Order of the RGBA values inside a texel of the image, for color images. */
     static int storageOrder(GlTexture texture) {
         return switch (texture.format.base) {
             case GL11C.GL_ALPHA -> order(3);
@@ -282,7 +262,6 @@ public final class PixelFormats {
         };
     }
 
-    /** GL pixel type of the texels in a color image. */
     static int storageType(int vk) {
         return switch (vk) {
             case VK12.VK_FORMAT_R8_SNORM, VK12.VK_FORMAT_R8G8_SNORM, VK12.VK_FORMAT_R8G8B8A8_SNORM,
@@ -305,7 +284,6 @@ public final class PixelFormats {
         };
     }
 
-    /** Component order of a client format, 0 for unknown enums. Depth and stencil count as one red component. */
     static int clientOrder(int format) {
         return switch (format) {
             case GL11C.GL_RGBA, GL30C.GL_RGBA_INTEGER -> RGBA;
@@ -329,7 +307,6 @@ public final class PixelFormats {
         return format >= GL30C.GL_RED_INTEGER && format <= GL30C.GL_BGRA_INTEGER || format == GL30C.GL_RG_INTEGER;
     }
 
-    /** Bytes of one component, or of the whole pixel for packed types. 0 for unknown enums. */
     static int typeSize(int type) {
         return switch (type) {
             case GL11C.GL_UNSIGNED_BYTE, GL11C.GL_BYTE, GL12C.GL_UNSIGNED_BYTE_3_3_2, GL12C.GL_UNSIGNED_BYTE_2_3_3_REV -> 1;
@@ -358,7 +335,6 @@ public final class PixelFormats {
         return packed(type) ? typeSize(type) : typeSize(type) * count(order);
     }
 
-    /** Bytes per texel of a color image. */
     static int texelSize(GlTexture texture) {
         return pixelSize(storageOrder(texture), storageType(texture.vkFormat));
     }

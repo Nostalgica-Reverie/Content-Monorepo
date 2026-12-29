@@ -15,17 +15,14 @@ import org.lwjgl.util.shaderc.Shaderc;
 import net.nostalgica.reveritas.vulkan.vk.Threads;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Compiles Vulkan GLSL with shaderc and keeps the results on disk. */
 final class Spirv {
     /** Part of the cache key; change it together with the shaderc options. */
     private static final String OPTIONS = "vulkan1.2 performance lwjgl3.4.3 v1\n";
     private static final int MAGIC = 0x07230203;
     private static final Path DIRECTORY = Path.of(System.getProperty("reveritas.vulkan.cache", ".reveritas-vulkan"));
 
-    /** The disk can be slow, and compiling happens on the render thread. Unwritten entries are lost on exit. */
     private static final ExecutorService WRITER = Threads.worker("Reveritas Vulkan shader cache", 0);
 
-    /** Loads with the first shader the disk does not have. shaderc allows concurrent use of all three. */
     private static final class Compiler {
         static final long HANDLE = Shaderc.shaderc_compiler_initialize();
         static final long OPTIMIZED = options(Shaderc.shaderc_optimization_level_performance), PLAIN = options(Shaderc.shaderc_optimization_level_zero);
@@ -34,7 +31,6 @@ final class Spirv {
     private Spirv() {
     }
 
-    /** SPIR-V in memory the caller frees with memFree. {@code stage} is the GL shader type. */
     static ByteBuffer compile(String source, int stage) throws GlslException {
         Path file = file("", source, stage);
         ByteBuffer cached = read(file);
@@ -51,7 +47,6 @@ final class Spirv {
         }
     }
 
-    /** Throws when the source has errors. Remembers sources that passed. */
     static void check(String source, int stage) throws GlslException {
         Path file = file("check ", source, stage);
         ByteBuffer cached = read(file);

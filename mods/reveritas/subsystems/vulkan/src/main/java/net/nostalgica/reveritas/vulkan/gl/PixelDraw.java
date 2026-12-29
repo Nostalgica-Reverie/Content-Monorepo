@@ -27,7 +27,6 @@ import org.lwjgl.vulkan.VkViewport;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Clears with a partial color or stencil write mask, which vkCmdClearAttachments cannot do, drawn as a rectangle. */
 final class PixelDraw {
     private static final String VERTEX = """
             #version 450
@@ -42,7 +41,6 @@ final class PixelDraw {
     private PixelDraw() {
     }
 
-    // shortcut: integer color buffers ignore the write mask here, add an ivec4 shader when a mod masks one
     static void clear(int formatId, int outputs, int colorMask, int[] color, int stencilMask, int stencil, int x, int y, int width, int height) {
         int key = formatId << 13 | outputs << 5 | (outputs == 0 ? 0 : colorMask) << 1 | (stencilMask != 0 ? 1 : 0);
         Long pipeline = PIPELINES.get(key);

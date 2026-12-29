@@ -40,7 +40,6 @@ import net.nostalgica.reveritas.vulkan.shader.FixedFunction;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Memory;
 
-/** In this package to reach the recorded lists. */
 public final class FixedTests {
     private static final long OUT = memAddress(memAlloc(1 << 16));
     private static final Random RANDOM = new Random(7);
@@ -79,7 +78,6 @@ public final class FixedTests {
             int depth = 0;
             expected[0] = new Matrix4d();
             for (int step = 0; step < 14; step++) {
-                // Without the property shortcuts JOML multiplies in full.
                 Matrix4d m = expected[depth].assume(0);
                 float a = number(3), b = number(3), c = number(3), angle = number(360);
                 int op = RANDOM.nextInt(12);
@@ -181,7 +179,6 @@ public final class FixedTests {
                 check(Math.abs(memGetFloat(OUT + 128 + c * 16L + r * 4L) - normal.get(c, r)) <= 1e-3 * largest, "normal matrix");
     }
 
-    /** Every static field of the state classes, arrays flattened. */
     private static Map<String, Object> snapshot() {
         Map<String, Object> state = new TreeMap<>();
         for (Class<?> owner : new Class<?>[]{GlState.class, GlFixed.class, GlCurrent.class}) {
@@ -330,7 +327,6 @@ public final class FixedTests {
         GlAttribs.glPopAttrib();
         equal(initial, snapshot());
 
-        // One group must leave the others alone.
         GlFixed.glLineWidth(2);
         GlAttribs.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_LIGHTING_BIT);
         GlFixed.glLineWidth(3);
@@ -363,7 +359,6 @@ public final class FixedTests {
         check(integer(GL11.GL_UNPACK_ALIGNMENT) == 4, "pixel store");
         GlArrays.glDisableClientState(GL11.GL_VERTEX_ARRAY);
 
-        // Untouched state must not make the next draw rebuild anything.
         GlState.dirty = 0;
         GlAttribs.glPushAttrib(-1);
         GlAttribs.glPopAttrib();
@@ -380,7 +375,6 @@ public final class FixedTests {
         check(text.isEmpty(), "attribute stack" + text);
     }
 
-    /** GL_TEXTURE_BIT: bindings, parameters of the bound textures and the active unit. */
     public static void textures() {
         GlTextures.nglGenTextures(3, OUT);
         int a = memGetInt(OUT), b = memGetInt(OUT + 4), deleted = memGetInt(OUT + 8);
@@ -422,7 +416,6 @@ public final class FixedTests {
         return memGetFloat(OUT);
     }
 
-    /** Every state that drivers without extended dynamic state bake has to give a key of its own. */
     public static void rasterKeys() {
         Runnable[] changes = {() -> {}, () -> GlState.depthMask = false, () -> GlState.depthFunc = GL11.GL_GREATER,
                 () -> GlState.stencilFail = GL11.GL_ZERO, () -> GlState.stencilPass = GL11.GL_ZERO, () -> GlState.stencilDepthFail = GL11.GL_ZERO, () -> GlState.stencilFunc = GL11.GL_LESS,
@@ -457,7 +450,6 @@ public final class FixedTests {
         check(keys.size() == count, "raster keys: " + keys.size() + " of " + count);
     }
 
-    /** Recipes from an older shader generator would only waste time on the first launch. */
     public static void shippedPipelines() {
         List<String> recipes = PipelineWarmup.shipped();
         check(!recipes.isEmpty(), "no shipped pipelines");
@@ -506,7 +498,6 @@ public final class FixedTests {
         GlGet.nglGetDoublev(GL13.GL_TRANSPOSE_MODELVIEW_MATRIX, OUT);
         check(memGetDouble(OUT + 24) == 1 && memGetDouble(OUT + 88) == 3, "transposed modelview");
         check(integer(GL11.GL_MODELVIEW_STACK_DEPTH) == 1, "stack depth");
-        // Light positions are moved to eye space when set.
         memPutFloat(OUT, 0);
         memPutFloat(OUT + 4, 0);
         memPutFloat(OUT + 8, 0);
@@ -526,7 +517,6 @@ public final class FixedTests {
         check(memUTF8(GlGet.nglGetString(GL20C.GL_SHADING_LANGUAGE_VERSION)).equals("3.30"), "GLSL version");
         check(integer(GL30C.GL_NUM_EXTENSIONS) == GlGet.EXTENSIONS.length, "extension count");
         for (int i = 0; i < GlGet.EXTENSIONS.length; i++) check(memUTF8(GlGet.nglGetStringi(GL11.GL_EXTENSIONS, i)).equals(GlGet.EXTENSIONS[i]), "extension");
-        // Queried by mods, taken from their class files.
         int[] used = {0xb00, 0xb21, 0xb22, 0xb44, 0xb50, 0xb54, 0xb60, 0xb62, 0xb63, 0xb64, 0xb65, 0xb66, 0xb71, 0xb72, 0xb74, 0xb90, 0xba0, 0xba2, 0xba6, 0xba7, 0xbc0,
                 0xbc1, 0xbc2, 0xbe2, 0xbf0, 0xbf1, 0xbf2, 0xc10, 0xc11, 0xc22, 0xc23, 0xc60, 0xd05, 0xd33, 0xd35, 0xd56, 0xd57, 0xde1, 0x2a00, 0x8009, 0x8037, 0x8038, 0x8069,
                 0x809e, 0x809f, 0x80c8, 0x80c9, 0x80ca, 0x80cb, 0x821e, 0x82e8, 0x8450, 0x84e0, 0x84e2, 0x84f6, 0x85b5, 0x8824, 0x8825, 0x883d, 0x8869, 0x8872, 0x8894, 0x88ed,
@@ -558,7 +548,6 @@ public final class FixedTests {
         return (VertexLayout.Draw) calls(list)[index];
     }
 
-    /** Component of a recorded vertex as the shader would see it. */
     private static float component(VertexLayout.Draw draw, int vertex, int source, int c) {
         GlVertexArray array = draw.array;
         long at = VertexLayout.data(array, source) + (long) (draw.first + vertex) * array.stride[source];
@@ -569,7 +558,6 @@ public final class FixedTests {
         int first = GlLists.glGenLists(3);
         check(first > 0 && GlLists.glIsList(first + 2) && !GlLists.glIsList(first + 3), "glGenLists");
 
-        // Six quads drawn one by one from client memory, like a vanilla model box: position, texture, byte normal.
         GlLists.glNewList(first, GL11.GL_COMPILE);
         GlArrays.glEnableClientState(GL11.GL_VERTEX_ARRAY);
         GlArrays.glEnableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
@@ -599,7 +587,6 @@ public final class FixedTests {
         GlArrays.glDisableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
         GlArrays.glDisableClientState(GL11.GL_NORMAL_ARRAY);
 
-        // Indexed, from a buffer object, with types the GPU cannot fetch.
         memPutInt(OUT, 0);
         GlBuffers.nglGenBuffers(1, OUT);
         int buffer = memGetInt(OUT);
@@ -630,7 +617,6 @@ public final class FixedTests {
         GlArrays.glDisableClientState(GL11.GL_COLOR_ARRAY);
         GlArrays.glDisableClientState(GL11.GL_VERTEX_ARRAY);
 
-        // State calls: nothing happens while compiling, everything when called, in order.
         GlCurrent.glColor4f(1, 1, 1, 1);
         GlLists.glNewList(first + 2, GL11.GL_COMPILE);
         GlCurrent.glColor3f(0.25f, 0.5f, 0.75f);
@@ -644,7 +630,6 @@ public final class FixedTests {
         Matrices.glLoadIdentity();
         GlFixed.glDisable(GL11.GL_BLEND);
 
-        // Nested through glCallLists with a base; the inner list may change later.
         int outer = GlLists.glGenLists(1);
         GlLists.glNewList(outer, GL11.GL_COMPILE);
         GlLists.glListBase(first);
@@ -666,7 +651,6 @@ public final class FixedTests {
         check(Matrices.modelview[12] == 1, "COMPILE_AND_EXECUTE runs once, got " + Matrices.modelview[12]);
         Matrices.glLoadIdentity();
 
-        // Freed ranges come back once the GPU is done with them.
         long page = model.page.block();
         for (int round = 0; round < 40; round++) {
             for (int i = 0; i < 100; i++) {
@@ -689,7 +673,6 @@ public final class FixedTests {
         System.out.println("lists ok");
     }
 
-    // the caller knows the type of the field it asks for
     @SuppressWarnings("unchecked")
     private static <T> T hidden(Class<?> owner, String field, Object instance) {
         try {
@@ -705,7 +688,6 @@ public final class FixedTests {
         return FixedTests.<List<VertexLayout.Page>>hidden(VertexLayout.class, "pages", layout).size();
     }
 
-    /** Pages, pooled buffers and the default framebuffer live as long as the game, so the leak check needs them gone. */
     public static void cleanUp() {
         for (VertexLayout layout : FixedTests.<List<VertexLayout>>hidden(VertexLayout.class, "ALL", null)) {
             for (VertexLayout.Page page : FixedTests.<List<VertexLayout.Page>>hidden(VertexLayout.class, "pages", layout)) GlBuffers.destroy(page.buffer());
@@ -759,7 +741,6 @@ public final class FixedTests {
         for (Runnable call : calls(list)) if (!(call instanceof VertexLayout.Draw)) call.run();
         check(GlState.colorR == 1 && GlState.colorG == 0 && GlState.texCoord[0] == 3 && GlState.normalY == 1, "last values stay current after the list");
 
-        // Growth, the array element path and packed attributes.
         GlLists.glNewList(list, GL11.GL_COMPILE);
         GlImmediate.glBegin(GL11.GL_TRIANGLES);
         for (int i = 0; i < 30000; i++) {

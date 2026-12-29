@@ -12,7 +12,6 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL20;
 
-/** Draws stored vertices with a matrix each. Drawing every one as two instances and with all state sent again has to give the same picture. */
 public final class SlotTests {
     private static final int SIZE = 64, SCENES = 60, STEPS = 400;
     private static final long MEMORY = memAddress(memAlloc(SIZE * SIZE * 4));
@@ -48,6 +47,8 @@ public final class SlotTests {
         GlFixed.glDisable(GL11.GL_LIGHTING);
         GlFixed.glDisable(GL11.GL_DEPTH_TEST);
         GlFixed.glDisable(GL11.GL_FOG);
+        GlFixed.glDepthMask(true);
+        GlFixed.glShadeModel(GL11.GL_SMOOTH);
         GlPrograms.glDeleteProgram(program);
         int error = GlGet.glGetError();
         if (error != 0) throw new AssertionError("raised 0x" + Integer.toHexString(error));
@@ -56,10 +57,13 @@ public final class SlotTests {
 
     private static int[] scene(int seed, boolean own) {
         Random random = new Random(seed);
+        GlFixed.glDepthMask(true);
         GlFramebuffers.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
         GlFixed.glDisable(GL11.GL_LIGHTING);
         GlFixed.glDisable(GL11.GL_FOG);
+        GlFixed.glShadeModel(GL11.GL_SMOOTH);
         GlCurrent.glColor4f(1f, 1f, 1f, 1f);
+        GlCurrent.glNormal3f(0f, 0f, 1f);
         Matrices.glMatrixMode(GL11.GL_PROJECTION);
         Matrices.glLoadIdentity();
         Matrices.glOrtho(0, SIZE, 0, SIZE, -20, 20);
@@ -70,6 +74,11 @@ public final class SlotTests {
             if (kind == 0) toggle(GL11.GL_LIGHTING, random);
             if (kind == 1) toggle(GL11.GL_FOG, random);
             if (kind == 2) GlCurrent.glColor4f(random.nextFloat(), random.nextFloat(), random.nextFloat(), 1f);
+            if (kind == 3 && random.nextInt(8) == 0) GlFramebuffers.glClear(GL11.GL_DEPTH_BUFFER_BIT);
+            if (kind == 4) GlFixed.glDepthMask(random.nextInt(4) != 0);
+            if (kind == 5) GlFixed.glShadeModel(random.nextBoolean() ? GL11.GL_FLAT : GL11.GL_SMOOTH);
+            if (kind == 6) GlCurrent.glNormal3f(random.nextFloat(), random.nextFloat(), 1f);
+            if (kind == 7) letter(random);
             boolean moves = random.nextInt(8) != 0;
             if (moves) {
                 Matrices.glPushMatrix();
@@ -93,12 +102,21 @@ public final class SlotTests {
         return result;
     }
 
+    private static void letter(Random random) {
+        float x = random.nextInt(SIZE), y = random.nextInt(SIZE), z = random.nextInt(20) - 10;
+        GlImmediate.glBegin(GL11.GL_QUADS);
+        GlImmediate.glVertex3f(x, y, z);
+        GlImmediate.glVertex3f(x + 5, y, z);
+        GlImmediate.glVertex3f(x + 5, y + 5, z);
+        GlImmediate.glVertex3f(x, y + 5, z);
+        GlImmediate.glEnd();
+    }
+
     private static void toggle(int capability, Random random) {
         if (random.nextBoolean()) GlFixed.glEnable(capability);
         else GlFixed.glDisable(capability);
     }
 
-    /** Two quads that face different ways. */
     private static VertexLayout.Draw shape(int size) {
         VertexLayout layout = VertexLayout.POSITION.with(Attr.NORMAL, 3);
         float[] corners = {0, 0, 1, 0, 1, 1, 0, 1};

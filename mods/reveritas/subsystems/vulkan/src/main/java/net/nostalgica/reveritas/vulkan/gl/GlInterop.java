@@ -6,7 +6,6 @@ import org.lwjgl.vulkan.VkCommandBuffer;
 import net.nostalgica.reveritas.vulkan.api.VulkanInterop;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 
-/** Implements {@link VulkanInterop}. */
 public final class GlInterop {
     private GlInterop() {
     }

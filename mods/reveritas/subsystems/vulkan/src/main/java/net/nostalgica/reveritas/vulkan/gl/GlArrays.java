@@ -17,7 +17,6 @@ import org.lwjgl.opengl.GL20C;
 import org.lwjgl.opengl.GL30C;
 import org.lwjgl.opengl.GL33C;
 
-/** Vertex array objects, client arrays and attribute pointers. */
 public final class GlArrays {
     private static GlVertexArray[] table = new GlVertexArray[64];
     private static final ArrayDeque<Integer> FREE_NAMES = new ArrayDeque<>();
@@ -26,7 +25,7 @@ public final class GlArrays {
     private GlArrays() {
     }
 
-    private static GlVertexArray get(int name) {
+    static GlVertexArray get(int name) {
         return name > 0 && name < table.length ? table[name] : null;
     }
 
@@ -83,7 +82,6 @@ public final class GlArrays {
             array.integer[source] = integer;
             array.layoutVersion++;
         } else if (array.buffer[source] == buffer && array.pointer[source] == pointer) {
-            // Client memory behind an equal pointer is read again by every draw anyway.
             return;
         }
         array.buffer[source] = buffer;
@@ -108,8 +106,7 @@ public final class GlArrays {
         if (enabled == array.enabled) return;
         array.enabled = enabled;
         array.layoutVersion++;
-        // The fixed-function shader reads a disabled array from a constant instead.
-        GlState.dirty |= source >= Attr.VERTEX ? Dirty.VERTEX | Dirty.PROGRAM : Dirty.VERTEX;
+        GlState.dirty |= source >= Attr.VERTEX ? Dirty.VERTEX | Dirty.SWITCHES : Dirty.VERTEX;
     }
 
     private static int clientSource(int array) {
@@ -134,7 +131,6 @@ public final class GlArrays {
         if (source >= 0) enable(source, false);
     }
 
-    /** For glIsEnabled. */
     static boolean isClientStateEnabled(int array) {
         int source = clientSource(array);
         return source >= 0 && (GlState.vertexArray.enabled & 1 << source) != 0;
@@ -242,7 +238,6 @@ public final class GlArrays {
         if (validIndex(index)) memPutAddress(out, GlState.vertexArray.pointer[index]);
     }
 
-    /** Client address of an array for glGetPointerv, 0 for unknown arrays. */
     static long clientPointer(int name) {
         int source = switch (name) {
             case GL11.GL_VERTEX_ARRAY_POINTER -> Attr.VERTEX;
@@ -254,7 +249,6 @@ public final class GlArrays {
         return source < 0 ? 0 : GlState.vertexArray.pointer[source];
     }
 
-    /** Copies all array state, used by glPushClientAttrib and glPopClientAttrib. */
     static void copy(GlVertexArray from, GlVertexArray to) {
         to.enabled = from.enabled;
         System.arraycopy(from.size, 0, to.size, 0, Attr.COUNT);

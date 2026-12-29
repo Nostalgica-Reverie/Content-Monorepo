@@ -3,16 +3,19 @@ package net.nostalgica.reveritas.vulkan;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 
-/** Gives LWJGL 2's native GL methods Java bodies that call the renderer. */
 public final class GlRedirect {
     private static final String GL_PACKAGE = "org/lwjgl/opengl/";
     private static final String RENDERER = "net/nostalgica/reveritas/vulkan/";
@@ -22,10 +25,8 @@ public final class GlRedirect {
             "GlFramebuffers", "GlPrograms", "GlBuffers", "GlArrays", "GlDraw", "GlQueries", "GlSync", "PixelTransfer", "GlEvaluators"};
     private static final String[] SUFFIXES = {"ARB", "EXT", "APPLE", "KHR", "OES", "ATI", "NV"};
 
-    /** Name and descriptor to the class that implements it. */
     private final Map<String, String> targets = new HashMap<>();
 
-    /** @param classes reads a class file by internal name */
     public GlRedirect(Function<String, InputStream> classes) {
         for (String name : IMPLEMENTATIONS) collect(RENDERER + "gl/" + name, classes);
         collect(ADAPTER, classes);
@@ -47,12 +48,12 @@ public final class GlRedirect {
         }
     }
 
-    /** The patched class, or null when it has nothing to redirect. */
     public byte[] transform(byte[] bytes) {
         ClassReader reader = new ClassReader(bytes);
         String owner = reader.getClassName();
         boolean context = owner.equals(GL_PACKAGE + "GLContext"), factory = owner.equals(GL_PACKAGE + "ContextGL");
         if (!context && !factory && !owner.matches(GL_PACKAGE + "(GL\\d\\d|(AMD|APPLE|ARB|ATI|EXT|KHR|NV)[A-Z][A-Za-z0-9]*|INTELMapTexture|GREMEDY\\w+)")) return null;
+        Set<String> wrappers = context || factory ? new HashSet<>() : wrappers(reader);
         boolean[] changed = new boolean[1];
         ClassWriter writer = new ClassWriter(reader, 0);
         reader.accept(new ClassVisitor(Opcodes.ASM5, writer) {
@@ -65,12 +66,14 @@ public final class GlRedirect {
                     writeContext(method);
                 } else if (context && isNative && (name.equals("ngetFunctionAddress") || name.equals("resetNativeStubs"))) {
                     method = super.visitMethod(access & ~Opcodes.ACC_NATIVE, name, desc, signature, exceptions);
-                    // Only null checks look at the address, since every function is redirected.
                     if (name.equals("ngetFunctionAddress")) method.visitInsn(Opcodes.LCONST_1);
                     finish(method, desc);
                 } else if (isNative && name.startsWith("ngl")) {
                     method = super.visitMethod(access & ~Opcodes.ACC_NATIVE, name, desc, signature, exceptions);
                     writeCall(method, name, desc);
+                } else if (wrappers.contains(name + desc)) {
+                    method = super.visitMethod(access, name, desc, signature, exceptions);
+                    writeCall(method, "n" + name, desc.replace(")", "J)"));
                 } else {
                     return super.visitMethod(access, name, desc, signature, exceptions);
                 }
@@ -79,6 +82,121 @@ public final class GlRedirect {
             }
         }, 0);
         return changed[0] ? writer.toByteArray() : null;
+    }
+
+    private Set<String> wrappers(ClassReader reader) {
+        Set<String> found = new HashSet<>();
+        reader.accept(new ClassVisitor(Opcodes.ASM5) {
+            @Override
+            public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+                int entry = Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC;
+                if ((access & entry) != entry || !name.startsWith("gl")) return null;
+                String expected = wrapper(name, desc);
+                if (expected == null || find("n" + name, desc) == null) return null;
+                Shape shape = new Shape();
+                return new MethodVisitor(Opcodes.ASM5, shape) {
+                    @Override
+                    public void visitEnd() {
+                        if (shape.text.toString().equals(expected)) found.add(name + desc);
+                    }
+                };
+            }
+        }, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        return found;
+    }
+
+    private static String wrapper(String name, String desc) {
+        int capabilities = 0;
+        StringBuilder loads = new StringBuilder();
+        for (Type type : Type.getArgumentTypes(desc)) {
+            if (type.getSort() >= Type.ARRAY) return null;
+            loads.append(type.getOpcode(Opcodes.ILOAD)).append(' ').append(capabilities).append(';');
+            capabilities += type.getSize();
+        }
+        int function = capabilities + 1, result = capabilities + 3;
+        Type returned = Type.getReturnType(desc);
+        if (returned.getSort() >= Type.ARRAY) return null;
+        String load = Opcodes.LLOAD + " " + function + ";";
+        String end = returned == Type.VOID_TYPE ? "" : returned.getOpcode(Opcodes.ISTORE) + " " + result + ";" + returned.getOpcode(Opcodes.ILOAD) + " " + result + ";";
+        return "getCapabilities;" + Opcodes.ASTORE + " " + capabilities + ";" + Opcodes.ALOAD + " " + capabilities + ";" + name + ";" + Opcodes.LSTORE + " " + function + ";" + load
+                + "checkFunctionAddress;" + loads + load + "n" + name + ";" + end + returned.getOpcode(Opcodes.IRETURN) + ";";
+    }
+
+    private static final class Shape extends MethodVisitor {
+        final StringBuilder text = new StringBuilder();
+
+        Shape() {
+            super(Opcodes.ASM5);
+        }
+
+        private void add(Object part) {
+            text.append(part).append(';');
+        }
+
+        @Override
+        public void visitInsn(int opcode) {
+            add(opcode);
+        }
+
+        @Override
+        public void visitVarInsn(int opcode, int slot) {
+            add(opcode + " " + slot);
+        }
+
+        @Override
+        public void visitFieldInsn(int opcode, String owner, String name, String desc) {
+            add(name);
+        }
+
+        @Override
+        public void visitMethodInsn(int opcode, String owner, String name, String desc, boolean itf) {
+            add(name);
+        }
+
+        @Override
+        public void visitIntInsn(int opcode, int operand) {
+            add("?");
+        }
+
+        @Override
+        public void visitTypeInsn(int opcode, String type) {
+            add("?");
+        }
+
+        @Override
+        public void visitInvokeDynamicInsn(String name, String desc, Handle bootstrap, Object... arguments) {
+            add("?");
+        }
+
+        @Override
+        public void visitJumpInsn(int opcode, Label label) {
+            add("?");
+        }
+
+        @Override
+        public void visitLdcInsn(Object constant) {
+            add("?");
+        }
+
+        @Override
+        public void visitIincInsn(int slot, int increment) {
+            add("?");
+        }
+
+        @Override
+        public void visitTableSwitchInsn(int min, int max, Label fallback, Label... labels) {
+            add("?");
+        }
+
+        @Override
+        public void visitLookupSwitchInsn(Label fallback, int[] keys, Label[] labels) {
+            add("?");
+        }
+
+        @Override
+        public void visitMultiANewArrayInsn(String desc, int dimensions) {
+            add("?");
+        }
     }
 
     private static void writeContext(MethodVisitor method) {
@@ -91,7 +209,6 @@ public final class GlRedirect {
     }
 
     private void writeCall(MethodVisitor method, String name, String desc) {
-        // The last argument is the function pointer, and BO marks an offset into a buffer object.
         String shape = desc.replace("J)", ")");
         boolean text = shape.endsWith(")" + STRING);
         String[] target = find(name.endsWith("BO") ? name.substring(0, name.length() - 2) : name, text ? shape.replace(")" + STRING, ")J") : shape);
@@ -136,7 +253,6 @@ public final class GlRedirect {
         method.visitEnd();
     }
 
-    /** {name, owner, descriptor} of the implementation, or null. */
     private String[] find(String name, String desc) {
         for (String base : new String[]{name, name.substring(1)}) {
             String owner = targets.get(base + desc);

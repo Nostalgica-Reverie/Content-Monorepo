@@ -16,9 +16,7 @@ import org.lwjgl.opengl.GL21C;
 import org.lwjgl.opengl.GL30C;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Framebuffer and renderbuffer objects, clears, blits and pixel reads. */
 public final class GlFramebuffers {
-    /** VkFormats of the attachments: one per draw buffer (0 = unused), depth and stencil (0 = none). */
     public record Formats(int[] color, int depth, int stencil) {
     }
 
@@ -32,11 +30,9 @@ public final class GlFramebuffers {
     private static int nextRenderbuffer = 1;
     static GlTexture renderbuffer;
 
-    /** Bumped whenever a texture gets new storage, because framebuffers cache size and formats. */
     static int storageVersion;
 
     private static float zoomX = 1f, zoomY = 1f;
-    /** Current raster position in window coordinates. */
     static float rasterX, rasterY, rasterZ;
     static boolean rasterValid = true;
 
@@ -45,12 +41,10 @@ public final class GlFramebuffers {
     private GlFramebuffers() {
     }
 
-    /** Attachment formats of {@link GlFramebuffer#formatId}. */
     public static Formats formats(int id) {
         return FORMATS.get(id);
     }
 
-    /** (Re)creates the images behind framebuffer 0. */
     public static void resizeDefault(int width, int height) {
         width = Math.max(1, width);
         height = Math.max(1, height);
@@ -68,7 +62,6 @@ public final class GlFramebuffers {
         update(framebuffer);
     }
 
-    /** Texture that draw buffer {@code output} renders to, or null. */
     static GlTexture colorAttachment(GlFramebuffer framebuffer, int output) {
         int attachment = output < framebuffer.drawBufferCount ? framebuffer.drawBuffers[output] : -1;
         return attachment < 0 ? null : usable(framebuffer.color[attachment], PixelFormats.COLOR, framebuffer.colorLevel[attachment], framebuffer.colorLayer[attachment]);
@@ -78,7 +71,6 @@ public final class GlFramebuffers {
         return usable(framebuffer.depth, PixelFormats.DEPTH, framebuffer.depthLevel, framebuffer.depthLayer);
     }
 
-    /** Vulkan needs depth and stencil in one image. */
     static GlTexture stencilAttachment(GlFramebuffer framebuffer) {
         GlTexture stencil = usable(framebuffer.stencil, PixelFormats.STENCIL, framebuffer.depthLevel, framebuffer.depthLayer);
         GlTexture depth = depthAttachment(framebuffer);
@@ -89,7 +81,6 @@ public final class GlFramebuffers {
         return texture != null && texture.image != 0 && level < texture.levels && layer < Math.max(texture.layers, texture.depth) && (texture.format.planes() & plane) != 0 && GlTextures.attachable(texture) ? texture : null;
     }
 
-    /** Recomputes size and format id when attachments or their storage changed. */
     static void update(GlFramebuffer framebuffer) {
         if (!framebuffer.dirty && framebuffer.storageVersion == storageVersion) return;
         framebuffer.dirty = false;
@@ -255,7 +246,6 @@ public final class GlFramebuffers {
         changed(framebuffer);
     }
 
-    /** Drops the texture from the bound framebuffers, as glDeleteTextures does. */
     static void detach(GlTexture texture) {
         detach(GlState.drawFramebuffer, texture);
         if (GlState.readFramebuffer != GlState.drawFramebuffer) detach(GlState.readFramebuffer, texture);
@@ -300,7 +290,6 @@ public final class GlFramebuffers {
         attach(bound(target), attachment, GlTextures.get(texture), level, layer);
     }
 
-    // shortcut: layered attachments render to layer 0 only, set layerCount in Passes when a geometry shader mod needs gl_Layer
     public static void glFramebufferTexture(int target, int attachment, int texture, int level) {
         attach(bound(target), attachment, GlTextures.get(texture), level, 0);
     }
@@ -506,7 +495,6 @@ public final class GlFramebuffers {
         renderbufferStorage(renderbuffer, internalFormat, width, height);
     }
 
-    // shortcut: multisampled storage has one sample, add real MSAA images when a mod depends on antialiased framebuffers
     public static void glRenderbufferStorageMultisample(int target, int samples, int internalFormat, int width, int height) {
         renderbufferStorage(renderbuffer, internalFormat, width, height);
     }
@@ -690,7 +678,6 @@ public final class GlFramebuffers {
         zoomY = y;
     }
 
-    // shortcut: pixel rectangles are blitted, so blending, depth test and texturing do not apply; draw a textured quad if a mod needs them
     public static void glCopyPixels(int x, int y, int width, int height, int type) {
         if (GlLists.recording && GlLists.add(() -> glCopyPixels(x, y, width, height, type))) return;
         if (!rasterValid) return;
@@ -724,7 +711,6 @@ public final class GlFramebuffers {
         GlTextures.release(image);
     }
 
-    // shortcut: bitmaps are filled run by run without blending or scissor, use a texture if a mod draws text this way
     public static void nglBitmap(int width, int height, float originX, float originY, float moveX, float moveY, long bitmap) {
         if (rasterValid && bitmap != 0 && GlState.pixelUnpackBuffer == null) {
             int[] store = PixelTransfer.STORE;

@@ -45,6 +45,7 @@ public final class ModelBatch {
     }
 
     public static boolean render(ModelRenderer part, float scale) {
+        if (VulkanParts.isUsable()) return VulkanParts.render(part, scale);
         if (!StateMemoryInstaller.isRemembering() || !(tried ? usable : prepare()) || ShaderModBridge.areShadersEnabled()) return false;
         int count = count(part, scale, 0);
         if (count < 0) return false;
@@ -90,7 +91,7 @@ public final class ModelBatch {
         return usable = true;
     }
 
-    private static boolean isKnown() {
+    static boolean isKnown() {
         return EssentialParts.isKnown() ? ModelQuads.isVanilla(ModelRenderer.class, MIXIN, EssentialParts.MIXIN) : ModelQuads.isVanilla(ModelRenderer.class, MIXIN);
     }
 

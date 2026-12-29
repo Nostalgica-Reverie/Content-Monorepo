@@ -33,17 +33,9 @@ import net.nostalgica.reveritas.vulkan.vk.Ring;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 import net.nostalgica.reveritas.vulkan.vk.VulkanSync;
 
-/**
- * Moves pixels between client memory, buffers and images.
- *
- * <p>Uploads to textures the current submission has not used yet go to the upload command buffer, so they never break a
- * render pass. Neighbouring uploads to one image are collected into a single copy command.
- */
 public final class PixelTransfer {
     public static final int SWAP_BYTES = 0, LSB_FIRST = 1, ROW_LENGTH = 2, SKIP_ROWS = 3, SKIP_PIXELS = 4, ALIGNMENT = 5, SKIP_IMAGES = 6, IMAGE_HEIGHT = 7;
-    /** Added to the indices above for the GL_PACK_* values. */
     public static final int PACK = 8;
-    /** glPixelStore state: unpack values at 0..7, pack values at 8..15. */
     public static final int[] STORE = {0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0};
 
     private static final int MAX_REGIONS = 256;
@@ -52,7 +44,6 @@ public final class PixelTransfer {
     private static int regionCount;
     private static GlTexture regionTexture;
     private static long regionBuffer;
-    /** Bumped by each barrier this class puts into the upload command buffer. */
     private static long epoch = 1;
 
     private static long readBuffer, readAllocation, readAddress, readSize;
@@ -61,7 +52,6 @@ public final class PixelTransfer {
     private PixelTransfer() {
     }
 
-    /** Index into {@link #STORE} for a GL_UNPACK_* or GL_PACK_* name, -1 for other enums. */
     public static int storeIndex(int name) {
         return switch (name) {
             case GL12C.GL_UNPACK_SKIP_IMAGES -> SKIP_IMAGES;
@@ -75,7 +65,6 @@ public final class PixelTransfer {
 
     public static void glPixelStorei(int name, int value) {
         int index = storeIndex(name);
-        // The compressed block parameters (GL 4.2) only matter together with a row length.
         if (index < 0 && (name < 0x9127 || name > 0x912E)) GlState.error = GL11C.GL_INVALID_ENUM;
         else if (value < 0 || (index & 7) == ALIGNMENT && (value > 8 || Integer.bitCount(value) != 1)) GlState.error = GL11C.GL_INVALID_VALUE;
         else if (index >= 0) STORE[index] = (index & 7) <= LSB_FIRST && value != 0 ? 1 : value;
@@ -89,7 +78,6 @@ public final class PixelTransfer {
         glPixelTransferf(name, value);
     }
 
-    // shortcut: scale, bias and color maps are ignored, apply them in PixelConvert if a mod sets them
     public static void glPixelTransferf(int name, float value) {
         boolean scale = name == GL11.GL_RED_SCALE || name == GL11.GL_GREEN_SCALE || name == GL11.GL_BLUE_SCALE || name == GL11.GL_ALPHA_SCALE || name == GL11.GL_DEPTH_SCALE;
         if (value == (scale ? 1f : 0f) || transferWarned) return;
@@ -101,7 +89,6 @@ public final class PixelTransfer {
         if (GlState.error == 0) GlState.error = code;
     }
 
-    /** Upload command buffer, ready for a command that reads or writes {@code texture}. */
     static VkCommandBuffer uploadCmd(GlTexture texture) {
         flush();
         VkCommandBuffer cmd = Frames.uploadCmd();
@@ -116,7 +103,6 @@ public final class PixelTransfer {
         epoch++;
     }
 
-    /** Records the collected uploads. Anything that reads or replaces an image in the upload buffer comes after this. */
     static void flush() {
         if (regionCount == 0) return;
         int count = regionCount;
@@ -146,7 +132,6 @@ public final class PixelTransfer {
         memPutInt(at + 52, volume ? depth : 1);
     }
 
-    /** Buffer to image copy. {@code main} forces the main command buffer because the source was written there. */
     private static void copyIn(GlTexture texture, int plane, int level, int x, int y, int z, int width, int height, int depth,
             long buffer, long offset, int rowLength, int imageHeight, boolean main) {
         boolean volume = texture.target == GL12C.GL_TEXTURE_3D;
@@ -192,7 +177,6 @@ public final class PixelTransfer {
                 && depth == slices(texture, level);
     }
 
-    /** Array layers, or slices of a 3D level. */
     static int slices(GlTexture texture, int level) {
         return texture.target == GL12C.GL_TEXTURE_3D ? Math.max(1, texture.depth >> level) : texture.layers;
     }
@@ -202,7 +186,6 @@ public final class PixelTransfer {
                 || x + width > Math.max(1, texture.width >> level) || y + height > Math.max(1, texture.height >> level) || z + depth > slices(texture, level);
     }
 
-    /** Forgets or records the pending clear of planes that are about to be written. */
     private static void beforeWrite(GlTexture texture, int planes, boolean everything) {
         if (texture.pendingClear == 0) return;
         if (everything && texture.levels == 1) texture.pendingClear &= ~planes;
@@ -223,7 +206,6 @@ public final class PixelTransfer {
         return (long) STORE[store + SKIP_PIXELS] * pixelSize + STORE[store + SKIP_ROWS] * rowStride + (volume ? STORE[store + SKIP_IMAGES] * imageStride : 0);
     }
 
-    /** glTexSubImage. {@code z} is a layer, cube face or slice; {@code pixels} an offset when an unpack buffer is bound. */
     static void upload(GlTexture texture, int level, int x, int y, int z, int width, int height, int depth, int format, int type, long pixels) {
         PixelFormats.Format image = texture.format;
         int order = PixelFormats.clientOrder(format), typeSize = PixelFormats.typeSize(type);
@@ -276,7 +258,6 @@ public final class PixelTransfer {
                 }
                 boolean main = source.gpuWritten >= Frames.serial;
                 if (!main && texture.lastUsed < Frames.serial) {
-                    // The buffer's bytes may have been copied in by the upload command buffer as well.
                     if (source.uploadSerial >= Frames.serial) {
                         flush();
                         barrier(Frames.uploadCmd());
@@ -339,7 +320,6 @@ public final class PixelTransfer {
         if ((planes & PixelFormats.STENCIL) != 0) copyIn(texture, PixelFormats.STENCIL, level, x, y, z, width, height, depth, buffer, offset + count * 4, 0, 0, false);
     }
 
-    /** glCompressedTexSubImage for block formats. */
     static void uploadCompressed(GlTexture texture, int level, int x, int y, int z, int width, int height, int depth, int size, long pixels) {
         PixelFormats.Format format = texture.format;
         long expected = PixelFormats.compressedSize(format, width, height, depth);
@@ -372,7 +352,6 @@ public final class PixelTransfer {
         }
     }
 
-    /** Copies texels into the read-back buffer, tightly packed. The data is there after {@link #finishReads}. */
     private static void read(GlTexture texture, int plane, int level, int x, int y, int z, int width, int height, int depth, long offset) {
         copyOut(texture, plane, level, x, y, z, width, height, depth, readBuffer, offset, 0, 0);
     }
@@ -391,7 +370,6 @@ public final class PixelTransfer {
         Frames.finish(Frames.serial);
     }
 
-    /** glReadPixels and glGetTexImage. Parts outside the image stay untouched. Never waits when a pack buffer takes the texels as they are. */
     static void download(GlTexture texture, int level, int x, int y, int z, int width, int height, int depth, int format, int type, long pixels) {
         PixelFormats.Format image = texture.format;
         int order = PixelFormats.clientOrder(format), typeSize = PixelFormats.typeSize(type);
@@ -514,12 +492,10 @@ public final class PixelTransfer {
         else memCopy(readAddress, pixels, size);
     }
 
-    /** Integer rounding that keeps a clipped 1:1 blit exact. */
     private static int map(int value, int from0, int from1, int to0, int to1) {
         return (int) Math.round(to0 + (value - from0) * (double) (to1 - to0) / (from1 - from0));
     }
 
-    /** Copies a rectangle with scaling, flipping and format conversion, clipped to both images. Corners as in glBlitFramebuffer. */
     static void blit(GlTexture source, int sourceLevel, int sourceLayer, GlTexture target, int targetLevel, int targetLayer,
             int sx0, int sy0, int sx1, int sy1, int dx0, int dy0, int dx1, int dy1, int planes, boolean linear, boolean scissor) {
         if (sx0 == sx1 || sy0 == sy1 || dx0 == dx1 || dy0 == dy1) return;
@@ -536,7 +512,6 @@ public final class PixelTransfer {
             right = (int) Math.min(right, (long) GlState.scissorX + GlState.scissorWidth);
             top = (int) Math.min(top, (long) GlState.scissorY + GlState.scissorHeight);
         }
-        // Clip the source first, then the target; every cut moves the matching edge on the other side.
         int cs0 = Math.clamp(sx0, 0, sourceWidth), cs1 = Math.clamp(sx1, 0, sourceWidth), ct0 = Math.clamp(sy0, 0, sourceHeight), ct1 = Math.clamp(sy1, 0, sourceHeight);
         int cx0 = map(cs0, sx0, sx1, dx0, dx1), cx1 = map(cs1, sx0, sx1, dx0, dx1), cy0 = map(ct0, sy0, sy1, dy0, dy1), cy1 = map(ct1, sy0, sy1, dy0, dy1);
         cx0 = clampTo(cx0, left, right);
@@ -611,7 +586,6 @@ public final class PixelTransfer {
         return Math.max(low, Math.min(value, Math.max(low, high)));
     }
 
-    /** Whether the channels a Vulkan blit writes are the ones GL wants. RGB sources leave their padding alpha in RGBA targets. */
     private static boolean alphaFits(GlTexture source, GlTexture target) {
         int from = source.format.base(), to = target.format.base();
         return from == to || from != GL11C.GL_ALPHA && from != GL11.GL_LUMINANCE_ALPHA && to != GL11C.GL_ALPHA && to != GL11.GL_LUMINANCE_ALPHA;
@@ -632,7 +606,6 @@ public final class PixelTransfer {
         GlState.pixelUnpackBuffer = unpack;
     }
 
-    /** Vulkan does not copy between depth formats, but the depth plane of both is 32-bit float in a buffer. */
     private static void depthThroughBuffer(VkCommandBuffer cmd, GlTexture source, int sourceLevel, int sourceLayer, GlTexture target, int targetLevel, int targetLayer,
             int sx, int sy, int dx, int dy, int width, int height, boolean plain, int planes) {
         if (!plain || (planes & PixelFormats.DEPTH) == 0) {
@@ -652,7 +625,6 @@ public final class PixelTransfer {
         }
     }
 
-    /** Fills the levels above the base level by repeated halving. */
     static void generateMipmap(GlTexture texture) {
         if (texture.image == 0 || (texture.definedLevels >> texture.baseLevel & 1) == 0 || texture.format.block() != 0) return;
         int largest = Math.max(texture.width, Math.max(texture.height, texture.depth));

@@ -17,7 +17,6 @@ import org.lwjgl.vulkan.VkQueryPoolCreateInfo;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Occlusion and timer queries. */
 public final class GlQueries {
     private static final int POOL_SIZE = 256;
 
@@ -37,7 +36,6 @@ public final class GlQueries {
 
     private static final class Query {
         int target;
-        /** Pool slots: one per submission for occlusion, begin and end for elapsed time, one for a timestamp. */
         int[] slots = new int[2];
         int used;
         long serial;
@@ -133,7 +131,6 @@ public final class GlQueries {
         }
     }
 
-    // shortcut: occlusion queries split the render pass on both ends, begin them inside the pass if a mod uses many per frame
     private static void beginOcclusion() {
         Passes.end();
         int slot = slot(OCCLUSION);
@@ -173,7 +170,6 @@ public final class GlQueries {
         timestamp(query);
     }
 
-    /** A Vulkan query cannot span submissions, so an open one continues in a new slot. */
     public static void suspend() {
         if (occlusion != null) endOcclusion();
     }
@@ -187,7 +183,6 @@ public final class GlQueries {
         if (query == occlusion || query == elapsed) return false;
         if (wait) Frames.finish(query.serial);
         else if (Frames.completed() < query.serial) {
-            // GL promises that polling in a loop ends, so a repeated poll submits the query. One poll per frame costs nothing.
             if (query.polled && query.serial == Frames.serial) Frames.submit();
             query.polled = true;
             return false;
@@ -212,7 +207,6 @@ public final class GlQueries {
         return true;
     }
 
-    /** Value of a query parameter, or -1 when GL_QUERY_RESULT_NO_WAIT has nothing to report. */
     private static long value(int name, int parameter) {
         Query query = QUERIES.get(name);
         if (query == null) {
@@ -256,7 +250,6 @@ public final class GlQueries {
         memPutInt(out, result);
     }
 
-    // shortcut: conditional rendering always draws, which GL allows for the NO_WAIT modes
     public static void glBeginConditionalRender(int name, int mode) {
     }
 

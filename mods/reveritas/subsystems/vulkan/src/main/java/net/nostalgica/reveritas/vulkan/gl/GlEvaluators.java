@@ -6,11 +6,9 @@ import static org.lwjgl.system.MemoryUtil.memGetFloat;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL11C;
 
-/** One-dimensional evaluators, which mods use to draw Bezier curves. */
 public final class GlEvaluators {
     private static final int VERTEX_3 = 0, VERTEX_4 = 1;
 
-    /** Control points per map as x, y, z, w. */
     private static final float[][] points = new float[2][];
     private static final float[] starts = new float[2], ends = {1f, 1f};
     private static final boolean[] enabled = new boolean[2];
@@ -20,7 +18,6 @@ public final class GlEvaluators {
     private GlEvaluators() {
     }
 
-    // shortcut: only vertex maps, add the colour, normal and texture coordinate maps when a mod uses them
     private static int index(int target) {
         return target == GL11.GL_MAP1_VERTEX_3 ? VERTEX_3 : target == GL11.GL_MAP1_VERTEX_4 ? VERTEX_4 : -1;
     }

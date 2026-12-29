@@ -20,9 +20,7 @@ import org.lwjgl.vulkan.VkSubpassDescription;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Render pass and framebuffer objects for drivers without dynamic rendering. */
 public final class RenderPasses {
-    // A key is the format id above these bits. The lowest eight tell which colors start with a clear.
     private static final int DEPTH_CLEAR = 1 << 8, STENCIL_CLEAR = 1 << 9, DEPTH_GENERAL = 1 << 10, FORMAT_SHIFT = 11;
 
     private static final HashMap<Integer, Long> CACHE = new HashMap<>();
@@ -35,10 +33,8 @@ public final class RenderPasses {
         CACHE.clear();
     }
 
-    /** Tells a pipeline which attachments it draws to. */
     static void describe(MemoryStack stack, VkGraphicsPipelineCreateInfo.Buffer info, int formatId, GlFramebuffers.Formats formats) {
         if (!Vk.dynamicRendering) {
-            // Load operations and layouts do not matter for compatibility, so this fits every pass with these formats.
             info.renderPass(get(formatId << FORMAT_SHIFT, formats));
             return;
         }
@@ -47,7 +43,6 @@ public final class RenderPasses {
                 .depthAttachmentFormat(formats.depth()).stencilAttachmentFormat(formats.stencil()));
     }
 
-    /** Does what vkCmdBeginRendering does with {@code info}. */
     static void begin(VkCommandBuffer cmd, int formatId, VkRenderingInfo info) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             int key = formatId << FORMAT_SHIFT, count = info.colorAttachmentCount();
@@ -125,7 +120,6 @@ public final class RenderPasses {
         }
     }
 
-    /** Keeps the layout, because {@link Passes} records every transition itself. */
     private static void attachment(VkAttachmentDescription info, int format, int layout, boolean clear, boolean clearStencil) {
         info.format(format).samples(VK12.VK_SAMPLE_COUNT_1_BIT).initialLayout(layout).finalLayout(layout)
                 .loadOp(clear ? VK12.VK_ATTACHMENT_LOAD_OP_CLEAR : VK12.VK_ATTACHMENT_LOAD_OP_LOAD).storeOp(VK12.VK_ATTACHMENT_STORE_OP_STORE)

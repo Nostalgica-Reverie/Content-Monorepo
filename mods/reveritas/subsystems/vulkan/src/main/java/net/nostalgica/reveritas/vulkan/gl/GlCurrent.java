@@ -10,7 +10,6 @@ import org.lwjgl.opengl.GL11C;
 import org.lwjgl.opengl.GL12C;
 import org.lwjgl.opengl.GL13C;
 
-/** Current vertex attributes in all their typed forms. Inside glBegin they also go into the vertex being built. */
 public final class GlCurrent {
     public static final float[] secondaryColor = new float[3];
     public static float fogCoord;
@@ -22,7 +21,7 @@ public final class GlCurrent {
     static void color(float r, float g, float b, float a) {
         if (GlImmediate.active) {
             GlImmediate.attribute(Attr.COLOR, 4, r, g, b, a);
-            if (GlLists.compileOnly) return;
+            return;
         } else if (GlLists.recording && GlLists.add(() -> color(r, g, b, a))) {
             return;
         }
@@ -38,7 +37,7 @@ public final class GlCurrent {
     static void normal(float x, float y, float z) {
         if (GlImmediate.active) {
             GlImmediate.attribute(Attr.NORMAL, 3, x, y, z, 1f);
-            if (GlLists.compileOnly) return;
+            return;
         } else if (GlLists.recording && GlLists.add(() -> normal(x, y, z))) {
             return;
         }
@@ -56,7 +55,7 @@ public final class GlCurrent {
         }
         if (GlImmediate.active) {
             GlImmediate.attribute(Attr.TEXCOORD0 + unit, r != 0f || q != 1f ? 4 : 2, s, t, r, q);
-            if (GlLists.compileOnly) return;
+            return;
         } else if (GlLists.recording && GlLists.add(() -> texCoord(unit, s, t, r, q))) {
             return;
         }
@@ -67,14 +66,13 @@ public final class GlCurrent {
         all[at + 1] = t;
         all[at + 2] = r;
         all[at + 3] = q;
-        // Units 2 and up live in the fixed block.
         GlState.dirty |= unit < 2 ? Dirty.CONSTANTS : Dirty.CONSTANTS | Dirty.FIXED;
     }
 
     static void secondaryColor(float r, float g, float b) {
         if (GlImmediate.active) {
             GlImmediate.attribute(Attr.SECONDARY_COLOR, 3, r, g, b, 1f);
-            if (GlLists.compileOnly) return;
+            return;
         } else if (GlLists.recording && GlLists.add(() -> secondaryColor(r, g, b))) {
             return;
         }
@@ -88,7 +86,7 @@ public final class GlCurrent {
     static void fogCoord(float value) {
         if (GlImmediate.active) {
             GlImmediate.attribute(Attr.FOG_COORD, 1, value, 0f, 0f, 1f);
-            if (GlLists.compileOnly) return;
+            return;
         } else if (GlLists.recording && GlLists.add(() -> fogCoord(value))) {
             return;
         }
@@ -108,7 +106,7 @@ public final class GlCurrent {
         }
         if (GlImmediate.active) {
             GlImmediate.attribute(index, 4, x, y, z, w);
-            if (GlLists.compileOnly) return;
+            return;
         } else if (GlLists.recording && GlLists.add(() -> attrib(index, x, y, z, w))) {
             return;
         }
@@ -122,12 +120,10 @@ public final class GlCurrent {
         GlState.dirty |= Dirty.CONSTANTS;
     }
 
-    // shortcut: current integer attributes are exact up to 2^24, give them an int array when a shader needs more.
     private static void attribI(int index, int x, int y, int z, int w) {
         attrib(index, x, y, z, w);
     }
 
-    /** Sets any attribute except the position. */
     static void set(int source, float x, float y, float z, float w) {
         switch (source) {
             case Attr.COLOR -> color(x, y, z, w);
@@ -141,7 +137,6 @@ public final class GlCurrent {
         }
     }
 
-    /** Component {@code i} of an attribute. */
     static float get(int source, int i) {
         return switch (source) {
             case Attr.COLOR -> i == 0 ? GlState.colorR : i == 1 ? GlState.colorG : i == 2 ? GlState.colorB : GlState.colorA;
@@ -176,7 +171,6 @@ public final class GlCurrent {
         return (float) Math.max(v / 2147483647.0, -1.0);
     }
 
-    /** Component {@code i} of a 2_10_10_10_REV value. */
     static float packed(int type, int v, int i, boolean normalized) {
         int bits = i == 3 ? 2 : 10;
         if (type == GL12C.GL_UNSIGNED_INT_2_10_10_10_REV) {
@@ -492,6 +486,7 @@ public final class GlCurrent {
     }
 
     public static void glTexCoord2f(float x, float y) {
+        if (GlImmediate.texCoord(x, y)) return;
         texCoord(0, x, y, 0f, 1f);
     }
 

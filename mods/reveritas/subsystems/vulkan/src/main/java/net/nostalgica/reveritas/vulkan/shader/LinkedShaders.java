@@ -6,18 +6,12 @@ import java.util.List;
 import java.util.Map;
 import org.lwjgl.system.MemoryUtil;
 
-/** Vulkan GLSL of a whole program plus everything the GL API can ask about it. */
 public final class LinkedShaders {
     public static final int DATA = 0, SAMPLER = 1, TEXEL_BUFFER = 2;
 
-    /**
-     * An active uniform, or a member of a uniform or storage block. {@code index} is the std140 offset for data, the
-     * sampler or texel buffer number otherwise. {@code location} is -1 for block members.
-     */
     public record Uniform(String name, int glType, int size, int kind, int index, int arrayStride, int matrixStride, int location, int block) {
     }
 
-    /** {@code location} is the GL location. */
     public record Attribute(String name, int glType, int size, int location) {
     }
 
@@ -28,7 +22,6 @@ public final class LinkedShaders {
     }
 
     public record InitialValue(int offset, GlslType type, double[] values) {
-        /** Stores the value into std140 memory. */
         public void write(long memory) {
             write(memory + offset, type, 0);
         }
@@ -59,7 +52,6 @@ public final class LinkedShaders {
         }
     }
 
-    /** Null for a missing stage. */
     public String vertex, geometry, fragment;
     public final List<Integer> attributeSources = new ArrayList<>();
     public final List<Integer> attributeTypes = new ArrayList<>();
@@ -74,6 +66,6 @@ public final class LinkedShaders {
     public final Map<String, Integer> fragmentOutputs = new LinkedHashMap<>();
     public final Map<String, Integer> fragmentIndices = new LinkedHashMap<>();
     public int uniformsSize;
-    public boolean usesFixed, usesMatrices, usesMatrixSlots;
+    public boolean usesFixed, usesMatrices, usesMatrixSlots, usesPoses;
     public final StringBuilder log = new StringBuilder();
 }

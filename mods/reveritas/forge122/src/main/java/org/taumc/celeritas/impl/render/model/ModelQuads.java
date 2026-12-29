@@ -60,7 +60,7 @@ public final class ModelQuads {
         for (Method method : type.getDeclaredMethods()) {
             MixinMerged merged = method.getAnnotation(MixinMerged.class);
             if (merged != null && !merged.mixin().startsWith("org.taumc.celeritas.") && !Arrays.asList(known).contains(merged.mixin())) {
-                LOGGER.info("Drawing model quads separately, because {} changes {}", merged.mixin(), type.getName());
+                LOGGER.info("Leaving {} as it is, because {} changes it", type.getName(), merged.mixin());
                 return false;
             }
         }

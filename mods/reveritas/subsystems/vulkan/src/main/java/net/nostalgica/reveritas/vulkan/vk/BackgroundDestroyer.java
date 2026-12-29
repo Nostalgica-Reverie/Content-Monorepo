@@ -6,7 +6,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Frees buffers, images and views off the render thread, in the order they were added. */
 final class BackgroundDestroyer {
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(task -> {
         Thread thread = new Thread(task, "Reveritas Vulkan GPU destroyer");
@@ -23,7 +22,6 @@ final class BackgroundDestroyer {
         batch.add(action);
     }
 
-    /** Hands everything added so far to the thread. Throws when an earlier batch failed. */
     static void flush() {
         if (batch.isEmpty()) return;
         if (pending.isCompletedExceptionally()) pending.join();
@@ -32,7 +30,6 @@ final class BackgroundDestroyer {
         pending = pending.thenRunAsync(() -> actions.forEach(Runnable::run), EXECUTOR);
     }
 
-    /** Waits until everything added so far is gone. */
     static void drain() {
         flush();
         pending.join();

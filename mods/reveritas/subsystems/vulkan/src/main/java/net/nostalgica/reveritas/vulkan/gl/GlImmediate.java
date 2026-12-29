@@ -13,11 +13,10 @@ import static org.lwjgl.system.MemoryUtil.nmemReallocChecked;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL11C;
 
-/** glBegin/glEnd. The vertex being built lives in a template that every glVertex appends to the scratch memory. */
 public final class GlImmediate {
-    /** Between glBegin and glEnd. */
     public static boolean active;
 
+    private static final long LETTER = nmemAllocChecked(4 * 20);
     private static final long TEMPLATE = nmemAllocChecked(Attr.COUNT * 16L);
     private static long scratch = nmemAllocChecked(1 << 16);
     private static long limit = scratch + (1 << 16);
@@ -25,6 +24,8 @@ public final class GlImmediate {
     private static int mode, count;
     private static VertexLayout layout = VertexLayout.POSITION;
     private static int stride, positionOffset;
+    private static int texCoordOffset;
+    private static boolean plainPosition;
 
     private GlImmediate() {
     }
@@ -49,6 +50,8 @@ public final class GlImmediate {
         layout = next;
         stride = next.stride;
         positionOffset = next.offsets[Attr.VERTEX];
+        texCoordOffset = next.size(Attr.TEXCOORD0) == 2 ? next.offsets[Attr.TEXCOORD0] : -1;
+        plainPosition = positionOffset == 0 && next.size(Attr.VERTEX) == 3;
     }
 
     public static void glEnd() {
@@ -62,11 +65,54 @@ public final class GlImmediate {
             GlLists.record(layout, mode, vertices, scratch);
             recordCurrent();
             if (GlLists.compileOnly) return;
+        } else {
+            keepCurrent();
         }
         if (vertices > 0) GlDraw.immediate(layout, mode, vertices, scratch);
     }
 
-    /** The last attributes inside glBegin stay current after the list. */
+    public static void letter(long corners) {
+        if (GlLists.recording || active) {
+            glBegin(GL11C.GL_TRIANGLE_STRIP);
+            for (int i = 0; i < 4; i++) {
+                long at = corners + i * 20L;
+                GlCurrent.set(Attr.TEXCOORD0, memGetFloat(at + 12), memGetFloat(at + 16), 0f, 1f);
+                vertex(memGetFloat(at), memGetFloat(at + 4), memGetFloat(at + 8), 1f);
+            }
+            glEnd();
+            return;
+        }
+        GlCurrent.set(Attr.TEXCOORD0, memGetFloat(corners + 72), memGetFloat(corners + 76), 0f, 1f);
+        GlDraw.immediate(GlDraw.LETTER, GL11C.GL_TRIANGLE_STRIP, 4, corners);
+    }
+
+    public static void line(long corners, int letters) {
+        if (GlLists.recording || active || !GlDraw.line(corners, letters)) {
+            for (int i = 0; i < letters; i++) {
+                long from = corners + i * 4L * GlDraw.LETTERS.stride;
+                GlCurrent.glColor4f(memGetFloat(from + 12), memGetFloat(from + 16), memGetFloat(from + 20), memGetFloat(from + 24));
+                for (int v = 0; v < 4; v++) {
+                    long at = from + (long) v * GlDraw.LETTERS.stride, to = LETTER + v * 20L;
+                    for (int c = 0; c < 12; c += 4) memPutFloat(to + c, memGetFloat(at + c));
+                    memPutFloat(to + 12, memGetFloat(at + 28));
+                    memPutFloat(to + 16, memGetFloat(at + 32));
+                }
+                letter(LETTER);
+            }
+            return;
+        }
+        long last = corners + letters * 4L * GlDraw.LETTERS.stride - 8;
+        GlCurrent.set(Attr.TEXCOORD0, memGetFloat(last), memGetFloat(last + 4), 0f, 1f);
+    }
+
+    private static void keepCurrent() {
+        for (int left = layout.enabled & ~(1 << Attr.VERTEX); left != 0; left &= left - 1) {
+            int source = Integer.numberOfTrailingZeros(left), size = layout.size(source);
+            long at = TEMPLATE + layout.offsets[source];
+            GlCurrent.set(source, memGetFloat(at), size > 1 ? memGetFloat(at + 4) : 0f, size > 2 ? memGetFloat(at + 8) : 0f, size > 3 ? memGetFloat(at + 12) : 1f);
+        }
+    }
+
     private static void recordCurrent() {
         for (int left = layout.enabled & ~(1 << Attr.VERTEX); left != 0; left &= left - 1) {
             int source = Integer.numberOfTrailingZeros(left), size = layout.size(source);
@@ -76,7 +122,6 @@ public final class GlImmediate {
         }
     }
 
-    /** Vertices left after dropping an unfinished last primitive. */
     static int complete(int mode, int count) {
         return switch (mode) {
             case GL11C.GL_POINTS -> count;
@@ -92,6 +137,16 @@ public final class GlImmediate {
     static void vertex(float x, float y, float z, float w) {
         if (!active) return;
         if (w != 1f && layout.size(Attr.VERTEX) < 4) widen(Attr.VERTEX, 4);
+        if (plainPosition && position + stride <= limit) {
+            long to = position;
+            memPutFloat(to, x);
+            memPutFloat(to + 4, y);
+            memPutFloat(to + 8, z);
+            for (int i = 12; i < stride; i += 4) memPutInt(to + i, memGetInt(TEMPLATE + i));
+            position = to + stride;
+            count++;
+            return;
+        }
         long from = TEMPLATE, at = from + positionOffset;
         memPutFloat(at, x);
         memPutFloat(at + 4, y);
@@ -115,7 +170,13 @@ public final class GlImmediate {
         position = scratch + used;
     }
 
-    /** Sets an attribute of the vertices that follow; {@code size} is how many components matter. */
+    static boolean texCoord(float s, float t) {
+        if (!active || texCoordOffset < 0) return false;
+        memPutFloat(TEMPLATE + texCoordOffset, s);
+        memPutFloat(TEMPLATE + texCoordOffset + 4, t);
+        return true;
+    }
+
     static void attribute(int source, int size, float x, float y, float z, float w) {
         if (layout.size(source) < size) widen(source, size);
         size = layout.size(source);
@@ -126,10 +187,8 @@ public final class GlImmediate {
         if (size > 3) memPutFloat(at + 12, w);
     }
 
-    // shortcut: when a recorded primitive first sets an attribute after some vertices, those get the value current while recording.
     private static void widen(int source, int size) {
         VertexLayout from = layout, to = from.with(source, size);
-        // Nothing to keep yet, and the caller sets the new attribute right after this.
         if (count == 0 && from == VertexLayout.POSITION) {
             select(to);
             return;

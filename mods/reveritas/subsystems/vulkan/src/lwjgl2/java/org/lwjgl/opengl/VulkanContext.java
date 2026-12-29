@@ -11,9 +11,7 @@ import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Swapchain;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Stands in for the OpenGL context of LWJGL 2's window. */
 final class VulkanContext implements ContextImplementation {
-    /** A driver that survives this many frames is not going to fail at the start. */
     private static final int PROVEN_FRAMES = 300;
 
     private Thread owner;
@@ -26,7 +24,7 @@ final class VulkanContext implements ContextImplementation {
         if (shared != null || started) throw new LWJGLException("Only one context is available on Vulkan");
         try {
             Vk.windowSurface = LWJGLUtil.getPlatform() == LWJGLUtil.PLATFORM_WINDOWS
-                    ? new WindowsSurface((WindowsDisplay) Display.getImplementation()) : new LinuxSurface(LinuxDisplay.getWindow());
+                    ? new WindowsSurface((WindowsDisplay) Display.getImplementation()) : new LinuxSurface();
             Vk.init(1);
             resize();
         } catch (RuntimeException | LinkageError e) {
@@ -42,19 +40,18 @@ final class VulkanContext implements ContextImplementation {
         width = newWidth;
         height = newHeight;
         GlFramebuffers.resizeDefault(width, height);
-        Swapchain.refreshRate = Display.getDesktopDisplayMode().getFrequency();
         return true;
     }
 
     @Override
     public void swapBuffers() {
+        if (Vk.surface == 0) Vk.attachWindow();
         Swapchain.minimized = !Display.isVisible();
         Frames.present();
         if (++frames == PROVEN_FRAMES) startedWell();
         if (resize()) Swapchain.resized();
     }
 
-    /** Removes the marker that makes the next launch go back to OpenGL. */
     private static void startedWell() {
         if (Vk.cacheDirectory == null) return;
         try {
@@ -84,8 +81,10 @@ final class VulkanContext implements ContextImplementation {
         return owner == Thread.currentThread();
     }
 
+    /** LWJGL 2 replaces its window when fullscreen changes, and calls this before the old one goes away. */
     @Override
     public void releaseDrawable(ByteBuffer handle) {
+        if (started && !Frames.hung) Vk.releaseWindow();
     }
 
     @Override

@@ -14,17 +14,12 @@ import org.lwjgl.opengl.GL11C;
 import org.lwjgl.opengl.GL12C;
 import org.lwjgl.opengl.GL30C;
 
-/** Copies pixel rectangles between memory layouts. A layout is a component order and a GL type, see {@link PixelFormats}. */
 final class PixelConvert {
     private static final double[] PIXEL = new double[4];
 
     private PixelConvert() {
     }
 
-    /**
-     * @param opaque  read alpha as one, for RGB textures that live in RGBA images
-     * @param integer keep integer values instead of mapping them to 0..1
-     */
     static void convert(long source, int sourceOrder, int sourceType, boolean sourceSwap, long sourceRow, long sourceImage,
             long target, int targetOrder, int targetType, boolean targetSwap, long targetRow, long targetImage,
             int width, int height, int depth, boolean opaque, boolean integer) {
@@ -34,7 +29,6 @@ final class PixelConvert {
         int targetPixel = PixelFormats.pixelSize(targetOrder, targetType);
         boolean same = sourceBytes != 0 ? sourceBytes == targetBytes
                 : stored == targetOrder && sourceType == targetType && !sourceSwap && !targetSwap;
-        // Alpha is the last byte of both common orders; everything else that must be opaque takes the general path.
         boolean copy = same && !opaque;
         boolean bytes4 = sourceBytes != 0 && targetBytes != 0 && PixelFormats.count(sourceBytes) == 4 && PixelFormats.count(targetBytes) == 4
                 && lastIsAlpha(sourceBytes) && lastIsAlpha(targetBytes);
@@ -58,7 +52,6 @@ final class PixelConvert {
         }
     }
 
-    /** The order a client layout is written in: luminance fills red, green and blue alike, so its bytes are the red ones. */
     private static int storedOrder(int order) {
         return (order & 7) == 4 ? order & ~7 : order;
     }
@@ -67,7 +60,6 @@ final class PixelConvert {
         return (order >> 9 & 7) == 3;
     }
 
-    /** Order of the bytes in memory when every component is one unsigned byte, else 0. */
     static int byteOrder(int order, int type, boolean swap) {
         if (type == GL11C.GL_UNSIGNED_BYTE) return order;
         if (PixelFormats.count(order) != 4 || type != GL12C.GL_UNSIGNED_INT_8_8_8_8 && type != GL12C.GL_UNSIGNED_INT_8_8_8_8_REV) return 0;
@@ -118,7 +110,6 @@ final class PixelConvert {
         }
     }
 
-    /** Bit widths of the fields of a packed type in component order, from the first component on. */
     private static int fields(int type) {
         return switch (type) {
             case GL12C.GL_UNSIGNED_BYTE_3_3_2, GL12C.GL_UNSIGNED_BYTE_2_3_3_REV -> 0x0233;
@@ -131,7 +122,6 @@ final class PixelConvert {
         };
     }
 
-    /** Whether the first component sits in the lowest bits. */
     private static boolean reversed(int type) {
         return switch (type) {
             case GL12C.GL_UNSIGNED_BYTE_2_3_3_REV, GL12C.GL_UNSIGNED_SHORT_5_6_5_REV, GL12C.GL_UNSIGNED_SHORT_4_4_4_4_REV,
@@ -247,7 +237,6 @@ final class PixelConvert {
         }
     }
 
-    /** Unsigned float with 5 exponent bits: same exponent range as a half float, fewer mantissa bits. */
     private static double smallFloat(int bits, int mantissa) {
         return Float.float16ToFloat((short) (bits << 10 - mantissa));
     }
@@ -270,7 +259,6 @@ final class PixelConvert {
         return bits;
     }
 
-    /** One client pixel as four raw 32-bit values for a Vulkan clear: floats, or integers for integer formats. */
     static void clearValue(long pixel, int format, int type, boolean integer, int[] out) {
         decode(pixel, PixelFormats.clientOrder(format), type, false, integer);
         for (int i = 0; i < 4; i++) out[i] = integer ? (int) (long) PIXEL[i] : Float.floatToRawIntBits((float) PIXEL[i]);

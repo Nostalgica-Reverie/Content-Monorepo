@@ -13,17 +13,13 @@ import java.util.Arrays;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL11C;
 
-/** Display lists. */
 public final class GlLists {
-    /** True between glNewList and glEndList, false while a list is being played back. */
     public static boolean recording;
-    /** Recording with GL_COMPILE: calls must leave the GL state alone. */
     static boolean compileOnly;
 
     private static final int MAX_NESTING = 64;
     private static final Runnable[] EMPTY = {};
 
-    /** Calls per name, null = no such list. */
     private static Runnable[][] table = new Runnable[256][];
     private static int firstFree = 1;
     private static int nesting;
@@ -32,7 +28,6 @@ public final class GlLists {
     static int name;
     private static final ArrayList<Runnable> CALLS = new ArrayList<>();
 
-    // Vertices of the draw being merged.
     private static VertexLayout pendingLayout;
     private static int pendingMode, pendingCount;
     private static long pending = nmemAllocChecked(1 << 16), pendingCapacity = 1 << 16;
@@ -40,11 +35,6 @@ public final class GlLists {
     private GlLists() {
     }
 
-    /**
-     * Adds a call to the list being recorded. Returns true when the caller must not execute it now, which with
-     * GL_COMPILE_AND_EXECUTE is because it already ran here.
-     * Listable entry points start with {@code if (GlLists.recording && GlLists.add(() -> glFoo(a, b))) return;}
-     */
     public static boolean add(Runnable call) {
         if (!recording) return false;
         flush();
@@ -145,6 +135,10 @@ public final class GlLists {
         }
     }
 
+    static Runnable[] calls(int list) {
+        return list > 0 && list < table.length ? table[list] : null;
+    }
+
     public static void nglCallLists(int count, int type, long lists) {
         if (count < 0) {
             GlFixed.error(GL11C.GL_INVALID_VALUE);
@@ -192,12 +186,10 @@ public final class GlLists {
         listBase = base;
     }
 
-    /** Records glDrawArrays. True = consumed, false = the caller also has to draw. */
     public static boolean recordArrays(GlVertexArray vertices, int mode, int first, int count) {
         return recordCopy(vertices, mode, first, count, 0, 0);
     }
 
-    /** Records glDrawElements, resolving the indices. True = consumed, false = the caller also has to draw. */
     public static boolean recordElements(GlVertexArray vertices, int mode, int count, int type, long indices) {
         long address = vertices.elementBuffer == null ? indices : GlBuffers.readable(vertices.elementBuffer) + indices;
         return recordCopy(vertices, mode, 0, count, type, address);
@@ -212,12 +204,10 @@ public final class GlLists {
         return compileOnly;
     }
 
-    /** Records vertices that already have their layout. */
     static void record(VertexLayout layout, int mode, int count, long data) {
         if (count > 0) memCopy(data, space(layout, mode, count), (long) count * layout.stride);
     }
 
-    /** Address for {@code count} more vertices. Vanilla draws every quad of a model on its own, so equal draws merge. */
     private static long space(VertexLayout layout, int mode, int count) {
         boolean merges = mode == GL11C.GL_POINTS || mode == GL11C.GL_LINES || mode == GL11C.GL_TRIANGLES || mode == GL11.GL_QUADS;
         if (layout != pendingLayout || mode != pendingMode || !merges) flush();

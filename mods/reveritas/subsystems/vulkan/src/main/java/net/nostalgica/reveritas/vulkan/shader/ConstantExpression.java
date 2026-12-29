@@ -3,13 +3,11 @@ package net.nostalgica.reveritas.vulkan.shader;
 import java.util.List;
 import java.util.function.Function;
 
-/** Evaluates constant GLSL expressions: #if conditions, array sizes and uniform initialisers. Vectors are flat arrays. */
 final class ConstantExpression {
     private static final String[][] LEVELS = {
             {"||"}, {"^^"}, {"&&"}, {"|"}, {"^"}, {"&"}, {"==", "!="}, {"<", ">", "<=", ">="}, {"<<", ">>"}, {"+", "-"}, {"*", "/", "%"},
     };
 
-    // never serialized
     @SuppressWarnings("serial")
     private static final class NotConstant extends RuntimeException {
         NotConstant() {
@@ -20,7 +18,6 @@ final class ConstantExpression {
     private final List<Token> tokens;
     private final Function<String, double[]> names;
     private int at;
-    /** Whether a floating point literal or type was seen; integer division truncates otherwise. */
     private boolean floating;
 
     ConstantExpression(List<Token> tokens, Function<String, double[]> names) {
@@ -28,7 +25,6 @@ final class ConstantExpression {
         this.names = names;
     }
 
-    /** Null when the expression is not constant or not understood. */
     double[] evaluate() {
         try {
             double[] value = ternary();

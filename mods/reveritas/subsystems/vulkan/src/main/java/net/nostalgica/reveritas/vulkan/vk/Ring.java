@@ -3,13 +3,8 @@ package net.nostalgica.reveritas.vulkan.vk;
 import java.util.ArrayDeque;
 import org.lwjgl.util.vma.Vma;
 
-/**
- * Streaming memory for data used by the submission being recorded: vertices, indices, uniforms, texture staging.
- * Persistently mapped, usable as vertex, index, uniform, texel, storage, indirect and transfer source buffer.
- */
 public final class Ring {
     private static final long BLOCK = 8L << 20;
-    /** Free blocks kept beyond this are returned to the driver. */
     private static final int KEEP = 12;
 
     private record Block(long buffer, long allocation, long address, long size) {
@@ -17,7 +12,6 @@ public final class Ring {
 
     private static final ArrayDeque<Block> FREE = new ArrayDeque<>();
 
-    /** Where the last {@link #alloc} landed. */
     public static long buffer;
     public static long offset;
 
@@ -33,7 +27,6 @@ public final class Ring {
         nextBlock();
     }
 
-    /** Returns the host address and sets {@link #buffer} and {@link #offset}. Valid until this submission completes. */
     public static long alloc(long size, int alignment) {
         long start = position + alignment - 1 & -alignment;
         if (start + size > limit) return allocSlow(size);
@@ -43,12 +36,10 @@ public final class Ring {
         return address + start;
     }
 
-    /** Where the next allocation starts at the earliest. */
     public static long position() {
         return position;
     }
 
-    /** Continues the last allocation at {@code end}, which may lie before {@link #position()}. Returns the host address, or 0 when it can't. */
     public static long extend(long buffer, long end, long size) {
         if (buffer != current.buffer || end + size > limit) return 0;
         position = Math.max(position, end + size);

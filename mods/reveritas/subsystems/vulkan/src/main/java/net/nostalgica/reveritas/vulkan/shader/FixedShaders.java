@@ -6,8 +6,8 @@ import net.nostalgica.reveritas.vulkan.gl.Attr;
 import net.nostalgica.reveritas.vulkan.gl.GlProgram;
 import net.nostalgica.reveritas.vulkan.gl.GlState;
 import net.nostalgica.reveritas.vulkan.gl.Matrices;
+import net.nostalgica.reveritas.vulkan.gl.ModelParts;
 
-/** Generates the shaders for one {@link FixedKey}. Reads the key in the order {@link FixedKey#build} writes it. */
 final class FixedShaders {
     private static final int FOG_LINEAR = 1, FOG_EXP = 2;
     private static final int RADIAL = 1, PLANE_SIGNED = 2;
@@ -48,7 +48,6 @@ final class FixedShaders {
             return false;
         }
 
-        /** Constant coordinates are cheaper to read in the fragment shader than to interpolate. */
         boolean varying() {
             return array || generates();
         }
@@ -61,7 +60,6 @@ final class FixedShaders {
             return index < 2 ? "cv_TexCoord" + index + "_" : "cv_CurrentTexCoord[" + (index - 2) + "]";
         }
 
-        /** Coordinates after the texture matrix, cut to {@link #components()}. */
         String transformed(String coordinates) {
             String swizzle = switch (components()) {
                 case 2 -> ".xy";
@@ -89,13 +87,20 @@ final class FixedShaders {
 
     private long bits;
 
-    private final boolean colorArray, normalArray, lighting, specular, normalize, flat, twoSide, localViewer, points, pointSmooth;
+    private final boolean colorArray, normalArray, lighting, specular, normalize, flat, twoSide, localViewer, points, pointSmooth, letters, poses;
     private final int lights, positional, spot, colorMaterial, fog, fogDistance, clipPlanes;
     final boolean wideLines;
-    /** Prefix of the matrices of this draw. */
     private final String matrices;
     private static final String MATRICES = "struct cv_Matrices { mat4 modelView; mat4 mvp; mat3 normal; };\n"
             + "layout(std140, set = 0, binding = " + GlProgram.BINDING_MATRICES + ") uniform cv_MatrixSlots { cv_Matrices cv_Matrix[" + Matrices.SLOTS + "]; };\n";
+    private static final String POSES = "struct cv_Pose { vec4 move; vec4 turn; };\n"
+            + "layout(std140, set = 0, binding = " + GlProgram.BINDING_UNIFORMS + ") uniform cv_PoseBlock { cv_Pose cv_Poses[" + ModelParts.POSES + "]; };\n" + """
+            precise vec3 cv_Turn(vec3 v, vec3 s, vec3 c) {
+            v = vec3(v.x, c.x * v.y - s.x * v.z, s.x * v.y + c.x * v.z);
+            v = vec3(c.y * v.x + s.y * v.z, v.y, c.y * v.z - s.y * v.x);
+            return vec3(c.z * v.x - s.z * v.y, s.z * v.x + c.z * v.y, v.z);
+            }
+            """;
     private final List<Unit> units = new ArrayList<>();
     private final LinkedShaders result = new LinkedShaders();
     private final StringBuilder inputs = new StringBuilder(), varyingsOut = new StringBuilder(), varyingsIn = new StringBuilder();
@@ -121,7 +126,10 @@ final class FixedShaders {
         points = read(1) != 0;
         pointSmooth = read(1) != 0;
         wideLines = read(1) != 0;
-        matrices = "cv_Matrix[" + (read(1) != 0 || wideLines ? "0" : "gl_InstanceIndex") + "].";
+        boolean instanced = read(1) != 0;
+        letters = read(1) != 0;
+        poses = read(1) != 0;
+        matrices = "cv_Matrix[" + (instanced || wideLines ? "0" : poses ? "cv_Slot" : "gl_InstanceIndex") + "].";
         for (int i = 0; i < key.units.length; i++) if (key.units[i] != 0) units.add(new Unit(i, key.units[i]));
     }
 
@@ -140,7 +148,8 @@ final class FixedShaders {
         String fragment = fragmentMain();
         result.usesFixed = usesFixed(vertex) || usesFixed(fragment);
         result.usesMatrices = result.usesMatrixSlots = true;
-        result.vertex = "#version 450\n" + GlslTranslator.PUSH_CONSTANTS + (usesFixed(vertex) ? FixedBlock.DECLARATION : "") + MATRICES
+        result.usesPoses = poses;
+        result.vertex = "#version 450\n" + GlslTranslator.PUSH_CONSTANTS + (usesFixed(vertex) ? FixedBlock.DECLARATION : "") + MATRICES + (poses ? POSES : "")
                 + inputs + varyingsOut + (clipPlanes != 0 ? "out float gl_ClipDistance[" + Integer.bitCount(clipPlanes) + "];\n" : "") + "invariant gl_Position;\nvoid main() {\n" + vertex + "}\n";
         StringBuilder samplers = new StringBuilder();
         for (Unit unit : units) {
@@ -196,11 +205,27 @@ final class FixedShaders {
             eye |= unit.generates(2, 4);
             normal |= unit.generates(3, 5);
         }
+        String normalSource = !normal ? "" : normalArray ? attribute(Attr.NORMAL, "vec3") : "cv_Normal";
+        String object = position;
+        if (poses) {
+            out.append("precise vec3 cv_Posed = ").append(position).append(".xyz;\n");
+            if (normal) out.append("vec3 cv_PosedNormal = ").append(normalSource).append(";\n");
+            out.append("""
+                    int cv_Slot = 0;
+                    for (int cv_Next = gl_InstanceIndex; cv_Next >= 0;) {
+                    vec4 cv_Move = cv_Poses[cv_Next].move, cv_Angles = cv_Poses[cv_Next].turn;
+                    vec3 cv_Sin = sin(cv_Angles.xyz), cv_Cos = cos(cv_Angles.xyz);
+                    cv_Posed = cv_Turn(cv_Posed, cv_Sin, cv_Cos) + cv_Move.xyz;
+                    """);
+            if (normal) out.append("cv_PosedNormal = cv_Turn(cv_PosedNormal, cv_Sin, cv_Cos);\n");
+            out.append("cv_Slot = int(cv_Move.w);\nint cv_Parent = int(cv_Angles.w);\ncv_Next = cv_Parent < cv_Next ? cv_Parent : -1;\n}\n");
+            position = "vec4(cv_Posed, 1.0)";
+            normalSource = "cv_PosedNormal";
+        }
         if (!wideLines) out.append("gl_Position = cv_Mvp * ").append(position).append(";\n");
         if (eye) out.append("vec3 eye = (cv_ModelViewMatrix * ").append(position).append(").xyz;\n");
         if (normal) {
-            String source = normalArray ? attribute(Attr.NORMAL, "vec3") : "cv_Normal";
-            out.append("vec3 normal = cv_NormalMatrix * ").append(source).append(";\n");
+            out.append("vec3 normal = cv_NormalMatrix * ").append(normalSource).append(";\n");
             if (normalize) out.append("normal = normalize(normal);\n");
         }
         if (lighting) {
@@ -214,7 +239,7 @@ final class FixedShaders {
             out.append("vColor = ").append(attribute(Attr.COLOR, "vec4")).append(";\n");
             varying("vec4", "vColor", flat);
         }
-        for (Unit unit : units) if (unit.varying()) coordinates(out, unit, position);
+        for (Unit unit : units) if (unit.varying()) coordinates(out, unit, object);
         if (fog != 0) {
             String distance = fogDistance == RADIAL ? "length(eye)" : fogDistance == PLANE_SIGNED ? "-eye.z" : "abs(eye.z)";
             out.append("vFog = ").append(fog == FOG_LINEAR ? "(cv_FogState.end - " + distance + ") * cv_FogState.scale" : distance).append(";\n");
@@ -241,7 +266,6 @@ final class FixedShaders {
         return out.append(GlslTranslator.DEPTH_FIX).toString();
     }
 
-    /** Expands a segment into a screen-space quad and picks the interpolation factor of this corner for all attributes. */
     private String wideLine(String position) {
         StringBuilder out = new StringBuilder("vec4 clip0 = cv_Mvp * " + position + "s, clip1 = cv_Mvp * " + position + "e;\n" + """
                 bool end = gl_VertexIndex == 1 || gl_VertexIndex >= 4;
@@ -338,11 +362,11 @@ final class FixedShaders {
             String coordinates = "vTexCoord" + unit.index;
             if (!unit.varying()) {
                 coordinates = "k" + unit.index;
-                // A constant q can simply be divided out.
                 String constant = unit.components() == 4 ? unit.constant() : "(" + unit.constant() + " / " + unit.constant() + ".w)";
                 out.append("vec").append(unit.components()).append(' ').append(coordinates).append(" = ").append(unit.transformed(constant)).append(";\n");
             }
             out.append("vec4 t").append(unit.index).append(" = ").append(unit.sample(coordinates)).append(";\n");
+            if (letters && unit.index == 0 && unit.varying()) out.append("if (vTexCoord0.x < ").append(FixedFunction.UNTEXTURED / 2).append(") t0 = vec4(1.0);\n");
         }
         for (Unit unit : units) environment(out, unit);
         if (fog != 0) {

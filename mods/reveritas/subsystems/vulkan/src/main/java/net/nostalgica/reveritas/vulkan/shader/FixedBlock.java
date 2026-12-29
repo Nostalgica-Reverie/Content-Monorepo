@@ -4,7 +4,6 @@ import org.lwjgl.system.MemoryUtil;
 import net.nostalgica.reveritas.vulkan.gl.GlState;
 import net.nostalgica.reveritas.vulkan.gl.Matrices;
 
-/** The std140 block at binding 0: fixed-function state that shaders read. GLSL declaration and writer side by side. */
 final class FixedBlock {
     private static final int FOG = 0, RASTER = 32, ENV_COLOR = 48, TEXTURE_MATRIX = 112, TEXCOORD = 624, CLIP_PLANE = 720, MATERIAL = 816,
             LIGHT_MODEL = 896, LIGHT = 912, LIGHT_SIZE = 128, TEXGEN = 1936;
@@ -13,7 +12,6 @@ final class FixedBlock {
     static final String[] MEMBERS = {"cv_FogState", "cv_Raster", "cv_EnvColor", "cv_TextureMatrix", "cv_CurrentTexCoord", "cv_ClipPlane", "cv_Material",
             "cv_LightModel", "cv_LightSource", "cv_TexGen"};
 
-    /** cv_Raster is viewport width, viewport height, line width, point size. */
     static final String DECLARATION = """
             struct cv_FogParameters { vec4 color; float density, start, end, scale; };
             struct cv_MaterialParameters { vec4 emission, ambient, diffuse, specular; float shininess; };
@@ -50,7 +48,6 @@ final class FixedBlock {
         MemoryUtil.memPutFloat(address + FOG + 20, GlState.fogStart);
         MemoryUtil.memPutFloat(address + FOG + 24, GlState.fogEnd);
         float range = GlState.fogEnd - GlState.fogStart;
-        // GL leaves an empty range undefined; a huge scale gives the hard edge drivers show, without a NaN.
         MemoryUtil.memPutFloat(address + FOG + 28, range == 0f ? 1e20f : 1f / range);
         MemoryUtil.memPutFloat(address + RASTER, Math.max(1, GlState.viewportWidth));
         MemoryUtil.memPutFloat(address + RASTER + 4, Math.max(1, GlState.viewportHeight));

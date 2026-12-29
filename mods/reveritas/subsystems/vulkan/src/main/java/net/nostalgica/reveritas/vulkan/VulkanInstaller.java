@@ -18,10 +18,10 @@ import java.util.jar.JarFile;
 import org.objectweb.asm.ClassReader;
 import net.nostalgica.reveritas.vulkan.bridge.VulkanLauncher;
 import net.nostalgica.reveritas.vulkan.gl.GlDraw;
-import net.nostalgica.reveritas.vulkan.vk.Swapchain;
+import net.nostalgica.reveritas.vulkan.gl.GlImmediate;
+import net.nostalgica.reveritas.vulkan.gl.ModelParts;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
-/** Defines the patched LWJGL 2 classes in the loader that would load the originals. */
 public final class VulkanInstaller {
     private static final String[] ADDED = {"VulkanContext", "LinuxSurface", "WindowsSurface"};
 
@@ -30,7 +30,6 @@ public final class VulkanInstaller {
     private VulkanInstaller() {
     }
 
-    /** Why this computer can't run the renderer, or null when it can. */
     public static String check() {
         String path = System.getProperty(LIBRARY_PATH);
         try {
@@ -42,24 +41,28 @@ public final class VulkanInstaller {
         }
     }
 
-    /** Makes the game start on Vulkan. */
     public static void start(Path directory) throws IOException, ReflectiveOperationException {
         Vk.cacheDirectory = directory;
         install(VulkanInstaller.class.getClassLoader());
         VulkanLauncher.activate();
     }
 
-    /** glMultiDrawElementsBaseVertex, which LWJGL 2 doesn't have. */
     public static void multiDraw(int mode, long counts, int type, long indices, int drawCount, long baseVertices) {
         GlDraw.nglMultiDrawElementsBaseVertex(mode, counts, type, indices, drawCount, baseVertices);
     }
 
-    /** Tells whether the game draws the next frame right after this one, so this one may be left out when showing every frame costs too much. */
-    public static void anotherFrameFollows(boolean follows) {
-        Swapchain.anotherFrameFollows = follows;
+    public static boolean drawModel(long parts, int count) {
+        return ModelParts.draw(parts, count);
     }
 
-    /** Has to run before the first GL class loads. Patches everything before it defines anything, so a failure leaves OpenGL intact. */
+    public static void drawLetter(long corners) {
+        GlImmediate.letter(corners);
+    }
+
+    public static void drawLine(long corners, int letters) {
+        GlImmediate.line(corners, letters);
+    }
+
     public static void install(ClassLoader loader) throws IOException, ReflectiveOperationException {
         GlRedirect redirect = new GlRedirect(name -> loader.getResourceAsStream(name + ".class"));
         Map<String, byte[]> patched = new LinkedHashMap<>();
@@ -78,7 +81,6 @@ public final class VulkanInstaller {
         for (String name : patched.keySet()) define(loader, define, find, patched, name);
     }
 
-    /** Parents first, because defining a class makes the loader look up the original of its parent. */
     private static void define(ClassLoader loader, Method define, Method find, Map<String, byte[]> patched, String name) throws ReflectiveOperationException {
         byte[] bytes = patched.get(name);
         if (bytes == null || find.invoke(loader, name.replace('/', '.')) != null) return;

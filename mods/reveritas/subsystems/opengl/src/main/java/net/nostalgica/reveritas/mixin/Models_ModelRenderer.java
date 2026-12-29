@@ -27,6 +27,9 @@ public abstract class Models_ModelRenderer implements JoinedPart {
     private boolean reveritas$meshBuilt;
 
     @Shadow
+    private int displayList;
+
+    @Shadow
     private void compileDisplayList(float scale) {
     }
 
@@ -41,6 +44,12 @@ public abstract class Models_ModelRenderer implements JoinedPart {
             this.reveritas$meshBuilt = true;
         }
         return this.reveritas$mesh;
+    }
+
+    @Override
+    public int reveritas$getList(float scale) {
+        if (!this.compiled) this.compileDisplayList(scale);
+        return this.displayList;
     }
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)

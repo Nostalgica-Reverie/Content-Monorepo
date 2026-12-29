@@ -24,27 +24,17 @@ import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 import net.nostalgica.reveritas.vulkan.vk.VulkanSync;
 
-/**
- * Rendering passes on the draw framebuffer.
- *
- * <p>Clears are kept in the texture ({@link GlTexture#pendingClear}) until something touches it, so the usual
- * bind-clear-draw sequence becomes the load operation of one pass. An attachment of the active pass never has a
- * pending clear for the planes that pass uses.
- */
 public final class Passes {
     private static final int ALPHA = 8;
     private static final int[] OPAQUE = {0, 0, 0, Float.floatToRawIntBits(1f)};
 
     public static boolean active;
-    /** Number of the active or last pass, see {@link GlTexture#pass}. */
     static int id;
 
     private static GlFramebuffer target;
     private static int targetVersion, targetStorage;
     private static int targetFormats = -1, targetWidth, targetHeight;
-    /** Whether the main command buffer (or an earlier submission) wrote something no barrier has covered yet. */
     private static boolean written = true;
-    /** Texture that already caused a restart because it was sampled while attached. */
     private static GlTexture feedback;
 
     private static final VkRenderingInfoKHR INFO = VkRenderingInfoKHR.calloc().sType$Default().layerCount(1);
@@ -67,12 +57,10 @@ public final class Passes {
     private Passes() {
     }
 
-    /** Whether the next draw lands in the active pass. */
     static boolean current() {
         return active && GlState.drawFramebuffer == target && target.version == targetVersion && targetStorage == GlFramebuffers.storageVersion;
     }
 
-    /** Starts or restarts rendering so that the next draw lands in GlState.drawFramebuffer. Applies pending clears. */
     public static void ensure() {
         GlDraw.flushHeld();
         GlFramebuffer framebuffer = GlState.drawFramebuffer;
@@ -83,7 +71,6 @@ public final class Passes {
         begin(framebuffer);
     }
 
-    /** Ends rendering if active. Needed before any transfer, barrier or submission on the main command buffer. */
     public static void end() {
         if (active) {
             GlDraw.flushHeld();
@@ -95,7 +82,6 @@ public final class Passes {
         PixelTransfer.flush();
     }
 
-    /** Main command buffer outside a pass, with every earlier write visible. The caller records one transfer. */
     static VkCommandBuffer transfer() {
         end();
         if (written) Frames.fullBarrier(Frames.cmd);
@@ -103,7 +89,6 @@ public final class Passes {
         return Frames.cmd;
     }
 
-    /** As {@link #transfer()}, for a command that reads or writes {@code texture}. */
     static VkCommandBuffer transfer(GlTexture texture) {
         VkCommandBuffer cmd = transfer();
         transition(cmd, texture, VK12.VK_IMAGE_LAYOUT_GENERAL);
@@ -131,7 +116,6 @@ public final class Passes {
         texture.layout = layout;
     }
 
-    /** Completes the default framebuffer for presenting. */
     public static void finishWindow() {
         if (Platform.get() == Platform.MACOSX) {
             // The macOS compositor blends by the alpha that the game leaves behind, even for layers marked opaque.
@@ -145,16 +129,12 @@ public final class Passes {
         flushClear(GlState.defaultFramebuffer.color[0]);
     }
 
-    /** Whether the active pass renders to the texture. */
     static boolean renders(GlTexture texture) {
         return active && texture.pass == id;
     }
 
-    /** Must be called when a texture gets bound to descriptors, before {@link #ensure}. */
     public static void beforeSample(GlTexture texture) {
         if (texture.pendingClear != 0) flushClear(texture);
-        // Sampling an attachment is undefined in GL, but reading depth with depth writes off works everywhere. One restart
-        // shows what was drawn before; repeating it for every draw would cost a pass break each.
         if (active && texture.pass == id && texture != feedback && target == GlState.drawFramebuffer) {
             end();
             feedback = texture;
@@ -165,14 +145,12 @@ public final class Passes {
         general(texture);
     }
 
-    /** Puts a former depth attachment back into the general layout. */
     static void general(GlTexture texture) {
         if (texture.image == 0 || texture.layout == VK12.VK_IMAGE_LAYOUT_GENERAL) return;
         if (texture.lastUsed < Frames.serial) PixelTransfer.uploadCmd(texture);
         else transfer(texture);
     }
 
-    /** glTextureBarrier: later draws may sample what the current pass rendered. */
     static void textureBarrier() {
         end();
         feedback = null;
@@ -225,7 +203,6 @@ public final class Passes {
         }
     }
 
-    /** Applies pending clears that cannot become the load operation of this attachment. */
     private static void settle(GlTexture texture, int plane, int level, int layer) {
         if ((texture.pendingClear & plane) != 0 && !clearCovers(texture, level, layer)) flushClear(texture);
     }
@@ -257,7 +234,6 @@ public final class Passes {
         texture.lastUsed = Frames.serial;
     }
 
-    /** Records the pending clear of a texture that is about to be read or partly overwritten outside a pass. */
     public static void flushClear(GlTexture texture) {
         int planes = texture.pendingClear;
         if (planes == 0) return;
@@ -278,12 +254,6 @@ public final class Passes {
         }
     }
 
-    /**
-     * Clears attachments of the draw framebuffer, honouring scissor and write masks.
-     *
-     * @param outputs bit per draw buffer
-     * @param color   four raw 32-bit values
-     */
     static void clear(int outputs, boolean depth, boolean stencil, int[] color, float depthValue, int stencilValue) {
         GlFramebuffer framebuffer = GlState.drawFramebuffer;
         GlFramebuffers.update(framebuffer);
@@ -354,7 +324,6 @@ public final class Passes {
         VK12.nvkCmdClearAttachments(Frames.cmd, count, CLEARS.address(), 1, RECT.address());
     }
 
-    /** Fills a rectangle of the first color buffer, ignoring scissor and blending. */
     static void fill(int x, int y, int width, int[] color) {
         ensure();
         int left = Math.max(x, 0), right = Math.min(x + width, target.width);
@@ -371,14 +340,12 @@ public final class Passes {
         return texture.target != GL12C.GL_TEXTURE_3D && Math.max(1, texture.width >> level) == framebuffer.width && Math.max(1, texture.height >> level) == framebuffer.height;
     }
 
-    /** Notes a clear of one level and layer. The caller fills in the value. */
     static void defer(GlTexture texture, int plane, int level, int layer) {
         if (renders(texture)) end();
         if (texture.pendingClear != 0 && !clearCovers(texture, level, layer)) flushClear(texture);
         texture.pendingClear |= plane;
         texture.clearLevel = level;
         texture.clearLayer = layer;
-        // A texture that is bound already has to pass through beforeSample again.
         GlState.dirty |= Dirty.DESCRIPTORS;
     }
 }

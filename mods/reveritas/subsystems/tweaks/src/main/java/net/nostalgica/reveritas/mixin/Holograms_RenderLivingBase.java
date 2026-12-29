@@ -23,7 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RenderLivingBase.class)
 public abstract class Holograms_RenderLivingBase<T extends EntityLivingBase> extends Render<T> {
-    /** Armor, held item, elytra and head, none of which draw anything for an empty stand. */
     @Unique
     private static final int REVERITAS$VANILLA_LAYERS = 4;
 
@@ -36,7 +35,6 @@ public abstract class Holograms_RenderLivingBase<T extends EntityLivingBase> ext
         super(manager);
     }
 
-    /** Servers build floating text from invisible armor stands, of which only the name is visible. */
     @Inject(method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlStateManager;pushMatrix()V", ordinal = 0), cancellable = true)
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void reveritas$onlyName(T entity, double x, double y, double z, float yaw, float partialTicks, CallbackInfo ci) {

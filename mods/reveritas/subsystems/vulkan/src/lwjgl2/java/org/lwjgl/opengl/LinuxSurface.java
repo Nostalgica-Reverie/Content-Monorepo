@@ -10,11 +10,7 @@ import net.nostalgica.reveritas.vulkan.vk.Vk;
 import net.nostalgica.reveritas.vulkan.vk.WindowSurface;
 
 final class LinuxSurface implements WindowSurface {
-    private final long window;
-
-    LinuxSurface(long window) {
-        this.window = window;
-    }
+    private long display;
 
     @Override
     public String[] instanceExtensions() {
@@ -24,11 +20,11 @@ final class LinuxSurface implements WindowSurface {
     /** Has a connection of its own, because the present thread must not share the one LWJGL 2 reads events from. */
     @Override
     public void create(VkInstance instance, LongBuffer surface) {
-        long display = X11.XOpenDisplay((CharSequence) null);
+        if (display == 0) display = X11.XOpenDisplay((CharSequence) null);
         if (display == 0) throw new IllegalStateException("No X11 display");
         try (MemoryStack stack = MemoryStack.stackPush()) {
             Vk.check(KHRXlibSurface.vkCreateXlibSurfaceKHR(instance,
-                    VkXlibSurfaceCreateInfoKHR.calloc(stack).sType$Default().dpy(display).window(window), null, surface), "create the window surface");
+                    VkXlibSurfaceCreateInfoKHR.calloc(stack).sType$Default().dpy(display).window(LinuxDisplay.getWindow()), null, surface), "create the window surface");
         }
     }
 }

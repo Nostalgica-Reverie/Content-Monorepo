@@ -5,11 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** A GLSL type: a basic, opaque or struct name plus array dimensions, outermost first. Knows its std140 layout. */
 record GlslType(String name, int[] dimensions, Struct struct) {
     static final int FLOAT = 0, INT = 1, UINT = 2, BOOL = 3;
 
-    /** {@code glType} is the enum glGetActiveUniform reports. */
     record Basic(int kind, int rows, int columns, int glType) {
     }
 
@@ -19,7 +17,6 @@ record GlslType(String name, int[] dimensions, Struct struct) {
     record Struct(String name, List<Field> fields) {
     }
 
-    /** {@code target} is the GL texture target, {@code glType} the enum of the sampler type. */
     record Sampler(int target, int glType) {
     }
 
@@ -81,7 +78,6 @@ record GlslType(String name, int[] dimensions, Struct struct) {
         return new GlslType(name, Arrays.copyOfRange(dimensions, 1, dimensions.length), struct);
     }
 
-    /** Vulkan GLSL has no rectangle samplers; those read an ordinary one with scaled coordinates. */
     String emitName() {
         return name.replace("2DRect", "2D");
     }
@@ -126,7 +122,6 @@ record GlslType(String name, int[] dimensions, Struct struct) {
         return align(element().size(), 16);
     }
 
-    /** Interface locations used by a varying or vertex attribute of this type. */
     int locations() {
         int count = 1;
         for (int dimension : dimensions) count *= dimension;
