@@ -48,6 +48,7 @@ public final class StandardOptions {
         public static final OptionIdentifier<Void> CLOUD_RANGE = OptionIdentifier.create("minecraft", "cloud_range");
         public static final OptionIdentifier<Void> WEATHER = OptionIdentifier.create("minecraft", "weather");
         public static final OptionIdentifier<Void> LEAVES = OptionIdentifier.create("minecraft", "leaves");
+        public static final OptionIdentifier<Void> LEAF_CULLING = OptionIdentifier.create("celeritas", "leaf_culling");
         public static final OptionIdentifier<Void> PARTICLES = OptionIdentifier.create("minecraft", "particles");
         public static final OptionIdentifier<Void> SMOOTH_LIGHT = OptionIdentifier.create("minecraft", "smooth_lighting");
         public static final OptionIdentifier<Void> BIOME_BLEND = OptionIdentifier.create("minecraft", "biome_blend");

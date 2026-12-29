@@ -55,6 +55,7 @@ public class VintageBlockRenderer {
     private final ChunkVertexEncoder.Vertex[] vertices = ChunkVertexEncoder.Vertex.uninitializedQuad();
     private final ModelQuadOrientation[] currentOrientations = new ModelQuadOrientation[EnumFacing.VALUES.length];
     private final boolean useRenderPassOptimization;
+    private final LeafCulling leafCulling = new LeafCulling();
 
     private IBlockState currentState;
     private CeleritasBlockAccess currentBlockAccess;
@@ -94,7 +95,10 @@ public class VintageBlockRenderer {
         this.currentBlockAccess = blockAccess;
 
         var buffers = this.context.buffers;
-        var material = buffers.getRenderPassConfiguration().getMaterialForRenderType(layer);
+        boolean cullLeaves = this.leafCulling.appliesTo(state, blockAccess, pos);
+        var material = cullLeaves && this.leafCulling.isSolid(blockAccess, pos)
+                ? buffers.getRenderPassConfiguration().defaultSolidMaterial()
+                : buffers.getRenderPassConfiguration().getMaterialForRenderType(layer);
         var buffer = buffers.get(material);
 
         long rand = MathHelper.getPositionRandom(pos);
@@ -110,7 +114,8 @@ public class VintageBlockRenderer {
         for (var dir : EnumFacing.VALUES) {
             var quads = model.getQuads(state, dir, rand);
 
-            if (quads.isEmpty() || !state.shouldSideBeRendered(blockAccess, pos, dir)) {
+            if (quads.isEmpty() || !state.shouldSideBeRendered(blockAccess, pos, dir)
+                    || cullLeaves && this.leafCulling.hidesFace(blockAccess, pos, dir)) {
                 continue;
             }
 

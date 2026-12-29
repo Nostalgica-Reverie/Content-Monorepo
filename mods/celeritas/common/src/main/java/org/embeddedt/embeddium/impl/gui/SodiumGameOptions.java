@@ -91,6 +91,7 @@ public class SodiumGameOptions implements OptionStorage<SodiumGameOptions> {
     public static class QualitySettings {
         public GraphicsQuality weatherQuality = GraphicsQuality.DEFAULT;
         public GraphicsQuality leavesQuality = GraphicsQuality.DEFAULT;
+        public LeafCullingMode leafCulling = LeafCullingMode.SOLID_AGGRESSIVE;
 
         public boolean enableVignette = true;
 
@@ -111,6 +112,28 @@ public class SodiumGameOptions implements OptionStorage<SodiumGameOptions> {
 
         public boolean hasClearedDonationButton = false;
         public boolean hasSeenDonationPrompt = false;
+    }
+
+    public enum LeafCullingMode implements TextProvider {
+        OFF("options.off"),
+        HOLLOW("celeritas.options.leaf_culling.hollow"),
+        SOLID("celeritas.options.leaf_culling.solid"),
+        SOLID_AGGRESSIVE("celeritas.options.leaf_culling.solid_aggressive");
+
+        private final TextComponent name;
+
+        LeafCullingMode(String name) {
+            this.name = TextComponent.translatable(name);
+        }
+
+        public boolean isSolid() {
+            return this == SOLID || this == SOLID_AGGRESSIVE;
+        }
+
+        @Override
+        public TextComponent getLocalizedName() {
+            return this.name;
+        }
     }
 
     public enum GraphicsQuality implements TextProvider {

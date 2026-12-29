@@ -56,6 +56,8 @@ public final class Benchmark {
             planHud();
         } else if (kind.equals("views")) {
             planViews();
+        } else if (kind.equals("forest")) {
+            planForest();
         } else if (kind.equals("light")) {
             planLight();
         } else {
@@ -110,6 +112,25 @@ public final class Benchmark {
         steps.addFirst(() -> showView(views));
         steps.addFirst(views::capture);
         wait = views.open();
+    }
+
+    private void planForest() {
+        ForestScene scene = new ForestScene();
+        startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT).setGeneratorOptions(ForestScene.WORLD).enableCommands());
+        steps.add(() -> showForest(scene));
+        steps.add(this::leaveWorld);
+    }
+
+    private void showForest(ForestScene scene) {
+        if (!scene.hasNext()) return;
+        steps.addFirst(() -> showForest(scene));
+        steps.addFirst(scene::finish);
+        steps.addFirst(() -> {
+            scene.start();
+            wait = ForestScene.TICKS;
+        });
+        scene.open();
+        wait = ForestScene.SETTLE_TICKS;
     }
 
     private void planItems() {
