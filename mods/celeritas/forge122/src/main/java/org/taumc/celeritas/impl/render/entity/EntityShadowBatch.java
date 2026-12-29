@@ -5,7 +5,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.WorldVertexBufferUploader;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -30,7 +29,7 @@ public class EntityShadowBatch {
 
     private final BufferBuilder buffer = new BufferBuilder(0x4000);
     private final int[] quad = new int[4 * INTS_PER_VERTEX];
-    private final WorldVertexBufferUploader uploader = new WorldVertexBufferUploader();
+    private final StreamedDraws draws = new StreamedDraws();
     private final Long2IntOpenHashMap lightCache = new Long2IntOpenHashMap();
     private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
     private final BlockPos.MutableBlockPos below = new BlockPos.MutableBlockPos();
@@ -183,7 +182,7 @@ public class EntityShadowBatch {
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         Minecraft.getMinecraft().getTextureManager().bindTexture(SHADOW_TEXTURES);
         GlStateManager.depthMask(false);
-        this.uploader.draw(this.buffer);
+        this.draws.draw(this.buffer);
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.disableBlend();
         GlStateManager.depthMask(true);

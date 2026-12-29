@@ -30,6 +30,7 @@ public class CeleritasLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoa
     @Override
     public void injectData(Map<String, Object> map) {
         VulkanLaunch.start((File) map.get("mcLocation"));
+        if (!VulkanLaunch.isActive()) StateMemoryInstaller.install();
     }
 
     @Override

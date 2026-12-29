@@ -11,15 +11,54 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.taumc.celeritas.impl.render.model.JoinedPart;
+import org.taumc.celeritas.impl.render.model.ModelBatch;
 import org.taumc.celeritas.impl.render.model.ModelQuads;
+
+import java.util.List;
 
 // Both injectors are optional, so that another mod can overwrite compileDisplayList.
 @Mixin(ModelRenderer.class)
-public class ModelRendererMixin {
+public abstract class ModelRendererMixin implements JoinedPart {
+    @Shadow
+    public List<ModelBox> cubeList;
+
+    @Shadow
+    private boolean compiled;
+
+    @Unique
+    private float[] celeritas$mesh;
+
+    @Unique
+    private boolean celeritas$meshBuilt;
+
+    @Shadow
+    private void compileDisplayList(float scale) {
+    }
+
+    @Override
+    public float[] celeritas$getMesh(float scale) {
+        if (!this.compiled) {
+            this.compileDisplayList(scale);
+            this.celeritas$meshBuilt = false;
+        }
+        if (!this.celeritas$meshBuilt) {
+            this.celeritas$mesh = ModelBatch.mesh(this.cubeList, scale);
+            this.celeritas$meshBuilt = true;
+        }
+        return this.celeritas$mesh;
+    }
+
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+    private void celeritas$renderJoined(float scale, CallbackInfo ci) {
+        if (ModelBatch.render((ModelRenderer) (Object) this, scale)) ci.cancel();
+    }
+
     @WrapOperation(
             method = "compileDisplayList",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/ModelBox;render(Lnet/minecraft/client/renderer/BufferBuilder;F)V"),
