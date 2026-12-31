@@ -5,22 +5,14 @@ threadPoolPriority = 3
 [clientSideConfig]
 
 	[clientSideConfig.modifyMaxVDConfig]
-		enableExtRenderDistanceProtocol = false
 		enabled = false
+		enableExtRenderDistanceProtocol = false
 
 [noTickViewDistance]
-	compatibilityMode = false
-	maxConcurrentChunkLoads = 18
 	enableExtRenderDistanceProtocol = false
-	maxViewDistance = 32
-	chunkSendingSpeedMultiplierPercentage = "250"
-	
-[ioSystem]
-	gcFreeChunkSerializer = true
-		
+
 [chunkSystem]
-	syncPlayerTickets = false
-	lowMemoryMode = "true"
+	lowMemoryMode = true
 
 [generalOptimizations]
 
