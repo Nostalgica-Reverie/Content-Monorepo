@@ -32,6 +32,8 @@ import org.embeddedt.embeddium.impl.util.task.CancellationToken;
 import org.joml.Vector3d;
 import org.taumc.celeritas.impl.compat.fluidlogged.FluidloggedCompat;
 import org.taumc.celeritas.impl.render.terrain.compile.VintageChunkBuildContext;
+import org.taumc.celeritas.impl.render.terrain.tileentity.BlockEntityMeshes;
+import org.taumc.celeritas.impl.render.terrain.tileentity.MeshedSectionData;
 import org.taumc.celeritas.impl.world.WorldSlice;
 import org.taumc.celeritas.impl.world.cloned.CeleritasBlockAccess;
 import org.taumc.celeritas.impl.world.cloned.ChunkRenderContext;
@@ -55,7 +57,7 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
     @Override
     public ChunkBuildOutput execute(ChunkBuildContext context, CancellationToken cancellationToken) {
         VintageChunkBuildContext buildContext = (VintageChunkBuildContext)context;
-        MinecraftBuiltRenderSectionData<TextureAtlasSprite, TileEntity> renderData = new MinecraftBuiltRenderSectionData<>();
+        MeshedSectionData renderData = new MeshedSectionData();
         VisGraph occluder = new VisGraph();
 
         ChunkBuildBuffers buffers = buildContext.buffers;
@@ -104,6 +106,9 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
 
                                 if (tesr != null) {
                                     (tesr.isGlobalRenderer(tileEntity) ? renderData.globalBlockEntities : renderData.culledBlockEntities).add(tileEntity);
+                                    if (BlockEntityMeshes.add(tileEntity, tesr, blockState, blockPos, slice, buffers)) {
+                                        renderData.meshedBlockEntities.add(tileEntity);
+                                    }
                                 }
                             }
                         }

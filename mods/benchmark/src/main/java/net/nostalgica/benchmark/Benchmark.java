@@ -191,6 +191,18 @@ public final class Benchmark {
         });
         steps.add(scene::finish);
         steps.add(scene::capture);
+        if (Boolean.getBoolean("benchmark.looks")) {
+            steps.add(() -> {
+                scene.pose();
+                wait = LONG;
+            });
+            steps.add(scene::captureLooks);
+            steps.add(() -> {
+                scene.change();
+                wait = LONG;
+            });
+            steps.add(scene::captureChanged);
+        }
         steps.add(this::leaveWorld);
     }
 

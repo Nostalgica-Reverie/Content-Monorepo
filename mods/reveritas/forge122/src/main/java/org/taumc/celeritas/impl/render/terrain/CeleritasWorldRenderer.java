@@ -8,6 +8,8 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntity;
+import org.taumc.celeritas.impl.render.terrain.tileentity.BlockEntityMeshes;
+import org.taumc.celeritas.impl.render.terrain.tileentity.MeshedBlockEntity;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -122,6 +124,11 @@ public class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Vin
             if(cullingViewport != null && !isBlockEntityVisible(tileEntity, cullingViewport))
                 continue;
 
+            if (BlockEntityMeshes.isFinished(tileEntity)) {
+                continue;
+            }
+
+            BlockEntityMeshes.setDrawingRest(((MeshedBlockEntity) tileEntity).celeritas$isMeshed());
             try {
                 TileEntityRendererDispatcher.instance.render(tileEntity, partialTicks, -1);
             } catch(RuntimeException e) {
@@ -130,6 +137,8 @@ public class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Vin
                 } else {
                     throw e;
                 }
+            } finally {
+                BlockEntityMeshes.setDrawingRest(false);
             }
         }
     }

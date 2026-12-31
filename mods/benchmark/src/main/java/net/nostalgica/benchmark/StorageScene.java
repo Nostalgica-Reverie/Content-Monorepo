@@ -4,6 +4,7 @@ import net.minecraft.block.BlockChest;
 import net.minecraft.block.BlockEnderChest;
 import net.minecraft.block.BlockShulkerBox;
 import net.minecraft.block.BlockStandingSign;
+import net.minecraft.block.BlockWallSign;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.EntityHanging;
@@ -26,6 +27,9 @@ final class StorageScene {
     private static final int STORAGE_ROWS = 20;
     private static final int HANGING_COLUMNS = 3;
     private static final int FIRST_ID = -5_000_000;
+    private static final int ROTATIONS = 16;
+    private static final int LOOKS_DISTANCE = 5;
+    private static final int CRACK = 6;
 
     private final Minecraft mc = Minecraft.getMinecraft();
     private final FrameTimes frames = new FrameTimes();
@@ -84,7 +88,62 @@ final class StorageScene {
         mc.gameSettings.showDebugInfo = false;
     }
 
+    void pose() {
+        mc.player.rotationYaw = 90;
+        mc.player.rotationPitch = 5;
+        BlockPos corner = new BlockPos(mc.player).add(-LOOKS_DISTANCE, 0, -ROTATIONS / 2);
+        for (int rotation = 0; rotation < ROTATIONS; rotation++) {
+            sign(corner.add(-rotation % 2, 0, rotation), Blocks.STANDING_SIGN.getDefaultState().withProperty(BlockStandingSign.ROTATION, rotation), rotation % 4 == 3 ? "" : "Turn " + rotation);
+        }
+        BlockPos wall = corner.up(2);
+        for (int i = 0; i < EnumFacing.HORIZONTALS.length; i++) {
+            EnumFacing facing = EnumFacing.HORIZONTALS[i];
+            sign(wall.add(0, 0, i * 2), Blocks.WALL_SIGN.getDefaultState().withProperty(BlockWallSign.FACING, facing), facing.getName());
+            BlockPos chest = wall.add(-1, 1, i * 4);
+            mc.world.setBlockState(chest, Blocks.CHEST.getDefaultState().withProperty(BlockChest.FACING, facing));
+            mc.world.setBlockState(chest.offset(facing.rotateY()), Blocks.CHEST.getDefaultState().withProperty(BlockChest.FACING, facing));
+            mc.world.setBlockState(chest.up(2), Blocks.TRAPPED_CHEST.getDefaultState().withProperty(BlockChest.FACING, facing));
+            mc.world.setBlockState(chest.add(0, 2, 2), Blocks.ENDER_CHEST.getDefaultState().withProperty(BlockEnderChest.FACING, facing));
+        }
+        IBlockState front = Blocks.WALL_SIGN.getDefaultState().withProperty(BlockWallSign.FACING, EnumFacing.EAST);
+        BlockPos cracked = wall.add(0, 0, EnumFacing.HORIZONTALS.length * 2);
+        sign(cracked, front, "Cracked");
+        mc.renderGlobal.sendBlockBreakProgress(FIRST_ID, cracked, CRACK);
+        mc.renderGlobal.sendBlockBreakProgress(FIRST_ID - 1, wall.add(-1, 1, 0), CRACK);
+        mc.renderGlobal.sendBlockBreakProgress(FIRST_ID - 2, wall.add(-1, 1, 8).offset(EnumFacing.HORIZONTALS[2].rotateY()), CRACK);
+        sign(cracked.add(0, 0, 2), front, "Edited").lineBeingEdited = 0;
+        sign(cracked.add(0, 0, 4), front, "");
+    }
+
+    private TileEntitySign sign(BlockPos pos, IBlockState state, String text) {
+        mc.world.setBlockState(pos, state);
+        TileEntitySign sign = (TileEntitySign) mc.world.getTileEntity(pos);
+        Benchmark.check(sign != null, "no sign at " + pos);
+        sign.signText[0] = new TextComponentString(text);
+        return sign;
+    }
+
+    void captureLooks() {
+        save("benchmark-looks-");
+    }
+
+    void change() {
+        BlockPos wall = new BlockPos(mc.player).add(-LOOKS_DISTANCE, 2, -ROTATIONS / 2);
+        mc.world.setBlockToAir(wall);
+        sign(wall.add(0, 0, 2), Blocks.WALL_SIGN.getDefaultState().withProperty(BlockWallSign.FACING, EnumFacing.EAST), "Replaced");
+        mc.gameSettings.renderDistanceChunks += 2;
+        mc.refreshResources();
+    }
+
+    void captureChanged() {
+        save("benchmark-changed-");
+    }
+
     void capture() {
-        ScreenShotHelper.saveScreenshot(mc.gameDir, "benchmark-storage-" + System.getProperty("keytrace.playtest") + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+        save("benchmark-storage-");
+    }
+
+    private void save(String name) {
+        ScreenShotHelper.saveScreenshot(mc.gameDir, name + System.getProperty("keytrace.playtest") + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
     }
 }

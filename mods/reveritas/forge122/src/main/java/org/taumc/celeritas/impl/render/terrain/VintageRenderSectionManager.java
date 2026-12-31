@@ -4,6 +4,7 @@ import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.tileentity.TileEntity;
+import org.taumc.celeritas.impl.render.terrain.tileentity.MeshedSectionData;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.chunk.Chunk;
 import org.embeddedt.embeddium.impl.gl.device.CommandList;
@@ -150,6 +151,9 @@ public class VintageRenderSectionManager extends RenderSectionManager {
         if (info instanceof MinecraftBuiltRenderSectionData<?,?> mcData) {
             retrieveBBForList(mcData.culledBlockEntities);
             retrieveBBForList(mcData.globalBlockEntities);
+        }
+        if (info instanceof MeshedSectionData meshed) {
+            meshed.markMeshed();
         }
         return super.updateSectionInfo(render, info);
     }

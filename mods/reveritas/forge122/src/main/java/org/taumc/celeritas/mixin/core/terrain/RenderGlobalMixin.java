@@ -1,6 +1,7 @@
 package org.taumc.celeritas.mixin.core.terrain;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.multiplayer.WorldClient;
@@ -23,6 +24,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -207,9 +209,40 @@ public abstract class RenderGlobalMixin implements SimpleWorldRenderer.Provider<
             }
         }
 
+        if (!this.damagedBlocks.isEmpty()) {
+            this.preRenderDamagedBlocks();
+            for (DestroyBlockProgress progress : this.damagedBlocks.values()) {
+                this.celeritas$renderCracks(progress, partialTicks);
+            }
+            this.postRenderDamagedBlocks();
+        }
+
         this.mc.entityRenderer.disableLightmap();
         this.mc.profiler.endSection();
         ci.cancel();
+    }
+
+    @Unique
+    private void celeritas$renderCracks(DestroyBlockProgress progress, float partialTicks) {
+        TileEntity tileEntity = this.world.getTileEntity(progress.getPosition());
+        if (tileEntity instanceof TileEntityChest chest) {
+            if (chest.adjacentChestXNeg != null) {
+                tileEntity = chest.adjacentChestXNeg;
+            } else if (chest.adjacentChestZNeg != null) {
+                tileEntity = chest.adjacentChestZNeg;
+            }
+        }
+        if (tileEntity != null && this.world.getBlockState(tileEntity.getPos()).hasCustomBreakingProgress()) {
+            TileEntityRendererDispatcher.instance.render(tileEntity, partialTicks, progress.getPartialBlockDamage());
+        }
+    }
+
+    @Shadow
+    private void preRenderDamagedBlocks() {
+    }
+
+    @Shadow
+    private void postRenderDamagedBlocks() {
     }
 
     /**
