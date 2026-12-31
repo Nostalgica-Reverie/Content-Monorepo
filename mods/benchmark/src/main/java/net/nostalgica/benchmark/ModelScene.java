@@ -14,11 +14,17 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityArmorStand;
+import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Enchantments;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.tileentity.TileEntityEnderChest;
@@ -30,6 +36,7 @@ import net.minecraft.world.World;
 
 final class ModelScene {
     static final int TICKS = 240;
+    private static final boolean LOOKS = Boolean.getBoolean("benchmark.looks");
     private static final int ROWS = 15;
     private static final int COLUMNS = 16;
     private static final int FIRST_ID = -3_000_000;
@@ -102,6 +109,20 @@ final class ModelScene {
         return mob;
     }
 
+    private static void dress(EntityLivingBase mob, int index) {
+        if (index % 3 == 0) mob.hurtTime = 8;
+        if (index % 7 == 5) mob.deathTime = 6;
+        if (mob instanceof EntityCreeper) {
+            NBTTagCompound powered = new NBTTagCompound();
+            powered.setBoolean("powered", true);
+            ((EntityCreeper) mob).readEntityFromNBT(powered);
+        }
+        if (mob instanceof EntitySheep) ((EntitySheep) mob).setFleeceColor(EnumDyeColor.MAGENTA);
+        for (ItemStack stack : mob.getEquipmentAndArmor()) {
+            if (!stack.isEmpty()) stack.addEnchantment(Enchantments.UNBREAKING, 1);
+        }
+    }
+
     private static void turn(EntityLivingBase mob, float yaw) {
         mob.rotationYaw = mob.prevRotationYaw = yaw;
         mob.renderYawOffset = mob.prevRenderYawOffset = yaw;
@@ -123,8 +144,10 @@ final class ModelScene {
                 mob.ticksExisted = 40;
                 mob.limbSwing = 2;
                 mob.limbSwingAmount = mob.prevLimbSwingAmount = 0.6F;
+                if (LOOKS) dress(mob, index);
                 mobs.add(mob);
             }
+            if (LOOKS) addArmorStand(world);
             TileEntityChest open = new TileEntityChest(BlockChest.Type.BASIC);
             open.lidAngle = open.prevLidAngle = 0.6F;
             TileEntityChest large = new TileEntityChest(BlockChest.Type.BASIC);
@@ -135,6 +158,17 @@ final class ModelScene {
             chests.add(large);
             chests.add(new TileEntityChest(BlockChest.Type.TRAP));
             chests.add(ender);
+        }
+
+        private void addArmorStand(World world) {
+            EntityArmorStand stand = new EntityArmorStand(world);
+            stand.setItemStackToSlot(EntityEquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
+            stand.setItemStackToSlot(EntityEquipmentSlot.CHEST, new ItemStack(Items.ELYTRA));
+            stand.setItemStackToSlot(EntityEquipmentSlot.LEGS, new ItemStack(Items.GOLDEN_LEGGINGS));
+            stand.setItemStackToSlot(EntityEquipmentSlot.FEET, new ItemStack(Items.CHAINMAIL_BOOTS));
+            turn(stand, 0);
+            dress(stand, 1);
+            mobs.add(stand);
         }
 
         @Override

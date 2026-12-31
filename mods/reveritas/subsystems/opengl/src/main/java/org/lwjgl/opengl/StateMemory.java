@@ -23,19 +23,26 @@ public final class StateMemory {
     private static final byte[] textures = new byte[TEXTURE_UNITS];
     private static final int[] viewport = new int[4];
     private static final Matrix modelView = new Matrix(), projection = new Matrix();
-    private static final Set<Integer> listsWithState = new HashSet<Integer>();
+    private static final Set<Integer> listsWithState = new HashSet<Integer>(), listsWithVertexState = new HashSet<Integer>();
     private static final Attributes[] attributes = new Attributes[16];
 
     private static final FloatBuffer question = org.lwjgl.BufferUtils.createFloatBuffer(16);
 
     private static boolean active;
+    private static final int NOTHING = 0, LAYOUT = 1, SHADER = 2;
+
     private static Runnable deferred;
+    private static int ours = NOTHING;
+    private static boolean storageKept;
     private static int unit = UNKNOWN;
     private static int mode = UNKNOWN;
+    private static int program = UNKNOWN;
     private static boolean viewportKnown;
+    private static final float[] color = new float[4], light = new float[2];
+    private static boolean colorKnown, lightKnown;
     private static int attributeDepth;
     private static int list, listMode;
-    private static boolean listHasState;
+    private static boolean listHasState, listHasVertexState;
     private static int mistakes, comparisons;
 
     private StateMemory() {
@@ -51,8 +58,8 @@ public final class StateMemory {
     private static void forget() {
         for (int name : SWITCHES) switches[name] = UNSURE;
         java.util.Arrays.fill(textures, UNSURE);
-        unit = mode = UNKNOWN;
-        viewportKnown = false;
+        unit = mode = program = UNKNOWN;
+        viewportKnown = colorKnown = lightKnown = false;
         modelView.forget();
         projection.forget();
     }
@@ -74,8 +81,67 @@ public final class StateMemory {
         deferred = draw;
     }
 
+    public static void drawOwn(int shader, int layout, int[] storage, int first, int count) {
+        int kept = ours;
+        ours = NOTHING;
+        if (kept != SHADER) GL20.glUseProgram(shader);
+        if (kept == NOTHING) GL30.glBindVertexArray(layout);
+        if (!storageKept) {
+            for (int i = 0; i < storage.length; i++) GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, i, storage[i]);
+            storageKept = true;
+        }
+        GL11.glDrawArrays(GL11.GL_TRIANGLES, first, count);
+        ours = SHADER;
+    }
+
+    private static void undoSetup() {
+        int kept = ours;
+        ours = NOTHING;
+        if (kept == SHADER) GL20.glUseProgram(0);
+        GL30.glBindVertexArray(0);
+    }
+
     public static void before() {
         if (deferred != null) drawDeferred();
+        if (ours != NOTHING) undoSetup();
+    }
+
+    public static void beforeLetters() {
+        if (deferred != null) drawDeferred();
+        if (ours != SHADER) return;
+        ours = NOTHING;
+        GL20.glUseProgram(0);
+        ours = LAYOUT;
+    }
+
+    public static void changeStorage() {
+        storageKept = false;
+    }
+
+    public static void beforePixelState() {
+        if (deferred != null) drawDeferred();
+    }
+
+    public static void beforeTexCoord(int texture) {
+        if (deferred != null && texture != GL13.GL_TEXTURE1) drawDeferred();
+    }
+
+    public static void beforeEnable(int name) {
+        if (deferred != null) beforeSwitch(name, ON);
+    }
+
+    public static void beforeDisable(int name) {
+        if (deferred != null) beforeSwitch(name, OFF);
+    }
+
+    private static void beforeSwitch(int name, byte value) {
+        if (list == 0 && recallSwitch(name) == value) return;
+        if (!isVertexState(name)) drawDeferred();
+    }
+
+    private static boolean isVertexState(int name) {
+        return name == GL12.GL_RESCALE_NORMAL || name == GL11.GL_NORMALIZE || name == GL11.GL_LIGHTING || name == GL11.GL_LIGHT0
+            || name == GL11.GL_LIGHT1 || name == GL11.GL_COLOR_MATERIAL;
     }
 
     public static void beforeMatrix() {
@@ -99,20 +165,24 @@ public final class StateMemory {
     public static void newList(int name, int mode) {
         list = name;
         listMode = mode;
-        listHasState = false;
+        listHasState = listHasVertexState = false;
     }
 
     public static void endList() {
         if (listHasState) listsWithState.add(list);
         else listsWithState.remove(list);
+        if (listHasVertexState) listsWithVertexState.add(list);
+        else listsWithVertexState.remove(list);
         list = 0;
     }
 
     public static void callList(int name) {
+        if (!listsWithVertexState.isEmpty() && listsWithVertexState.contains(name) && vertexStateHappens()) colorKnown = lightKnown = false;
         if (!listsWithState.isEmpty() && listsWithState.contains(name) && happens()) forget();
     }
 
     public static void callLists() {
+        if (!listsWithVertexState.isEmpty() && vertexStateHappens()) colorKnown = lightKnown = false;
         if (!listsWithState.isEmpty() && happens()) forget();
     }
 
@@ -132,6 +202,74 @@ public final class StateMemory {
         } else if (switches[name] != FOREIGN) {
             switches[name] = value;
         }
+    }
+
+    private static boolean vertexStateHappens() {
+        if (list != 0) {
+            listHasVertexState = true;
+            if (listMode == GL11.GL_COMPILE) return false;
+        }
+        return active;
+    }
+
+    public static void color(float red, float green, float blue, float alpha) {
+        if (!vertexStateHappens()) return;
+        color[0] = red;
+        color[1] = green;
+        color[2] = blue;
+        color[3] = alpha;
+        colorKnown = true;
+    }
+
+    public static void color(float red, float green, float blue) {
+        color(red, green, blue, 1);
+    }
+
+    public static void color(double red, double green, double blue, double alpha) {
+        color((float) red, (float) green, (float) blue, (float) alpha);
+    }
+
+    public static void color(double red, double green, double blue) {
+        color((float) red, (float) green, (float) blue, 1);
+    }
+
+    public static void changeColor() {
+        if (vertexStateHappens()) colorKnown = false;
+    }
+
+    public static void texCoord(int texture, float s, float t) {
+        if (texture != GL13.GL_TEXTURE1 || !vertexStateHappens()) return;
+        light[0] = s;
+        light[1] = t;
+        lightKnown = true;
+    }
+
+    public static void changeTexCoord() {
+        if (vertexStateHappens()) lightKnown = false;
+    }
+
+    public static float[] color() {
+        if (CHECK && colorKnown) {
+            GL11.glGetFloat(GL11.GL_CURRENT_COLOR, question);
+            for (int i = 0; i < 4; i++) compare("color " + i, Math.round(color[i] * 255), Math.round(question.get(i) * 255));
+        }
+        if (!colorKnown) {
+            GL11.glGetFloat(GL11.GL_CURRENT_COLOR, question);
+            color(question.get(0), question.get(1), question.get(2), question.get(3));
+        }
+        return color;
+    }
+
+    public static float[] light() {
+        if (CHECK || !lightKnown) {
+            int before = GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);
+            GL13.glActiveTexture(GL13.GL_TEXTURE1);
+            GL11.glGetFloat(GL11.GL_CURRENT_TEXTURE_COORDS, question);
+            GL13.glActiveTexture(before);
+            for (int i = 0; i < 2 && lightKnown; i++) compare("light " + i, Math.round(light[i]), Math.round(question.get(i)));
+            texCoord(GL13.GL_TEXTURE1, question.get(0), question.get(1));
+        }
+        return light;
     }
 
     public static void changeIndexed(int name, int index) {
@@ -168,8 +306,18 @@ public final class StateMemory {
             for (int name : SWITCHES) switches[name] = UNSURE;
             java.util.Arrays.fill(textures, UNSURE);
             unit = mode = UNKNOWN;
-            viewportKnown = false;
+            viewportKnown = colorKnown = lightKnown = false;
         }
+    }
+
+    public static void useProgram(int name) {
+        if (happens()) program = name;
+    }
+
+    public static int program() {
+        if (ours == SHADER) return 0;
+        if (program == UNKNOWN) program = GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);
+        return program;
     }
 
     public static void matrixMode(int newMode) {
@@ -299,6 +447,7 @@ public final class StateMemory {
     }
 
     public static int getInteger(int name) {
+        if (ours != NOTHING && name != GL13.GL_ACTIVE_TEXTURE && name != GL11.GL_MATRIX_MODE) undoSetup();
         return CHECK ? UNKNOWN : recallInteger(name);
     }
 
@@ -316,6 +465,7 @@ public final class StateMemory {
     }
 
     public static boolean getIntegers(int name, IntBuffer target) {
+        if (ours != NOTHING && name != GL11.GL_VIEWPORT) undoSetup();
         if (CHECK || !active || name != GL11.GL_VIEWPORT || !viewportKnown || target.remaining() < 4) return false;
         for (int i = 0; i < 4; i++) target.put(target.position() + i, viewport[i]);
         return true;
@@ -377,7 +527,8 @@ public final class StateMemory {
         private final byte[] switches = new byte[SWITCHES.length], textures = new byte[TEXTURE_UNITS];
         private final int[] viewport = new int[4];
         private int mask, mode, unit;
-        private boolean viewportKnown;
+        private final float[] color = new float[4], light = new float[2];
+        private boolean viewportKnown, colorKnown, lightKnown;
 
         Attributes() {
         }
@@ -387,6 +538,10 @@ public final class StateMemory {
             mode = StateMemory.mode;
             unit = StateMemory.unit;
             viewportKnown = StateMemory.viewportKnown;
+            colorKnown = StateMemory.colorKnown;
+            lightKnown = StateMemory.lightKnown;
+            System.arraycopy(StateMemory.color, 0, color, 0, 4);
+            System.arraycopy(StateMemory.light, 0, light, 0, 2);
             System.arraycopy(StateMemory.viewport, 0, viewport, 0, 4);
             System.arraycopy(StateMemory.textures, 0, textures, 0, TEXTURE_UNITS);
             for (int i = 0; i < SWITCHES.length; i++) switches[i] = StateMemory.switches[SWITCHES[i]];
@@ -398,6 +553,12 @@ public final class StateMemory {
             for (int i = 0; i < TEXTURE_UNITS; i++) StateMemory.textures[i] = after(StateMemory.textures[i], textures[i], all);
             if ((mask & GL11.GL_TRANSFORM_BIT) != 0) StateMemory.mode = mode;
             if ((mask & GL11.GL_TEXTURE_BIT) != 0) StateMemory.unit = unit;
+            if ((mask & GL11.GL_CURRENT_BIT) != 0) {
+                StateMemory.colorKnown = colorKnown;
+                StateMemory.lightKnown = lightKnown;
+                System.arraycopy(color, 0, StateMemory.color, 0, 4);
+                System.arraycopy(light, 0, StateMemory.light, 0, 2);
+            }
             if ((mask & GL11.GL_VIEWPORT_BIT) != 0) {
                 StateMemory.viewportKnown = viewportKnown;
                 System.arraycopy(viewport, 0, StateMemory.viewport, 0, 4);

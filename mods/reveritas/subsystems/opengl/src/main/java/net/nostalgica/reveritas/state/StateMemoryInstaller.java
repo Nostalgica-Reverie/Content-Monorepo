@@ -30,8 +30,10 @@ public final class StateMemoryInstaller {
     private static final int UNKNOWN = Integer.MIN_VALUE;
 
     private static final Map<String, String> CHANGES = new HashMap<>();
+    private static final Set<String> SILENT = new HashSet<>(Arrays.asList("glMatrixMode", "glActiveTexture", "glActiveTextureARB"));
     private static final Set<String> MATRIX = new HashSet<>(Arrays.asList("glPushMatrix", "glPopMatrix", "glLoadIdentity", "glLoadMatrix", "glMultMatrix",
         "glTranslatef", "glTranslated", "glScalef", "glScaled", "glRotatef", "glRotated", "glOrtho", "glFrustum"));
+    private static final Map<String, String> ANNOUNCEMENTS = new HashMap<>();
     private static final Map<String, String[]> QUESTIONS = new HashMap<>();
 
     static {
@@ -44,9 +46,29 @@ public final class StateMemoryInstaller {
             "GL11.glFrustum frustum", "GL13.glActiveTexture activeTexture", "ARBMultitexture.glActiveTextureARB activeTexture",
             "GL13.glLoadTransposeMatrix !changeMatrix", "GL13.glMultTransposeMatrix !changeMatrix",
             "ARBTransposeMatrix.glLoadTransposeMatrixARB !changeMatrix", "ARBTransposeMatrix.glMultTransposeMatrixARB !changeMatrix",
+            "GL20.glUseProgram useProgram", "ARBShaderObjects.glUseProgramObjectARB useProgram",
+            "GL11.glColor3f color", "GL11.glColor4f color", "GL11.glColor3d color", "GL11.glColor4d color", "GL11.glColor3b !changeColor",
+            "GL11.glColor4b !changeColor", "GL11.glColor3ub !changeColor", "GL11.glColor4ub !changeColor",
+            "GL13.glMultiTexCoord2f texCoord", "ARBMultitexture.glMultiTexCoord2fARB texCoord",
+            "GL30.glBindBufferBase !changeStorage", "GL30.glBindBufferRange !changeStorage", "GL15.glDeleteBuffers !changeStorage",
             "GL30.glEnablei changeIndexed", "GL30.glDisablei changeIndexed"
         };
         for (String change : changes) CHANGES.put(change.substring(0, change.indexOf(' ')), change.substring(change.indexOf(' ') + 1));
+        for (String name : MATRIX) ANNOUNCEMENTS.put(name, "beforeMatrix");
+        for (String size : new String[] {"3", "4"}) {
+            for (String type : new String[] {"f", "d", "b", "ub"}) SILENT.add("glColor" + size + type);
+        }
+        for (String type : new String[] {"f", "d", "b", "i"}) SILENT.add("glNormal3" + type);
+        for (String name : new String[] {"glBegin", "glEnd", "glVertex2f", "glVertex3f", "glVertex2d", "glVertex3d", "glTexCoord2f", "glTexCoord2d"}) {
+            ANNOUNCEMENTS.put(name, "beforeLetters");
+        }
+        for (String name : new String[] {"glBindTexture", "glBlendFunc", "glBlendFuncSeparate", "glDepthMask", "glDepthFunc", "glAlphaFunc", "glColorMask",
+            "glCullFace", "glPolygonOffset", "glShadeModel", "glFog", "glFogf", "glFogi", "glLight", "glLightf", "glLightModel", "glColorMaterial",
+            "glTexEnv", "glTexEnvi", "glTexEnvf", "glTexParameteri", "glTexParameterf"}) ANNOUNCEMENTS.put(name, "beforePixelState");
+        ANNOUNCEMENTS.put("glMultiTexCoord2f", "beforeTexCoord");
+        ANNOUNCEMENTS.put("glMultiTexCoord2fARB", "beforeTexCoord");
+        ANNOUNCEMENTS.put("glEnable", "beforeEnable");
+        ANNOUNCEMENTS.put("glDisable", "beforeDisable");
         QUESTIONS.put("glIsEnabled(I)Z", new String[] {"isEnabled", "heardEnabled"});
         QUESTIONS.put("glGetInteger(I)I", new String[] {"getInteger", "heardInteger"});
         QUESTIONS.put("glGetInteger(ILjava/nio/IntBuffer;)V", new String[] {"getIntegers", "heardIntegers"});
@@ -135,7 +157,8 @@ public final class StateMemoryInstaller {
                 String[] question = owner.equals("GL11") ? QUESTIONS.get(name + descriptor) : null;
                 if (question != null) return new Question(visitor, question, descriptor);
                 if ((access & Opcodes.ACC_PUBLIC) == 0 || !name.startsWith("gl") || name.startsWith("glGet") || name.startsWith("glIs")) return visitor;
-                if (!name.equals("glMatrixMode")) visitor = new Announcement(visitor, MATRIX.contains(name) ? "beforeMatrix" : "before");
+                if (change == null && name.startsWith("glMultiTexCoord")) change = "!changeTexCoord";
+                if (!SILENT.contains(name)) visitor = new Announcement(visitor, ANNOUNCEMENTS.getOrDefault(name, "before"));
                 if (change == null) return visitor;
                 missing.remove(owner + "." + name);
                 return new Report(visitor, change, descriptor);
@@ -156,7 +179,9 @@ public final class StateMemoryInstaller {
         @Override
         public void visitCode() {
             super.visitCode();
-            super.visitMethodInsn(Opcodes.INVOKESTATIC, MEMORY, this.target, "()V", false);
+            boolean named = this.target.equals("beforeTexCoord") || this.target.equals("beforeEnable") || this.target.equals("beforeDisable");
+            if (named) super.visitVarInsn(Opcodes.ILOAD, 0);
+            super.visitMethodInsn(Opcodes.INVOKESTATIC, MEMORY, this.target, named ? "(I)V" : "()V", false);
         }
     }
 
