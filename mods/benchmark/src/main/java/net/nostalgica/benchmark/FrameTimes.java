@@ -1,7 +1,9 @@
 package net.nostalgica.benchmark;
 
+import com.sun.management.ThreadMXBean;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -25,6 +27,7 @@ public final class FrameTimes {
     private Recorder recorder;
     private Stalls stalls;
     private long lastFrame;
+    private long allocated;
     private int skipped;
 
     void start() {
@@ -39,6 +42,7 @@ public final class FrameTimes {
             stalls.start();
         }
         collectors = new Collectors();
+        allocated = allocated();
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -54,6 +58,7 @@ public final class FrameTimes {
 
     void stop(String scene) {
         MinecraftForge.EVENT_BUS.unregister(this);
+        long bytes = allocated() - allocated;
         String collected = collectors.since();
         if (recorder != null) recorder.close();
         if (stalls != null) stalls.finish();
@@ -63,6 +68,7 @@ public final class FrameTimes {
         long slow = frames.stream().filter(nanos -> nanos > SLOW_FRAME_NANOS).count();
         Benchmark.log(scene + ": " + frames.size() * 1_000_000_000L / total + " fps, frame time average " + total / frames.size() / 1000
             + "us, 99% " + percentile(0.99) + "us, 99.9% " + percentile(0.999) + "us, worst " + percentile(1) + "us, over 50ms " + slow);
+        Benchmark.log(scene + ": median " + percentile(0.5) + "us, slowest 1% " + slowest() + "us, " + bytes / frames.size() + " bytes per frame");
         Benchmark.log(scene + " " + collected);
     }
 
@@ -77,6 +83,15 @@ public final class FrameTimes {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    private static long allocated() {
+        return ((ThreadMXBean) ManagementFactory.getThreadMXBean()).getThreadAllocatedBytes(Thread.currentThread().getId());
+    }
+
+    private long slowest() {
+        List<Long> slowest = frames.subList(frames.size() - Math.max(1, frames.size() / 100), frames.size());
+        return slowest.stream().mapToLong(Long::longValue).sum() / slowest.size() / 1000;
     }
 
     private long percentile(double fraction) {

@@ -18,7 +18,6 @@ final class ServerScene {
 
     private final Minecraft mc = Minecraft.getMinecraft();
     private final FrameTimes frames = new FrameTimes();
-    private int ticks;
 
     void place() {
         mc.world.setWorldTime(6000);
@@ -43,12 +42,10 @@ final class ServerScene {
         frames.start();
     }
 
-    /** Returns whether the scene goes on. */
-    boolean tick() {
+    void tick() {
         for (int index = 0; index < PARTICLES_PER_TICK; index++) {
             mc.world.spawnParticle(index % 2 == 0 ? EnumParticleTypes.FIREWORKS_SPARK : EnumParticleTypes.CRIT, mc.player.posX + 6 + index % 5, mc.player.posY + 3, mc.player.posZ - 5 + index % 10, 0.1, 0.2, 0);
         }
-        return ticks++ < TICKS;
     }
 
     void finish() {

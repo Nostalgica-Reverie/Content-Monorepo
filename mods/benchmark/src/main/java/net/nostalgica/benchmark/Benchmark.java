@@ -17,6 +17,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 public final class Benchmark {
     private static final int SHORT = 25;
     private static final int LONG = 60;
+    private static final int WARM_UP = Integer.getInteger("benchmark.warmup", LONG);
     private static final int WORLD_TICK_LIMIT = 1000;
     private static final int WORLD_JOINS = 4;
     private static final long FLIGHT_SEED = 1234;
@@ -40,6 +41,12 @@ public final class Benchmark {
             planFlight();
             planModels();
             planServer();
+        } else if (kind.equals("scenes")) {
+            planModels();
+            planServer();
+            planStorage();
+        } else if (kind.equals("storage")) {
+            planStorage();
         } else if (kind.equals("chunks")) {
             planChunks();
         } else if (kind.equals("print")) {
@@ -159,7 +166,7 @@ public final class Benchmark {
         startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
         steps.add(() -> {
             scene.place();
-            wait = LONG;
+            wait = WARM_UP;
         });
         steps.add(() -> {
             scene.start();
@@ -171,6 +178,22 @@ public final class Benchmark {
         steps.add(this::leaveWorld);
     }
 
+    private void planStorage() {
+        StorageScene scene = new StorageScene();
+        startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
+        steps.add(() -> {
+            scene.place();
+            wait = WARM_UP;
+        });
+        steps.add(() -> {
+            scene.start();
+            wait = StorageScene.TICKS;
+        });
+        steps.add(scene::finish);
+        steps.add(scene::capture);
+        steps.add(this::leaveWorld);
+    }
+
     private void planServer() {
         ServerScene scene = new ServerScene();
         startWorld(new WorldSettings(0, GameType.CREATIVE, false, false, WorldType.FLAT));
@@ -178,15 +201,17 @@ public final class Benchmark {
             scene.place();
             wait = LONG;
         });
+        steps.add(() -> tickServer(scene, WARM_UP));
         steps.add(scene::start);
-        steps.add(() -> tickServer(scene));
+        steps.add(() -> tickServer(scene, ServerScene.TICKS));
         steps.add(scene::finish);
         steps.add(this::leaveWorld);
     }
 
-    private void tickServer(ServerScene scene) {
+    private void tickServer(ServerScene scene, int ticks) {
         wait = 0;
-        if (scene.tick()) steps.addFirst(() -> tickServer(scene));
+        scene.tick();
+        if (ticks > 1) steps.addFirst(() -> tickServer(scene, ticks - 1));
     }
 
     private void planHud() {
