@@ -40,16 +40,33 @@ type Manifest struct {
 }
 
 type Variant struct {
+	ID        string `json:"id"`
 	MCVersion string `json:"mc_version"`
-	Loader    struct {
+	Loader    Loader `json:"loader"`
+	Tail      string `json:"tail"`
+}
+
+// Loader is an object in a modpack's manifest and a bare name in a mod's.
+type Loader struct{ Name string }
+
+func (l *Loader) UnmarshalJSON(data []byte) error {
+	if json.Unmarshal(data, &l.Name) == nil {
+		return nil
+	}
+	var object struct {
 		Name string `json:"name"`
-	} `json:"loader"`
-	Tail string `json:"tail"`
+	}
+	err := json.Unmarshal(data, &object)
+	l.Name = object.Name
+	return err
 }
 
 // Key is the variant's directory and its name in `publish list`: `<mc_version>-<loader>[-<tail>]`,
-// without the loader for a resource pack or datapack.
+// without the loader for a resource pack or datapack. A mod's variant is named by its `id`.
 func (v Variant) Key() string {
+	if v.ID != "" {
+		return v.ID
+	}
 	key := v.MCVersion
 	if v.Loader.Name != "" {
 		key += "-" + v.Loader.Name
@@ -75,13 +92,22 @@ func (p WorkspaceProject) IsBase() bool {
 // and datapacks too, but validates, minifies, fetches and generates changelogs for modpacks only.
 func (m Manifest) IsModpack() bool { return m.Type == "modpack" }
 
-// IsModpack reads the type of the project in a directory.
-func IsModpack(directory string) (bool, error) {
+// IsMod reports whether the project is a mod. Packwand publishes the jar Gradle left and never runs
+// Gradle itself.
+func (m Manifest) IsMod() bool { return m.Type == "mod" }
+
+// ReadManifest reads the manifest of the project in a directory.
+func ReadManifest(directory string) (Manifest, error) {
 	data, err := os.ReadFile(filepath.Join(directory, "manifest.json"))
 	if err != nil {
-		return false, err
+		return Manifest{}, err
 	}
-	manifest, err := parseManifest(directory, data)
+	return parseManifest(directory, data)
+}
+
+// IsModpack reads the type of the project in a directory.
+func IsModpack(directory string) (bool, error) {
+	manifest, err := ReadManifest(directory)
 	return manifest.IsModpack(), err
 }
 

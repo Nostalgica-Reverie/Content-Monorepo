@@ -97,6 +97,11 @@ def lwjglJar = tasks.register("lwjglJar", ShadowJar) {
     separate(it)
 }
 
+// The tests need a graphics card and run with vulkanTest.
+test {
+    failOnNoDiscoveredTests = false
+}
+
 tasks.register("vulkanTest", JavaExec) {
     group = "verification"
     description = "Draws with the renderer on this machine's Vulkan driver and checks the pixels."

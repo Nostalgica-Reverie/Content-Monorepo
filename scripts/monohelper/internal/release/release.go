@@ -34,13 +34,13 @@ type Spec struct {
 const packwandDir = "packwand-bin"
 
 func packwandSpec() Spec {
-	tag := envOr("PACKWAND_TAG", "packwand-v27.1.0")
+	tag := envOr("PACKWAND_TAG", "packwand-v27.1.1")
 	// Download path segment Tangled gives the tag's artifacts (the tag object's id).
-	tagID := envOr("PACKWAND_TAG_ID", "384e89ca8cd3d643bc60d680f9a2bda766a7aead")
+	tagID := envOr("PACKWAND_TAG_ID", "4e3e7b6258e291df813e45ff5888496acab7898d")
 	archive := "packwand-cli-linux-x64.tar.gz"
 	return Spec{
 		Tag:     tag,
-		SHA256:  envOr("PACKWAND_SHA256", "0acef17b52b82ae972b30dd3d178fe99422658efc43ccfad1dd9658222aa86cd"),
+		SHA256:  envOr("PACKWAND_SHA256", "d41f5086b905f8a570b9f7a6fe912ca354dbba66c3eca19eca3437257e8bb872"),
 		Archive: archive,
 		URL:     "https://tangled.org/omoso.tngl.sh/packtools/tags/" + tagID + "/download/" + archive,
 		Out:     packwandDir,

@@ -29,6 +29,17 @@ func TestPlanPublishesBumpedProjectsAndNeverABase(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	writeMod := func(version string) {
+		t.Helper()
+		if err := os.MkdirAll("mods/tiny", 0o755); err != nil {
+			t.Fatal(err)
+		}
+		manifest := `{"id":"tiny","type":"mod","version":"` + version + `","role":"none","mc_version":"1.12.2","loader":"forge",` +
+			`"variants":[{"id":"fabric-26","mc_version":"26.1.2","loader":"fabric"}]}`
+		if err := os.WriteFile("mods/tiny/manifest.json", []byte(manifest), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
 	consumer := `{"performance_base":{"pack":"common","mappings":[{"source":"26.1.2-fabric","target":"26.1.2-fabric"}]}}`
 	git(t, "init", "-q")
 	write("modpacks/.bases/common", "modpack", "1", `"base"`)
@@ -36,6 +47,7 @@ func TestPlanPublishesBumpedProjectsAndNeverABase(t *testing.T) {
 	write("modpacks/edited", "modpack", "1", `"none"`)
 	write("modpacks/consumer", "modpack", "1", consumer)
 	write("resourcepacks/res", "resourcepack", "1", `"none"`)
+	writeMod("1")
 	git(t, "add", "-A")
 	git(t, "commit", "-q", "-m", "one")
 	write("modpacks/.bases/common", "modpack", "2", `"base"`)
@@ -43,11 +55,12 @@ func TestPlanPublishesBumpedProjectsAndNeverABase(t *testing.T) {
 	write("modpacks/edited", "modpack", "1", `"client_only"`)
 	write("modpacks/new", "modpack", "1", `"none"`)
 	write("resourcepacks/res", "resourcepack", "2", `"none"`)
+	writeMod("2")
 	git(t, "add", "-A")
 	git(t, "commit", "-q", "-m", "two")
 
 	got, err := plan("HEAD~1", "HEAD")
-	if want := []string{"modpacks/bumped", "modpacks/new", "resourcepacks/res"}; err != nil || !reflect.DeepEqual(got, want) {
+	if want := []string{"modpacks/bumped", "modpacks/new", "mods/tiny", "resourcepacks/res"}; err != nil || !reflect.DeepEqual(got, want) {
 		t.Errorf("plan = %q, %v; want %q", got, err, want)
 	}
 	if got, err := plan("HEAD", "HEAD"); err != nil || len(got) != 0 {

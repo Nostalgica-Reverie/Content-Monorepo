@@ -85,6 +85,15 @@ type Target struct {
 	Variant  string `json:"variant"`
 }
 
+// Args names the target to a `packwand publish` command; a project without variants has only its manifest.
+func (t Target) Args(command ...string) []string {
+	args := append(command, t.Manifest)
+	if t.Variant != "" {
+		args = append(args, t.Variant)
+	}
+	return args
+}
+
 // Project is a project the plan touches: its directory, its id, why (changed, or a base it is
 // built from changed), and the variants that need building.
 type Project struct {
@@ -121,6 +130,10 @@ func LoadPlan(base string) (Plan, error) {
 	for _, c := range changes {
 		directory := c.Project.Directory
 		plan.LFSInclude = append(plan.LFSInclude, directory+"/**")
+		// Only publish builds mods.
+		if c.Project.Manifest.IsMod() {
+			continue
+		}
 		variants := c.Variants()
 		plan.Projects = append(plan.Projects, Project{Directory: directory, ID: c.Project.Manifest.ID, Reasons: c.Reasons(), Variants: variants})
 		for _, variant := range variants {

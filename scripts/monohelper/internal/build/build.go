@@ -162,7 +162,7 @@ func build() (int, error) {
 
 // buildTarget runs `publish build` for one target and returns it resolved (with artifact paths).
 func buildTarget(pw string, t ci.Target) (json.RawMessage, bool) {
-	args := []string{"publish", "build", t.Manifest, t.Variant}
+	args := t.Args("publish", "build")
 	var stdout bytes.Buffer
 	cmd := exec.Command(pw, args...)
 	cmd.Stdout, cmd.Stderr = &stdout, os.Stderr

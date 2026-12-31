@@ -197,8 +197,12 @@ tasks.named<Jar>("jar") {
 
 tasks.register("packageJar", Copy::class) {
     from(tasks.named<ShadowJar>("shadowRemapJar").get().archiveFile)
-    into("${rootProject.layout.buildDirectory.get()}/libs/${project.version}")
+    into(rootProject.layout.buildDirectory.dir("libs"))
     dependsOn(tasks.named("shadowRemapJar"))
+}
+
+tasks.named("assemble") {
+    dependsOn("packageJar")
 }
 
 tasks.processResources.configure {
