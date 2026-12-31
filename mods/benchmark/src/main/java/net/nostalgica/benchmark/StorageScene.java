@@ -18,7 +18,6 @@ import net.minecraft.util.ScreenShotHelper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 
-/** A staircase of signs, chests and shulker boxes, with item frames and paintings beside it. Every row is in view. */
 final class StorageScene {
     static final int TICKS = 240;
     private static final int DISTANCE = 6;

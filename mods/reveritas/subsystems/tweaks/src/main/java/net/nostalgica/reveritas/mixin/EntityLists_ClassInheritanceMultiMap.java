@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A chunk has 16 of these lists and most never hold an entity, so the maps wait for the first one. */
 @Mixin(ClassInheritanceMultiMap.class)
 public abstract class EntityLists_ClassInheritanceMultiMap<T> {
     @Shadow

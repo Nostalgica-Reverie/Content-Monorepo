@@ -5,6 +5,7 @@
   "package": "net.nostalgica.reveritas.mixin",
   "compatibilityLevel": "JAVA_8",
   "client": [
+    "ClassNames_Minecraft",
     "End_ChunkGeneratorEnd",
     "EntityLists_ClassInheritanceMultiMap",
     "ExitFreeze_IntegratedServer",
@@ -17,6 +18,7 @@
     "Lights_RenderHelper",
     "Limiter_Minecraft",
     "Listener_Minecraft",
+    "MixinCode_Minecraft",
     "Models_ModelRenderer",
     "NameStrip_TextFormatting",
     "NameTags_Entity",
