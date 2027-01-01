@@ -47,6 +47,8 @@ public class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Vin
         return SimpleWorldRenderer.Provider.getWorldRendererNullable(Minecraft.getMinecraft().renderGlobal);
     }
 
+    private static final boolean CULL_ALL = !"false".equals(System.getProperty("reveritas.cullBlockEntities"));
+
     private final EntityShadowBatch entityShadowBatch = new EntityShadowBatch();
 
     public EntityShadowBatch getEntityShadowBatch() {
@@ -113,7 +115,7 @@ public class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Vin
     protected void renderBlockEntityList(List<TileEntity> list, boolean global, TileEntityRenderContext tileEntityRenderContext) {
         int pass = MinecraftForgeClient.getRenderPass();
         float partialTicks = tileEntityRenderContext.partialTicks;
-        Viewport cullingViewport = global && !this.renderSectionManager.isInShadowPass() ? this.currentViewport : null;
+        Viewport cullingViewport = (global || CULL_ALL) && !this.renderSectionManager.isInShadowPass() ? this.currentViewport : null;
 
         //noinspection ForLoopReplaceableByForEach
         for (int i = 0; i < list.size(); i++) {
@@ -121,12 +123,12 @@ public class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Vin
             if(!tileEntity.shouldRenderInPass(pass))
                 continue;
 
-            if(cullingViewport != null && !isBlockEntityVisible(tileEntity, cullingViewport))
-                continue;
-
             if (BlockEntityMeshes.isFinished(tileEntity)) {
                 continue;
             }
+
+            if(cullingViewport != null && !isBlockEntityVisible(tileEntity, cullingViewport))
+                continue;
 
             BlockEntityMeshes.setDrawingRest(((MeshedBlockEntity) tileEntity).celeritas$isMeshed());
             try {

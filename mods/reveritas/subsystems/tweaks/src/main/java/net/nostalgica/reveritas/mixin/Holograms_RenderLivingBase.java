@@ -14,6 +14,7 @@ import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.nostalgica.reveritas.spark.Sight;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,14 +36,20 @@ public abstract class Holograms_RenderLivingBase<T extends EntityLivingBase> ext
         super(manager);
     }
 
+    @Unique
+    private boolean reveritas$isHologram(T entity) {
+        if (!(entity instanceof EntityArmorStand) || ((Object) this).getClass() != RenderArmorStand.class
+                || this.layerRenderers.size() != REVERITAS$VANILLA_LAYERS || !entity.isInvisibleToPlayer(Minecraft.getMinecraft().player)) {
+            return false;
+        }
+        for (ItemStack stack : entity.getEquipmentAndArmor()) if (!stack.isEmpty()) return false;
+        return true;
+    }
+
     @Inject(method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlStateManager;pushMatrix()V", ordinal = 0), cancellable = true)
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void reveritas$onlyName(T entity, double x, double y, double z, float yaw, float partialTicks, CallbackInfo ci) {
-        if (this.renderMarker || this.renderOutlines || !(entity instanceof EntityArmorStand) || ((Object) this).getClass() != RenderArmorStand.class
-                || this.layerRenderers.size() != REVERITAS$VANILLA_LAYERS || !entity.isInvisibleToPlayer(Minecraft.getMinecraft().player)) {
-            return;
-        }
-        for (ItemStack stack : entity.getEquipmentAndArmor()) if (!stack.isEmpty()) return;
+        if (this.renderMarker || this.renderOutlines || !reveritas$isHologram(entity) && !Sight.hidesBody(entity)) return;
         ci.cancel();
         GlStateManager.enableAlpha();
         GlStateManager.depthMask(true);
