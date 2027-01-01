@@ -815,6 +815,46 @@ public final class FixedTests {
         GlImmediate.glEnd();
     }
 
+    private static void lineColors() {
+        int red = 0xFFFF0000, green = 0xFF00FF00, blue = 0xFF0000FF;
+        int[] modes = {GL11.GL_LINES, GL11.GL_LINE_STRIP, GL11.GL_LINE_LOOP};
+        int[][] wanted = {{green, 0xFF000000, 0xFF000000}, {green, blue, 0xFF000000}, {green, blue, red}};
+        for (float width : new float[]{1, 3}) {
+            for (int kind = 0; kind < 3; kind++) {
+                for (int indexed = 0; indexed < 2; indexed++) {
+                    GlFramebuffers.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+                    GlFixed.glShadeModel(GL11.GL_FLAT);
+                    GlFixed.glLineWidth(width);
+                    float[] corners = {8.5f, 8.5f, 40.5f, 8.5f, 40.5f, 40.5f};
+                    int[] colors = {0xFF0000FF, 0xFF00FF00, 0xFFFF0000};
+                    for (int i = 0; i < 3; i++) {
+                        memPutFloat(OUT + i * 12L, corners[i * 2]);
+                        memPutFloat(OUT + i * 12L + 4, corners[i * 2 + 1]);
+                        memPutInt(OUT + i * 12L + 8, colors[i]);
+                        memPutShort(OUT + 64 + i * 2L, (short) i);
+                    }
+                    GlArrays.nglVertexPointer(2, GL11.GL_FLOAT, 12, OUT);
+                    GlArrays.nglColorPointer(4, GL11.GL_UNSIGNED_BYTE, 12, OUT + 8);
+                    GlArrays.glEnableClientState(GL11.GL_VERTEX_ARRAY);
+                    GlArrays.glEnableClientState(GL11.GL_COLOR_ARRAY);
+                    if (indexed == 0) GlDraw.glDrawArrays(modes[kind], 0, 3);
+                    else GlDraw.nglDrawElements(modes[kind], 3, GL11.GL_UNSIGNED_SHORT, OUT + 64);
+                    GlArrays.glDisableClientState(GL11.GL_VERTEX_ARRAY);
+                    GlArrays.glDisableClientState(GL11.GL_COLOR_ARRAY);
+                    String what = "flat line, mode " + modes[kind] + ", width " + width + ", indexed " + indexed;
+                    expect(24, 8, wanted[kind][0], what);
+                    expect(40, 24, wanted[kind][1], what);
+                    expect(24, 24, wanted[kind][2], what);
+                }
+            }
+        }
+        GlFixed.glShadeModel(GL11.GL_SMOOTH);
+        GlFixed.glLineWidth(1);
+        GlCurrent.glColor4f(1, 1, 1, 1);
+        noError("line colors");
+        System.out.println("line colors ok");
+    }
+
     public static void draws() {
         GlFramebuffers.resizeDefault(64, 64);
         GlFixed.glViewport(0, 0, 64, 64);
@@ -826,6 +866,8 @@ public final class FixedTests {
         Matrices.glMatrixMode(GL11.GL_MODELVIEW);
         Matrices.glLoadIdentity();
 
+        lineColors();
+        GlFramebuffers.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
         GlCurrent.glColor4f(1, 0, 0, 1);
         quad(0, 0, 16);
         GlCurrent.glColor4f(0, 1, 0, 1);

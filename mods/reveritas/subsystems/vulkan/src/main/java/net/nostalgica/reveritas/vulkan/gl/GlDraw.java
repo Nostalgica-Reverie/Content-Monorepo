@@ -452,6 +452,10 @@ public final class GlDraw {
                 VK12.vkCmdDrawIndexed(cmd, (count - 2) * 3, instances, 0, start, baseInstance);
             }
             case GL11C.GL_LINE_LOOP -> {
+                if (flatLines(mode)) {
+                    drawFlatLines(cmd, mode, count, instances, start, baseInstance);
+                    return;
+                }
                 topology(VK12.VK_PRIMITIVE_TOPOLOGY_LINE_STRIP);
                 long indices = Ring.alloc((count + 1) * 4L, 4);
                 for (int i = 0; i < count; i++) memPutInt(indices + i * 4L, i);
@@ -460,6 +464,10 @@ public final class GlDraw {
                 VK12.vkCmdDrawIndexed(cmd, count + 1, instances, 0, start, baseInstance);
             }
             default -> {
+                if (flatLines(mode)) {
+                    drawFlatLines(cmd, mode, count, instances, start, baseInstance);
+                    return;
+                }
                 topology(listTopology(mode));
                 if (flatTriangles(mode)) {
                     int triangles = mode == GL11C.GL_TRIANGLES ? count / 3 : count - 2;
@@ -485,7 +493,7 @@ public final class GlDraw {
             restarting(vertices, mode, count, type, indices, instances, baseVertex, baseInstance);
             return;
         }
-        boolean rewrite = mode == GL11.GL_QUADS || mode == GL11C.GL_TRIANGLE_FAN || mode == GL11.GL_POLYGON || mode == GL11C.GL_LINE_LOOP || flatTriangles(mode)
+        boolean rewrite = mode == GL11.GL_QUADS || mode == GL11C.GL_TRIANGLE_FAN || mode == GL11.GL_POLYGON || mode == GL11C.GL_LINE_LOOP || flatTriangles(mode) || flatLines(mode)
                 || size == 1 && !Vk.indexUint8 || buffer != null && indices % size != 0;
         int first = 0;
         int vertexCount = 0;
@@ -614,6 +622,31 @@ public final class GlDraw {
         else putTriangle(at, i + 2, i + 1, i);
     }
 
+    private static boolean flatLines(int mode) {
+        return GlState.flatShade && GlState.program == null && mode >= GL11C.GL_LINES && mode <= GL11C.GL_LINE_STRIP;
+    }
+
+    private static int putFlatLines(int mode, int count, long data, int size) {
+        boolean pairs = mode == GL11C.GL_LINES;
+        int lines = pairs ? count / 2 : mode == GL11C.GL_LINE_LOOP ? count : count - 1;
+        if (count < 2) return 0;
+        topology(VK12.VK_PRIMITIVE_TOPOLOGY_LINE_LIST);
+        long out = Ring.alloc(lines * 8L, 4);
+        for (int i = 0; i < lines; i++) {
+            int start = pairs ? i * 2 : i, end = (start + 1) % count;
+            memPutInt(out + i * 8L, data == 0 ? end : index(data, size, end));
+            memPutInt(out + i * 8L + 4, data == 0 ? start : index(data, size, start));
+        }
+        return lines * 2;
+    }
+
+    private static void drawFlatLines(VkCommandBuffer cmd, int mode, int count, int instances, int start, int baseInstance) {
+        int indices = putFlatLines(mode, count, 0, 0);
+        if (indices == 0) return;
+        bindIndices(Ring.buffer, Ring.offset, VK12.VK_INDEX_TYPE_UINT32);
+        VK12.vkCmdDrawIndexed(cmd, indices, instances, 0, start, baseInstance);
+    }
+
     private static boolean wideLines(int mode) {
         return mode >= GL11C.GL_LINES && mode <= GL11C.GL_LINE_STRIP && GlState.lineWidth > 1f && !Vk.wideLines && GlState.program == null;
     }
@@ -658,7 +691,7 @@ public final class GlDraw {
         for (int g = 0; g < 2; g++) {
             groupBuffer[g] = null;
             groupVk[g] = buffer;
-            groupBase[g] = offset + (long) g * stride;
+            groupBase[g] = offset + (long) (GlState.flatShade ? 1 - g : g) * stride;
             groupStride[g] = stride * step;
             groupDivisor[g] = 1;
         }
@@ -1389,6 +1422,7 @@ public final class GlDraw {
                 return triangles * 3;
             }
             default -> {
+                if (flatLines(mode)) return putFlatLines(mode, count, data, size);
                 topology(listTopology(mode));
                 boolean loop = mode == GL11C.GL_LINE_LOOP;
                 long out = Ring.alloc((count + 1) * 4L, 4);
