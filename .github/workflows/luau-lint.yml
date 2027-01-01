@@ -7,6 +7,7 @@ on:
       - '**.luau'
       - 'selene.toml'
       - 'pw.yml'
+      - 'flake.lock'
       - '.github/workflows/luau-lint.yml'
   pull_request:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - '**.luau'
       - 'selene.toml'
       - 'pw.yml'
+      - 'flake.lock'
       - '.github/workflows/luau-lint.yml'
   workflow_dispatch:
 
@@ -24,23 +26,13 @@ concurrency:
   group: luau-lint-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  SELENE_VERSION: 0.32.0
-  SELENE_SHA256: d3773393578580074386e69337d35b7acddfbaa9fc38964c07fa3e28436ade9b
-
 jobs:
   selene:
     runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     steps:
       - uses: useblacksmith/checkout@v1
-      - name: Install selene
-        run: |
-          zip="$RUNNER_TEMP/selene.zip"
-          curl -fsSL -o "$zip" "https://github.com/Kampfkarren/selene/releases/download/$SELENE_VERSION/selene-$SELENE_VERSION-linux.zip"
-          echo "$SELENE_SHA256  $zip" | sha256sum -c -
-          unzip -q "$zip" -d "$RUNNER_TEMP/selene"
-          chmod +x "$RUNNER_TEMP/selene/selene"
+      - uses: cachix/install-nix-action@v32
       - name: Lint Luau
         # Every tracked .luau file; selene runs from the root, where it finds its config and pw.yml
-        run: git ls-files -z -- '*.luau' | xargs -0 -r "$RUNNER_TEMP/selene/selene"
+        run: git ls-files -z -- '*.luau' | nix develop .#lint -c xargs -0 -r selene

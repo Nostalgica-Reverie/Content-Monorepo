@@ -57,6 +57,13 @@
       monohelper = pkgs.writeShellScriptBin "monohelper" ''
         exec "$(${pkgs.git}/bin/git rev-parse --show-toplevel)/scripts/monohelper/monohelper" "$@"
       '';
+
+      linters = [
+        pkgs.python3
+        pkgs.ruff
+        pkgs.selene
+        pkgs.uv
+      ];
     in
     {
       packages.${system} = {
@@ -64,21 +71,21 @@
         default = packwand;
       };
 
-      devShells.${system}.default = pkgs.mkShellNoCC {
-        packages = [
-          packwand
-          monohelper
-          pkgs.actionlint
-          pkgs.git
-          pkgs.git-lfs
-          pkgs.jdk25
-          pkgs.python3
-          pkgs.ruff
-          pkgs.selene
-          pkgs.shellcheck
-          pkgs.uv
-        ];
-        PACKWAND_BIN = "${packwand}/bin/packwand";
+      devShells.${system} = {
+        default = pkgs.mkShellNoCC {
+          packages = linters ++ [
+            packwand
+            monohelper
+            pkgs.actionlint
+            pkgs.git
+            pkgs.git-lfs
+            pkgs.jdk25
+            pkgs.shellcheck
+          ];
+          PACKWAND_BIN = "${packwand}/bin/packwand";
+        };
+        # What the lint workflows use, so they don't download Packwand and Java
+        lint = pkgs.mkShellNoCC { packages = linters; };
       };
 
       checks.${system} = {

@@ -45,7 +45,7 @@ We recommend using VSCode or VSCodium for development. These editors are intuiti
 For help, run ``packwand``. This gives you a list of commands!
 
 ### Nix
-On x86-64 Linux or WSL with [Nix](https://nixos.org) 2.35 or newer and flakes enabled, run `nix develop` in the repo root. It opens a shell with the Packwand version CI uses, MonoHelper, Python, Git LFS, Java 25 and the linters. `nix run . -- <command>` runs only Packwand. Older Nix versions work too, but they copy the whole repo whenever a file changes.
+On x86-64 Linux or WSL with [Nix](https://nixos.org) 2.35 or newer and flakes enabled, run `nix develop` in the repo root. It opens a shell with the Packwand version CI uses, MonoHelper, Python, Git LFS, Java 25 and the linters. The lint workflows use the smaller `nix develop .#lint`. `nix run . -- <command>` runs only Packwand. Older Nix versions work too, but they copy the whole repo whenever a file changes.
 
 The flake reads the Packwand version from `scripts/monohelper/release.py`, so that is the only place to update it.
 

@@ -5,11 +5,15 @@ on:
     branches: [main]
     paths:
       - 'scripts/monohelper/**'
+      - 'flake.nix'
+      - 'flake.lock'
       - '.github/workflows/lint-monohelper.yml'
   pull_request:
     branches: [main]
     paths:
       - 'scripts/monohelper/**'
+      - 'flake.nix'
+      - 'flake.lock'
       - '.github/workflows/lint-monohelper.yml'
   workflow_dispatch:
 
@@ -26,13 +30,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: useblacksmith/checkout@v1
-      - uses: astral-sh/setup-uv@v7
-        with:
-          enable-cache: false
-      - name: Check and test MonoHelper
+      - uses: cachix/install-nix-action@v32
+      - name: Lint MonoHelper
         working-directory: scripts/monohelper
         run: |
-          uv lock --check
-          uvx ruff@0.17.8 format --check .
-          uvx ruff@0.17.8 check .
-          uv run --frozen python -m unittest
+          nix develop ../..#lint -c bash -euc '
+            uv lock --check
+            ruff format --check .
+            ruff check .
+          '
+      - name: Run its tests and build the pinned Packwand
+        run: nix flake check -L
