@@ -14,6 +14,7 @@ public final class Dirty {
     public static final int BLEND_COLOR = 1 << 10;
     public static final int FRAMEBUFFER = 1 << 11;
     public static final int SWITCHES = 1 << 12;
+    public static final int SETTINGS = 1 << 13;
     public static final int ALL = -1;
 
     private Dirty() {

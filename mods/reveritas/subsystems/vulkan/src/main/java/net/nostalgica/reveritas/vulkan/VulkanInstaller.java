@@ -57,6 +57,10 @@ public final class VulkanInstaller {
         return ModelParts.draw(parts, count);
     }
 
+    public static boolean drawItem(int list, int color) {
+        return ModelParts.item(list, color);
+    }
+
     public static void drawLetter(long corners) {
         GlImmediate.letter(corners);
     }

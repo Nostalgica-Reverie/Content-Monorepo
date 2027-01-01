@@ -21,8 +21,11 @@ import net.minecraftforge.client.model.PerspectiveMapWrapper;
 import net.minecraftforge.client.model.pipeline.LightUtil;
 import org.embeddedt.embeddium.impl.render.ShaderModBridge;
 import org.lwjgl.opengl.GL11;
+import org.taumc.celeritas.core.VulkanLaunch;
 import org.taumc.celeritas.impl.render.terrain.sprite.SpriteUtil;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodType;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,8 +56,8 @@ public final class VBOItemRenderer {
     private static final int NORMAL_OFFSET = 24;
 
     private static final TextureAtlasSprite[] NO_SPRITES = new TextureAtlasSprite[0];
-    private static final Mesh PENDING = new Mesh(0, 0, new int[0], NO_SPRITES, ENTRY_OVERHEAD_BYTES);
-    private static final Mesh INELIGIBLE = new Mesh(0, 0, new int[0], NO_SPRITES, ENTRY_OVERHEAD_BYTES);
+    private static final Mesh PENDING = new Mesh(0, 0, 0, new int[0], NO_SPRITES, ENTRY_OVERHEAD_BYTES);
+    private static final Mesh INELIGIBLE = new Mesh(0, 0, 0, new int[0], NO_SPRITES, ENTRY_OVERHEAD_BYTES);
 
     private static final Reference2ObjectLinkedOpenHashMap<IBakedModel, Mesh> MESHES = new Reference2ObjectLinkedOpenHashMap<>();
     private static final List<BakedQuad> QUADS = new ArrayList<>();
@@ -66,6 +69,9 @@ public final class VBOItemRenderer {
      * {@link SimpleBakedModel} it wraps.
      */
     private static final Class<?> VANILLA_WRAPPER = findVanillaWrapper();
+
+    private static final MethodHandle DRAW_LIST = VulkanLaunch.isActive() && !"false".equals(System.getProperty("reveritas.vulkan.items"))
+            ? VulkanLaunch.find("drawItem", MethodType.methodType(boolean.class, int.class, int.class)) : null;
 
     private VBOItemRenderer() {
     }
@@ -104,6 +110,9 @@ public final class VBOItemRenderer {
             return false;
         }
         if (mesh == PENDING) {
+            if (DRAW_LIST != null && GL11.glGetInteger(GL11.GL_LIST_INDEX) != 0) {
+                return false;
+            }
             mesh = build(model);
             MESHES.put(model, mesh);
             usedBytes += mesh.bytes - PENDING.bytes;
@@ -232,21 +241,88 @@ public final class VBOItemRenderer {
                 }
             }
 
+            if (DRAW_LIST != null) {
+                return new Mesh(0, compile(buffer, runs, runCount), vertexCount, Arrays.copyOf(runs, runCount * 3),
+                        animatedSprites == null ? NO_SPRITES : animatedSprites.toArray(NO_SPRITES), ENTRY_OVERHEAD_BYTES + vertexCount * VERTEX_BYTES);
+            }
+
             int vbo = OpenGlHelper.glGenBuffers();
             OpenGlHelper.glBindBuffer(OpenGlHelper.GL_ARRAY_BUFFER, vbo);
             OpenGlHelper.glBufferData(OpenGlHelper.GL_ARRAY_BUFFER, buffer, OpenGlHelper.GL_STATIC_DRAW);
             OpenGlHelper.glBindBuffer(OpenGlHelper.GL_ARRAY_BUFFER, 0);
 
-            return new Mesh(vbo, vertexCount, Arrays.copyOf(runs, runCount * 3),
+            return new Mesh(vbo, 0, vertexCount, Arrays.copyOf(runs, runCount * 3),
                     animatedSprites == null ? NO_SPRITES : animatedSprites.toArray(NO_SPRITES), ENTRY_OVERHEAD_BYTES + vertexCount * VERTEX_BYTES);
         } finally {
             builder.reset();
         }
     }
 
+    private static int compile(ByteBuffer buffer, int[] runs, int runCount) {
+        int lists = GL11.glGenLists(runCount);
+        GlStateManager.glVertexPointer(3, GL11.GL_FLOAT, VERTEX_BYTES, slice(buffer, 0));
+        GlStateManager.glEnableClientState(GL11.GL_VERTEX_ARRAY);
+        OpenGlHelper.setClientActiveTexture(OpenGlHelper.defaultTexUnit);
+        GlStateManager.glTexCoordPointer(2, GL11.GL_FLOAT, VERTEX_BYTES, slice(buffer, TEXTURE_OFFSET));
+        GlStateManager.glEnableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
+        GL11.glNormalPointer(GL11.GL_BYTE, VERTEX_BYTES, slice(buffer, NORMAL_OFFSET));
+        GlStateManager.glEnableClientState(GL11.GL_NORMAL_ARRAY);
+        for (int i = 0; i < runCount; i++) {
+            GL11.glNewList(lists + i, GL11.GL_COMPILE);
+            GlStateManager.glDrawArrays(GL11.GL_QUADS, runs[i * 3], runs[i * 3 + 1]);
+            GL11.glEndList();
+        }
+        GlStateManager.glDisableClientState(GL11.GL_VERTEX_ARRAY);
+        GlStateManager.glDisableClientState(GL11.GL_TEXTURE_COORD_ARRAY);
+        GlStateManager.glDisableClientState(GL11.GL_NORMAL_ARRAY);
+        return lists;
+    }
+
+    private static ByteBuffer slice(ByteBuffer buffer, int offset) {
+        ByteBuffer part = buffer.duplicate().order(buffer.order());
+        ((java.nio.Buffer) part).position(offset);
+        return part;
+    }
+
+    private static int tinted(int tint, ItemStack stack, ItemColors itemColors) {
+        if (tint == -1) {
+            return -1;
+        }
+        int argb = itemColors.colorMultiplier(stack, tint);
+        if (EntityRenderer.anaglyphEnable) {
+            argb = TextureUtil.anaglyphColor(argb);
+        }
+        return argb | 0xFF000000;
+    }
+
+    private static void drawLists(Mesh mesh, int color, ItemStack stack, ItemColors itemColors) {
+        boolean tints = color == -1 && !stack.isEmpty();
+        int[] runs = mesh.runs;
+        for (int i = 0; i * 3 < runs.length; i++) {
+            int argb = tints ? tinted(runs[i * 3 + 2], stack, itemColors) : color;
+            try {
+                if ((boolean) DRAW_LIST.invokeExact(mesh.lists + i, argb)) {
+                    continue;
+                }
+            } catch (Throwable e) {
+                throw new IllegalStateException(e);
+            }
+            GL11.glPushAttrib(GL11.GL_CURRENT_BIT);
+            setColor(argb);
+            GL11.glCallList(mesh.lists + i);
+            GL11.glPopAttrib();
+        }
+        GlStateManager.resetColor();
+    }
+
     private static void draw(Mesh mesh, int color, ItemStack stack, ItemColors itemColors) {
         for (TextureAtlasSprite sprite : mesh.animatedSprites) {
             SpriteUtil.markSpriteActive(sprite);
+        }
+
+        if (mesh.lists != 0) {
+            drawLists(mesh, color, stack, itemColors);
+            return;
         }
 
         OpenGlHelper.glBindBuffer(OpenGlHelper.GL_ARRAY_BUFFER, mesh.vbo);
@@ -266,15 +342,7 @@ public final class VBOItemRenderer {
             int[] runs = mesh.runs;
             for (int r = 0; r < runs.length; r += 3) {
                 int tint = runs[r + 2];
-                int argb = color;
-                if (tint != -1) {
-                    argb = itemColors.colorMultiplier(stack, tint);
-                    if (EntityRenderer.anaglyphEnable) {
-                        argb = TextureUtil.anaglyphColor(argb);
-                    }
-                    argb |= 0xFF000000;
-                }
-                setColor(argb);
+                setColor(tinted(tint, stack, itemColors));
                 GlStateManager.glDrawArrays(GL11.GL_QUADS, runs[r], runs[r + 1]);
             }
         } else {
@@ -299,14 +367,16 @@ public final class VBOItemRenderer {
 
     private static final class Mesh {
         final int vbo;
+        final int lists;
         final int vertexCount;
         final int[] runs;
         final TextureAtlasSprite[] animatedSprites;
         // The entry's cost against the budget.
         final int bytes;
 
-        Mesh(int vbo, int vertexCount, int[] runs, TextureAtlasSprite[] animatedSprites, int bytes) {
+        Mesh(int vbo, int lists, int vertexCount, int[] runs, TextureAtlasSprite[] animatedSprites, int bytes) {
             this.vbo = vbo;
+            this.lists = lists;
             this.vertexCount = vertexCount;
             this.runs = runs;
             this.animatedSprites = animatedSprites;
@@ -316,6 +386,9 @@ public final class VBOItemRenderer {
         void delete() {
             if (this.vbo != 0) {
                 OpenGlHelper.glDeleteBuffers(this.vbo);
+            }
+            if (this.lists != 0) {
+                GL11.glDeleteLists(this.lists, this.runs.length / 3);
             }
         }
     }

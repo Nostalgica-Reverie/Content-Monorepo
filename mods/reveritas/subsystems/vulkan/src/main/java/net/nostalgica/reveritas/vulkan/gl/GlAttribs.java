@@ -78,10 +78,11 @@ public final class GlAttribs {
         else CLIENT_STACK[--clientDepth].restore();
     }
 
-    private static void restore(float[] saved, float[] target, int dirty) {
-        if (Arrays.equals(saved, target)) return;
+    private static boolean restore(float[] saved, float[] target, int dirty) {
+        if (Arrays.equals(saved, target)) return false;
         System.arraycopy(saved, 0, target, 0, target.length);
         GlState.dirty |= dirty;
+        return true;
     }
 
     private static final class Entry {
@@ -349,7 +350,9 @@ public final class GlAttribs {
             if (has(GL11.GL_POLYGON_STIPPLE_BIT)) System.arraycopy(stipple, 0, GlFixed.polygonStipple, 0, 128);
             if (has(GL11.GL_LIGHTING_BIT)) {
                 if (lightsVersion != GlState.lightsVersion) {
-                    for (int i = 0; i < 8; i++) GlAttribs.restore(lights[i], GlState.lights[i], Dirty.FIXED | Dirty.PROGRAM);
+                    for (int i = 0; i < 8; i++) {
+                        if (GlAttribs.restore(lights[i], GlState.lights[i], 0)) Settings.lightChanged(i, Dirty.PROGRAM);
+                    }
                     GlState.lightsVersion = lightsVersion;
                 }
                 GlFixed.lightModel(GL11.GL_LIGHT_MODEL_AMBIENT, f(), f(), f(), f());
@@ -358,7 +361,7 @@ public final class GlAttribs {
                 GlFixed.glLightModeli(GL12.GL_LIGHT_MODEL_COLOR_CONTROL, b() ? GL12.GL_SEPARATE_SPECULAR_COLOR : GL12.GL_SINGLE_COLOR);
                 GlFixed.glColorMaterial(i(), i());
                 GlFixed.glShadeModel(b() ? GL11.GL_FLAT : GL11.GL_SMOOTH);
-                GlAttribs.restore(material, GlState.material, Dirty.FIXED | Dirty.PROGRAM);
+                if (GlAttribs.restore(material, GlState.material, 0)) Settings.materialChanged(Dirty.PROGRAM);
             }
             if (has(GL11.GL_FOG_BIT)) {
                 GlFixed.glFogi(GL11.GL_FOG_MODE, i());
@@ -442,7 +445,7 @@ public final class GlAttribs {
                 }
                 if (GlState.textures[i] != texture) {
                     GlState.textures[i] = texture;
-                    GlState.dirty |= Dirty.DESCRIPTORS | Dirty.PROGRAM;
+                    GlTextures.boundChanged(i, Dirty.DESCRIPTORS | Dirty.PROGRAM);
                 }
             }
             if (!Arrays.equals(samplers, GlState.samplers)) {
@@ -496,7 +499,7 @@ public final class GlAttribs {
         copyParameters(saved, texture);
         texture.viewDirty |= view;
         texture.samplerDirty = true;
-        GlState.dirty |= Dirty.DESCRIPTORS;
+        GlState.dirty |= Dirty.DESCRIPTORS | Dirty.SETTINGS;
     }
 
     private static final class Client {

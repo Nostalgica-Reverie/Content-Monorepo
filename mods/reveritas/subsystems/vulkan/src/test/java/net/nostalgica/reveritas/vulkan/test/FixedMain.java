@@ -3,6 +3,7 @@ package net.nostalgica.reveritas.vulkan.test;
 import net.nostalgica.reveritas.vulkan.gl.FixedTests;
 import net.nostalgica.reveritas.vulkan.gl.JoinTests;
 import net.nostalgica.reveritas.vulkan.gl.PoseTests;
+import net.nostalgica.reveritas.vulkan.gl.SettingsTests;
 import net.nostalgica.reveritas.vulkan.gl.SlotTests;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
@@ -22,6 +23,7 @@ public final class FixedMain {
             FixedTests.draws();
             JoinTests.run();
             SlotTests.run();
+            SettingsTests.run();
             PoseTests.run();
         }
         FixedTests.cleanUp();

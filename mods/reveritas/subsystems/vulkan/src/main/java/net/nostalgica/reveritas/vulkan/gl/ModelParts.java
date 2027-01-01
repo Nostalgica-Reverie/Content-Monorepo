@@ -30,6 +30,15 @@ public final class ModelParts {
         return true;
     }
 
+    public static boolean item(int list, int color) {
+        if (GlLists.recording || GlImmediate.active) return false;
+        float r = GlState.colorR, g = GlState.colorG, b = GlState.colorB, a = GlState.colorA;
+        GlCurrent.color((color >> 16 & 0xFF) / 255f, (color >> 8 & 0xFF) / 255f, (color & 0xFF) / 255f, (color >>> 24) / 255f);
+        GlLists.glCallList(list);
+        GlCurrent.color(r, g, b, a);
+        return true;
+    }
+
     static void putPoses(long parts, int count, long target, int first, int slot) {
         for (int i = 0; i < count; i++) {
             long from = parts + (long) i * STRIDE, to = target + (long) (first + i) * POSE_SIZE;

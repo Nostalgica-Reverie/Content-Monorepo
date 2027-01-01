@@ -255,7 +255,9 @@ public final class GlDraw {
 
     @SuppressWarnings("ReferenceEquality")
     private static boolean joinsHeld(VertexLayout layout, int mode, int count) {
-        if (heldCount == 0 || layout != heldLayout || letters != heldLetters || mode != heldMode || mode == GL11C.GL_TRIANGLE_STRIP && !letters && count != 4 || heldCount + count > SMALL_VERTICES) return false;
+        if (heldCount == 0) return false;
+        if (GlState.dirty != Dirty.ALL) Settings.settle();
+        if (layout != heldLayout || letters != heldLetters || mode != heldMode || mode == GL11C.GL_TRIANGLE_STRIP && !letters && count != 4 || heldCount + count > SMALL_VERTICES) return false;
         int dirty = GlState.dirty & ~(letters ? Dirty.SWITCHES | Dirty.VERTEX : 0);
         if ((dirty & ~(Dirty.CONSTANTS | Dirty.FIXED)) != 0 || (dirty & Dirty.FIXED) != 0 && program.usesFixed) return false;
         if (Frames.cmd != recorded || heldPosition != Ring.position() || !letters && isFlat(layout) || !Passes.current()) return false;
@@ -360,7 +362,9 @@ public final class GlDraw {
 
     @SuppressWarnings("ReferenceEquality")
     private static boolean joinsStored(GlVertexArray vertices) {
-        if (storedCount == 0 || storedCount == Matrices.SLOTS || vertices != storedArray || GlState.flatShade != storedFlat || poses != storedPoses) return false;
+        if (storedCount == 0) return false;
+        if (GlState.dirty != Dirty.ALL) Settings.settle();
+        if (storedCount == Matrices.SLOTS || vertices != storedArray || GlState.flatShade != storedFlat || poses != storedPoses) return false;
         if (poses && nextPose + neededPoses > ModelParts.POSES) return false;
         int dirty = GlState.dirty;
         if ((dirty & ~(Dirty.MATRIX | Dirty.CONSTANTS | Dirty.FIXED)) != 0 || (dirty & Dirty.FIXED) != 0 && program.usesFixed) return false;
@@ -658,6 +662,7 @@ public final class GlDraw {
     private static void variant(GlVertexArray vertices, int topology, boolean wide) {
         flushHeld();
         if (Frames.cmd != recorded || GlState.dirty == Dirty.ALL) reset();
+        Settings.settle();
         int mask = vertices.enabled;
         int wanted = (topology == Pipelines.POINTS ? 1 : wide ? 2 : 0) | (instanced && !wide ? 4 : 0) | (letters ? 8 : 0) | (poses ? 16 : 0);
         int dirty = GlState.dirty;

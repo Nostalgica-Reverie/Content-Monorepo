@@ -166,7 +166,7 @@ public final class GlTextures {
                 for (int at = slot(texture.target); at < GlState.textures.length; at += GlState.TARGETS) {
                     if (GlState.textures[at] != texture) continue;
                     GlState.textures[at] = null;
-                    GlState.dirty |= Dirty.DESCRIPTORS | Dirty.PROGRAM;
+                    boundChanged(at, Dirty.DESCRIPTORS | Dirty.PROGRAM);
                 }
                 if (texture.attached) GlFramebuffers.detach(texture);
                 release(texture);
@@ -222,8 +222,13 @@ public final class GlTextures {
         GlTexture previous = GlState.textures[index];
         if (previous == texture) return;
         GlState.textures[index] = texture;
-        GlState.dirty |= previous == null || texture == null || previous.internalFormat != texture.internalFormat || previous.width == 0 || texture.width == 0
-                ? Dirty.DESCRIPTORS | Dirty.PROGRAM : Dirty.DESCRIPTORS;
+        boundChanged(index, previous == null || texture == null || previous.internalFormat != texture.internalFormat || previous.width == 0 || texture.width == 0
+                ? Dirty.DESCRIPTORS | Dirty.PROGRAM : Dirty.DESCRIPTORS);
+    }
+
+    static void boundChanged(int index, int bits) {
+        if (index == GlState.T_2D) Settings.textureChanged(bits);
+        else GlState.dirty |= bits;
     }
 
     public static void glBindTextureUnit(int unit, int name) {
@@ -1154,7 +1159,12 @@ public final class GlTextures {
             }
         }
         p.samplerDirty = true;
-        changed(p);
+        if (p == GlState.textures[GlState.T_2D] && (name == GL11C.GL_TEXTURE_MIN_FILTER || name == GL11C.GL_TEXTURE_MAG_FILTER)) {
+            p.version++;
+            Settings.changed();
+        } else {
+            changed(p);
+        }
     }
 
     private static void border(GlTexture p, float r, float g, float b, float a) {

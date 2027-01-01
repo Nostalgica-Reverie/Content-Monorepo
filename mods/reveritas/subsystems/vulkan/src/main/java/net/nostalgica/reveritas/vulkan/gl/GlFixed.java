@@ -92,14 +92,14 @@ public final class GlFixed {
             case GL11C.GL_BLEND -> {
                 if (GlState.blend != on) {
                     GlState.blend = on;
-                    GlState.dirty |= Dirty.PIPELINE;
+                    Settings.changed();
                 }
             }
             case GL11.GL_MAP1_VERTEX_3, GL11.GL_MAP1_VERTEX_4 -> GlEvaluators.enable(cap, on);
             case GL11.GL_ALPHA_TEST -> {
                 if (GlState.alphaTest != on) {
                     GlState.alphaTest = on;
-                    GlState.dirty |= Dirty.PIPELINE;
+                    Settings.changed();
                 }
             }
             case GL11C.GL_DEPTH_TEST -> {
@@ -117,39 +117,39 @@ public final class GlFixed {
             case GL11.GL_LIGHTING -> {
                 if (GlState.lighting != on) {
                     GlState.lighting = on;
-                    GlState.dirty |= Dirty.PROGRAM;
+                    Settings.changed();
                 }
             }
             case GL11.GL_LIGHT0, GL11.GL_LIGHT1, GL11.GL_LIGHT2, GL11.GL_LIGHT3, GL11.GL_LIGHT4, GL11.GL_LIGHT5, GL11.GL_LIGHT6, GL11.GL_LIGHT7 -> {
                 int mask = with(GlState.lightEnabled, 1 << cap - GL11.GL_LIGHT0, on);
                 if (GlState.lightEnabled != mask) {
                     GlState.lightEnabled = mask;
-                    GlState.dirty |= Dirty.PROGRAM;
+                    Settings.changed();
                 }
             }
             case GL11.GL_COLOR_MATERIAL -> {
                 if (GlState.colorMaterial != on) {
                     GlState.colorMaterial = on;
                     trackMaterial();
-                    GlState.dirty |= Dirty.PROGRAM | Dirty.FIXED;
+                    Settings.changed();
                 }
             }
             case GL11.GL_FOG -> {
                 if (GlState.fog != on) {
                     GlState.fog = on;
-                    GlState.dirty |= Dirty.PROGRAM;
+                    Settings.changed();
                 }
             }
             case GL12.GL_RESCALE_NORMAL -> {
                 if (GlState.rescaleNormal != on) {
                     GlState.rescaleNormal = on;
-                    GlState.dirty |= Dirty.PROGRAM;
+                    Settings.changed();
                 }
             }
             case GL11.GL_NORMALIZE -> {
                 if (GlState.normalize != on) {
                     GlState.normalize = on;
-                    GlState.dirty |= Dirty.PROGRAM;
+                    Settings.changed();
                 }
             }
             case GL11C.GL_SCISSOR_TEST -> {
@@ -356,7 +356,7 @@ public final class GlFixed {
         GlState.blendDstRgb = dstRgb;
         GlState.blendSrcAlpha = srcAlpha;
         GlState.blendDstAlpha = dstAlpha;
-        GlState.dirty |= Dirty.PIPELINE;
+        Settings.changed();
     }
 
     public static void glBlendFunci(int buffer, int source, int destination) {
@@ -414,7 +414,7 @@ public final class GlFixed {
         if (!validCompare(func)) return;
         if (GlState.alphaFunc != func) {
             GlState.alphaFunc = func;
-            GlState.dirty |= Dirty.PIPELINE;
+            Settings.changed();
         }
         float clamped = clamp(reference);
         if (GlState.alphaRef != clamped) {
@@ -703,7 +703,7 @@ public final class GlFixed {
         boolean flat = mode == GL11.GL_FLAT;
         if (GlState.flatShade == flat) return;
         GlState.flatShade = flat;
-        GlState.dirty |= Dirty.PROGRAM;
+        Settings.changed();
     }
 
     static int hintIndex(int target) {
@@ -824,6 +824,7 @@ public final class GlFixed {
             return;
         }
         float[] light = GlState.lights[index];
+        int bits = 0;
         switch (parameter) {
             case GL11.GL_POSITION -> {
                 float[] m = Matrices.modelview;
@@ -831,7 +832,7 @@ public final class GlFixed {
                 if (!put(light, 0, m[0] * a + m[4] * b + m[8] * c + m[12] * d, m[1] * a + m[5] * b + m[9] * c + m[13] * d,
                         m[2] * a + m[6] * b + m[10] * c + m[14] * d, m[3] * a + m[7] * b + m[11] * c + m[15] * d))
                     return;
-                if (w == 0f != (light[3] == 0f)) GlState.dirty |= Dirty.PROGRAM;
+                if (w == 0f != (light[3] == 0f)) bits = Dirty.PROGRAM;
             }
             case GL11.GL_AMBIENT -> {
                 if (!put(light, 4, a, b, c, d)) return;
@@ -841,7 +842,7 @@ public final class GlFixed {
             }
             case GL11.GL_SPECULAR -> {
                 if (!put(light, 12, a, b, c, d)) return;
-                GlState.dirty |= Dirty.PROGRAM;
+                bits = Dirty.PROGRAM;
             }
             case GL11.GL_SPOT_DIRECTION -> {
                 float[] m = Matrices.modelview;
@@ -861,7 +862,7 @@ public final class GlFixed {
                     return;
                 }
                 light[at] = a;
-                GlState.dirty |= Dirty.PROGRAM;
+                bits = Dirty.PROGRAM;
             }
             default -> {
                 error(GL11C.GL_INVALID_ENUM);
@@ -869,7 +870,7 @@ public final class GlFixed {
             }
         }
         GlState.lightsChanged();
-        GlState.dirty |= Dirty.FIXED;
+        Settings.lightChanged(index, bits);
     }
 
     public static void glLightf(int light, int name, float value) {
@@ -907,7 +908,7 @@ public final class GlFixed {
         boolean on = a != 0f;
         switch (name) {
             case GL11.GL_LIGHT_MODEL_AMBIENT -> {
-                if (put(GlState.lightModelAmbient, 0, a, b, c, d)) GlState.dirty |= Dirty.FIXED;
+                if (put(GlState.lightModelAmbient, 0, a, b, c, d)) Settings.changed();
             }
             case GL11.GL_LIGHT_MODEL_TWO_SIDE -> {
                 if (GlState.lightModelTwoSide == on) return;
@@ -977,7 +978,7 @@ public final class GlFixed {
         };
         if (!changed) return;
         trackMaterial();
-        GlState.dirty |= name == GL11.GL_SPECULAR ? Dirty.FIXED | Dirty.PROGRAM : Dirty.FIXED;
+        Settings.materialChanged(name == GL11.GL_SPECULAR ? Dirty.PROGRAM : 0);
     }
 
     public static void glMaterialf(int face, int name, float value) {
@@ -1006,7 +1007,7 @@ public final class GlFixed {
         GlState.colorMaterialFace = face;
         GlState.colorMaterialMode = mode;
         trackMaterial();
-        GlState.dirty |= Dirty.PROGRAM | Dirty.FIXED;
+        Settings.changed();
     }
 
     static void trackMaterial() {
