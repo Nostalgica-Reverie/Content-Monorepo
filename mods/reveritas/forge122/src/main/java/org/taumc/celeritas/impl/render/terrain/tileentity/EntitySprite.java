@@ -2,9 +2,11 @@ package org.taumc.celeritas.impl.render.terrain.tileentity;
 
 import com.google.common.collect.Lists;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.IResourceManager;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import org.taumc.celeritas.CeleritasVintage;
@@ -19,8 +21,25 @@ final class EntitySprite extends TextureAtlasSprite {
     private float usedWidth, usedHeight;
     private boolean loaded;
 
-    EntitySprite(String name) {
+    private EntitySprite(String name) {
         super(name);
+    }
+
+    static EntitySprite add(TextureMap atlas, String name) {
+        EntitySprite sprite = new EntitySprite("minecraft:entity/" + name);
+        return atlas.setTextureEntry(sprite) ? sprite : null;
+    }
+
+    static EntitySprite[] addColors(TextureMap atlas, String prefix) {
+        EntitySprite[] sprites = new EntitySprite[EnumDyeColor.values().length];
+        for (EnumDyeColor color : EnumDyeColor.values()) {
+            EntitySprite sprite = add(atlas, prefix + color.getDyeColorName());
+            if (sprite == null) {
+                return null;
+            }
+            sprites[color.getMetadata()] = sprite;
+        }
+        return sprites;
     }
 
     boolean isLoaded() {

@@ -64,24 +64,35 @@ final class EntityMesh {
         return new EntityMesh(vertices, animatedSprites);
     }
 
-    static EntityMesh of(ModelRenderer part) {
+    static EntityMesh of(ModelRenderer... parts) {
         int count = 0;
-        for (ModelBox box : part.cubeList) {
-            if (!ModelQuads.canJoin(box)) {
+        for (ModelRenderer part : parts) {
+            if (part.getClass() != ModelRenderer.class || part.childModels != null) {
                 return null;
             }
-            count += ((ModelBoxAccessor) box).celeritas$getQuadList().length;
+            for (ModelBox box : part.cubeList) {
+                if (!ModelQuads.canJoin(box)) {
+                    return null;
+                }
+                count += ((ModelBoxAccessor) box).celeritas$getQuadList().length;
+            }
         }
         float[] vertices = new float[count * 4 * FLOATS];
+        Vector3f position = new Vector3f();
         int at = 0;
-        for (ModelBox box : part.cubeList) {
-            for (TexturedQuad quad : ((ModelBoxAccessor) box).celeritas$getQuadList()) {
-                for (PositionTextureVertex vertex : quad.vertexPositions) {
-                    vertices[at++] = (float) vertex.vector3D.x * SCALE;
-                    vertices[at++] = (float) vertex.vector3D.y * SCALE;
-                    vertices[at++] = (float) vertex.vector3D.z * SCALE;
-                    vertices[at++] = vertex.texturePositionX;
-                    vertices[at++] = vertex.texturePositionY;
+        for (ModelRenderer part : parts) {
+            Matrix4f pose = new Matrix4f().translation(part.rotationPointX * SCALE, part.rotationPointY * SCALE, part.rotationPointZ * SCALE)
+                    .rotateZ(part.rotateAngleZ).rotateY(part.rotateAngleY).rotateX(part.rotateAngleX).scale(SCALE);
+            for (ModelBox box : part.cubeList) {
+                for (TexturedQuad quad : ((ModelBoxAccessor) box).celeritas$getQuadList()) {
+                    for (PositionTextureVertex vertex : quad.vertexPositions) {
+                        pose.transformPosition((float) vertex.vector3D.x, (float) vertex.vector3D.y, (float) vertex.vector3D.z, position);
+                        vertices[at++] = position.x;
+                        vertices[at++] = position.y;
+                        vertices[at++] = position.z;
+                        vertices[at++] = vertex.texturePositionX;
+                        vertices[at++] = vertex.texturePositionY;
+                    }
                 }
             }
         }

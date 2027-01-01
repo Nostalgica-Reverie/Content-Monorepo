@@ -108,8 +108,11 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
                                 TileEntitySpecialRenderer<TileEntity> tesr = TileEntityRendererDispatcher.instance.getRenderer(tileEntity);
 
                                 if (tesr != null) {
-                                    (tesr.isGlobalRenderer(tileEntity) ? renderData.globalBlockEntities : renderData.culledBlockEntities).add(tileEntity);
-                                    if (BlockEntityMeshes.add(tileEntity, tesr, blockState, blockPos, slice, buffers)) {
+                                    var meshed = BlockEntityMeshes.add(tileEntity, tesr, blockState, blockPos, slice, buffers);
+                                    if (meshed != BlockEntityMeshes.Result.WHOLE) {
+                                        (tesr.isGlobalRenderer(tileEntity) ? renderData.globalBlockEntities : renderData.culledBlockEntities).add(tileEntity);
+                                    }
+                                    if (meshed != BlockEntityMeshes.Result.NONE) {
                                         renderData.meshedBlockEntities.add(tileEntity);
                                     }
                                 }

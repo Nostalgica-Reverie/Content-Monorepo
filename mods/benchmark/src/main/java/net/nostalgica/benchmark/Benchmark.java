@@ -202,6 +202,22 @@ public final class Benchmark {
                 wait = LONG;
             });
             steps.add(scene::captureChanged);
+            steps.add(() -> {
+                scene.poseBoxes();
+                wait = LONG;
+            });
+            steps.add(() -> scene.captureBoxes("closed"));
+            steps.add(() -> {
+                scene.use(1);
+                wait = LONG;
+            });
+            steps.add(() -> scene.captureBoxes("open"));
+            steps.add(() -> {
+                scene.use(0);
+                scene.breakHalf();
+                wait = LONG;
+            });
+            steps.add(() -> scene.captureBoxes("shut"));
         }
         steps.add(this::leaveWorld);
     }

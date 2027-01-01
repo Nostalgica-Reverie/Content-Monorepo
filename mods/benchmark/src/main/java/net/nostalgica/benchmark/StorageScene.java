@@ -1,5 +1,8 @@
 package net.nostalgica.benchmark;
 
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockBed;
+import net.minecraft.block.BlockBanner;
 import net.minecraft.block.BlockChest;
 import net.minecraft.block.BlockEnderChest;
 import net.minecraft.block.BlockShulkerBox;
@@ -12,7 +15,12 @@ import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.item.EntityPainting;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.EnumDyeColor;
+import net.minecraft.item.ItemBanner;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityBanner;
+import net.minecraft.tileentity.TileEntityBed;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ScreenShotHelper;
@@ -32,6 +40,7 @@ final class StorageScene {
     private static final int CRACK = 6;
     private static final int FRAMES = 13;
     private static final int FIRST_FRAME = -6_000_000;
+    private static final String LIVE = System.getProperty("benchmark.live", "");
 
     private final Minecraft mc = Minecraft.getMinecraft();
     private final FrameTimes frames = new FrameTimes();
@@ -54,7 +63,12 @@ final class StorageScene {
                 BlockPos pos = corner.add(row, row, column);
                 mc.world.setBlockState(pos.down(), Blocks.STONE.getDefaultState());
                 if (row >= SIGN_ROWS) {
+                    if (LIVE.equals("banners")) {
+                        banner(pos, column);
+                        continue;
+                    }
                     mc.world.setBlockState(pos, storage[column % storage.length]);
+                    if (LIVE.equals("lids")) use(pos, 1);
                     continue;
                 }
                 mc.world.setBlockState(pos, sign);
@@ -66,6 +80,19 @@ final class StorageScene {
                 hang(corner.add(row, row, COLUMNS + 1 + column), row * HANGING_COLUMNS + column);
             }
         }
+    }
+
+    private void banner(BlockPos pos, int index) {
+        if (index % 5 == 4) {
+            mc.world.setBlockState(pos, Blocks.ENCHANTING_TABLE.getDefaultState());
+            return;
+        }
+        color(pos, Blocks.STANDING_BANNER.getDefaultState().withProperty(BlockBanner.ROTATION, 4 + index % 3), index);
+    }
+
+    private void color(BlockPos pos, IBlockState state, int color) {
+        mc.world.setBlockState(pos, state);
+        ((TileEntityBanner) mc.world.getTileEntity(pos)).setItemValues(ItemBanner.makeBanner(EnumDyeColor.byMetadata(color % 4 * 3 + 1), null), false);
     }
 
     private void hang(BlockPos pos, int index) {
@@ -164,6 +191,68 @@ final class StorageScene {
 
     void captureChanged() {
         save("benchmark-changed-");
+    }
+
+    void poseBoxes() {
+        mc.player.rotationYaw = 180;
+        mc.player.rotationPitch = -15;
+        BlockPos corner = boxes();
+        Block[] shulkers = {Blocks.WHITE_SHULKER_BOX, Blocks.LIME_SHULKER_BOX, Blocks.SILVER_SHULKER_BOX, Blocks.BLUE_SHULKER_BOX, Blocks.ORANGE_SHULKER_BOX, Blocks.BLACK_SHULKER_BOX};
+        for (EnumFacing facing : EnumFacing.VALUES) {
+            mc.world.setBlockState(corner.add(facing.getIndex() * 2, 2, -1), shulkers[facing.getIndex()].getDefaultState().withProperty(BlockShulkerBox.FACING, facing));
+        }
+        for (int i = 0; i < EnumFacing.HORIZONTALS.length; i++) {
+            EnumFacing facing = EnumFacing.HORIZONTALS[i];
+            color(corner.add(i * 2 + 1, 2, -1), Blocks.WALL_BANNER.getDefaultState().withProperty(BlockBanner.FACING, facing), i);
+            color(corner.add(i * 2 + 1, 0, -3), Blocks.STANDING_BANNER.getDefaultState().withProperty(BlockBanner.ROTATION, i * 3), i + 1);
+            mc.world.setBlockState(corner.add(i * 3 + 1, 1, -3), Blocks.ENCHANTING_TABLE.getDefaultState());
+            BlockPos foot = corner.add(i * 3, 0, 0);
+            IBlockState bed = Blocks.BED.getDefaultState().withProperty(BlockBed.FACING, facing);
+            bed(foot, bed.withProperty(BlockBed.PART, BlockBed.EnumPartType.FOOT), i);
+            bed(foot.offset(facing), bed.withProperty(BlockBed.PART, BlockBed.EnumPartType.HEAD), i);
+            BlockPos chest = corner.add(i * 3, 4, -2);
+            IBlockState large = (i % 2 == 0 ? Blocks.CHEST : Blocks.TRAPPED_CHEST).getDefaultState().withProperty(BlockChest.FACING, facing);
+            mc.world.setBlockState(chest, large);
+            mc.world.setBlockState(chest.offset(facing.rotateY()), large);
+            mc.world.setBlockState(corner.add(i * 2, 6, -2), Blocks.TRAPPED_CHEST.getDefaultState().withProperty(BlockChest.FACING, facing));
+            mc.world.setBlockState(corner.add(i * 2 + 1, 6, -2), Blocks.ENDER_CHEST.getDefaultState().withProperty(BlockEnderChest.FACING, facing));
+        }
+    }
+
+    private BlockPos boxes() {
+        return new BlockPos(mc.player).add(-5, 0, -4);
+    }
+
+    private void bed(BlockPos pos, IBlockState state, int color) {
+        mc.world.setBlockState(pos, state);
+        ((TileEntityBed) mc.world.getTileEntity(pos)).setColor(EnumDyeColor.byMetadata(color * 5));
+    }
+
+    void use(int players) {
+        BlockPos corner = boxes();
+        for (EnumFacing facing : EnumFacing.VALUES) use(corner.add(facing.getIndex() * 2, 2, -1), players);
+        for (int i = 0; i < EnumFacing.HORIZONTALS.length; i += 3) {
+            BlockPos chest = corner.add(i * 3, 4, -2);
+            use(chest, players);
+            use(chest.offset(EnumFacing.HORIZONTALS[i].rotateY()), players);
+        }
+        for (int i = 0; i < 4; i++) use(corner.add(i, 6, -2), players);
+    }
+
+    private void use(BlockPos pos, int players) {
+        TileEntity tileEntity = mc.world.getTileEntity(pos);
+        Benchmark.check(tileEntity != null, "nothing to open at " + pos);
+        tileEntity.receiveClientEvent(1, players);
+    }
+
+    void breakHalf() {
+        BlockPos corner = boxes();
+        mc.world.setBlockToAir(corner.add(3, 4, -2));
+        ((TileEntityBed) mc.world.getTileEntity(corner)).setColor(EnumDyeColor.LIME);
+    }
+
+    void captureBoxes(String state) {
+        save("benchmark-boxes-" + state + "-");
     }
 
     void capture() {
