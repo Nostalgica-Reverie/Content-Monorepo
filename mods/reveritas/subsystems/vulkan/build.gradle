@@ -56,6 +56,7 @@ dependencies {
 
     testImplementation "org.joml:joml:1.10.8"
     testCompileOnly "org.lwjgl:lwjgl-opengl:$lwjglVersion"
+    testCompileOnly "org.ow2.asm:asm:9.6"
     testRuntimeOnly "org.ow2.asm:asm:9.6"
     ["lwjgl", "lwjgl-vma", "lwjgl-shaderc"].each { testRuntimeOnly "org.lwjgl:$it:$lwjglVersion:natives-linux" }
 }
@@ -109,6 +110,20 @@ tasks.register("vulkanTest", JavaExec) {
     mainClass = "net.nostalgica.reveritas.vulkan.test.FixedMain"
     args("draw")
     systemProperty("reveritas.vulkan.cache", layout.buildDirectory.dir("shader-cache").get().asFile.path)
+}
+
+tasks.register("queuedTest", JavaExec) {
+    group = "verification"
+    description = "Runs the graphics tests through the queue of the OpenGL thread, and random calls both ways."
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "net.nostalgica.reveritas.vulkan.test.QueuedMain"
+    systemProperty("reveritas.vulkan.cache", layout.buildDirectory.dir("shader-cache").get().asFile.path)
+    systemProperty("reveritas.vulkan.thread", "true")
+    mustRunAfter("vulkanTest")
+}
+
+tasks.named("vulkanTest") {
+    finalizedBy("queuedTest")
 }
 
 artifacts {

@@ -60,10 +60,18 @@ public final class GlLists {
         }
         int start = firstFree;
         for (int i = start; i < start + range; i++) if (i < table.length && table[i] != null) start = i + 1;
+        take(start, range);
+        return start;
+    }
+
+    static void take(int start, int range) {
         reserve(start + range);
         Arrays.fill(table, start, start + range, EMPTY);
         if (start == firstFree) firstFree += range;
-        return start;
+    }
+
+    static int capacity() {
+        return table.length;
     }
 
     private static void reserve(int size) {
@@ -164,6 +172,14 @@ public final class GlLists {
     static void addLive(Runnable part) {
         flush();
         if (Trace.keeps) CALLS.add(part);
+    }
+
+    static void splitTrace(int next) {
+        flush();
+        if (!Trace.keeps) return;
+        table[name] = CALLS.toArray(EMPTY);
+        CALLS.clear();
+        name = next;
     }
 
     static void recordLetters(long corners, int letters, int kind) {

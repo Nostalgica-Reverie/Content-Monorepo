@@ -7,11 +7,13 @@ import static org.lwjgl.system.MemoryUtil.memPutFloat;
 import org.lwjgl.opengl.GL11;
 
 public final class ModelParts {
-    private static final int STRIDE = 32;
+    static final int STRIDE = 32;
+    private static final float DEGREES = (float) (180 / Math.PI);
     static final int POSE_SIZE = 32;
     public static final int POSES = 16384 / POSE_SIZE;
 
     private static final VertexLayout.Draw[] DRAWS = new VertexLayout.Draw[POSES];
+    private static final int[] OPEN = new int[POSES];
 
     private ModelParts() {
     }
@@ -28,6 +30,22 @@ public final class ModelParts {
         }
         GlDraw.posed(DRAWS, parts, count);
         return true;
+    }
+
+    static void drawSeparately(long parts, int count) {
+        int open = 0;
+        for (int i = 0; i < count; i++, parts += STRIDE) {
+            int parent = memGetInt(parts + 4);
+            for (; open > 0 && OPEN[open - 1] != parent; open--) Matrices.glPopMatrix();
+            OPEN[open++] = i;
+            Matrices.glPushMatrix();
+            Matrices.glTranslatef(memGetFloat(parts + 8), memGetFloat(parts + 12), memGetFloat(parts + 16));
+            Matrices.glRotatef(memGetFloat(parts + 28) * DEGREES, 0f, 0f, 1f);
+            Matrices.glRotatef(memGetFloat(parts + 24) * DEGREES, 0f, 1f, 0f);
+            Matrices.glRotatef(memGetFloat(parts + 20) * DEGREES, 1f, 0f, 0f);
+            GlLists.glCallList(memGetInt(parts));
+        }
+        for (; open > 0; open--) Matrices.glPopMatrix();
     }
 
     public static boolean item(int list, int color) {

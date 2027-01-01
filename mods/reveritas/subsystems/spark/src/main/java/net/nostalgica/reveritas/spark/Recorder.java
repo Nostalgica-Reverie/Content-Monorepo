@@ -18,6 +18,9 @@ public final class Recorder {
     private static final MethodHandle LIVE = find("traceLive", void.class, Runnable.class);
     private static final MethodHandle STOP = find("traceStop", long.class);
     private static final MethodHandle LIST = find("traceList", int.class);
+    private static final MethodHandle PENDING = find("tracePending", long.class);
+    private static final MethodHandle TRACED = find("isTraced", boolean.class, long.class);
+    private static final MethodHandle HASH = find("traceHash", long.class, long.class);
 
     private static boolean running;
     private static long nextPhase;
@@ -70,6 +73,8 @@ public final class Recorder {
         private int list, tick, misses, resumeAt;
         private long key, hash;
         private boolean trusted;
+        private long pending = -1;
+        private int pendingList;
 
         public Recording(Kind kind) {
             this.kind = kind;
@@ -80,11 +85,11 @@ public final class Recorder {
         }
 
         public boolean canReplay(long key, int tick) {
-            return trusted && this.key == key && this.tick == tick;
+            return settled() && trusted && this.key == key && this.tick == tick;
         }
 
         public boolean canRecord(long key, int tick) {
-            if (running || key == 0 || tick - resumeAt < 0) return false;
+            if (running || key == 0 || tick - resumeAt < 0 || !settled()) return false;
             if (list == 0 || this.key == key) return true;
             if (trusted && tick != this.tick) missed(tick);
             return false;
@@ -111,10 +116,35 @@ public final class Recorder {
             try {
                 found = (long) STOP.invokeExact();
                 kept = (int) LIST.invokeExact();
+                pending = (long) PENDING.invokeExact();
             } catch (Throwable e) {
                 throw new IllegalStateException(e);
             }
             this.tick = tick;
+            if (pending < 0) finish(found, kept);
+            else pendingList = kept;
+        }
+
+        public boolean isPending() {
+            return !settled();
+        }
+
+        private boolean settled() {
+            if (pending < 0) return true;
+            long found;
+            try {
+                if (!(boolean) TRACED.invokeExact(pending)) return false;
+                found = (long) HASH.invokeExact(pending);
+            } catch (Throwable e) {
+                throw new IllegalStateException(e);
+            }
+            pending = -1;
+            if (found == 0 && pendingList != 0) GL11.glDeleteLists(pendingList, 1);
+            finish(found, found == 0 ? 0 : pendingList);
+            return true;
+        }
+
+        private void finish(long found, int kept) {
             if (list == 0) {
                 list = kept;
                 hash = found;
@@ -138,6 +168,8 @@ public final class Recorder {
         }
 
         public void free() {
+            if (pending >= 0 && pendingList != 0) GL11.glDeleteLists(pendingList, 1);
+            pending = -1;
             if (list != 0) GL11.glDeleteLists(list, 1);
             list = 0;
             trusted = false;

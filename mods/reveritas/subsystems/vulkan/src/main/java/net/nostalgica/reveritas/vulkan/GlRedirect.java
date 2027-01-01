@@ -26,10 +26,16 @@ public final class GlRedirect {
     private static final String[] SUFFIXES = {"ARB", "EXT", "APPLE", "KHR", "OES", "ATI", "NV"};
 
     private final Map<String, String> targets = new HashMap<>();
+    private final boolean queued;
 
-    public GlRedirect(Function<String, InputStream> classes) {
+    public GlRedirect(Function<String, InputStream> classes, boolean queued) {
+        this.queued = queued;
         for (String name : IMPLEMENTATIONS) collect(RENDERER + "gl/" + name, classes);
         collect(ADAPTER, classes);
+    }
+
+    public Map<String, String> targets() {
+        return targets;
     }
 
     private void collect(String owner, Function<String, InputStream> classes) {
@@ -218,7 +224,7 @@ public final class GlRedirect {
                 method.visitVarInsn(type.getOpcode(Opcodes.ILOAD), slot);
                 slot += type.getSize();
             }
-            method.visitMethodInsn(Opcodes.INVOKESTATIC, target[1], target[0], target[2], false);
+            method.visitMethodInsn(Opcodes.INVOKESTATIC, queued ? RelayWriter.ENTRIES : target[1], target[0], target[2], false);
             if (text) method.visitMethodInsn(Opcodes.INVOKESTATIC, ADAPTER, "text", "(J)" + STRING, false);
         } else {
             method.visitLdcInsn(name.substring(1));

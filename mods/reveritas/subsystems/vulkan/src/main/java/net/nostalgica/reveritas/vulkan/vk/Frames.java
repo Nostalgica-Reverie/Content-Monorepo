@@ -203,6 +203,10 @@ public final class Frames {
         return completed;
     }
 
+    public static boolean reached(long target) {
+        return finished() >= target;
+    }
+
     static long finished() {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             LongBuffer value = stack.mallocLong(1);

@@ -23,6 +23,7 @@ import org.taumc.celeritas.lwjgl.NativeMultiDraw;
 public final class VulkanLaunch {
     private static final Logger LOGGER = LogManager.getLogger("Reveritas Vulkan");
     private static final String[] JARS = {"lwjgl3.jar", "renderer.jar"};
+    private static final String[] PARTS = {"sdl", "thread"};
 
     private static Path game = Paths.get(".");
     private static boolean active;
@@ -99,7 +100,7 @@ public final class VulkanLaunch {
             if (!wanted) return false;
             if (Files.exists(marker)) {
                 Files.delete(marker);
-                boolean window = wantsWindow(properties);
+                boolean window = wants(properties, "sdl");
                 properties.setProperty(window ? "sdl" : "vulkan", "false");
                 write(properties);
                 if (!window) {
@@ -108,7 +109,7 @@ public final class VulkanLaunch {
                 }
                 LOGGER.warn("The last start on Vulkan failed, so the window uses LWJGL 2 again instead of SDL 3");
             }
-            System.setProperty("reveritas.vulkan.sdl", Boolean.toString(wantsWindow(properties)));
+            for (String part : PARTS) System.setProperty("reveritas.vulkan." + part, Boolean.toString(wants(properties, part)));
             long begin = System.nanoTime();
             if (!isSupported()) {
                 LOGGER.warn("Vulkan is not available here, the game uses OpenGL: {}", problem);
@@ -124,8 +125,8 @@ public final class VulkanLaunch {
         }
     }
 
-    private static boolean wantsWindow(Properties properties) {
-        return Boolean.parseBoolean(System.getProperty("reveritas.vulkan.sdl", properties.getProperty("sdl", "true")));
+    private static boolean wants(Properties properties, String part) {
+        return Boolean.parseBoolean(System.getProperty("reveritas.vulkan." + part, properties.getProperty(part, "true")));
     }
 
     private static Object call(String method, Object... arguments) throws IOException, ReflectiveOperationException {
@@ -186,7 +187,7 @@ public final class VulkanLaunch {
         Path file = settings();
         Files.createDirectories(file.getParent());
         try (OutputStream out = Files.newOutputStream(file)) {
-            properties.store(out, "vulkan=true draws the game with Vulkan (experimental), sdl=false keeps the LWJGL 2 window there");
+            properties.store(out, "vulkan=true draws the game with Vulkan (experimental), sdl=false keeps the LWJGL 2 window there, thread=false keeps Vulkan on the game thread");
         }
     }
 }

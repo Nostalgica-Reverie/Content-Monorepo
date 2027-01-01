@@ -5,6 +5,7 @@ import org.lwjgl.vulkan.VkCommandBuffer;
 import org.lwjgl.vulkan.VkDevice;
 import net.nostalgica.reveritas.vulkan.bridge.VulkanLauncher;
 import net.nostalgica.reveritas.vulkan.gl.GlInterop;
+import net.nostalgica.reveritas.vulkan.relay.Relay;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
 /**
@@ -33,6 +34,7 @@ public final class VulkanInterop {
      * @return false when there is no such texture or it has no storage yet
      */
     public static boolean image(int texture, Image out) {
+        Relay.drain();
         return GlInterop.image(texture, out);
     }
 
@@ -47,6 +49,7 @@ public final class VulkanInterop {
      * @throws IllegalArgumentException when one of them has no storage
      */
     public static void record(int[] textures, Consumer<VkCommandBuffer> commands) {
+        Relay.drain();
         GlInterop.record(textures, commands);
     }
 

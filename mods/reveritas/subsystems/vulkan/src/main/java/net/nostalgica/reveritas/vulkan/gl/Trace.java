@@ -44,16 +44,20 @@ public final class Trace {
         return texture == null ? 0 : texture.name;
     }
 
-    private static long pair(float a, float b) {
+    static long pair(float a, float b) {
         return (long) Float.floatToRawIntBits(a) << 32 | Float.floatToRawIntBits(b) & 0xFFFFFFFFL;
     }
 
-    private static long mix(long key, long value) {
+    static long mix(long key, long value) {
         long mixed = (key ^ value) * PRIME;
         return mixed ^ mixed >>> 32;
     }
 
     public static void start(long key, boolean keep) {
+        start(key, keep, keep ? GlLists.glGenLists(1) : 0);
+    }
+
+    static void start(long key, boolean keep, int kept) {
         entry = key;
         keeps = keep;
         failed = false;
@@ -61,7 +65,7 @@ public final class Trace {
         lightsVersion = GlState.lightsVersion;
         lightX = GlState.texCoord[4];
         lightY = GlState.texCoord[5];
-        list = keep ? GlLists.glGenLists(1) : 0;
+        list = kept;
         active = true;
         GlLists.startTrace(list);
     }
@@ -89,6 +93,12 @@ public final class Trace {
     public static void live(Runnable part) {
         if (!active) return;
         GlLists.addLive(part);
+        hash = mix(hash, 5);
+    }
+
+    static void split(int next) {
+        if (!active) return;
+        GlLists.splitTrace(next);
         hash = mix(hash, 5);
     }
 

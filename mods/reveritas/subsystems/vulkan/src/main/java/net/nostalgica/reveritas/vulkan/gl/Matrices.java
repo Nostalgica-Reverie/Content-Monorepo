@@ -133,6 +133,10 @@ public final class Matrices {
         changed();
     }
 
+    static float[] level(int matrixMode, int depth) {
+        return (matrixMode == GL11.GL_MODELVIEW ? MODELVIEW : PROJECTION)[depth];
+    }
+
     static int depth(int matrixMode) {
         return switch (matrixMode) {
             case GL11.GL_MODELVIEW -> modelviewDepth;
@@ -175,7 +179,7 @@ public final class Matrices {
         return out;
     }
 
-    private static void readInto(float[] out, long address, boolean isDouble, boolean transposed) {
+    static void readInto(float[] out, long address, boolean isDouble, boolean transposed) {
         for (int i = 0; i < 16; i++) {
             int at = transposed ? (i & 3) << 2 | i >> 2 : i;
             out[at] = isDouble ? (float) memGetDouble(address + i * 8L) : memGetFloat(address + i * 4L);
@@ -259,12 +263,15 @@ public final class Matrices {
         Trace.moved(1, x, y, z, 0f);
         if (GlLists.recording && GlLists.add(() -> glTranslatef(x, y, z))) return;
         if (x == 0f && y == 0f && z == 0f) return;
-        float[] m = top();
+        translate(top(), x, y, z);
+        changed();
+    }
+
+    static void translate(float[] m, float x, float y, float z) {
         m[12] += m[0] * x + m[4] * y + m[8] * z;
         m[13] += m[1] * x + m[5] * y + m[9] * z;
         m[14] += m[2] * x + m[6] * y + m[10] * z;
         m[15] += m[3] * x + m[7] * y + m[11] * z;
-        changed();
     }
 
     public static void glTranslated(double x, double y, double z) {
@@ -275,13 +282,16 @@ public final class Matrices {
         Trace.moved(2, x, y, z, 0f);
         if (GlLists.recording && GlLists.add(() -> glScalef(x, y, z))) return;
         if (x == 1f && y == 1f && z == 1f) return;
-        float[] m = top();
+        scale(top(), x, y, z);
+        changed();
+    }
+
+    static void scale(float[] m, float x, float y, float z) {
         for (int i = 0; i < 4; i++) {
             m[i] *= x;
             m[i + 4] *= y;
             m[i + 8] *= z;
         }
-        changed();
     }
 
     public static void glScaled(double x, double y, double z) {
@@ -303,10 +313,12 @@ public final class Matrices {
     private static void rotate(double angle, float x, float y, float z) {
         if (angle == 0) return;
         sinCos(angle);
-        float s = sin, c = cos;
-        float[] m = top();
+        if (rotate(top(), sin, cos, x, y, z)) changed();
+    }
+
+    static boolean rotate(float[] m, float s, float c, float x, float y, float z) {
         if (x == 0f && y == 0f) {
-            if (z == 0f) return;
+            if (z == 0f) return false;
             rotateColumns(m, 0, 4, c, z < 0f ? -s : s);
         } else if (y == 0f && z == 0f) {
             rotateColumns(m, 4, 8, c, x < 0f ? -s : s);
@@ -325,16 +337,20 @@ public final class Matrices {
                 m[i + 8] = a * r20 + b * r21 + d * r22;
             }
         }
-        changed();
+        return true;
     }
 
     static float sin, cos;
 
     static void sinCos(double degrees) {
+        long computed = computeSinCos(degrees);
+        sin = Float.intBitsToFloat((int) (computed >> 32));
+        cos = Float.intBitsToFloat((int) computed);
+    }
+
+    static long computeSinCos(double degrees) {
         if (!(Math.abs(degrees) < 1e9)) {
-            sin = (float) Math.sin(Math.toRadians(degrees));
-            cos = (float) Math.cos(Math.toRadians(degrees));
-            return;
+            return pack((float) Math.sin(Math.toRadians(degrees)), (float) Math.cos(Math.toRadians(degrees)));
         }
         long quarter = (long) (degrees / 90 + (degrees < 0 ? -0.5 : 0.5));
         double x = (degrees - quarter * 90) * (Math.PI / 180), y = x * x;
@@ -342,8 +358,11 @@ public final class Matrices {
         double c = 1 + y * (-1 / 2.0 + y * (1 / 24.0 + y * (-1 / 720.0 + y * (1 / 40320.0 + y * (-1 / 3628800.0 + y * (1 / 479001600.0))))));
         boolean swap = (quarter & 1) != 0;
         double a = swap ? c : s, b = swap ? s : c;
-        sin = (float) ((quarter & 2) != 0 ? -a : a);
-        cos = (float) ((quarter + 1 & 2) != 0 ? -b : b);
+        return pack((float) ((quarter & 2) != 0 ? -a : a), (float) ((quarter + 1 & 2) != 0 ? -b : b));
+    }
+
+    private static long pack(float a, float b) {
+        return (long) Float.floatToRawIntBits(a) << 32 | Float.floatToRawIntBits(b) & 0xFFFFFFFFL;
     }
 
     private static void rotateColumns(float[] m, int u, int v, float c, float s) {
@@ -361,7 +380,11 @@ public final class Matrices {
             GlFixed.error(GL11C.GL_INVALID_VALUE);
             return;
         }
-        float[] o = OPERAND;
+        ortho(OPERAND, left, right, bottom, top, near, far);
+        multiply(OPERAND);
+    }
+
+    static void ortho(float[] o, double left, double right, double bottom, double top, double near, double far) {
         Arrays.fill(o, 0f);
         o[0] = (float) (2 / (right - left));
         o[5] = (float) (2 / (top - bottom));
@@ -370,7 +393,6 @@ public final class Matrices {
         o[13] = (float) (-(top + bottom) / (top - bottom));
         o[14] = (float) (-(far + near) / (far - near));
         o[15] = 1f;
-        multiply(o);
     }
 
     public static void glFrustum(double left, double right, double bottom, double top, double near, double far) {
@@ -380,7 +402,11 @@ public final class Matrices {
             GlFixed.error(GL11C.GL_INVALID_VALUE);
             return;
         }
-        float[] o = OPERAND;
+        frustum(OPERAND, left, right, bottom, top, near, far);
+        multiply(OPERAND);
+    }
+
+    static void frustum(float[] o, double left, double right, double bottom, double top, double near, double far) {
         Arrays.fill(o, 0f);
         o[0] = (float) (2 * near / (right - left));
         o[5] = (float) (2 * near / (top - bottom));
@@ -389,7 +415,6 @@ public final class Matrices {
         o[10] = (float) (-(far + near) / (far - near));
         o[11] = -1f;
         o[14] = (float) (-2 * far * near / (far - near));
-        multiply(o);
     }
 
     static boolean invert(float[] m, float[] out) {

@@ -13,6 +13,7 @@ import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import org.objectweb.asm.ClassReader;
@@ -20,7 +21,9 @@ import net.nostalgica.reveritas.vulkan.bridge.VulkanLauncher;
 import net.nostalgica.reveritas.vulkan.gl.GlDraw;
 import net.nostalgica.reveritas.vulkan.gl.GlImmediate;
 import net.nostalgica.reveritas.vulkan.gl.ModelParts;
+import net.nostalgica.reveritas.vulkan.gl.RelayCalls;
 import net.nostalgica.reveritas.vulkan.gl.Trace;
+import net.nostalgica.reveritas.vulkan.relay.Relay;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 import net.nostalgica.reveritas.vulkan.window.SdlWindow;
 
@@ -51,47 +54,67 @@ public final class VulkanInstaller {
     }
 
     public static void multiDraw(int mode, long counts, int type, long indices, int drawCount, long baseVertices) {
-        GlDraw.nglMultiDrawElementsBaseVertex(mode, counts, type, indices, drawCount, baseVertices);
+        if (Relay.direct) GlDraw.nglMultiDrawElementsBaseVertex(mode, counts, type, indices, drawCount, baseVertices);
+        else RelayCalls.multiDraw(mode, counts, type, indices, drawCount, baseVertices);
     }
 
     public static boolean drawModel(long parts, int count) {
-        return ModelParts.draw(parts, count);
+        return Relay.direct ? ModelParts.draw(parts, count) : RelayCalls.drawModel(parts, count);
     }
 
     public static long traceKey() {
-        return Trace.key();
+        return Relay.direct ? Trace.key() : RelayCalls.traceKey();
     }
 
     public static void traceStart(long key, boolean keep) {
-        Trace.start(key, keep);
+        if (Relay.direct) Trace.start(key, keep);
+        else RelayCalls.traceStart(keep);
     }
 
     public static void tracePause(boolean paused) {
-        Trace.pause(paused);
+        if (Relay.direct) Trace.pause(paused);
+        else RelayCalls.tracePause(paused);
     }
 
     public static void traceLive(Runnable part) {
-        Trace.live(part);
+        if (Relay.direct) Trace.live(part);
+        else RelayCalls.traceLive(part);
     }
 
     public static long traceStop() {
-        return Trace.stop();
+        if (Relay.direct) return Trace.stop();
+        RelayCalls.traceStop();
+        return 0;
+    }
+
+    public static long tracePending() {
+        return Relay.direct ? -1 : RelayCalls.trace();
+    }
+
+    public static boolean isTraced(long trace) {
+        return Relay.direct || RelayCalls.isTraced(trace);
+    }
+
+    public static long traceHash(long trace) {
+        return Relay.direct ? 0 : RelayCalls.traceHash(trace);
     }
 
     public static int traceList() {
-        return Trace.list();
+        return Relay.direct ? Trace.list() : RelayCalls.traceList();
     }
 
     public static boolean drawItem(int list, int color) {
-        return ModelParts.item(list, color);
+        return Relay.direct ? ModelParts.item(list, color) : RelayCalls.drawItem(list, color);
     }
 
     public static void drawLetter(long corners) {
-        GlImmediate.letter(corners);
+        if (Relay.direct) GlImmediate.letter(corners);
+        else RelayCalls.drawLetter(corners);
     }
 
     public static void drawLine(long corners, int letters) {
-        GlImmediate.line(corners, letters);
+        if (Relay.direct) GlImmediate.line(corners, letters);
+        else RelayCalls.drawLine(corners, letters);
     }
 
     public static boolean ownsWindow() {
@@ -106,9 +129,21 @@ public final class VulkanInstaller {
         SdlWindow.setClipboard(text);
     }
 
+    public static void startThread() {
+        if (!Relay.WANTED) return;
+        try {
+            Relay.start((Relay.Runner) Class.forName(RelayWriter.RUNNER.replace('/', '.')).getDeclaredConstructor().newInstance());
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+        Vk.LOGGER.info("OpenGL calls run on a thread of their own");
+    }
+
     public static void install(ClassLoader loader) throws IOException, ReflectiveOperationException {
-        GlRedirect redirect = new GlRedirect(name -> loader.getResourceAsStream(name + ".class"));
+        Function<String, InputStream> classes = name -> loader.getResourceAsStream(name + ".class");
+        GlRedirect redirect = new GlRedirect(classes, Relay.WANTED);
         Map<String, byte[]> patched = new LinkedHashMap<>();
+        if (Relay.WANTED) patched.putAll(new RelayWriter(redirect.targets(), classes).write());
         for (String name : names(loader)) {
             byte[] bytes = redirect.transform(read(loader, name));
             if (bytes != null) patched.put(name, bytes);

@@ -147,6 +147,10 @@ public final class GlGet {
     }
 
     private static long integer(double value) {
+        return integer(value, stretched);
+    }
+
+    static long integer(double value, boolean stretched) {
         return stretched ? stretch(value) : Math.round(value);
     }
 

@@ -7,7 +7,9 @@ import java.nio.file.Files;
 import java.util.concurrent.locks.LockSupport;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.LWJGLUtil;
+import net.nostalgica.reveritas.vulkan.VulkanInstaller;
 import net.nostalgica.reveritas.vulkan.gl.GlFramebuffers;
+import net.nostalgica.reveritas.vulkan.relay.Relay;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Swapchain;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
@@ -18,7 +20,7 @@ final class VulkanContext implements ContextImplementation {
     private static final long HIDDEN_FRAME_NANOS = 16_000_000;
 
     private Thread owner;
-    private boolean started;
+    private boolean started, released;
     private int width, height;
     private int frames;
 
@@ -28,11 +30,13 @@ final class VulkanContext implements ContextImplementation {
         try {
             Vk.windowSurface = surface(Display.getImplementation());
             Vk.init(1);
-            resize();
+            resized();
+            GlFramebuffers.resizeDefault(width, height);
         } catch (RuntimeException | LinkageError e) {
             throw new LWJGLException("Vulkan could not start: " + e, e);
         }
         started = true;
+        VulkanInstaller.startThread();
         return ByteBuffer.allocateDirect(8);
     }
 
@@ -41,23 +45,34 @@ final class VulkanContext implements ContextImplementation {
         return LWJGLUtil.getPlatform() == LWJGLUtil.PLATFORM_WINDOWS ? new WindowsSurface((WindowsDisplay) display) : new LinuxSurface();
     }
 
-    private boolean resize() {
+    private boolean resized() {
         int newWidth = Math.max(1, Display.getWidth()), newHeight = Math.max(1, Display.getHeight());
         if (newWidth == width && newHeight == height) return false;
         width = newWidth;
         height = newHeight;
-        GlFramebuffers.resizeDefault(width, height);
         return true;
     }
 
     @Override
     public void swapBuffers() {
-        if (Vk.surface == 0) Vk.attachWindow();
-        Swapchain.minimized = !Display.isVisible();
-        Frames.present();
-        if (Swapchain.minimized) LockSupport.parkNanos(HIDDEN_FRAME_NANOS);
+        if (released) {
+            Relay.drain();
+            Vk.attachWindow();
+            released = false;
+        }
+        boolean hidden = !Display.isVisible(), resized = resized();
+        int newWidth = width, newHeight = height;
+        Relay.present(() -> present(hidden, resized, newWidth, newHeight));
+        if (hidden) LockSupport.parkNanos(HIDDEN_FRAME_NANOS);
         if (++frames == PROVEN_FRAMES) startedWell();
-        if (resize()) Swapchain.resized();
+    }
+
+    private static void present(boolean hidden, boolean resized, int width, int height) {
+        Swapchain.minimized = hidden;
+        Frames.present();
+        if (!resized) return;
+        GlFramebuffers.resizeDefault(width, height);
+        Swapchain.resized();
     }
 
     private static void startedWell() {
@@ -71,7 +86,7 @@ final class VulkanContext implements ContextImplementation {
 
     @Override
     public void setSwapInterval(int interval) {
-        Swapchain.vsync = interval != 0;
+        Relay.post(() -> Swapchain.vsync = interval != 0);
     }
 
     @Override
@@ -92,7 +107,11 @@ final class VulkanContext implements ContextImplementation {
     /** LWJGL 2 replaces its window when fullscreen changes, and calls this before the old one goes away. */
     @Override
     public void releaseDrawable(ByteBuffer handle) {
-        if (started && !Frames.hung) Vk.releaseWindow();
+        if (!started) return;
+        Relay.drain();
+        if (Frames.hung) return;
+        Vk.releaseWindow();
+        released = true;
     }
 
     @Override
@@ -102,6 +121,7 @@ final class VulkanContext implements ContextImplementation {
     @Override
     public void destroy(PeerInfo peer, ByteBuffer handle) {
         startedWell();
+        Relay.stop();
         // An endless wait here would keep a crash report from being written.
         if (!Frames.hung) Vk.closeWindow();
     }
