@@ -27,9 +27,12 @@ public final class GlLists {
 
     static int name;
     private static final ArrayList<Runnable> CALLS = new ArrayList<>();
+    private static final ArrayList<Runnable> HELD = new ArrayList<>();
+    private static boolean holding, heldRecording;
+    private static int heldName;
 
     private static VertexLayout pendingLayout;
-    private static int pendingMode, pendingCount;
+    private static int pendingMode, pendingCount, pendingKind;
     private static long pending = nmemAllocChecked(1 << 16), pendingCapacity = 1 << 16;
 
     private GlLists() {
@@ -38,7 +41,7 @@ public final class GlLists {
     public static boolean add(Runnable call) {
         if (!recording) return false;
         flush();
-        CALLS.add(call);
+        if (!Trace.active || Trace.keeps) CALLS.add(call);
         if (!compileOnly) {
             recording = false;
             try {
@@ -89,7 +92,30 @@ public final class GlLists {
         return list > 0 && list < table.length && table[list] != null;
     }
 
+    private static void hold() {
+        flush();
+        HELD.addAll(CALLS);
+        CALLS.clear();
+        heldRecording = recording;
+        heldName = name;
+        holding = true;
+        recording = Trace.active = false;
+    }
+
+    private static void resume() {
+        CALLS.addAll(HELD);
+        HELD.clear();
+        recording = heldRecording;
+        name = heldName;
+        holding = false;
+        Trace.active = true;
+    }
+
     public static void glNewList(int list, int mode) {
+        if (Trace.active && !GlImmediate.active && list > 0) {
+            hold();
+            if (mode != GL11.GL_COMPILE) Trace.fail();
+        }
         if (recording || GlImmediate.active) {
             GlFixed.error(GL11C.GL_INVALID_OPERATION);
         } else if (list <= 0) {
@@ -100,11 +126,13 @@ public final class GlLists {
             name = list;
             recording = true;
             compileOnly = mode == GL11.GL_COMPILE;
+            return;
         }
+        if (holding && !recording) resume();
     }
 
     public static void glEndList() {
-        if (!recording || GlImmediate.active) {
+        if (!recording || GlImmediate.active || Trace.active) {
             GlFixed.error(GL11C.GL_INVALID_OPERATION);
             return;
         }
@@ -115,10 +143,48 @@ public final class GlLists {
         table[name] = CALLS.toArray(EMPTY);
         CALLS.clear();
         name = 0;
+        if (holding) resume();
+    }
+
+    static void startTrace(int list) {
+        name = list;
+        recording = true;
+        compileOnly = false;
+    }
+
+    static void stopTrace() {
+        recording = true;
+        flush();
+        recording = false;
+        if (Trace.keeps) table[name] = CALLS.toArray(EMPTY);
+        CALLS.clear();
+        name = 0;
+    }
+
+    static void addLive(Runnable part) {
+        flush();
+        if (Trace.keeps) CALLS.add(part);
+    }
+
+    static void recordLetters(long corners, int letters, int kind) {
+        VertexLayout layout = GlDraw.LETTERS;
+        int stride = layout.stride;
+        long to = space(layout, GL11.GL_QUADS, letters * 4, kind);
+        for (int i = 0; i < letters; i++, corners += 4L * stride, to += 4L * stride) {
+            memCopy(corners, to, 2L * stride);
+            memCopy(corners + 3L * stride, to + 2L * stride, stride);
+            memCopy(corners + 2L * stride, to + 3L * stride, stride);
+        }
     }
 
     public static void glCallList(int list) {
-        if (recording && add(() -> glCallList(list))) return;
+        if (recording) {
+            if (Trace.active) {
+                flush();
+                Trace.called(list, calls(list));
+            }
+            if (add(() -> glCallList(list))) return;
+        }
         if (list <= 0 || list >= table.length) return;
         Runnable[] calls = table[list];
         if (calls == null) return;
@@ -145,6 +211,7 @@ public final class GlLists {
             return;
         }
         if (recording) {
+            Trace.fail();
             int[] names = new int[count];
             for (int i = 0; i < count; i++) names[i] = listName(type, lists, i);
             add(() -> {
@@ -209,9 +276,14 @@ public final class GlLists {
     }
 
     private static long space(VertexLayout layout, int mode, int count) {
+        return space(layout, mode, count, VertexLayout.Draw.PLAIN);
+    }
+
+    private static long space(VertexLayout layout, int mode, int count, int kind) {
         boolean merges = mode == GL11C.GL_POINTS || mode == GL11C.GL_LINES || mode == GL11C.GL_TRIANGLES || mode == GL11.GL_QUADS;
-        if (layout != pendingLayout || mode != pendingMode || !merges) flush();
+        if (layout != pendingLayout || mode != pendingMode || kind != pendingKind || !merges) flush();
         pendingLayout = layout;
+        pendingKind = kind;
         pendingMode = mode;
         long used = (long) pendingCount * layout.stride, needed = used + (long) count * layout.stride;
         if (needed > pendingCapacity) {
@@ -222,9 +294,10 @@ public final class GlLists {
         return pending + used;
     }
 
-    private static void flush() {
+    static void flush() {
         if (pendingCount == 0) return;
-        CALLS.add(pendingLayout.store(pendingMode, pendingCount, pending));
+        if (Trace.active) Trace.drawn(pendingLayout, pendingMode, pendingKind, pendingCount, pending);
+        if (!Trace.active || Trace.keeps) CALLS.add(pendingLayout.store(pendingMode, pendingCount, pending, pendingKind));
         pendingCount = 0;
         pendingLayout = null;
     }

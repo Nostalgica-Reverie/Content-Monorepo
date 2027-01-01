@@ -5,6 +5,7 @@ import net.nostalgica.reveritas.vulkan.gl.JoinTests;
 import net.nostalgica.reveritas.vulkan.gl.PoseTests;
 import net.nostalgica.reveritas.vulkan.gl.SettingsTests;
 import net.nostalgica.reveritas.vulkan.gl.SlotTests;
+import net.nostalgica.reveritas.vulkan.gl.TraceTests;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 
 public final class FixedMain {
@@ -24,6 +25,7 @@ public final class FixedMain {
             JoinTests.run();
             SlotTests.run();
             SettingsTests.run();
+            TraceTests.run();
             PoseTests.run();
         }
         FixedTests.cleanUp();

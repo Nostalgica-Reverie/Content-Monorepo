@@ -46,23 +46,27 @@ final class VertexLayout {
     }
 
     static final class Draw implements Runnable {
+        static final int PLAIN = 0, LETTERS = 1, BOXES = 2;
+
         final Page page;
         final long allocation;
         final GlVertexArray array;
-        final int mode, first, count;
+        final int mode, first, count, kind;
 
-        Draw(Page page, long allocation, int mode, int first, int count) {
+        Draw(Page page, long allocation, int mode, int first, int count, int kind) {
             this.page = page;
             this.allocation = allocation;
             this.array = page.array;
             this.mode = mode;
             this.first = first;
             this.count = count;
+            this.kind = kind;
         }
 
         @Override
         public void run() {
-            GlDraw.stored(array, mode, first, count);
+            if (kind == PLAIN) GlDraw.stored(array, mode, first, count);
+            else GlDraw.storedLetters(array, first, count, kind == BOXES);
         }
 
         void free() {
@@ -245,6 +249,10 @@ final class VertexLayout {
     }
 
     Draw store(int mode, int count, long data) {
+        return store(mode, count, data, Draw.PLAIN);
+    }
+
+    Draw store(int mode, int count, long data, int kind) {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             PointerBuffer allocation = stack.mallocPointer(1);
             LongBuffer first = stack.mallocLong(1);
@@ -263,7 +271,7 @@ final class VertexLayout {
                 Vk.check(Vma.vmaVirtualAllocate(page.block, request, allocation, first), "place display list vertices");
             }
             write(page.buffer, first.get(0) * stride, (long) count * stride, data);
-            return new Draw(page, allocation.get(0), mode, (int) first.get(0), count);
+            return new Draw(page, allocation.get(0), mode, (int) first.get(0), count, kind);
         }
     }
 

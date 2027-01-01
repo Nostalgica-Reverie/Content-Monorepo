@@ -20,6 +20,7 @@ import net.nostalgica.reveritas.vulkan.bridge.VulkanLauncher;
 import net.nostalgica.reveritas.vulkan.gl.GlDraw;
 import net.nostalgica.reveritas.vulkan.gl.GlImmediate;
 import net.nostalgica.reveritas.vulkan.gl.ModelParts;
+import net.nostalgica.reveritas.vulkan.gl.Trace;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
 import net.nostalgica.reveritas.vulkan.window.SdlWindow;
 
@@ -55,6 +56,30 @@ public final class VulkanInstaller {
 
     public static boolean drawModel(long parts, int count) {
         return ModelParts.draw(parts, count);
+    }
+
+    public static long traceKey() {
+        return Trace.key();
+    }
+
+    public static void traceStart(long key, boolean keep) {
+        Trace.start(key, keep);
+    }
+
+    public static void tracePause(boolean paused) {
+        Trace.pause(paused);
+    }
+
+    public static void traceLive(Runnable part) {
+        Trace.live(part);
+    }
+
+    public static long traceStop() {
+        return Trace.stop();
+    }
+
+    public static int traceList() {
+        return Trace.list();
     }
 
     public static boolean drawItem(int list, int color) {

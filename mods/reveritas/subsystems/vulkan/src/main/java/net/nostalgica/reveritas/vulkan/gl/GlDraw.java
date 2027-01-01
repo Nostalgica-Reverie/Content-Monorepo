@@ -105,7 +105,7 @@ public final class GlDraw {
     private static long heldEnd, heldPosition;
     private static int storedCount;
     private static GlVertexArray storedArray;
-    private static boolean storedFlat;
+    private static boolean storedFlat, storedLetters;
     private static long storedTarget, storedBuffer, storedOffset;
     private static final int MIN_INDIRECT = 4;
     private static final long STORED = nmemCalloc(Matrices.SLOTS, VkDrawIndexedIndirectCommand.SIZEOF);
@@ -167,8 +167,12 @@ public final class GlDraw {
         return true;
     }
 
+    static boolean fitsLine(int count) {
+        return count * 4 <= SMALL_VERTICES && GlState.program == null && isEvenlyLit() && GlState.textureEnabled[0] == 1 << GlState.T_2D;
+    }
+
     static boolean line(long data, int count) {
-        if (count * 4 > SMALL_VERTICES || GlState.program != null || !isEvenlyLit() || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
+        if (!fitsLine(count)) return false;
         lettersTexture = GlState.textures[GlState.T_2D];
         letters = true;
         immediate(LETTERS, GL11C.GL_TRIANGLE_STRIP, count * 4, data);
@@ -176,7 +180,7 @@ public final class GlDraw {
         return true;
     }
 
-    private static boolean boxes(GlVertexArray vertices, int mode, int first, int count) {
+    private static boolean boxVertices(GlVertexArray vertices, int mode, int first, int count) {
         if (mode != GL11.GL_QUADS || count < 4 || count > MAX_LETTERS * 4 || (count & 3) != 0) return false;
         if (GlState.program != null || GlState.lighting || GlState.textureEnabled[0] != 0 || GlState.texGenEnabled[0] != 0) return false;
         if (lettersTexture == null || lettersTexture != GlState.textures[GlState.T_2D] || GlState.texEnv[0][0] != GL11.GL_MODULATE) return false;
@@ -205,6 +209,11 @@ public final class GlDraw {
                 putVec4(to + LETTERS_COLOR, GlState.colorR, GlState.colorG, GlState.colorB, GlState.colorA);
             }
         }
+        return true;
+    }
+
+    private static boolean boxes(GlVertexArray vertices, int mode, int first, int count) {
+        if (!boxVertices(vertices, mode, first, count)) return false;
         GlState.textureEnabled[0] = 1 << GlState.T_2D;
         letters = true;
         immediate(LETTERS, GL11C.GL_TRIANGLE_STRIP, count, LETTER_VERTICES);
@@ -295,9 +304,26 @@ public final class GlDraw {
         bindQuadIndices(count);
         storedArray = vertices;
         storedFlat = GlState.flatShade;
+        storedLetters = letters;
         storedPoses = false;
         store(first, count, firstInstance(0));
         if (perDrawVertices || !program.usesMatrixSlots) flushHeld();
+    }
+
+    static void storedLetters(GlVertexArray vertices, int first, int count, boolean boxes) {
+        int enabled = GlState.textureEnabled[0];
+        boolean switches = boxes && enabled != 1 << GlState.T_2D;
+        if (switches) {
+            GlState.textureEnabled[0] = 1 << GlState.T_2D;
+            GlState.dirty |= Dirty.SWITCHES;
+        }
+        letters = true;
+        stored(vertices, GL11.GL_QUADS, first, count);
+        letters = false;
+        if (switches) {
+            GlState.textureEnabled[0] = enabled;
+            GlState.dirty |= Dirty.SWITCHES;
+        }
     }
 
     static void posed(VertexLayout.Draw[] draws, long parts, int count) {
@@ -322,6 +348,7 @@ public final class GlDraw {
                 bindQuadIndices(draw.count);
                 storedArray = draw.array;
                 storedFlat = GlState.flatShade;
+                storedLetters = false;
                 storedPoses = true;
             }
             if (posesAddress != written) {
@@ -364,9 +391,9 @@ public final class GlDraw {
     private static boolean joinsStored(GlVertexArray vertices) {
         if (storedCount == 0) return false;
         if (GlState.dirty != Dirty.ALL) Settings.settle();
-        if (storedCount == Matrices.SLOTS || vertices != storedArray || GlState.flatShade != storedFlat || poses != storedPoses) return false;
+        if (storedCount == Matrices.SLOTS || vertices != storedArray || GlState.flatShade != storedFlat || letters != storedLetters || poses != storedPoses) return false;
         if (poses && nextPose + neededPoses > ModelParts.POSES) return false;
-        int dirty = GlState.dirty;
+        int dirty = GlState.dirty & ~(letters ? Dirty.SWITCHES | Dirty.VERTEX : 0);
         if ((dirty & ~(Dirty.MATRIX | Dirty.CONSTANTS | Dirty.FIXED)) != 0 || (dirty & Dirty.FIXED) != 0 && program.usesFixed) return false;
         if ((dirty & Dirty.MATRIX) != 0 && slot + 1 == Matrices.SLOTS) return false;
         if (Frames.cmd != recorded || !Passes.current()) return false;
@@ -1451,7 +1478,10 @@ public final class GlDraw {
     }
 
     public static void glDrawArrays(int mode, int first, int count) {
-        if (GlLists.recording && GlLists.recordArrays(GlState.vertexArray, mode, first, count)) return;
+        if (GlLists.recording) {
+            if (Trace.active && boxVertices(GlState.vertexArray, mode, first, count)) GlLists.recordLetters(LETTER_VERTICES, count / 4, VertexLayout.Draw.BOXES);
+            else if (GlLists.recordArrays(GlState.vertexArray, mode, first, count)) return;
+        }
         if (!boxes(GlState.vertexArray, mode, first, count)) arrays(GlState.vertexArray, mode, first, count, 1, 0);
     }
 

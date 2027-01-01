@@ -367,8 +367,8 @@ public final class GlGet {
             case GL11.GL_COLOR_MATERIAL_FACE -> one(GlState.colorMaterialFace);
             case GL11.GL_COLOR_MATERIAL_PARAMETER -> one(GlState.colorMaterialMode);
             case GL11.GL_LIST_BASE -> one(GlLists.listBase);
-            case GL11.GL_LIST_INDEX -> one(GlLists.name);
-            case GL11.GL_LIST_MODE -> one(!GlLists.recording ? 0 : GlLists.compileOnly ? GL11.GL_COMPILE : GL11.GL_COMPILE_AND_EXECUTE);
+            case GL11.GL_LIST_INDEX -> one(Trace.active ? 0 : GlLists.name);
+            case GL11.GL_LIST_MODE -> one(!GlLists.recording || Trace.active ? 0 : GlLists.compileOnly ? GL11.GL_COMPILE : GL11.GL_COMPILE_AND_EXECUTE);
             case GL11.GL_MAX_LIST_NESTING -> one(64);
             case GL11.GL_ATTRIB_STACK_DEPTH -> one(GlAttribs.depth);
             case GL11.GL_CLIENT_ATTRIB_STACK_DEPTH -> one(GlAttribs.clientDepth);

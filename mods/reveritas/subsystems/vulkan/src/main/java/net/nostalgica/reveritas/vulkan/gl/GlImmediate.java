@@ -87,6 +87,14 @@ public final class GlImmediate {
     }
 
     public static void line(long corners, int letters) {
+        if (Trace.active && GlLists.recording && !active && GlDraw.fitsLine(letters)) {
+            GlLists.recordLetters(corners, letters, VertexLayout.Draw.LETTERS);
+            GlDraw.line(corners, letters);
+            long last = corners + letters * 4L * GlDraw.LETTERS.stride - 8;
+            float u = memGetFloat(last), v = memGetFloat(last + 4);
+            GlLists.add(() -> GlCurrent.set(Attr.TEXCOORD0, u, v, 0f, 1f));
+            return;
+        }
         if (GlLists.recording || active || !GlDraw.line(corners, letters)) {
             for (int i = 0; i < letters; i++) {
                 long from = corners + i * 4L * GlDraw.LETTERS.stride;

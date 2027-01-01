@@ -161,6 +161,7 @@ public final class Matrices {
     }
 
     public static void glLoadIdentity() {
+        if (GlLists.recording) Trace.fail();
         if (GlLists.recording && GlLists.add(Matrices::glLoadIdentity)) return;
         float[] m = top();
         m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0f;
@@ -189,6 +190,7 @@ public final class Matrices {
     private static void loadFrom(long address, boolean isDouble, boolean transposed) {
         if (GlLists.recording) {
             float[] copy = read(address, isDouble, transposed);
+            Trace.fail();
             if (GlLists.add(() -> load(copy))) return;
         }
         readInto(top(), address, isDouble, transposed);
@@ -198,6 +200,7 @@ public final class Matrices {
     private static void multiplyFrom(long address, boolean isDouble, boolean transposed) {
         if (GlLists.recording) {
             float[] copy = read(address, isDouble, transposed);
+            for (int i = 0; i < 16; i += 4) Trace.moved(6, copy[i], copy[i + 1], copy[i + 2], copy[i + 3]);
             if (GlLists.add(() -> multiply(copy))) return;
         }
         readInto(OPERAND, address, isDouble, transposed);
@@ -253,6 +256,7 @@ public final class Matrices {
     }
 
     public static void glTranslatef(float x, float y, float z) {
+        Trace.moved(1, x, y, z, 0f);
         if (GlLists.recording && GlLists.add(() -> glTranslatef(x, y, z))) return;
         if (x == 0f && y == 0f && z == 0f) return;
         float[] m = top();
@@ -268,6 +272,7 @@ public final class Matrices {
     }
 
     public static void glScalef(float x, float y, float z) {
+        Trace.moved(2, x, y, z, 0f);
         if (GlLists.recording && GlLists.add(() -> glScalef(x, y, z))) return;
         if (x == 1f && y == 1f && z == 1f) return;
         float[] m = top();
@@ -284,11 +289,13 @@ public final class Matrices {
     }
 
     public static void glRotatef(float angle, float x, float y, float z) {
+        Trace.moved(3, angle, x, y, z);
         if (GlLists.recording && GlLists.add(() -> glRotatef(angle, x, y, z))) return;
         rotate(angle, x, y, z);
     }
 
     public static void glRotated(double angle, double x, double y, double z) {
+        Trace.moved(4, (float) angle, (float) x, (float) y, (float) z);
         if (GlLists.recording && GlLists.add(() -> glRotated(angle, x, y, z))) return;
         rotate(angle, (float) x, (float) y, (float) z);
     }
@@ -348,6 +355,7 @@ public final class Matrices {
     }
 
     public static void glOrtho(double left, double right, double bottom, double top, double near, double far) {
+        if (GlLists.recording) Trace.fail();
         if (GlLists.recording && GlLists.add(() -> glOrtho(left, right, bottom, top, near, far))) return;
         if (left == right || bottom == top || near == far) {
             GlFixed.error(GL11C.GL_INVALID_VALUE);
@@ -366,6 +374,7 @@ public final class Matrices {
     }
 
     public static void glFrustum(double left, double right, double bottom, double top, double near, double far) {
+        if (GlLists.recording) Trace.fail();
         if (GlLists.recording && GlLists.add(() -> glFrustum(left, right, bottom, top, near, far))) return;
         if (left == right || bottom == top || near == far || near <= 0 || far <= 0) {
             GlFixed.error(GL11C.GL_INVALID_VALUE);
