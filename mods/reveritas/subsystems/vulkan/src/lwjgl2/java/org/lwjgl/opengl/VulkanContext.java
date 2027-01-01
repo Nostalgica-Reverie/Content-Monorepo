@@ -4,15 +4,18 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 import java.nio.file.Files;
+import java.util.concurrent.locks.LockSupport;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.LWJGLUtil;
 import net.nostalgica.reveritas.vulkan.gl.GlFramebuffers;
 import net.nostalgica.reveritas.vulkan.vk.Frames;
 import net.nostalgica.reveritas.vulkan.vk.Swapchain;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
+import net.nostalgica.reveritas.vulkan.vk.WindowSurface;
 
 final class VulkanContext implements ContextImplementation {
     private static final int PROVEN_FRAMES = 300;
+    private static final long HIDDEN_FRAME_NANOS = 16_000_000;
 
     private Thread owner;
     private boolean started;
@@ -23,8 +26,7 @@ final class VulkanContext implements ContextImplementation {
     public ByteBuffer create(PeerInfo peer, IntBuffer attributes, ByteBuffer shared) throws LWJGLException {
         if (shared != null || started) throw new LWJGLException("Only one context is available on Vulkan");
         try {
-            Vk.windowSurface = LWJGLUtil.getPlatform() == LWJGLUtil.PLATFORM_WINDOWS
-                    ? new WindowsSurface((WindowsDisplay) Display.getImplementation()) : new LinuxSurface();
+            Vk.windowSurface = surface(Display.getImplementation());
             Vk.init(1);
             resize();
         } catch (RuntimeException | LinkageError e) {
@@ -32,6 +34,11 @@ final class VulkanContext implements ContextImplementation {
         }
         started = true;
         return ByteBuffer.allocateDirect(8);
+    }
+
+    private static WindowSurface surface(DisplayImplementation display) {
+        if (display instanceof SdlDisplay) return ((SdlDisplay) display).window;
+        return LWJGLUtil.getPlatform() == LWJGLUtil.PLATFORM_WINDOWS ? new WindowsSurface((WindowsDisplay) display) : new LinuxSurface();
     }
 
     private boolean resize() {
@@ -48,6 +55,7 @@ final class VulkanContext implements ContextImplementation {
         if (Vk.surface == 0) Vk.attachWindow();
         Swapchain.minimized = !Display.isVisible();
         Frames.present();
+        if (Swapchain.minimized) LockSupport.parkNanos(HIDDEN_FRAME_NANOS);
         if (++frames == PROVEN_FRAMES) startedWell();
         if (resize()) Swapchain.resized();
     }

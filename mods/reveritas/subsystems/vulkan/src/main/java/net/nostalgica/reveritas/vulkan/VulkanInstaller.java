@@ -21,9 +21,11 @@ import net.nostalgica.reveritas.vulkan.gl.GlDraw;
 import net.nostalgica.reveritas.vulkan.gl.GlImmediate;
 import net.nostalgica.reveritas.vulkan.gl.ModelParts;
 import net.nostalgica.reveritas.vulkan.vk.Vk;
+import net.nostalgica.reveritas.vulkan.window.SdlWindow;
 
 public final class VulkanInstaller {
-    private static final String[] ADDED = {"VulkanContext", "LinuxSurface", "WindowsSurface"};
+    private static final String[] ADDED = {"VulkanContext", "LinuxSurface", "WindowsSurface", "SdlDisplay", "SdlPeerInfo"};
+    private static final String DISPLAY = "org/lwjgl/opengl/Display";
 
     private static final String LIBRARY_PATH = "org.lwjgl.librarypath";
 
@@ -63,6 +65,18 @@ public final class VulkanInstaller {
         GlImmediate.line(corners, letters);
     }
 
+    public static boolean ownsWindow() {
+        return SdlWindow.active();
+    }
+
+    public static String clipboard() {
+        return SdlWindow.clipboard();
+    }
+
+    public static void setClipboard(String text) {
+        SdlWindow.setClipboard(text);
+    }
+
     public static void install(ClassLoader loader) throws IOException, ReflectiveOperationException {
         GlRedirect redirect = new GlRedirect(name -> loader.getResourceAsStream(name + ".class"));
         Map<String, byte[]> patched = new LinkedHashMap<>();
@@ -71,6 +85,7 @@ public final class VulkanInstaller {
             if (bytes != null) patched.put(name, bytes);
         }
         for (String name : ADDED) patched.put("org/lwjgl/opengl/" + name, read(loader, "org/lwjgl/opengl/" + name));
+        if (Boolean.getBoolean("reveritas.vulkan.sdl")) patched.put(DISPLAY, WindowRedirect.transform(read(loader, DISPLAY)));
         Method find = ClassLoader.class.getDeclaredMethod("findLoadedClass", String.class);
         find.setAccessible(true);
         for (String name : patched.keySet()) {

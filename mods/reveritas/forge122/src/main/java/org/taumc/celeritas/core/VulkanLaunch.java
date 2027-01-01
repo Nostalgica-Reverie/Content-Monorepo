@@ -99,11 +99,16 @@ public final class VulkanLaunch {
             if (!wanted) return false;
             if (Files.exists(marker)) {
                 Files.delete(marker);
-                properties.setProperty("vulkan", "false");
+                boolean window = wantsWindow(properties);
+                properties.setProperty(window ? "sdl" : "vulkan", "false");
                 write(properties);
-                LOGGER.warn("The last start on Vulkan failed, so Vulkan is off again. The game uses OpenGL");
-                return false;
+                if (!window) {
+                    LOGGER.warn("The last start on Vulkan failed, so Vulkan is off again. The game uses OpenGL");
+                    return false;
+                }
+                LOGGER.warn("The last start on Vulkan failed, so the window uses LWJGL 2 again instead of SDL 3");
             }
+            System.setProperty("reveritas.vulkan.sdl", Boolean.toString(wantsWindow(properties)));
             long begin = System.nanoTime();
             if (!isSupported()) {
                 LOGGER.warn("Vulkan is not available here, the game uses OpenGL: {}", problem);
@@ -117,6 +122,10 @@ public final class VulkanLaunch {
             LOGGER.error("Could not switch to Vulkan, the game uses OpenGL", e);
             return false;
         }
+    }
+
+    private static boolean wantsWindow(Properties properties) {
+        return Boolean.parseBoolean(System.getProperty("reveritas.vulkan.sdl", properties.getProperty("sdl", "true")));
     }
 
     private static Object call(String method, Object... arguments) throws IOException, ReflectiveOperationException {
@@ -177,7 +186,7 @@ public final class VulkanLaunch {
         Path file = settings();
         Files.createDirectories(file.getParent());
         try (OutputStream out = Files.newOutputStream(file)) {
-            properties.store(out, "vulkan=true draws the game with Vulkan (experimental)");
+            properties.store(out, "vulkan=true draws the game with Vulkan (experimental), sdl=false keeps the LWJGL 2 window there");
         }
     }
 }

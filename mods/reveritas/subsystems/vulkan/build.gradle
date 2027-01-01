@@ -39,7 +39,7 @@ sourceSets {
 }
 
 dependencies {
-    ["lwjgl", "lwjgl-vulkan", "lwjgl-vma", "lwjgl-shaderc"].each { module ->
+    ["lwjgl", "lwjgl-vulkan", "lwjgl-vma", "lwjgl-shaderc", "lwjgl-sdl"].each { module ->
         api "org.lwjgl:$module:$lwjglVersion"
         lwjgl2CompileOnly "org.lwjgl:$module:$lwjglVersion"
         lwjgl "org.lwjgl:$module:$lwjglVersion"
