@@ -113,7 +113,18 @@ public final class GlState {
         for (int i = 0; i < 16; i++) genericAttribs[i * 4 + 3] = 1f;
     }
 
+    public static int lightsVersion, attributesVersion;
+    private static int versions;
+
     private GlState() {
+    }
+
+    static void lightsChanged() {
+        lightsVersion = ++versions;
+    }
+
+    static void attributesChanged() {
+        attributesVersion = ++versions;
     }
 
     public static void invalidate() {

@@ -16,24 +16,31 @@ import org.lwjgl.opengl.GL32C;
 public final class GlAttribs {
     static final int DEPTH = 16;
 
-    private static final int[] CAPS = {
+    static final int[] CAPS = {
             GL11C.GL_BLEND, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_ALPHA_TEST, GL11.GL_COLOR_BUFFER_BIT, GL11C.GL_COLOR_LOGIC_OP, GL11.GL_COLOR_BUFFER_BIT,
-            GL11.GL_INDEX_LOGIC_OP, GL11.GL_COLOR_BUFFER_BIT, GL11C.GL_DITHER, GL11.GL_COLOR_BUFFER_BIT, GL30C.GL_FRAMEBUFFER_SRGB, GL11.GL_COLOR_BUFFER_BIT,
             GL11C.GL_DEPTH_TEST, GL11.GL_DEPTH_BUFFER_BIT, GL11C.GL_STENCIL_TEST, GL11.GL_STENCIL_BUFFER_BIT, GL11C.GL_SCISSOR_TEST, GL11.GL_SCISSOR_BIT,
-            GL11C.GL_CULL_FACE, GL11.GL_POLYGON_BIT, GL11C.GL_POLYGON_SMOOTH, GL11.GL_POLYGON_BIT, GL11.GL_POLYGON_STIPPLE, GL11.GL_POLYGON_BIT,
-            GL11C.GL_POLYGON_OFFSET_FILL, GL11.GL_POLYGON_BIT, GL11C.GL_POLYGON_OFFSET_LINE, GL11.GL_POLYGON_BIT, GL11C.GL_POLYGON_OFFSET_POINT, GL11.GL_POLYGON_BIT,
-            GL11.GL_LIGHTING, GL11.GL_LIGHTING_BIT, GL11.GL_COLOR_MATERIAL, GL11.GL_LIGHTING_BIT,
-            GL11.GL_LIGHT0, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT1, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT2, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT3, GL11.GL_LIGHTING_BIT,
-            GL11.GL_LIGHT4, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT5, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT6, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT7, GL11.GL_LIGHTING_BIT,
-            GL20.GL_VERTEX_PROGRAM_TWO_SIDE, GL11.GL_LIGHTING_BIT, GL11.GL_FOG, GL11.GL_FOG_BIT, GL14.GL_COLOR_SUM, GL11.GL_FOG_BIT,
-            GL11.GL_NORMALIZE, GL11.GL_TRANSFORM_BIT, GL12.GL_RESCALE_NORMAL, GL11.GL_TRANSFORM_BIT, GL32C.GL_DEPTH_CLAMP, GL11.GL_TRANSFORM_BIT | GL11.GL_VIEWPORT_BIT,
-            GL11.GL_CLIP_PLANE0, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE1, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE2, GL11.GL_TRANSFORM_BIT,
-            GL11.GL_CLIP_PLANE3, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE4, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE5, GL11.GL_TRANSFORM_BIT,
+            GL11C.GL_CULL_FACE, GL11.GL_POLYGON_BIT, GL11C.GL_POLYGON_OFFSET_FILL, GL11.GL_POLYGON_BIT, GL11C.GL_POLYGON_OFFSET_LINE, GL11.GL_POLYGON_BIT,
+            GL11.GL_LIGHTING, GL11.GL_LIGHTING_BIT, GL11.GL_COLOR_MATERIAL, GL11.GL_LIGHTING_BIT, GL11.GL_FOG, GL11.GL_FOG_BIT, GL14.GL_COLOR_SUM, GL11.GL_FOG_BIT,
+            GL11.GL_NORMALIZE, GL11.GL_TRANSFORM_BIT, GL12.GL_RESCALE_NORMAL, GL11.GL_TRANSFORM_BIT,
             GL11C.GL_LINE_SMOOTH, GL11.GL_LINE_BIT, GL11.GL_LINE_STIPPLE, GL11.GL_LINE_BIT,
             GL11.GL_POINT_SMOOTH, GL11.GL_POINT_BIT, GL20.GL_POINT_SPRITE, GL11.GL_POINT_BIT, GL20C.GL_VERTEX_PROGRAM_POINT_SIZE, GL11.GL_POINT_BIT,
-            GL13C.GL_MULTISAMPLE, GL13.GL_MULTISAMPLE_BIT, GL13C.GL_SAMPLE_ALPHA_TO_COVERAGE, GL13.GL_MULTISAMPLE_BIT,
-            GL13C.GL_SAMPLE_ALPHA_TO_ONE, GL13.GL_MULTISAMPLE_BIT, GL13C.GL_SAMPLE_COVERAGE, GL13.GL_MULTISAMPLE_BIT,
-            GL11.GL_AUTO_NORMAL, GL11.GL_EVAL_BIT};
+            GL11.GL_LIGHT0, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT1, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT2, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT3, GL11.GL_LIGHTING_BIT,
+            GL11.GL_LIGHT4, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT5, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT6, GL11.GL_LIGHTING_BIT, GL11.GL_LIGHT7, GL11.GL_LIGHTING_BIT,
+            GL11.GL_CLIP_PLANE0, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE1, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE2, GL11.GL_TRANSFORM_BIT,
+            GL11.GL_CLIP_PLANE3, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE4, GL11.GL_TRANSFORM_BIT, GL11.GL_CLIP_PLANE5, GL11.GL_TRANSFORM_BIT,
+            GL11C.GL_DITHER, GL11.GL_COLOR_BUFFER_BIT, GL13C.GL_MULTISAMPLE, GL13.GL_MULTISAMPLE_BIT, GL11C.GL_POLYGON_SMOOTH, GL11.GL_POLYGON_BIT,
+            GL11.GL_POLYGON_STIPPLE, GL11.GL_POLYGON_BIT, GL11C.GL_POLYGON_OFFSET_POINT, GL11.GL_POLYGON_BIT,
+            GL13C.GL_SAMPLE_ALPHA_TO_COVERAGE, GL13.GL_MULTISAMPLE_BIT, GL13C.GL_SAMPLE_ALPHA_TO_ONE, GL13.GL_MULTISAMPLE_BIT,
+            GL13C.GL_SAMPLE_COVERAGE, GL13.GL_MULTISAMPLE_BIT, GL32C.GL_DEPTH_CLAMP, GL11.GL_TRANSFORM_BIT | GL11.GL_VIEWPORT_BIT,
+            GL30C.GL_FRAMEBUFFER_SRGB, GL11.GL_COLOR_BUFFER_BIT, 0, 0, 0, 0, 0, 0, 0, 0,
+            GL20.GL_VERTEX_PROGRAM_TWO_SIDE, GL11.GL_LIGHTING_BIT, GL11.GL_AUTO_NORMAL, GL11.GL_EVAL_BIT, GL11.GL_INDEX_LOGIC_OP, GL11.GL_COLOR_BUFFER_BIT};
+    private static final int SWITCH_GROUPS;
+
+    static {
+        int groups = GL11.GL_ENABLE_BIT;
+        for (int i = 1; i < CAPS.length; i += 2) groups |= CAPS[i];
+        SWITCH_GROUPS = groups;
+    }
 
     private static final Entry[] STACK = new Entry[DEPTH];
     private static final Client[] CLIENT_STACK = new Client[DEPTH];
@@ -71,12 +78,6 @@ public final class GlAttribs {
         else CLIENT_STACK[--clientDepth].restore();
     }
 
-    private static long enables() {
-        long bits = 0;
-        for (int i = 0; i < CAPS.length; i += 2) if (GlFixed.glIsEnabled(CAPS[i])) bits |= 1L << (i >> 1);
-        return bits;
-    }
-
     private static void restore(float[] saved, float[] target, int dirty) {
         if (Arrays.equals(saved, target)) return;
         System.arraycopy(saved, 0, target, 0, target.length);
@@ -85,7 +86,8 @@ public final class GlAttribs {
 
     private static final class Entry {
         private int mask;
-        private long enables;
+        private long switches;
+        private int lightsVersion = -1, attributesVersion = -1;
         private final int[] ints = new int[128];
         private final float[] floats = new float[64];
         private int at, floatAt;
@@ -140,7 +142,7 @@ public final class GlAttribs {
         void save(int groups) {
             mask = groups;
             at = floatAt = 0;
-            enables = enables();
+            if (has(SWITCH_GROUPS)) switches = GlFixed.switches();
             if (has(GL11.GL_CURRENT_BIT)) {
                 put(GlState.colorR);
                 put(GlState.colorG);
@@ -156,8 +158,11 @@ public final class GlAttribs {
                 put(GlFramebuffers.rasterZ);
                 put(GlFramebuffers.rasterValid);
                 put(GlCurrent.edgeFlag);
-                System.arraycopy(GlState.texCoord, 0, texCoord, 0, texCoord.length);
-                System.arraycopy(GlState.genericAttribs, 0, generic, 0, generic.length);
+                if (attributesVersion != GlState.attributesVersion) {
+                    attributesVersion = GlState.attributesVersion;
+                    System.arraycopy(GlState.texCoord, 0, texCoord, 0, texCoord.length);
+                    System.arraycopy(GlState.genericAttribs, 0, generic, 0, generic.length);
+                }
             }
             if (has(GL11.GL_POINT_BIT)) {
                 put(GlState.pointSize);
@@ -180,7 +185,10 @@ public final class GlAttribs {
             }
             if (has(GL11.GL_POLYGON_STIPPLE_BIT)) System.arraycopy(GlFixed.polygonStipple, 0, stipple, 0, 128);
             if (has(GL11.GL_LIGHTING_BIT)) {
-                for (int i = 0; i < 8; i++) System.arraycopy(GlState.lights[i], 0, lights[i], 0, 24);
+                if (lightsVersion != GlState.lightsVersion) {
+                    lightsVersion = GlState.lightsVersion;
+                    for (int i = 0; i < 8; i++) System.arraycopy(GlState.lights[i], 0, lights[i], 0, 24);
+                }
                 System.arraycopy(GlState.material, 0, material, 0, material.length);
                 put(GlState.lightModelAmbient, 4);
                 put(GlState.lightModelTwoSide);
@@ -306,13 +314,16 @@ public final class GlAttribs {
                 GlFramebuffers.rasterZ = f();
                 GlFramebuffers.rasterValid = b();
                 GlCurrent.edgeFlag = b();
-                GlAttribs.restore(texCoord, GlState.texCoord, Dirty.CONSTANTS | Dirty.FIXED);
-                GlAttribs.restore(generic, GlState.genericAttribs, Dirty.CONSTANTS);
+                if (attributesVersion != GlState.attributesVersion) {
+                    GlAttribs.restore(texCoord, GlState.texCoord, Dirty.CONSTANTS | Dirty.FIXED);
+                    GlAttribs.restore(generic, GlState.genericAttribs, Dirty.CONSTANTS);
+                    GlState.attributesVersion = attributesVersion;
+                }
             }
-            long changed = enables ^ enables();
+            long changed = has(SWITCH_GROUPS) ? switches ^ GlFixed.switches() : 0;
             for (; changed != 0; changed &= changed - 1) {
                 int i = Long.numberOfTrailingZeros(changed);
-                if (has(CAPS[i * 2 + 1] | GL11.GL_ENABLE_BIT)) GlFixed.set(CAPS[i * 2], (enables >> i & 1) != 0);
+                if (has(CAPS[i * 2 + 1] | GL11.GL_ENABLE_BIT)) GlFixed.set(CAPS[i * 2], (switches >> i & 1) != 0);
             }
             if (has(GL11.GL_POINT_BIT)) {
                 GlFixed.glPointSize(f());
@@ -337,7 +348,10 @@ public final class GlAttribs {
             }
             if (has(GL11.GL_POLYGON_STIPPLE_BIT)) System.arraycopy(stipple, 0, GlFixed.polygonStipple, 0, 128);
             if (has(GL11.GL_LIGHTING_BIT)) {
-                for (int i = 0; i < 8; i++) GlAttribs.restore(lights[i], GlState.lights[i], Dirty.FIXED | Dirty.PROGRAM);
+                if (lightsVersion != GlState.lightsVersion) {
+                    for (int i = 0; i < 8; i++) GlAttribs.restore(lights[i], GlState.lights[i], Dirty.FIXED | Dirty.PROGRAM);
+                    GlState.lightsVersion = lightsVersion;
+                }
                 GlFixed.lightModel(GL11.GL_LIGHT_MODEL_AMBIENT, f(), f(), f(), f());
                 GlFixed.glLightModeli(GL11.GL_LIGHT_MODEL_TWO_SIDE, i());
                 GlFixed.glLightModeli(GL11.GL_LIGHT_MODEL_LOCAL_VIEWER, i());

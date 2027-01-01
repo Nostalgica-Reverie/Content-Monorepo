@@ -66,6 +66,7 @@ public final class GlCurrent {
         all[at + 1] = t;
         all[at + 2] = r;
         all[at + 3] = q;
+        GlState.attributesChanged();
         GlState.dirty |= unit < 2 ? Dirty.CONSTANTS : Dirty.CONSTANTS | Dirty.FIXED;
     }
 
@@ -117,6 +118,7 @@ public final class GlCurrent {
         all[at + 1] = y;
         all[at + 2] = z;
         all[at + 3] = w;
+        GlState.attributesChanged();
         GlState.dirty |= Dirty.CONSTANTS;
     }
 

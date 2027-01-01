@@ -45,6 +45,7 @@ public final class GlProgram {
     public long uploadedSerial;
 
     public boolean usesFixed;
+    public int fixedParts;
     public boolean usesMatrices;
     public boolean usesMatrixSlots;
     public boolean usesPoses;

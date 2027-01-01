@@ -54,6 +54,7 @@ public final class ProgramBuilder {
         program.storageBlockCount = shaders.storageBlocks.size();
         program.storageBlockBindings = shaders.storageBlocks.stream().mapToInt(LinkedShaders.Block::binding).toArray();
         program.usesFixed = shaders.usesFixed;
+        program.fixedParts = FixedBlock.parts(shaders.vertex) | FixedBlock.parts(shaders.geometry) | FixedBlock.parts(shaders.fragment);
         program.usesMatrices = shaders.usesMatrices;
         program.usesMatrixSlots = shaders.usesMatrixSlots;
         program.usesPoses = shaders.usesPoses;

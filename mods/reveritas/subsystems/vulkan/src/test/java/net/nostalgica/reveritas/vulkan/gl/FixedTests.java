@@ -183,7 +183,7 @@ public final class FixedTests {
         Map<String, Object> state = new TreeMap<>();
         for (Class<?> owner : new Class<?>[]{GlState.class, GlFixed.class, GlCurrent.class}) {
             for (Field field : owner.getDeclaredFields()) {
-                if (!Modifier.isStatic(field.getModifiers()) || Set.of("dirty", "error", "INVERSE").contains(field.getName())) continue;
+                if (!Modifier.isStatic(field.getModifiers()) || Set.of("dirty", "error", "INVERSE", "versions").contains(field.getName())) continue;
                 try {
                     field.setAccessible(true);
                     flatten(state, owner.getSimpleName() + "." + field.getName(), field.get(null));
@@ -309,6 +309,20 @@ public final class FixedTests {
     }
 
     public static void attributeStack() {
+        for (int i = 0; i < GlAttribs.CAPS.length; i += 2) {
+            int cap = GlAttribs.CAPS[i];
+            if (cap == 0) continue;
+            boolean before = GlFixed.glIsEnabled(cap);
+            long switches = GlFixed.switches();
+            check((switches >> (i >> 1) & 1) != 0 == before, "switch 0x" + Integer.toHexString(cap));
+            GlFixed.set(cap, !before);
+            check((switches ^ GlFixed.switches()) == 1L << (i >> 1), "switched 0x" + Integer.toHexString(cap));
+            GlAttribs.glPushAttrib(GlAttribs.CAPS[i + 1]);
+            GlFixed.set(cap, before);
+            GlAttribs.glPopAttrib();
+            check(GlFixed.glIsEnabled(cap) != before, "restored 0x" + Integer.toHexString(cap));
+            GlFixed.set(cap, before);
+        }
         Map<String, Object> initial = snapshot();
         GlAttribs.glPushAttrib(-1);
         for (int round = 0; round < 200; round++) {

@@ -284,6 +284,19 @@ public final class GlFixed {
         };
     }
 
+    static long switches() {
+        int plain = bit(GlState.blend, 0) | bit(GlState.alphaTest, 1) | bit(GlState.colorLogicOp, 2) | bit(GlState.depthTest, 3)
+                | bit(GlState.stencilTest, 4) | bit(GlState.scissorTest, 5) | bit(GlState.cullFace, 6) | bit(GlState.polygonOffsetFill, 7)
+                | bit(GlState.polygonOffsetLine, 8) | bit(GlState.lighting, 9) | bit(GlState.colorMaterial, 10) | bit(GlState.fog, 11)
+                | bit(colorSum, 12) | bit(GlState.normalize, 13) | bit(GlState.rescaleNormal, 14) | bit(GlState.lineSmooth, 15)
+                | bit(GlState.lineStipple, 16) | bit(GlState.pointSmooth, 17) | bit(pointSprite, 18) | bit(programPointSize, 19);
+        return plain | (long) (GlState.lightEnabled & 0xFF) << 20 | (long) (GlState.clipPlaneEnabled & 63) << 28 | (long) (others & 0x1C3FF) << 34;
+    }
+
+    private static int bit(boolean on, int at) {
+        return on ? 1 << at : 0;
+    }
+
     public static boolean glIsEnabled(int cap) {
         return switch (cap) {
             case GL11C.GL_TEXTURE_2D -> (GlState.textureEnabled[GlState.activeTexture] & 1 << GlState.T_2D) != 0;
@@ -855,6 +868,7 @@ public final class GlFixed {
                 return;
             }
         }
+        GlState.lightsChanged();
         GlState.dirty |= Dirty.FIXED;
     }
 

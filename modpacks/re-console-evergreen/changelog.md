@@ -21,6 +21,8 @@ Some notable new features include;
 ## Vulkan Rendering on 1.12.2
 We ported Polyfrosts Polydium for 1.8.9, adding in Vulkan support in Re-Console Evergreen, Simply Legacy Evergreen and Simply Optimized Forked for 1.12.2. Due to how it wraps OpenGL rather than completely replacing it, it should still largely be compatible with many mods. This is experimental and off by default.
 
+This also includes native Wayland support on linux
+
 Special thanks to Wyvest for giving permission for this!
 
 ## Leaf Culling
@@ -29,4 +31,4 @@ We ported the former mod that Re-Console used for Leaf Culling, Sodium Leaf Cull
 ## Optimized Block Entities
 Block entities will now also run a lot better for those with a ton of chests and stuff like that.
 
-Overall performance with Reveritas should vary from 2-3.5x faster than the old Celeritas build we used inside of Evergreen, depending on the situation
+Overall performance with Reveritas should vary from 2-4x faster than the old Celeritas build we used inside of Evergreen, depending on the situation

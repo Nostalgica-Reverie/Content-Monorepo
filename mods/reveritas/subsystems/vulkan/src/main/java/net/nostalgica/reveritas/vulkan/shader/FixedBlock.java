@@ -35,37 +35,74 @@ final class FixedBlock {
             };
             """;
 
+    private static final int FOG_PART = 0, RASTER_PART = 1, ENV_COLOR_PART = 2, TEXTURE_MATRIX_PART = 6, TEXCOORD_PART = 14, CLIP_PLANE_PART = 15,
+            MATERIAL_PART = 16, LIGHT_MODEL_PART = 17, LIGHT_PART = 18, TEXGEN_PART = 26;
+
     private FixedBlock() {
+    }
+
+    static int parts(String source) {
+        if (source == null) return 0;
+        String code = source.replace(DECLARATION, "");
+        return whole(code, "cv_FogState", FOG_PART) | whole(code, "cv_Raster", RASTER_PART) | whole(code, "cv_CurrentTexCoord", TEXCOORD_PART)
+                | whole(code, "cv_ClipPlane", CLIP_PLANE_PART) | whole(code, "cv_Material", MATERIAL_PART) | whole(code, "cv_LightModel", LIGHT_MODEL_PART)
+                | elements(code, "cv_EnvColor", ENV_COLOR_PART, 4, 1) | elements(code, "cv_TextureMatrix", TEXTURE_MATRIX_PART, 8, 1)
+                | elements(code, "cv_LightSource", LIGHT_PART, 8, 1) | elements(code, "cv_TexGen", TEXGEN_PART, 4, 8);
+    }
+
+    private static int whole(String code, String member, int part) {
+        return code.contains(member) ? 1 << part : 0;
+    }
+
+    private static int elements(String code, String member, int part, int count, int group) {
+        int all = (1 << count) - 1, used = 0;
+        for (int at = code.indexOf(member); at >= 0; at = code.indexOf(member, at + 1)) {
+            int from = at + member.length() + 1, to = from;
+            while (to < code.length() && Character.isDigit(code.charAt(to))) to++;
+            if (to == from || to - from > 3 || code.charAt(from - 1) != '[' || to >= code.length() || code.charAt(to) != ']') return all << part;
+            used |= 1 << Integer.parseInt(code, from, to, 10) / group;
+        }
+        return (used & all) << part;
+    }
+
+    private static boolean has(int parts, int part) {
+        return (parts >> part & 1) != 0;
     }
 
     private static void put(long address, float[] values, int from, int count) {
         for (int i = 0; i < count; i++) MemoryUtil.memPutFloat(address + i * 4L, values[from + i]);
     }
 
-    static void write(long address) {
-        put(address + FOG, GlState.fogColor, 0, 4);
-        MemoryUtil.memPutFloat(address + FOG + 16, GlState.fogDensity);
-        MemoryUtil.memPutFloat(address + FOG + 20, GlState.fogStart);
-        MemoryUtil.memPutFloat(address + FOG + 24, GlState.fogEnd);
-        float range = GlState.fogEnd - GlState.fogStart;
-        MemoryUtil.memPutFloat(address + FOG + 28, range == 0f ? 1e20f : 1f / range);
-        MemoryUtil.memPutFloat(address + RASTER, Math.max(1, GlState.viewportWidth));
-        MemoryUtil.memPutFloat(address + RASTER + 4, Math.max(1, GlState.viewportHeight));
-        MemoryUtil.memPutFloat(address + RASTER + 8, GlState.lineWidth);
-        MemoryUtil.memPutFloat(address + RASTER + 12, GlState.pointSize);
-        for (int i = 0; i < GlState.FIXED_UNITS; i++) {
-            put(address + ENV_COLOR + i * 16L, GlState.texEnvColor[i], 0, 4);
-            put(address + TEXGEN + i * 128L, GlState.texGenPlanes[i], 0, 32);
+    static void write(long address, int parts) {
+        if (has(parts, FOG_PART)) {
+            put(address + FOG, GlState.fogColor, 0, 4);
+            MemoryUtil.memPutFloat(address + FOG + 16, GlState.fogDensity);
+            MemoryUtil.memPutFloat(address + FOG + 20, GlState.fogStart);
+            MemoryUtil.memPutFloat(address + FOG + 24, GlState.fogEnd);
+            float range = GlState.fogEnd - GlState.fogStart;
+            MemoryUtil.memPutFloat(address + FOG + 28, range == 0f ? 1e20f : 1f / range);
         }
-        for (int i = 0; i < 8; i++) put(address + TEXTURE_MATRIX + i * 64L, Matrices.texture[i], 0, 16);
-        put(address + TEXCOORD, GlState.texCoord, 8, 24);
-        for (int i = 0; i < 6; i++) put(address + CLIP_PLANE + i * 16L, GlState.clipPlanes[i], 0, 4);
-        float[] material = GlState.material;
-        put(address + MATERIAL, material, 12, 4);
-        put(address + MATERIAL + 16, material, 0, 12);
-        MemoryUtil.memPutFloat(address + MATERIAL + 64, material[16]);
-        put(address + LIGHT_MODEL, GlState.lightModelAmbient, 0, 4);
-        for (int i = 0; i < 8; i++) writeLight(address + LIGHT + (long) i * LIGHT_SIZE, GlState.lights[i]);
+        if (has(parts, RASTER_PART)) {
+            MemoryUtil.memPutFloat(address + RASTER, Math.max(1, GlState.viewportWidth));
+            MemoryUtil.memPutFloat(address + RASTER + 4, Math.max(1, GlState.viewportHeight));
+            MemoryUtil.memPutFloat(address + RASTER + 8, GlState.lineWidth);
+            MemoryUtil.memPutFloat(address + RASTER + 12, GlState.pointSize);
+        }
+        for (int i = 0; i < GlState.FIXED_UNITS; i++) {
+            if (has(parts, ENV_COLOR_PART + i)) put(address + ENV_COLOR + i * 16L, GlState.texEnvColor[i], 0, 4);
+            if (has(parts, TEXGEN_PART + i)) put(address + TEXGEN + i * 128L, GlState.texGenPlanes[i], 0, 32);
+        }
+        for (int i = 0; i < 8; i++) if (has(parts, TEXTURE_MATRIX_PART + i)) put(address + TEXTURE_MATRIX + i * 64L, Matrices.texture[i], 0, 16);
+        if (has(parts, TEXCOORD_PART)) put(address + TEXCOORD, GlState.texCoord, 8, 24);
+        if (has(parts, CLIP_PLANE_PART)) for (int i = 0; i < 6; i++) put(address + CLIP_PLANE + i * 16L, GlState.clipPlanes[i], 0, 4);
+        if (has(parts, MATERIAL_PART)) {
+            float[] material = GlState.material;
+            put(address + MATERIAL, material, 12, 4);
+            put(address + MATERIAL + 16, material, 0, 12);
+            MemoryUtil.memPutFloat(address + MATERIAL + 64, material[16]);
+        }
+        if (has(parts, LIGHT_MODEL_PART)) put(address + LIGHT_MODEL, GlState.lightModelAmbient, 0, 4);
+        for (int i = 0; i < 8; i++) if (has(parts, LIGHT_PART + i)) writeLight(address + LIGHT + (long) i * LIGHT_SIZE, GlState.lights[i]);
     }
 
     private static void writeLight(long address, float[] light) {

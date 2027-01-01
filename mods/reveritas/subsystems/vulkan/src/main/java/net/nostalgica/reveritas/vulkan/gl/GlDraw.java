@@ -1053,7 +1053,7 @@ public final class GlDraw {
     private static void descriptors(GlProgram program, boolean uniforms) {
         long serial = Frames.serial;
         if (program.usesFixed) {
-            FixedFunction.uploadBlock();
+            FixedFunction.uploadBlock(program.fixedParts);
             putBuffer(GlProgram.BINDING_FIXED, Ring.buffer, Ring.offset, FixedFunction.blockSize());
         } else {
             putDummy(GlProgram.BINDING_FIXED);

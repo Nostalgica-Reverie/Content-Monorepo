@@ -41,7 +41,7 @@ public final class FixedFunction {
 
     private static long blockBuffer, blockOffset, blockSerial;
     private static float blockLineWidth, blockPointSize, blockFogStart, blockFogEnd, blockFogDensity;
-    private static int blockWidth, blockHeight;
+    private static int blockWidth, blockHeight, blockParts;
 
     private FixedFunction() {
     }
@@ -93,16 +93,17 @@ public final class FixedFunction {
         blockSerial = 0;
     }
 
-    public static void uploadBlock() {
+    public static void uploadBlock(int parts) {
         boolean same = blockSerial == Frames.serial && (GlState.dirty & (Dirty.FIXED | Dirty.CONSTANTS)) == 0
                 && blockWidth == GlState.viewportWidth && blockHeight == GlState.viewportHeight && blockLineWidth == GlState.lineWidth;
         if (!same) same = blockSerial == Frames.serial && (GlState.dirty & Dirty.FIXED) == 0 && constantsMatch();
-        if (same) {
+        if (same && (parts & ~blockParts) == 0) {
             Ring.buffer = blockBuffer;
             Ring.offset = blockOffset;
             return;
         }
-        FixedBlock.write(Ring.alloc(FixedBlock.SIZE, Math.max(16, Vk.minUniformAlignment)));
+        blockParts = same ? blockParts | parts : parts;
+        FixedBlock.write(Ring.alloc(FixedBlock.SIZE, Math.max(16, Vk.minUniformAlignment)), blockParts);
         blockBuffer = Ring.buffer;
         blockOffset = Ring.offset;
         blockSerial = Frames.serial;
