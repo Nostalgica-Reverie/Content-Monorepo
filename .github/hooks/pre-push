@@ -38,11 +38,11 @@ printf '%s' "$revs" | "$(dirname "$0")/commit-msg-lint.sh" --revs
 
 # What CI will make of the push (`monohelper pre-push`). Warnings only: it never stops a push.
 root="$(git rev-parse --show-toplevel)"
-monohelper="$root/monohelper-bin/monohelper"
+monohelper="$root/scripts/monohelper/monohelper"
 packwand="$root/packwand-bin/packwand"
 for pair in "${ranges[@]}"; do
 	if [ ! -x "$monohelper" ] || [ ! -x "$packwand" ]; then
-		echo >&2 "pre-push: no monohelper-bin or packwand-bin (see CONTRIBUTING.md); skipping the pack check"
+		echo >&2 "pre-push: missing MonoHelper or Packwand (see CONTRIBUTING.md); skipping the pack check"
 		break
 	fi
 	read -r base head <<<"$pair"

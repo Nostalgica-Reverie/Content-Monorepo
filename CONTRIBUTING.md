@@ -22,11 +22,12 @@ Install the repo's hooks once per clone:
 
 The `commit-msg` hook checks the Conventional Commits format and that SSH signing is enabled; the `pre-push` hook checks every commit you push is actually SSH-signed. The `commit-lint` CI workflow runs the same checks, so `--no-verify` won't get a commit merged. jj users (which skips git hooks) can lint on demand with `.github/hooks/commit-msg-lint.sh --rev @`.
 
-`pre-push` also previews what CI will do with the projects you changed: what `validate` will reject, what publishes (only projects whose `version` changed), and pack folders nothing builds. It only warns and never stops a push. Run it yourself with `monohelper-bin/monohelper pre-push origin/main`. It needs MonoHelper and CI's Packwand, which you build and fetch from the repo root (again whenever `scripts/monohelper` changes):
+`pre-push` also previews what CI will do with the projects you changed: what `validate` will reject, what publishes (only projects whose `version` changed), and pack folders nothing builds. It only warns and never stops a push. You need Python 3.12 or newer, or uv. Run these commands from the repo root. The launcher uses the checked-out Python source and fetches CI's pinned Packwand on request.
 
 ```sh
-CGO_ENABLED=0 go build -C scripts/monohelper -trimpath -o "$PWD/monohelper-bin/monohelper" .
-./monohelper-bin/monohelper fetch-packwand
+./scripts/monohelper/monohelper fetch-packwand
+./scripts/monohelper/monohelper pre-push origin/main
+(cd scripts/monohelper && python3 -m unittest)
 ```
 
 VSCodium will suggest the Conventional Commits extension from `.vscode/extensions.json`. If a commit is rejected, click "Show Command Output" on the error to see why.
@@ -44,7 +45,7 @@ We recommend using VSCode or VSCodium for development. These editors are intuiti
 For help, run ``packwand``. This gives you a list of commands!
 
 ## MonoHelper
-MonoHelper is a Go based program used here in the Monorepo for CI/CD and help. You do not need to utilize this yourself.
+MonoHelper is a Python program used here in the Monorepo for CI/CD and help. You do not need to utilize this yourself.
 
 TLDR;
 - All the CI runs is Monohelper on top of Packwand

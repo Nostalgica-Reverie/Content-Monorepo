@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+project=$(dirname "$(realpath "$0")")
+if command -v python3 >/dev/null &&
+    python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' 2>/dev/null; then
+    exec python3 "$project/main.py" "$@"
+fi
+if command -v uv >/dev/null; then
+    exec uv run --project "$project" --frozen "$project/main.py" "$@"
+fi
+echo "monohelper: needs Python 3.12 or newer, or uv, on PATH" >&2
+exit 127

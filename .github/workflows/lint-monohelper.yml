@@ -1,0 +1,38 @@
+name: Lint MonoHelper
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/monohelper/**'
+      - '.github/workflows/lint-monohelper.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/monohelper/**'
+      - '.github/workflows/lint-monohelper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-monohelper-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint-monohelper:
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 10
+    steps:
+      - uses: useblacksmith/checkout@v1
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Check and test MonoHelper
+        working-directory: scripts/monohelper
+        run: |
+          uv lock --check
+          uvx ruff@0.17.8 format --check .
+          uvx ruff@0.17.8 check .
+          uv run --frozen python -m unittest
