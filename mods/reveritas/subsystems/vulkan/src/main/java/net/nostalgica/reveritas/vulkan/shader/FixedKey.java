@@ -70,6 +70,7 @@ final class FixedKey {
         key |= bits(!fog ? 0 : GlState.fogDistanceMode == 0x855B ? 1 : GlState.fogDistanceMode == 0x2502 ? 2 : 0, 2);
         key |= bits(GlState.clipPlaneEnabled & 63, 6);
         key |= bits(points ? 1 : 0, 1) | bits(points && GlState.pointSmooth ? 1 : 0, 1) | bits(wideLines ? 1 : 0, 1) | bits(instanced ? 1 : 0, 1) | bits(letters ? 1 : 0, 1) | bits(poses ? 1 : 0, 1);
+        key |= bits(needsNormal && GlState.rescaleNormal && !GlState.normalize ? 1 : 0, 1);
         global = key;
     }
 

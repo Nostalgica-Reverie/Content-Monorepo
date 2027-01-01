@@ -10,6 +10,11 @@ import java.util.List;
 
 public final class MeshedSectionData extends MinecraftBuiltRenderSectionData<TextureAtlasSprite, TileEntity> {
     public List<TileEntity> meshedBlockEntities = new ArrayList<>();
+    public final List<ItemFrameMeshes.Placed> frames;
+
+    public MeshedSectionData(List<ItemFrameMeshes.Placed> frames) {
+        this.frames = frames;
+    }
 
     @Override
     public void bake() {
@@ -21,6 +26,11 @@ public final class MeshedSectionData extends MinecraftBuiltRenderSectionData<Tex
         mark(this.culledBlockEntities, false);
         mark(this.globalBlockEntities, false);
         mark(this.meshedBlockEntities, true);
+        this.frames.forEach(frame -> frame.mark(true));
+    }
+
+    public void unmarkFrames() {
+        this.frames.forEach(frame -> frame.mark(false));
     }
 
     private static void mark(List<TileEntity> tileEntities, boolean meshed) {
@@ -31,11 +41,12 @@ public final class MeshedSectionData extends MinecraftBuiltRenderSectionData<Tex
 
     @Override
     public boolean equals(Object other) {
-        return super.equals(other) && this.meshedBlockEntities.equals(((MeshedSectionData) other).meshedBlockEntities);
+        return super.equals(other) && this.meshedBlockEntities.equals(((MeshedSectionData) other).meshedBlockEntities)
+                && this.frames.equals(((MeshedSectionData) other).frames);
     }
 
     @Override
     public int hashCode() {
-        return super.hashCode() * 31 + this.meshedBlockEntities.hashCode();
+        return (super.hashCode() * 31 + this.meshedBlockEntities.hashCode()) * 31 + this.frames.hashCode();
     }
 }

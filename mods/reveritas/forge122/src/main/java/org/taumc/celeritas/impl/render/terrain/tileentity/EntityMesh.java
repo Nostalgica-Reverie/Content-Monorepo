@@ -1,28 +1,67 @@
 package org.taumc.celeritas.impl.render.terrain.tileentity;
 
+import com.google.common.collect.ImmutableList;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.PositionTextureVertex;
 import net.minecraft.client.model.TexturedQuad;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.IBakedModel;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.EnumFacing;
 import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
 import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
 import org.embeddedt.embeddium.impl.util.QuadUtil;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.taumc.celeritas.impl.render.model.ModelQuads;
 import org.taumc.celeritas.mixin.features.render.model.ModelBoxAccessor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 final class EntityMesh {
-    private static final int FLOATS = 5;
+    private static final int FLOATS = 5, BLOCK_INTS = 7, BLOCK_UV = 4;
     private static final int LIGHT_CELL_CENTER = 0x00080008;
     private static final float SCALE = 0.0625F, AMBIENT = 0.4F, DIFFUSE = 0.6F;
     private static final Vector3f LIGHT0 = new Vector3f(0.2F, 1.0F, -0.7F).normalize(), LIGHT1 = new Vector3f(-0.2F, 1.0F, 0.7F).normalize();
 
     private final float[] vertices;
+    final List<TextureAtlasSprite> animatedSprites;
 
-    private EntityMesh(float[] vertices) {
+    private EntityMesh(float[] vertices, List<TextureAtlasSprite> animatedSprites) {
         this.vertices = vertices;
+        this.animatedSprites = animatedSprites;
+    }
+
+    static EntityMesh of(IBakedModel model) {
+        List<BakedQuad> quads = new ArrayList<>(model.getQuads(null, null, 0));
+        for (EnumFacing side : EnumFacing.VALUES) {
+            quads.addAll(model.getQuads(null, side, 0));
+        }
+        float[] vertices = new float[quads.size() * 4 * FLOATS];
+        List<TextureAtlasSprite> animatedSprites = new ArrayList<>();
+        int at = 0;
+        for (BakedQuad quad : quads) {
+            int[] data = quad.getVertexData();
+            if (data.length != 4 * BLOCK_INTS) {
+                return null;
+            }
+            for (int start = 0; start < data.length; start += BLOCK_INTS) {
+                for (int i = 0; i < 3; i++) {
+                    vertices[at++] = Float.intBitsToFloat(data[start + i]);
+                }
+                vertices[at++] = Float.intBitsToFloat(data[start + BLOCK_UV]);
+                vertices[at++] = Float.intBitsToFloat(data[start + BLOCK_UV + 1]);
+            }
+            TextureAtlasSprite sprite = quad.getSprite();
+            if (sprite != null && sprite.hasAnimationMetadata() && !animatedSprites.contains(sprite)) {
+                animatedSprites.add(sprite);
+            }
+        }
+        return new EntityMesh(vertices, animatedSprites);
     }
 
     static EntityMesh of(ModelRenderer part) {
@@ -46,10 +85,10 @@ final class EntityMesh {
                 }
             }
         }
-        return new EntityMesh(vertices);
+        return new EntityMesh(vertices, ImmutableList.of());
     }
 
-    void write(Matrix4f pose, EntitySprite sprite, int light, ChunkBuildBuffers buffers, Material material) {
+    void write(Matrix4f pose, @Nullable EntitySprite sprite, int light, ChunkBuildBuffers buffers, Material material) {
         var quad = ChunkVertexEncoder.Vertex.uninitializedQuad();
         Vector3f position = new Vector3f(), toFirst = new Vector3f(), toThird = new Vector3f();
         for (int start = 0; start < this.vertices.length; start += 4 * FLOATS) {
@@ -60,8 +99,8 @@ final class EntityMesh {
                 vertex.x = position.x;
                 vertex.y = position.y;
                 vertex.z = position.z;
-                vertex.u = sprite.u(this.vertices[at + 3]);
-                vertex.v = sprite.v(this.vertices[at + 4]);
+                vertex.u = sprite == null ? this.vertices[at + 3] : sprite.u(this.vertices[at + 3]);
+                vertex.v = sprite == null ? this.vertices[at + 4] : sprite.v(this.vertices[at + 4]);
                 vertex.light = light + LIGHT_CELL_CENTER;
             }
             toFirst.set(quad[0].x - quad[1].x, quad[0].y - quad[1].y, quad[0].z - quad[1].z);

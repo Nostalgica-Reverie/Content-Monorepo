@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.math.BlockPos;
@@ -220,6 +221,14 @@ public abstract class RenderGlobalMixin implements SimpleWorldRenderer.Provider<
         this.mc.entityRenderer.disableLightmap();
         this.mc.profiler.endSection();
         ci.cancel();
+    }
+
+    @Inject(method = { "onEntityAdded", "onEntityRemoved" }, at = @At("RETURN"))
+    private void celeritas$rebuildItemFrame(Entity entity, CallbackInfo ci) {
+        if (entity instanceof EntityItemFrame frame && frame.getHangingPosition() != null) {
+            BlockPos pos = frame.getHangingPosition();
+            this.renderer.scheduleRebuildForChunk(pos.getX() >> 4, pos.getY() >> 4, pos.getZ() >> 4, false);
+        }
     }
 
     @Unique

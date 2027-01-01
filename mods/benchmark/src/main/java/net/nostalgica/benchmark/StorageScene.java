@@ -30,6 +30,8 @@ final class StorageScene {
     private static final int ROTATIONS = 16;
     private static final int LOOKS_DISTANCE = 5;
     private static final int CRACK = 6;
+    private static final int FRAMES = 13;
+    private static final int FIRST_FRAME = -6_000_000;
 
     private final Minecraft mc = Minecraft.getMinecraft();
     private final FrameTimes frames = new FrameTimes();
@@ -105,6 +107,7 @@ final class StorageScene {
             mc.world.setBlockState(chest.up(2), Blocks.TRAPPED_CHEST.getDefaultState().withProperty(BlockChest.FACING, facing));
             mc.world.setBlockState(chest.add(0, 2, 2), Blocks.ENDER_CHEST.getDefaultState().withProperty(BlockEnderChest.FACING, facing));
         }
+        frames(corner.up());
         IBlockState front = Blocks.WALL_SIGN.getDefaultState().withProperty(BlockWallSign.FACING, EnumFacing.EAST);
         BlockPos cracked = wall.add(0, 0, EnumFacing.HORIZONTALS.length * 2);
         sign(cracked, front, "Cracked");
@@ -115,11 +118,30 @@ final class StorageScene {
         sign(cracked.add(0, 0, 4), front, "");
     }
 
+    private void frames(BlockPos corner) {
+        for (int i = 0; i < FRAMES; i++) {
+            EnumFacing facing = i < 8 ? EnumFacing.HORIZONTALS[i % 4] : EnumFacing.EAST;
+            frame(corner.add(0, 0, i), i, facing, i < 4 ? ItemStack.EMPTY : i < 8 ? new ItemStack(Items.DIAMOND) : i < 10 ? new ItemStack(Items.FILLED_MAP) : new ItemStack(Items.IRON_PICKAXE)).setGlowing(i == 11);
+        }
+    }
+
+    private EntityItemFrame frame(BlockPos pos, int index, EnumFacing facing, ItemStack item) {
+        EntityItemFrame frame = new EntityItemFrame(mc.world, pos, facing);
+        frame.setDisplayedItem(item);
+        mc.world.addEntityToWorld(FIRST_FRAME - index, frame);
+        return frame;
+    }
+
     private TileEntitySign sign(BlockPos pos, IBlockState state, String text) {
         mc.world.setBlockState(pos, state);
         TileEntitySign sign = (TileEntitySign) mc.world.getTileEntity(pos);
         Benchmark.check(sign != null, "no sign at " + pos);
         sign.signText[0] = new TextComponentString(text);
+        if (!text.isEmpty()) {
+            sign.signText[1] = new TextComponentString("\u00a7cRed \u00a79Blue \u00a7aGreen");
+            sign.signText[2] = new TextComponentString("\u00a7lBold \u00a7r\u00a7oItalic");
+            sign.signText[3] = new TextComponentString("\u00a7nUnder \u00a7e\u00a7mStrike");
+        }
         return sign;
     }
 
@@ -131,6 +153,11 @@ final class StorageScene {
         BlockPos wall = new BlockPos(mc.player).add(-LOOKS_DISTANCE, 2, -ROTATIONS / 2);
         mc.world.setBlockToAir(wall);
         sign(wall.add(0, 0, 2), Blocks.WALL_SIGN.getDefaultState().withProperty(BlockWallSign.FACING, EnumFacing.EAST), "Replaced");
+        BlockPos frames = wall.down();
+        mc.world.removeEntityFromWorld(FIRST_FRAME - 12);
+        ((EntityItemFrame) mc.world.getEntityByID(FIRST_FRAME - 10)).setDisplayedItem(new ItemStack(Items.FILLED_MAP));
+        ((EntityItemFrame) mc.world.getEntityByID(FIRST_FRAME - 9)).setDisplayedItem(ItemStack.EMPTY);
+        frame(frames.add(0, 0, FRAMES), FRAMES, EnumFacing.EAST, ItemStack.EMPTY);
         mc.gameSettings.renderDistanceChunks += 2;
         mc.refreshResources();
     }

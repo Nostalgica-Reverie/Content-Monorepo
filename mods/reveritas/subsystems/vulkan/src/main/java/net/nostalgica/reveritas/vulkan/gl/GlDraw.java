@@ -139,7 +139,7 @@ public final class GlDraw {
 
     private static boolean letters(VertexLayout layout, int mode, int count, long data) {
         if (layout != LETTER || (count & 3) != 0 || count > MAX_LETTERS * 4 || mode != GL11.GL_QUADS && (mode != GL11C.GL_TRIANGLE_STRIP || count != 4)) return false;
-        if (GlState.program != null || GlState.lighting || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
+        if (GlState.program != null || !isEvenlyLit() || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
         int coordinates = LETTER.offsets[Attr.TEXCOORD0];
         for (int i = 0; i < count; i++) {
             long from = data + (long) (i & -4 | corner(mode, i & 3)) * LETTER.stride, to = LETTER_VERTICES + (long) i * LETTERS.stride;
@@ -157,8 +157,18 @@ public final class GlDraw {
         return true;
     }
 
+    private static boolean isEvenlyLit() {
+        if (!GlState.lighting) return true;
+        if (GlState.lightModelLocalViewer) return false;
+        for (int left = GlState.lightEnabled & 0xFF; left != 0; left &= left - 1) {
+            float[] light = GlState.lights[Integer.numberOfTrailingZeros(left)];
+            if (light[3] != 0f || light[23] != 180f) return false;
+        }
+        return true;
+    }
+
     static boolean line(long data, int count) {
-        if (count * 4 > SMALL_VERTICES || GlState.program != null || GlState.lighting || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
+        if (count * 4 > SMALL_VERTICES || GlState.program != null || !isEvenlyLit() || GlState.textureEnabled[0] != 1 << GlState.T_2D) return false;
         lettersTexture = GlState.textures[GlState.T_2D];
         letters = true;
         immediate(LETTERS, GL11C.GL_TRIANGLE_STRIP, count * 4, data);

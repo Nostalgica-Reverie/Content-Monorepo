@@ -33,6 +33,7 @@ import org.joml.Vector3d;
 import org.taumc.celeritas.impl.compat.fluidlogged.FluidloggedCompat;
 import org.taumc.celeritas.impl.render.terrain.compile.VintageChunkBuildContext;
 import org.taumc.celeritas.impl.render.terrain.tileentity.BlockEntityMeshes;
+import org.taumc.celeritas.impl.render.terrain.tileentity.ItemFrameMeshes;
 import org.taumc.celeritas.impl.render.terrain.tileentity.MeshedSectionData;
 import org.taumc.celeritas.impl.world.WorldSlice;
 import org.taumc.celeritas.impl.world.cloned.CeleritasBlockAccess;
@@ -46,18 +47,20 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
     private final int buildTime;
     private final Vector3d camera;
     private final ChunkRenderContext renderContext;
+    private final List<ItemFrameMeshes.Placed> frames;
 
-    public ChunkBuilderMeshingTask(RenderSection render, ChunkRenderContext context, int time, Vector3d camera) {
+    public ChunkBuilderMeshingTask(RenderSection render, ChunkRenderContext context, List<ItemFrameMeshes.Placed> frames, int time, Vector3d camera) {
         this.render = render;
         this.buildTime = time;
         this.camera = camera;
         this.renderContext = context;
+        this.frames = frames;
     }
 
     @Override
     public ChunkBuildOutput execute(ChunkBuildContext context, CancellationToken cancellationToken) {
         VintageChunkBuildContext buildContext = (VintageChunkBuildContext)context;
-        MeshedSectionData renderData = new MeshedSectionData();
+        MeshedSectionData renderData = new MeshedSectionData(this.frames);
         VisGraph occluder = new VisGraph();
 
         ChunkBuildBuffers buffers = buildContext.buffers;
@@ -140,6 +143,10 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
         } catch (Throwable ex) {
             // Create a new crash report for other exceptions (e.g. thrown in getQuads)
             throw fillCrashInfo(CrashReport.makeCrashReport(ex, "Encountered exception while building chunk meshes"), slice, blockPos);
+        }
+
+        for (ItemFrameMeshes.Placed frame : this.frames) {
+            frame.write(slice, buffers, renderData.animatedSprites);
         }
 
         buildContext.convertVanillaDataToCeleritasData(buffers);

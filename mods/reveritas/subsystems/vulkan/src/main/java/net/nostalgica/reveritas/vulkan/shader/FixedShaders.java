@@ -87,7 +87,7 @@ final class FixedShaders {
 
     private long bits;
 
-    private final boolean colorArray, normalArray, lighting, specular, normalize, flat, twoSide, localViewer, points, pointSmooth, letters, poses;
+    private final boolean colorArray, normalArray, lighting, specular, normalize, flat, twoSide, localViewer, points, pointSmooth, letters, poses, rescale;
     private final int lights, positional, spot, colorMaterial, fog, fogDistance, clipPlanes;
     final boolean wideLines;
     private final String matrices;
@@ -129,6 +129,7 @@ final class FixedShaders {
         boolean instanced = read(1) != 0;
         letters = read(1) != 0;
         poses = read(1) != 0;
+        rescale = read(1) != 0;
         matrices = "cv_Matrix[" + (instanced || wideLines ? "0" : poses ? "cv_Slot" : "gl_InstanceIndex") + "].";
         for (int i = 0; i < key.units.length; i++) if (key.units[i] != 0) units.add(new Unit(i, key.units[i]));
     }
@@ -226,7 +227,8 @@ final class FixedShaders {
         if (eye) out.append("vec3 eye = (cv_ModelViewMatrix * ").append(position).append(").xyz;\n");
         if (normal) {
             out.append("vec3 normal = cv_NormalMatrix * ").append(normalSource).append(";\n");
-            if (normalize) out.append("normal = normalize(normal);\n");
+            if (rescale) out.append("normal /= length(cv_NormalMatrix[2]);\n");
+            else if (normalize) out.append("normal = normalize(normal);\n");
         }
         if (lighting) {
             lighting(out, "vColor", "normal");

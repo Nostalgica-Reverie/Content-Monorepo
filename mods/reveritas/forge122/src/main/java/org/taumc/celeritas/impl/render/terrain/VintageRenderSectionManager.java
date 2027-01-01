@@ -4,6 +4,7 @@ import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.tileentity.TileEntity;
+import org.taumc.celeritas.impl.render.terrain.tileentity.ItemFrameMeshes;
 import org.taumc.celeritas.impl.render.terrain.tileentity.MeshedSectionData;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.chunk.Chunk;
@@ -112,7 +113,8 @@ public class VintageRenderSectionManager extends RenderSectionManager {
             return null;
         }
 
-        return new ChunkBuilderMeshingTask(render, context, buildId, this.cameraPosition);
+        var frames = ItemFrameMeshes.find(this.world, render.getChunkX(), render.getChunkY(), render.getChunkZ());
+        return new ChunkBuilderMeshingTask(render, context, frames, buildId, this.cameraPosition);
     }
 
     @Override
@@ -151,6 +153,9 @@ public class VintageRenderSectionManager extends RenderSectionManager {
         if (info instanceof MinecraftBuiltRenderSectionData<?,?> mcData) {
             retrieveBBForList(mcData.culledBlockEntities);
             retrieveBBForList(mcData.globalBlockEntities);
+        }
+        if (render.getBuiltContext() instanceof MeshedSectionData previous) {
+            previous.unmarkFrames();
         }
         if (info instanceof MeshedSectionData meshed) {
             meshed.markMeshed();
